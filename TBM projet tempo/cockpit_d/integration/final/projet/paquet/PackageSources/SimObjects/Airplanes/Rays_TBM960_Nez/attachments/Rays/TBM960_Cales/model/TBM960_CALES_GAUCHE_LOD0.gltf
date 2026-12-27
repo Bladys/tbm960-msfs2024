@@ -1,0 +1,498 @@
+{
+ "asset": {
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  },
+  "generator": "Khronos glTF Blender I/O v5.2.39 and Asobo Studio MSFS2024 Blender I/O v8.4.1 with Blender v5.2.0",
+  "version": "2.0"
+ },
+ "extensionsUsed": [
+  "ASOBO_normal_map_convention",
+  "ASOBO_unique_id",
+  "ASOBO_material_geometry_decal",
+  "ASOBO_material_shadow_options",
+  "ASOBO_material_invisible"
+ ],
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    3
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "CALES_DE_ROUE_MESH"
+    }
+   },
+   "mesh": 0,
+   "name": "CALES_DE_ROUE_MESH"
+  },
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "CALES_POSER"
+    }
+   },
+   "mesh": 1,
+   "name": "CALES_POSER"
+  },
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "CALES_RETIRER"
+    }
+   },
+   "mesh": 2,
+   "name": "CALES_RETIRER"
+  },
+  {
+   "children": [
+    0,
+    1,
+    2
+   ],
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "TBM960_CALES_GAUCHE"
+    }
+   },
+   "name": "TBM960_CALES_GAUCHE"
+  }
+ ],
+ "materials": [
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {},
+   "name": "TBM960_CALES",
+   "normalTexture": {
+    "index": 0,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 1
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 1
+    },
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "BLEND",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extensions": {
+    "ASOBO_material_geometry_decal": {
+     "mode": "default",
+     "normalBlendFactor": 0,
+     "emissiveBlendFactor": 0,
+     "occlusionBlendFactor": 0,
+     "decalChan0": true,
+     "decalChan1": false,
+     "decalChan2": true
+    },
+    "ASOBO_material_shadow_options": {
+     "noCastShadow": true
+    }
+   },
+   "extras": {},
+   "name": "TBM960_CALES_ETIQUETTES",
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 3
+    },
+    "metallicFactor": 0,
+    "roughnessFactor": 0.3400000035762787
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extensions": {
+    "ASOBO_material_invisible": {
+     "enabled": true
+    }
+   },
+   "extras": {},
+   "name": "TBM960_CLIC",
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "metallicFactor": 1,
+    "roughnessFactor": 1
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "CALES_DE_ROUE_MESH.001",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 1
+    }
+   ]
+  },
+  {
+   "name": "CALES_POSER.001",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11,
+     "material": 2
+    }
+   ]
+  },
+  {
+   "name": "CALES_RETIRER.001",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 12,
+      "NORMAL": 13,
+      "TEXCOORD_0": 14
+     },
+     "indices": 11,
+     "material": 2
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  },
+  {
+   "sampler": 0,
+   "source": 3
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "TBM960_CALES_NORM",
+   "uri": "../texture/TBM960_CALES_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "TBM960_CALES_COMP",
+   "uri": "../texture/TBM960_CALES_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "TBM960_CALES_ALBD",
+   "uri": "../texture/TBM960_CALES_ALBD.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "TBM960_CALES_ETIQUETTES_ALBD",
+   "uri": "../texture/TBM960_CALES_ETIQUETTES_ALBD.png"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 12879,
+   "max": [
+    0.4135042130947113,
+    0.12999999523162842,
+    0.30509984493255615
+   ],
+   "min": [
+    -0.21801601350307465,
+    -0.00012627786782104522,
+    -0.3066374659538269
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 12879,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 12879,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 48408,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 16,
+   "max": [
+    0.16088512539863586,
+    0.07905220240354538,
+    0.27937817573547363
+   ],
+   "min": [
+    -0.13802511990070343,
+    0.05794816091656685,
+    -0.2809118330478668
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 16,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 16,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 24,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 96,
+   "max": [
+    0.24270999431610107,
+    0.16256000101566315,
+    0.33770063519477844
+   ],
+   "min": [
+    -0.17921000719070435,
+    0.0012700000079348683,
+    -0.33770063519477844
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 96,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 96,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5123,
+   "count": 144,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 12,
+   "componentType": 5126,
+   "count": 96,
+   "max": [
+    0.24270999431610107,
+    0.16256000101566315,
+    0.33770063519477844
+   ],
+   "min": [
+    -0.17921000719070435,
+    0.0012700000079348683,
+    -0.33770063519477844
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 13,
+   "componentType": 5126,
+   "count": 96,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 14,
+   "componentType": 5126,
+   "count": 96,
+   "type": "VEC2"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 154548,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 154548,
+   "byteOffset": 154548,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 103032,
+   "byteOffset": 309096,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 96816,
+   "byteOffset": 412128,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 192,
+   "byteOffset": 508944,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 192,
+   "byteOffset": 509136,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 128,
+   "byteOffset": 509328,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 48,
+   "byteOffset": 509456,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1152,
+   "byteOffset": 509504,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1152,
+   "byteOffset": 510656,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 768,
+   "byteOffset": 511808,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 288,
+   "byteOffset": 512576,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1152,
+   "byteOffset": 512864,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1152,
+   "byteOffset": 514016,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 768,
+   "byteOffset": 515168,
+   "target": 34962
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 515936,
+   "uri": "TBM960_CALES_GAUCHE_LOD0.bin"
+  }
+ ]
+}

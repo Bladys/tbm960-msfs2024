@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{24eb4a68-f0c9-52fa-b3c2-0bcd38d006f7}" version="1.1">
+	<LODS>
+		<LOD minSize="18" ModelFile="TBM960_TABLETTE_LOD0.gltf"/>
+		<LOD minSize="6" ModelFile="TBM960_TABLETTE_LOD1.gltf"/>
+		<LOD minSize="2" ModelFile="TBM960_TABLETTE_LOD2.gltf"/>
+		<LOD minSize="0" ModelFile="TBM960_TABLETTE_LOD3.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\InteriorDefs.xml"/>
+		<!-- TBM 960 : tablette Raystudio. L:1:TBM960_TAB_VISIBLE est la demande (1 = sur la glace du pilote, 0 = rangée dans la planche), L:1:TBM960_TAB_POS le mouvement (100 = sur la glace, 0 = rangée), L:1:TBM960_TAB_ALLUMEE l'alimentation de l'écran -->
+		<!-- Course : 100 à 86 les griffes du haut s'ouvrent, 88 à 50 la tablette bascule et quitte le berceau, 50 à 47 rien n'est visible, 47 à 0 elle glisse dans le logement -->
+		<!-- Réglages communs des interactions, à charger avant les gabarits de clic -->
+		<Component ID="CONFIG">
+			<Parameters Type="Override">
+				<UseParametersFn Name="ASOBO_Configure_Global_Parameters"/>
+			</Parameters>
+		</Component>
+		<!-- Mouvement : une seconde et demie d'un bout à l'autre, quelle que soit la cadence d'images. Au chargement, la tablette est tout de suite à la place demandée : 60 passages sans mouvement, le temps que les variables gardées soient relues -->
+		<Component ID="TABLETTE_MOUVEMENT">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>60</UPDATE_FREQUENCY>
+				<UPDATE_CODE>
+					(E:SIMULATION TIME, second) sp0 l0 (O:TBM960_TAB_HEURE) - 0 max 0.1 min 66.7 * sp1 l0 (&gt;O:TBM960_TAB_HEURE)
+					(L:1:TBM960_TAB_VISIBLE, number) 0 &gt; 100 * sp2 (L:1:TBM960_TAB_POS, number) sp3
+					(O:TBM960_TAB_DEPART) 60 &lt; if{
+						(O:TBM960_TAB_DEPART) 1 + (&gt;O:TBM960_TAB_DEPART) l2 sp3
+					} els{
+						l3 l2 &lt; if{ l3 l1 + l2 min sp3 } els{ l3 l1 - l2 max sp3 }
+					}
+					l3 (&gt;L:1:TBM960_TAB_POS, number)
+				</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- La glace est sur la porte pilote : support et tablette suivent la porte tant qu'ils sont sur la glace. Même animation et même commande que la porte du fuselage -->
+		<Component ID="TABLETTE_PORTE">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>TAB_PORTE</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_TAB_POS, number) 48.5 &gt; if{ (A:INTERACTIVE POINT OPEN:'PortePilote'_n, percent) } els{ 0 }</ANIM_CODE>
+				<ANIM_LAG>0</ANIM_LAG>
+			</UseTemplate>
+		</Component>
+		<Component ID="TABLETTE_GRIFFES">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>TAB_GRIFFES</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_TAB_POS, number)</ANIM_CODE>
+				<ANIM_LAG>0</ANIM_LAG>
+			</UseTemplate>
+		</Component>
+		<Component ID="TABLETTE_CORPS">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>TAB_CORPS</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_TAB_POS, number)</ANIM_CODE>
+				<ANIM_LAG>0</ANIM_LAG>
+			</UseTemplate>
+		</Component>
+		<!-- Le support disparaît avec la tablette. Le saut de la glace à la planche se fait quand rien n'est visible -->
+		<Component ID="TABLETTE_SUPPORT_VISIBLE">
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>TAB_SUPPORT</NODE_ID>
+				<COMPONENT_ID>VISIBLE_TAB_SUPPORT</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_TAB_POS, number) 50 &gt;=</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>TAB_GRIFFES</NODE_ID>
+				<COMPONENT_ID>VISIBLE_TAB_GRIFFES</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_TAB_POS, number) 50 &gt;=</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<Component ID="TABLETTE_CORPS_VISIBLE">
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>TAB_CORPS</NODE_ID>
+				<COMPONENT_ID>VISIBLE_TAB_CORPS</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_TAB_POS, number) 50 &gt;= (L:1:TBM960_TAB_POS, number) 47 &lt; or</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- La page n'est dessinée que sur la glace : rangée, la tablette montre sa vitre noire -->
+		<Component ID="TABLETTE_ECRAN_VISIBLE">
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>TBM960_ECRAN_T</NODE_ID>
+				<COMPONENT_ID>VISIBLE_TBM960_ECRAN_T</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_TAB_POS, number) 50 &gt;=</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Lumière de la vitre : la même règle que les écrans de l'avion. L:1:TBM960_LUM_ECRANS, écrite par le poste d'après le capteur de lumière du jeu, vaut 0,0032 la nuit (64 cd/m²) et 1 en plein soleil (20 000 cd/m²). Le réglage « Brightness » de la tablette s'y ajoute, dans sa page. Sans cette règle, la vitre éclaire à 20 000 cd/m² jour et nuit -->
+		<Component ID="TABLETTE_ECRAN_LUEUR">
+			<UseTemplate Name="ASOBO_GT_Component_Emissive_Template">
+				<NODE_ID>TBM960_ECRAN_T</NODE_ID>
+				<COMPONENT_ID>LUEUR_TBM960_ECRAN_T</COMPONENT_ID>
+				<EMISSIVE_CODE>(L:1:TBM960_LUM_ECRANS, number) 0.0032 max</EMISSIVE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Clic sur une pince de droite : la tablette se range dans la planche. Pas de zone autour de l'écran : le jeu prend la boîte entière du noeud, la page ne recevrait plus les clics -->
+		<Component ID="TABLETTE_RANGER_H">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>TAB_ZONE_PINCE_H</IN_BASE_NAME>
+				<IE_TYPE>HANDLING</IE_TYPE>
+				<IE_NAME>TABLETTE_PINCE_H</IE_NAME>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>(L:1:TBM960_TAB_VISIBLE, number) 0 &gt; if{ 'Tablet: stow' } els{ 'Tablet: mount on window' }</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<NO_TOOLTIP_VALUE/>
+				<ON_EVENT>(L:1:TBM960_TAB_VISIBLE, number) 0 &gt; ! (&gt;L:1:TBM960_TAB_VISIBLE, number)</ON_EVENT>
+			</UseTemplate>
+		</Component>
+		<Component ID="TABLETTE_RANGER_B">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>TAB_ZONE_PINCE_B</IN_BASE_NAME>
+				<IE_TYPE>HANDLING</IE_TYPE>
+				<IE_NAME>TABLETTE_PINCE_B</IE_NAME>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>(L:1:TBM960_TAB_VISIBLE, number) 0 &gt; if{ 'Tablet: stow' } els{ 'Tablet: mount on window' }</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<NO_TOOLTIP_VALUE/>
+				<ON_EVENT>(L:1:TBM960_TAB_VISIBLE, number) 0 &gt; ! (&gt;L:1:TBM960_TAB_VISIBLE, number)</ON_EVENT>
+			</UseTemplate>
+		</Component>
+		<!-- Clic sur la partie qui dépasse du logement, ou sur le logement vide : la tablette sort ou se range -->
+		<Component ID="TABLETTE_SORTIR">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>TAB_ZONE_LOGEMENT</IN_BASE_NAME>
+				<IE_TYPE>HANDLING</IE_TYPE>
+				<IE_NAME>TABLETTE_LOGEMENT</IE_NAME>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>(L:1:TBM960_TAB_VISIBLE, number) 0 &gt; if{ 'Tablet: stow here' } els{ 'Tablet: mount on window' }</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<NO_TOOLTIP_VALUE/>
+				<ON_EVENT>(L:1:TBM960_TAB_VISIBLE, number) 0 &gt; ! (&gt;L:1:TBM960_TAB_VISIBLE, number)</ON_EVENT>
+			</UseTemplate>
+		</Component>
+		<!-- Bouton rouge, sur la tranche du haut : allume ou éteint l'écran -->
+		<Component ID="TABLETTE_ALIMENTATION">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>TAB_ZONE_BOUTON</IN_BASE_NAME>
+				<IE_TYPE>HANDLING</IE_TYPE>
+				<IE_NAME>TABLETTE_ALIMENTATION</IE_NAME>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>(L:1:TBM960_TAB_ALLUMEE, number) 0 &gt; if{ 'Tablet: screen off' } els{ 'Tablet: screen on' }</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<NO_TOOLTIP_VALUE/>
+				<ON_EVENT>(L:1:TBM960_TAB_ALLUMEE, number) 0 &gt; ! (&gt;L:1:TBM960_TAB_ALLUMEE, number)</ON_EVENT>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

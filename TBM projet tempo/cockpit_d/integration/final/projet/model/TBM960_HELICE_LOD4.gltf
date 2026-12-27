@@ -1,0 +1,915 @@
+{
+ "asset": {
+  "extensions": {
+   "ASOBO_normal_map_convention": {
+    "tangent_space_convention": "DirectX"
+   }
+  },
+  "generator": "Khronos glTF Blender I/O v5.2.39 and Asobo Studio MSFS2024 Blender I/O v8.4.1 with Blender v5.2.0",
+  "version": "2.0"
+ },
+ "extensionsUsed": [
+  "ASOBO_normal_map_convention",
+  "ASOBO_unique_id",
+  "ASOBO_material_shadow_options"
+ ],
+ "scene": 0,
+ "scenes": [
+  {
+   "name": "Scene",
+   "nodes": [
+    16
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "HEL_PALE_1"
+    }
+   },
+   "name": "HEL_PALE_1",
+   "rotation": [
+    3.0908619663705394e-08,
+    -0.7071067690849304,
+    -0.7071067690849304,
+    3.0908619663705394e-08
+   ],
+   "translation": [
+    -5.599085063927019e-18,
+    0.05079999938607216,
+    0.09143999963998795
+   ]
+  },
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "HEL_PALE_2"
+    }
+   },
+   "name": "HEL_PALE_2",
+   "rotation": [
+    -0.41562697291374207,
+    -0.5720614194869995,
+    -0.5720614194869995,
+    0.4156269431114197
+   ],
+   "scale": [
+    0.9999999403953552,
+    0.9999998807907104,
+    0.9999999403953552
+   ],
+   "translation": [
+    0.08696460723876953,
+    0.05079999938607216,
+    0.02825651504099369
+   ]
+  },
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "HEL_PALE_3"
+    }
+   },
+   "name": "HEL_PALE_3",
+   "rotation": [
+    -0.6724985241889954,
+    -0.2185080647468567,
+    -0.2185080647468567,
+    0.6724984645843506
+   ],
+   "scale": [
+    1,
+    1.0000001192092896,
+    1.0000001192092896
+   ],
+   "translation": [
+    0.05374708026647568,
+    0.05079999938607216,
+    -0.07397651672363281
+   ]
+  },
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "HEL_PALE_4"
+    }
+   },
+   "name": "HEL_PALE_4",
+   "rotation": [
+    -0.6724985241889954,
+    0.2185080647468567,
+    0.2185080647468567,
+    0.6724984645843506
+   ],
+   "scale": [
+    1,
+    1.0000001192092896,
+    1.0000001192092896
+   ],
+   "translation": [
+    -0.05374708026647568,
+    0.05079999938607216,
+    -0.07397651672363281
+   ]
+  },
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "HEL_PALE_5"
+    }
+   },
+   "name": "HEL_PALE_5",
+   "rotation": [
+    -0.41562697291374207,
+    0.5720614194869995,
+    0.5720614194869995,
+    0.4156269431114197
+   ],
+   "scale": [
+    0.9999999403953552,
+    0.9999998807907104,
+    0.9999999403953552
+   ],
+   "translation": [
+    -0.08696460723876953,
+    0.05079999938607216,
+    0.02825651504099369
+   ]
+  },
+  {
+   "children": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "HEL_FIXE"
+    }
+   },
+   "name": "HEL_FIXE",
+   "rotation": [
+    0,
+    0.7071067690849304,
+    0.7071067690849304,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    -0.05079999938607216
+   ]
+  },
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "PROP_DETAIL_MESH"
+    }
+   },
+   "mesh": 0,
+   "name": "PROP_DETAIL_MESH",
+   "skin": 0
+  },
+  {
+   "children": [
+    6,
+    5
+   ],
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "PROP_DETAIL"
+    }
+   },
+   "name": "PROP_DETAIL"
+  },
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "HELR_PALE_1"
+    }
+   },
+   "name": "HELR_PALE_1",
+   "rotation": [
+    3.0908619663705394e-08,
+    -0.7071067690849304,
+    -0.7071067690849304,
+    3.0908619663705394e-08
+   ],
+   "translation": [
+    -5.599085063927019e-18,
+    0.05079999938607216,
+    0.09143999963998795
+   ]
+  },
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "HELR_PALE_2"
+    }
+   },
+   "name": "HELR_PALE_2",
+   "rotation": [
+    -0.41562697291374207,
+    -0.5720614194869995,
+    -0.5720614194869995,
+    0.4156269431114197
+   ],
+   "scale": [
+    0.9999999403953552,
+    0.9999998807907104,
+    0.9999999403953552
+   ],
+   "translation": [
+    0.08696460723876953,
+    0.05079999938607216,
+    0.02825651504099369
+   ]
+  },
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "HELR_PALE_3"
+    }
+   },
+   "name": "HELR_PALE_3",
+   "rotation": [
+    -0.6724985241889954,
+    -0.2185080647468567,
+    -0.2185080647468567,
+    0.6724984645843506
+   ],
+   "scale": [
+    1,
+    1.0000001192092896,
+    1.0000001192092896
+   ],
+   "translation": [
+    0.05374708026647568,
+    0.05079999938607216,
+    -0.07397651672363281
+   ]
+  },
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "HELR_PALE_4"
+    }
+   },
+   "name": "HELR_PALE_4",
+   "rotation": [
+    -0.6724985241889954,
+    0.2185080647468567,
+    0.2185080647468567,
+    0.6724984645843506
+   ],
+   "scale": [
+    1,
+    1.0000001192092896,
+    1.0000001192092896
+   ],
+   "translation": [
+    -0.05374708026647568,
+    0.05079999938607216,
+    -0.07397651672363281
+   ]
+  },
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "HELR_PALE_5"
+    }
+   },
+   "name": "HELR_PALE_5",
+   "rotation": [
+    -0.41562697291374207,
+    0.5720614194869995,
+    0.5720614194869995,
+    0.4156269431114197
+   ],
+   "scale": [
+    0.9999999403953552,
+    0.9999998807907104,
+    0.9999999403953552
+   ],
+   "translation": [
+    -0.08696460723876953,
+    0.05079999938607216,
+    0.02825651504099369
+   ]
+  },
+  {
+   "children": [
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "HELR_FIXE"
+    }
+   },
+   "name": "HELR_FIXE",
+   "rotation": [
+    0,
+    0.7071067690849304,
+    0.7071067690849304,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    -0.05079999938607216
+   ]
+  },
+  {
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "PROP_ROTATION_MESH"
+    }
+   },
+   "mesh": 1,
+   "name": "PROP_ROTATION_MESH",
+   "skin": 1
+  },
+  {
+   "children": [
+    14,
+    13
+   ],
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "PROP_ROTATION"
+    }
+   },
+   "name": "PROP_ROTATION"
+  },
+  {
+   "children": [
+    7,
+    15
+   ],
+   "extensions": {
+    "ASOBO_unique_id": {
+     "id": "TBM960_HELICE"
+    }
+   },
+   "name": "TBM960_HELICE"
+  }
+ ],
+ "animations": [
+  {
+   "channels": [
+    {
+     "sampler": 0,
+     "target": {
+      "node": 0,
+      "path": "rotation"
+     }
+    },
+    {
+     "sampler": 1,
+     "target": {
+      "node": 1,
+      "path": "rotation"
+     }
+    },
+    {
+     "sampler": 2,
+     "target": {
+      "node": 2,
+      "path": "rotation"
+     }
+    },
+    {
+     "sampler": 3,
+     "target": {
+      "node": 3,
+      "path": "rotation"
+     }
+    },
+    {
+     "sampler": 4,
+     "target": {
+      "node": 4,
+      "path": "rotation"
+     }
+    },
+    {
+     "sampler": 5,
+     "target": {
+      "node": 8,
+      "path": "rotation"
+     }
+    },
+    {
+     "sampler": 6,
+     "target": {
+      "node": 9,
+      "path": "rotation"
+     }
+    },
+    {
+     "sampler": 7,
+     "target": {
+      "node": 10,
+      "path": "rotation"
+     }
+    },
+    {
+     "sampler": 8,
+     "target": {
+      "node": 11,
+      "path": "rotation"
+     }
+    },
+    {
+     "sampler": 9,
+     "target": {
+      "node": 12,
+      "path": "rotation"
+     }
+    }
+   ],
+   "name": "PROPELLER_PITCH",
+   "samplers": [
+    {
+     "input": 12,
+     "interpolation": "LINEAR",
+     "output": 13
+    },
+    {
+     "input": 12,
+     "interpolation": "LINEAR",
+     "output": 14
+    },
+    {
+     "input": 12,
+     "interpolation": "LINEAR",
+     "output": 15
+    },
+    {
+     "input": 12,
+     "interpolation": "LINEAR",
+     "output": 16
+    },
+    {
+     "input": 12,
+     "interpolation": "LINEAR",
+     "output": 17
+    },
+    {
+     "input": 12,
+     "interpolation": "LINEAR",
+     "output": 13
+    },
+    {
+     "input": 12,
+     "interpolation": "LINEAR",
+     "output": 14
+    },
+    {
+     "input": 12,
+     "interpolation": "LINEAR",
+     "output": 15
+    },
+    {
+     "input": 12,
+     "interpolation": "LINEAR",
+     "output": 16
+    },
+    {
+     "input": 12,
+     "interpolation": "LINEAR",
+     "output": 17
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extras": {
+    "ASOBO_material_code": "Propeller"
+   },
+   "name": "TBM960_HELICE",
+   "normalTexture": {
+    "index": 0,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 1
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 1
+    },
+    "roughnessFactor": 1
+   }
+  },
+  {
+   "alphaMode": "OPAQUE",
+   "doubleSided": false,
+   "emissiveFactor": [
+    0,
+    0,
+    0
+   ],
+   "extensions": {
+    "ASOBO_material_shadow_options": {
+     "noCastShadow": true
+    }
+   },
+   "extras": {
+    "ASOBO_material_code": "Propeller"
+   },
+   "name": "TBM960_HELICE_ROTATION",
+   "normalTexture": {
+    "index": 0,
+    "scale": 1
+   },
+   "occlusionTexture": {
+    "index": 1
+   },
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "baseColorTexture": {
+     "index": 2
+    },
+    "metallicFactor": 1,
+    "metallicRoughnessTexture": {
+     "index": 1
+    },
+    "roughnessFactor": 1
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "name": "PROP_DETAIL_MESH_L4",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2,
+      "JOINTS_0": 3,
+      "WEIGHTS_0": 4
+     },
+     "indices": 5,
+     "material": 0
+    }
+   ]
+  },
+  {
+   "name": "PROP_ROTATION_MESH_L4",
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 7,
+      "NORMAL": 8,
+      "TEXCOORD_0": 9,
+      "JOINTS_0": 10,
+      "WEIGHTS_0": 11
+     },
+     "indices": 5,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/png",
+   "name": "TBM960_HELICE_NORM",
+   "uri": "../texture/TBM960_HELICE_NORM.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "TBM960_HELICE_COMP",
+   "uri": "../texture/TBM960_HELICE_COMP.png"
+  },
+  {
+   "mimeType": "image/png",
+   "name": "TBM960_HELICE_ALBD",
+   "uri": "../texture/TBM960_HELICE_ALBD.png"
+  }
+ ],
+ "skins": [
+  {
+   "inverseBindMatrices": 6,
+   "joints": [
+    5,
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "name": "PROP_DETAIL_L4"
+  },
+  {
+   "inverseBindMatrices": 6,
+   "joints": [
+    13,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "name": "PROP_ROTATION_L4"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 144,
+   "max": [
+    1.1337043046951294,
+    1.1437087059020996,
+    0.5740399956703186
+   ],
+   "min": [
+    -1.0699784755706787,
+    -1.0127251148223877,
+    -0.11049000173807144
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 144,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 144,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5121,
+   "count": 144,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 144,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5123,
+   "count": 270,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 6,
+   "type": "MAT4"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5126,
+   "count": 144,
+   "max": [
+    1.1337043046951294,
+    1.1437087059020996,
+    0.5740399956703186
+   ],
+   "min": [
+    -1.0699784755706787,
+    -1.0127251148223877,
+    -0.11049000173807144
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 144,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 144,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5121,
+   "count": 144,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5126,
+   "count": 144,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 12,
+   "componentType": 5126,
+   "count": 361,
+   "max": [
+    12
+   ],
+   "min": [
+    0
+   ],
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 13,
+   "componentType": 5126,
+   "count": 361,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 14,
+   "componentType": 5126,
+   "count": 361,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 15,
+   "componentType": 5126,
+   "count": 361,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 16,
+   "componentType": 5126,
+   "count": 361,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 17,
+   "componentType": 5126,
+   "count": 361,
+   "type": "VEC4"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 1728,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1728,
+   "byteOffset": 1728,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1152,
+   "byteOffset": 3456,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 576,
+   "byteOffset": 4608,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2304,
+   "byteOffset": 5184,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 540,
+   "byteOffset": 7488,
+   "target": 34963
+  },
+  {
+   "buffer": 0,
+   "byteLength": 384,
+   "byteOffset": 8028
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1728,
+   "byteOffset": 8412,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1728,
+   "byteOffset": 10140,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1152,
+   "byteOffset": 11868,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 576,
+   "byteOffset": 13020,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 2304,
+   "byteOffset": 13596,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 1444,
+   "byteOffset": 15900
+  },
+  {
+   "buffer": 0,
+   "byteLength": 5776,
+   "byteOffset": 17344
+  },
+  {
+   "buffer": 0,
+   "byteLength": 5776,
+   "byteOffset": 23120
+  },
+  {
+   "buffer": 0,
+   "byteLength": 5776,
+   "byteOffset": 28896
+  },
+  {
+   "buffer": 0,
+   "byteLength": 5776,
+   "byteOffset": 34672
+  },
+  {
+   "buffer": 0,
+   "byteLength": 5776,
+   "byteOffset": 40448
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 46224,
+   "uri": "TBM960_HELICE_LOD4.bin"
+  }
+ ]
+}
