@@ -1,0 +1,4 @@
+. "/h/TBM 980/TBM 960/TBM projet tempo/refonte/env.sh"; export LIMITE=1500
+bl "H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte6/src/travail_prise/v3/construit_v3.py" > "H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte6/src/travail_prise/v3/construit.log" 2>&1
+bl "H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte6/src/travail_prise/v3/ctl/rendu.py" m_pilote,m_ouverte,m_ouverte_bas,m_cabine,m_dehors,m_face,m_pilote_large,ouverte,ouverte_bas,cabine,dehors,dessous,pilote 1100 > "H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte6/src/travail_prise/v3/r.log" 2>&1
+bl "H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte6/src/travail_prise/v3/images_v3.py" a,b,c,d,f,za,zc 1400 > "H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte6/src/travail_prise/v3/i.log" 2>&1; echo fini >> "H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte6/src/travail_prise/v3/i.log"

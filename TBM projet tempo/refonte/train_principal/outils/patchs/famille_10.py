@@ -1,0 +1,2 @@
+# famille.py, tour 4 : jante, levre et bride un cran plus sombres : sur la photo Daher b, jante / jambe = .27 (chez nous .63) et jante / porte = .54 (chez nous .50) ; moyenne des deux
+R = [('"jante_grise": ((.205, .192, .171), .42', '"jante_grise": ((.150, .141, .127), .42'), ('"jante_levre": ((.330, .312, .280), .33', '"jante_levre": ((.255, .242, .218), .33'), ('"moyeu_clair": ((.560, .550, .520), .40', '"moyeu_clair": ((.370, .362, .342), .40')]

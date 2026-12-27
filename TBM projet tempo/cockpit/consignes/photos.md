@@ -1,0 +1,6 @@
+# Domaine photos
+
+Ton domaine : LES PHOTOS ET VIDÉOS DU VRAI POSTE DE PILOTAGE DU TBM 960.
+Trouve des photos nettes et grandes du poste d'un TBM 960 (Daher, presse aéronautique, vendeurs d'avions, Flickr, Wikimedia, forums), et des vidéos utiles avec les minutes à regarder ; la personne donne en référence https://www.youtube.com/watch?v=V0XP2xJzegQ. Vérifie que c'est bien un 960 (manette unique, trois écrans, deux contrôleurs tactiles, bouton HomeSafe), sinon dis ce qui diffère.
+Pour chaque zone (planche entière, panneau supérieur, tableau gauche, centre, droit, console, disjoncteurs, volant, palonniers, sièges, garnitures de porte, plafond, plancher, vitrages vus de l'intérieur, cabine derrière), garde les deux ou trois meilleures images dans ton dossier avec leur adresse, et décris ce qu'on y voit que le manuel ne dit pas : couleurs, matières (cuir, plastique grainé, peinture), vis, coutures, gravures rétroéclairées, usure, jeux entre panneaux, couleur des voyants allumés, contenu des écrans au sol et en vol.
+Au plus soixante images. Dresse à la fin la table : zone, images, qualité, ce qui manque.

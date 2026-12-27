@@ -1,0 +1,112 @@
+{
+ "tableau": [
+  [
+   "Vitesse maximale en palier, 5 000 ft, 6 650 lb",
+   "230 kt",
+   "231 kt",
+   "−0,6 %"
+  ],
+  [
+   "Vitesse propre à pleine puissance, 28 000 ft, 7 100 lb",
+   "316 kt",
+   "326 kt",
+   "−3,1 %"
+  ],
+  [
+   "Montée à 124 kt, train et volets rentrés, 5 000 ft",
+   "2 347 ft/min",
+   "2 327 ft/min",
+   "+0,9 %"
+  ],
+  [
+   "Couple pour tenir 120 kt en palier",
+   "28 %",
+   "26 %",
+   "+6,4 %"
+  ],
+  [
+   "Couple pour tenir 150 kt en palier",
+   "34 %",
+   "36 %",
+   "−3,7 %"
+  ],
+  [
+   "Couple pour tenir 200 kt en palier",
+   "64 %",
+   "67 %",
+   "−3,6 %"
+  ],
+  [
+   "Décrochage, volets rentrés, 6 650 lb",
+   "76 kt",
+   "75 kt",
+   "+0,7 %"
+  ],
+  [
+   "Décrochage, volets TO",
+   "71 kt",
+   "71 kt",
+   "−0,4 %"
+  ],
+  [
+   "Décrochage, volets LDG",
+   "62 kt",
+   "61 kt",
+   "+1,0 %"
+  ],
+  [
+   "Plané moteur au ralenti, distance pour une unité de hauteur",
+   "13,9",
+   "13,7",
+   "+1,5 %"
+  ],
+  [
+   "Roulage au décollage, 7 390 lb",
+   "525 m",
+   "523 m",
+   "+0,2 %"
+  ],
+  [
+   "Passage de 15 m au décollage, 7 390 lb",
+   "730 m",
+   "742 m",
+   "−1,6 %"
+  ],
+  [
+   "Roulage au décollage, 6 585 lb",
+   "408 m",
+   "385 m",
+   "+5,8 %"
+  ],
+  [
+   "Vitesse au toucher, 7 107 lb",
+   "78 kt",
+   "78 kt",
+   "+0,1 %"
+  ],
+  [
+   "Demi-tour au sol, entre bouts d'aile",
+   "24,2 m",
+   "24,0 m",
+   "+0,8 %"
+  ],
+  [
+   "Régime de l'hélice, du décollage à la croisière",
+   "1 921 tr/min",
+   "1 925 tr/min",
+   "−0,2 %"
+  ],
+  [
+   "Consommation au décollage, niveau de la mer",
+   "593 lb/h",
+   "593 lb/h",
+   "0 %"
+  ],
+  [
+   "Consommation en croisière maximale, 28 000 ft",
+   "439 lb/h",
+   "437 lb/h",
+   "+0,5 %"
+  ]
+ ]
+}

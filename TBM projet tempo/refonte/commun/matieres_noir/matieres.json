@@ -1,0 +1,10 @@
+{
+ "MOQUETTE": {
+  "cote_mm": 192.0,
+  "pixels": 2048
+ },
+ "CARBONE": {
+  "cote_mm": 32.0,
+  "pixels": 1024
+ }
+}

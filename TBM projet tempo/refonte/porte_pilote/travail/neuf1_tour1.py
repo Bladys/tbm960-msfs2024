@@ -1,0 +1,180 @@
+def caisson():
+    """caisson noir et joint tubulaire, tendus sur les memes sections : l'un ne traverse jamais l'autre (constat P9)"""
+    s = pas_s(pas=3.1, tol=.015, fin=.58); h = ch(s); dc = d_tube(s); db = d_bride(s); y = K.point(au(s)[0])[:, 1]; bas = lisse_(tr_(s), 104.5, 108.5) * (1 - lisse_(tr_(s), 121.5, 126.0)); n = len(s); PR = np.zeros((n, 8, 2)); ea = -.60 + .40 * h; da = dc + .15 + .10 * h; fi = -2.15 - .55 * bas          # levre a .10 sous la peau, loin de la face vue meme dans les coins tres galbes
+    for i, (e, d) in enumerate(((ea, -.10), (ea, da), (-.64, da), (-.64, db), (fi, db), (fi, db + .06), (-.86, db + .06), (-.86, -.10))): PR[:, i, 0] = e; PR[:, i, 1] = d
+    L = [dict(p=file_(s, PR, "peinture_noire", True), nom="PP_CAISSON", os_=PP, atlas="P", densite=.8, eclate=(11, 0, 0), ref="[M] [P]", libelle="Caisson noir de la porte : chant et aile intérieure qui portent le joint et la garniture")]
+    a = np.linspace(0, 2 * PI_, 14, endpoint=False) + PI_ / 14; PR = np.stack([np.broadcast_to(-.37 + .315 * np.cos(a), (n, 14)), dc[:, None] + .305 * np.sin(a)], 2)
+    L.append(dict(p=X.lisse(file_(s, PR, "cadre_porte_gris", True), 60), nom="PP_JOINT_TUBE", os_=PP, atlas="P", densite=1.0, eclate=(8, 0, 0), ref="[M] [P]", libelle="Joint tubulaire gris clair qui s'écrase contre l'encadrement quand la porte est fermée ; il plonge derrière les charnières"))
+    return L
+
+
+def fixations():
+    """fixations dorees sur l'aile du caisson, visibles entre le joint et la garniture du chant avant : tete a six pans sur sa rondelle [M] n330kt_ml_pil ; forme de la tete [P] ref_gache ; les deux dernieres completent le rang [E]"""
+    vis = revolution([(-.01, .192), (.018, .184), (.022, .10)], 11, "cadmium_jaune", seuil=60) + X.bloc(cercle(0, 0, .142, 6), .018, .112, .020, "cadmium_jaune")
+    return T.seme(vis, [rep_peau(au([v], e)[0], float(d_bride(v)), dedans=True)[0] @ rot("Z", 37.0 * i) for i, (v, e) in enumerate(VIS_DOREES + [(105.30, -.90), (116.0, -.93)])])
+
+
+def levier_int():
+    """lame plate a bouts ronds, plus large vers l'axe : face miroir, chanfrein poli et tranche d'un seul tenant, qui descend sur les deux bouts ; corps noir en retrait derriere elle, qui s'evase en un socle rond pose sur la paroi"""
+    L = []; M = rep_int(MV.INT); zm = MV.INT[0] - x_fond(MV.INT[2]); l, r, b = LI_L, LI_R, LI_B; ep = lambda x: .46 - .037 * x                    # zm : hauteur de la paroi, derriere le levier ; ep : epaisseur du corps noir
+    n = 19; f = math.acos((r - b) / l); av, ar = np.abs(np.linspace(-f, f, n)) / RAD, np.abs(np.linspace(f, 2 * PI_ - f, n) - PI_) / RAD                    # directions des points des deux bouts, comptees depuis l'axe
+    de = np.r_[.012 + .240 * np.clip((80 - av) / 42, 0, 1) ** .7, .012 + .228 * np.sqrt(np.clip(1 - (ar / 78) ** 2, 0, 1))]                                 # descente de la tranche polie : jusqu'a une limite courbe aux deux bouts
+    an = lambda j, z: np.c_[olive(0, r - j, l, b - j, n), np.broadcast_to(z, 2 * n)]; p = X.lisse(coque(np.array([an(.085, .045), an(.085, -de), an(.014, -de), an(0, .014 - de), an(0, .126), an(.009, .148), an(.026, .162), an(.050, .168)]), "chrome"), 42)
+    m = 13; an = lambda j, z: (lambda q: np.c_[q, z(q[:, 0])])(olive(0, r - j, l, b - j, m)); p = p + coque(np.array([an(.15, lambda x: -ep(x)), an(.085, lambda x: .008 - ep(x)), an(.048, lambda x: .034 - ep(x)), an(.036, lambda x: .080 - ep(x)), an(.036, lambda x: 0 * x + .02)]), "plastique_noir")
+    S_ = [(-.36, .575, 1.95, 0), (-.475, .60, 1.62, 0), (-.55, .635, 1.34, 0), (-.63, .685, 1.12, 0), (-.72, .75, .98, 0), (zm + .085, .82, .90, 1), (zm + .03, .885, .90, 1), (zm + .008, .94, .94, 1), (zm + .008, .53, .53, 1), (zm - .22, .53, .53, 0)]; t = np.arange(32) * 2 * math.pi / 32; pn = (x_fond(MV.INT[2] - .5) - x_fond(MV.INT[2] + .5))          # socle : (z, rayon, avancee sous la lame, suit la pente de la paroi) ; il s'evase et se pose sur elle, son axe y entre
+    p = p + coque(np.array([np.stack([np.where(np.cos(t) > 0, xf, R_) * np.cos(t), R_ * np.sin(t), z + sp * pn * np.where(np.cos(t) > 0, xf, R_) * np.cos(t)], 1) for z, R_, xf, sp in S_]), "plastique_noir")
+    L.append(dict(p=p.T(M @ rot("Z", MV.INT_REPOS)), nom="PP_LEVIER_INT", os_="PP_LEVIER_INT", atlas="P", densite=1.6, eclate=(-16, 0, 0), ref="[P] poignee_porte_pilote [M] t980_pilote_z, hls_vyb", libelle="Levier intérieur : lame à face miroir sur un corps noir ; on le tire et on le monte pour ouvrir la porte"))
+    b = revolution([(-.115, 0), (-.115, .55), (-.10, .565), (-.028, .565), (-.010, .556), (0, .535), (-.002, .505), (-.014, .43), (-.028, .30), (-.034, 0)], 30, "noir_brillant", seuil=50)
+    L.append(dict(p=b.T(rep_int(MV.BOUTON)), nom="PP_BOUTON", os_="PP_BOUTON", atlas="P", densite=1.5, eclate=(-18, 0, 0), ref="[M] hls_vyb, n330kt_ml_pil [P] poignee_porte_pilote", libelle="Bouton de déverrouillage : on le tient enfoncé pour pouvoir bouger le levier"))
+    zb = MV.BOUTON[0] - x_fond(MV.BOUTON[2]); q = revolution([(zb - .10, .60), (zb - .10, 1.075), (zb + .012, 1.075), (zb + .090, .960), (zb + .148, .85), (zb + .164, .750), (zb + .135, .655), (zb + .05, .605)], 40, "garniture_noire", ferme=True, seuil=60)
+    L.append(dict(p=q.T(rep_int(MV.BOUTON)), nom="PP_BAGUE_BOUTON", os_=PP, atlas="P", densite=1.2, eclate=(-14, 0, 0), ref="[P] poignee_porte_pilote [M] hls_vyb, n330kt_ml_pil", libelle="Cuvette moulée autour du bouton de déverrouillage"))
+    return L
+
+
+# RETIRE: ourlet
+
+
+def trous_():
+    """remplit une fois les listes d'evidements : fentes des penes, bouche d'air, tirette, anneau, voyants"""
+    if _REP: return _REP
+    n = _n([.77, .62, .16]); _REP["voyants"] = [rep_sur(f_haut, (18.85, 22.75, -146.435), (.64, .34, .69)), rep_sur(f_haut, (17.0, 16.2, -121.2), (1.0, 0, 0)), rep_sur(f_haut, np.array([18.29, 24.49, -131.85]) - 3 * n, n)]; _REP["voyant_levier"] = rep_sur(f_bas, (20.0, 5.0, -136.1), (1.0, 0, 0))
+
+    def ras(M, f, r):
+        z = np.arange(-.30, .10, .01); h = [z[(f((M @ [r * math.cos(v), r * math.sin(v), 0, 1])[:3] + z[:, None] * M[:3, 2]) <= 0).nonzero()[0].max()] for v in np.arange(0, 2 * PI_, .4)]; return M @ tra(0, 0, min(float(min(h)) - .008, 0))          # sous la bague, la garniture est bombee : le voyant se pose au ras de son point le plus bas
+    _REP["voyants"] = [ras(m, f_haut, VO_P[1]) for m in _REP["voyants"]]; _REP["voyant_levier"] = ras(_REP["voyant_levier"], f_bas, VO_G[1])
+    M = sur_porte(f_bas, 27.45, -3.40); M = X.repere(M[:3, 3], sur_porte(f_bas, 29.0, -3.40)[:3, 2], M[:3, 0])          # l'anneau est dans le plan du pan arriere, au-dessus du coin
+    c = [(k * AN_R * math.cos(v * RAD), k * AN_R * math.sin(v * RAD)) for k in (.55, .95) for v in range(0, 360, 20)]; z = np.arange(-.8, 1.2, .02); h = [z[(f_bas((M @ [x, y, 0, 1])[:3] + z[:, None] * M[:3, 2]) > -.02).argmax()] for x, y in c]; M[:3, 3] += M[:3, 2] * (float(np.percentile(h, 88)) - ENF_AN); _REP["anneau"] = M
+    BOSSE_BAS.append(lambda P: (lambda q: i2(np.hypot(q[:, 0], q[:, 1]) - AN_R - .07, q[:, 2], .06))((P - M[:3, 3]) @ M[:3, :3])); TROUS_BAS.append(fente_(M, 2 * AN_T + .10, 2 * AN_T + .10, .20)); TROUS_BAS.append(fente_(M, 2 * AN_R + .06, 2 * AN_R + .06, 0.0))
+    for n, L in FENTES.items():
+        _REP[n] = rep_pene(n)
+        for l, h, p, r, y in L: (TROUS_BAS if n.endswith("BAS") else TROUS_HAUT).append(fente_(_REP[n] @ tra(0, y, 0), l, h, p, r))
+    _REP["tirette"] = rep_sur(f_acc, (22.05, 6.0, -122.30), (0, -1.0, 0), (.115, 0, 1.0)); TROUS_ACC.append(fente_(M_NEZ, 1.60, 1.60, .46)); TROUS_ACC.append(fente_(M_NEZ, 2.16, 2.16, .025)); TROUS_ACC.append(fente_(_REP["tirette"], TIR_L - .40, TIR_H - .30, .42, .05)); TROUS_ACC.append(fente_(_REP["tirette"], TIR_L + .03, TIR_H + .03, .050, .075))          # la tirette et son cadre sont noyes dans le cuir
+    TROUS_HAUT.extend(fente_(m, 2 * VO_P[1], 2 * VO_P[1], VO_P[2] + .08) for m in _REP["voyants"]); TROUS_BAS.append(fente_(_REP["voyant_levier"], 2 * VO_G[1], 2 * VO_G[1], VO_G[2] + .08)); return _REP
+
+
+# APRES: AN_R
+VO_P, VO_G = (.315, .395, .18), (.49, .585, .18)                                     # voyants : rayon de la vitre (16 mm et 25 mm), rayon du logement et profondeur du repere [O] manuel, fait 79
+
+
+def anneau_(M, h=.19):
+    """anneau du raccord d'air : bague claire et epaisse, chanfreinee des deux cotes, autour d'un tamis noir en retrait [M] n960dh_pilote, hahf_pilote, t980_pilote_z"""
+    r, t = AN_R, AN_T; return revolution([(-.06, r - .02), (h * .55, r - .005), (h * .90, r - .06), (h, r - .15), (h * .97, t + .17), (h * .62, t + .045), (-.10, t), (-.10, 0)], 40, "joint_blanc", seuil=42, fins=["joint_blanc"] * 6 + ["noir_mat"]).T(M)
+
+
+def tamis(M, nom, sur):
+    """toile noire d'un anneau d'air : dessin pose a plat sur le fond"""
+    n = M[:3, 2]; o = M[:3, 3] - .10 * n; l, h = DE.TAILLES["pp_tamis"]; DECORS.append(dict(nom=nom, sur=sur, o=tuple(o), n=tuple(n), x=tuple(M[:3, 0]), l=l, h=h, forme="disque", rug=.45, met=.6, libelle="Tamis du raccord d'air", ref="[M] n960dh_pilote, hahf_pilote ; maille [E]"))
+
+
+def voyant_(M, V, f, grand=False):
+    """voyant de verrouillage, dans le repere M de la garniture de champ f : collerette noire qui epouse la garniture, puits noir, repere vert au fond ; rend aussi la glace, un peu en retrait"""
+    r, R_, z = V; n = 24 if grand else 16; t = np.arange(n) * 2 * PI_ / n; h = np.arange(-.90, .50, .01); co, si = np.cos(t), np.sin(t); an = lambda q, w: np.c_[q * co, q * si, np.broadcast_to(w, n)]
+
+    def zs(q):                                                                       # hauteur de la garniture sous la collerette
+        P = (np.c_[np.repeat(q * co, len(h)), np.repeat(q * si, len(h)), np.tile(h, n), np.ones(n * len(h))] @ M.T)[:, :3]; g = f(P, 1).reshape(n, -1); k = np.minimum(len(h) - 1 - (g[:, ::-1] <= 0).argmax(1), len(h) - 2); a, b = g[np.arange(n), k], g[np.arange(n), k + 1]; return h[k] + .01 * a / np.minimum(a - b, -1e-9)
+    e = R_ + .046; p = X.lisse(coque(np.array([an(e + .004, zs(e) - .015), an(e, zs(e) + .014), an(e - .016, zs(e - .016) + .027), an(r + .034, zs(r + .034) + .022), an(r + .004, .010), an(r - .002, .012 - z)][::-1]), "plastique_noir", bouts=False), 40)
+    p = p + revolution([(.012 - z, r - .002), (.012 - z, 0)], n, "plastique_blanc" if grand else "vert_vif")
+    if grand: p = p + X.bloc(X.rect(.20, .56, .09, pas=30), .010 - z, .030 - z, .004, "vert_vif", bas=0)
+    return garde_sens(p).T(M), revolution([(-.016, r), (-.016, 0)], n, "vitre").T(M)
+
+
+def details_porte():
+    L = []; R = trous_(); fe = fixations()
+    noms = {"PP_PENE_AR": "Pêne arrière : doigt basculant qui entre dans le montant arrière", "PP_PENE_HAUT": "Pêne haut du pan oblique : doigt basculant qui entre dans la gâche dorée du haut", "PP_PENE_AV": "Pêne avant du pan oblique : doigt basculant qui entre dans la gâche dorée du bas", "PP_PENE_BAS": "Pêne bas : doigt basculant qui verrouille le bas de la porte"}
+    for n, lib in noms.items():
+        v = MV.PENES[n]; L.append(dict(p=doigt(v).T(R[n] @ tra(0, v["y"], 0)), nom=n, os_=n, atlas="P", densite=1.2, eclate=tuple(R[n][:3, 2] * 6), ref="[M] fentes vues sur t980_pilote_z, n330kt_ml_pil, n960dh_pilote ; forme et mouvement [E]", libelle=lib)); q = FENTES[n]
+        fe = fe + cuvette(*q[0][:4], fond=(q[1][0] - .08, q[1][1] - .06, q[1][4]) if len(q) > 1 else None).T(R[n])
+        for l, h, p, r, y in q[1:]: fe = fe + cuvette(l, h, p - q[0][2], r).T(R[n] @ tra(0, y, -q[0][2]))
+    # cadre noir de la fente arriere, plaque en D du pene bas
+    fe = fe + X.bloc(X.rect(2.42, 1.04, .16, pas=30), -.04, .05, .02, "plastique_noir", trous=[X.rect(2.09, .73, .07, pas=45)]).T(R["PP_PENE_AR"]) + X.bloc(languette(2.30, .60, .10, -.75, 13), -.06, .055, .022, "plastique_noir", trous=[X.rect(1.67, .35, .17, pas=30)]).T(R["PP_PENE_BAS"])
+    # ferrure a quatre vis ; plaque en D et son plot a bille ; anneau d'air
+    M = sur_porte(f_haut, 44.3, -1.25); fe = fe + X.bloc(PAPILLON, -.07, .09, .03, "peinture_noire").T(M) + tetes(M, [(sx * .87, sy * .41, .085) for sx in (-1, 1) for sy in (-1, 1)], .145, n=12)
+    M = sur_porte(f_bas, 39.5, -.94); fe = fe + X.bloc(languette(1.48, .32, .06, -.68, 11), -.06, .055, .022, "plastique_noir").T(M) + X.bloc(languette(1.12, .22, .06, -.50, 11), .04, .085, .02, "peinture_noire").T(M)
+    fe = fe + revolution([(.07, .345), (.105, .335), (.112, .30), (.09, .255), (.09, .13), (.15, .12), (.19, .075), (.20, 0)], 20, "inox_poli", seuil=40, fins=["inox_poli"] * 3 + ["noir_mat"] + ["inox_poli"] * 3).T(M) + anneau_(R["anneau"], .12); tamis(R["anneau"], "pp_tamis", "PP_FERRURES_PORTE")
+    fe = fe + T.seme(T.vis_fraisee(d=.40, fin="visserie", empreinte="croix", h=.012, prof=.06, n=10), [sur_porte(f_haut, 60.35, -.84), sur_porte(f_haut, 47.1, -.89), sur_porte(f_bas, 18.5, -1.02)]) + tetes(sur_porte(f_bas, 34.4, -.72), [(0, 0)], .18, "visserie", 14)
+    pb = lambda s, e: rep_peau(au([s], e)[0], float(d_bride(s)), dedans=True)[0]; fe = fe + X.bloc(X.enveloppe([(0, -.075, .15), (0, .075, .15)], 14), -.02, .12, .04, "visserie").T(pb(110.62, -1.66)) + revolution([(-.02, .17), (.04, .17), (.07, .13), (.07, 0)], 12, "visserie", seuil=40).T(pb(110.42, -1.05)) + X.bloc(X.rect(.50, .42, .10, pas=45), -.02, .10, .03, "plastique_blanc").T(pb(4.87, -.61))
+    L.append(dict(p=garde_sens(fe), nom="PP_FERRURES_PORTE", os_=PP, atlas="P", densite=1.2, ouvert=1, eclate=(6, 0, 0), ref="[M] t980_pilote_z, hahf_pilote, n960dh_pilote, n330kt_ml_pil", libelle="Ferrures du chant de la porte : fentes des pênes, ferrure noire à quatre vis, plaque en D et son plot, anneau d'air et son tamis, vis, fixations dorées"))
+    # voyants de verrouillage : bague noire affleurante, repere vert au fond d'un puits, glace a part ; vis de la garniture
+    W = [voyant_(m, VO_P, f_haut) for m in R["voyants"]] + [voyant_(R["voyant_levier"], VO_G, f_bas, True)]; vo = somme([w[0] for w in W]); ve = somme([w[1] for w in W])
+    n = _n([.15, .97, .1]); vo = vo + T.vis_fraisee(d=.36, fin="garniture_grise", h=.02, prof=.05, n=10).T(rep_sur(f_haut, np.array([18.92, 25.1, -135.5]) - 4 * n, n)) + T.vis_fraisee(d=.46, fin="visserie", h=.03, prof=.06, n=12).T(rep_sur(f_bas, (18.5, -1.68, -118.22), (1.0, 0, 0)))
+    vo = vo + somme([tetes(rep_sur(f_bas, (18.5, y, a), (1.0, 0, 0)), [(0, 0)], .21, "plastique_noir", 14) for y, a in ((-8.40, -123.40), (-8.37, -119.70))])
+    L.append(dict(p=garde_sens(vo), nom="PP_VOYANTS", os_=PP, atlas="P", densite=1.6, ouvert=1, eclate=(-13, 0, 0), ref="[O] figure du manuel, fait 79 [M] t980_pilote_z, n330kt_ml_pil", libelle="Voyants de verrouillage des pênes : trois fenêtres de 16 mm et une de 25 mm près du levier, repère vert ; vis des garnitures"))
+    L.append(dict(p=garde_sens(ve), nom="PP_VOYANTS_VERRE", os_=PP, atlas="V", densite=1.0, niv=2, ouvert=1, eclate=(-14, 0, 0), ref="[O] figure du manuel", libelle="Vitres des quatre voyants de verrouillage"))
+    L += [bouche_air(), tirette(R["tirette"]), plaque_pied()] + coutures() + [bords_embrasure(), placard_limites()]; return L
+
+
+# APRES: conge_paroi
+def bord_voyant(P, L, r, f):
+    """points de l'arete d'un logement de voyant : la reduction les garde, l'ouverture reste ronde"""
+    m = np.zeros(len(P), bool)
+    for M in L:
+        q = (P - M[:3, 3]) @ M[:3, :3]; k = np.nonzero((np.abs(np.hypot(q[:, 0], q[:, 1]) - r) < .035) & (np.abs(q[:, 2]) < .5))[0]
+        if len(k): m[k] = np.abs(f(P[k], 1)) < .035
+    return m
+
+
+# APRES: details_porte
+def bouche_air():
+    """bouche d'air orientable au bout de l'accoudoir : collerette noire dans le cuir, filet chrome, boule percee, croisillon"""
+    co = revolution([(-.012, 1.045), (.030, 1.035), (.054, .98), (.050, .885), (.028, .872)], 36, "plastique_noir", seuil=40) + revolution([(.020, .885), (.058, .872), (.066, .840), (.040, .806), (-.02, .796)], 36, "chrome", seuil=60) + revolution([(-.02, .796), (-.12, .775), (-.44, .75), (-.44, 0)], 24, "noir_mat", seuil=40)
+    a = [20, 38, 56, 74, 88]; bu = revolution([(-.40, .30), (-.40, .60)] + [(-.42 + .455 * math.sin(v * RAD), .10 + .625 * math.cos(v * RAD)) for v in a[:-1]] + [(.026, .225), (-.05, .245), (-.20, .27)], 28, "plastique_noir", ferme=True, seuil=60)
+    ai = somme([X.bloc(X.rect(.60, .034, .0), -.36, -.045, .006, "plastique_noir").T(rot("Z", v)) for v in (0, 90)]) + tige(-.36, -.02, .070, 12, "plastique_noir", .02)
+    return dict(p=garde_sens((co + (bu + ai).T(rot("X", 9))).T(M_NEZ)), nom="PP_BOUCHE_AIR", os_=PP, atlas="P", densite=1.5, eclate=(-16, 0, 0), ref="[M] hls_vyb, t980_pilote_z, dh_pilote [P] n964bl_46_pilote", libelle="Bouche d'air orientable au bout de l'accoudoir : boule percée dans une bague chromée")
+
+
+# APRES: bouche_air
+def tirette(M):
+    """tirette de l'accoudoir : cadre poli noye au ras du cuir, bords interieurs biseautes, logement noir et profond, barrette chromee en retrait"""
+    A = lambda dl, dh, r, z: np.array([(x, y, z) for x, y in X.rect(TIR_L - dl, TIR_H - dh, r, pas=30)]); N_ = [A(0, 0, .065, -.046), A(0, 0, .065, .002), A(.022, .022, .056, .012), A(.150, .130, .050, .012), A(.176, .156, .048, .002), A(.44, .36, .040, -.15), A(.44, .36, .040, -.19), A(.41, .33, .045, -.19)]
+    t = X.lisse(coque(np.stack(N_, 1), "alu_poli_ext", ferme=True), 35) + gobelet(X.rect(TIR_L - .44, TIR_H - .36, .04, pas=30), -.405, -.185, "noir_mat")
+    t = t + X.bloc(X.rect(TIR_L - .50, .34, .06, cy=-.155, pas=30), -.150, -.022, .045, "chrome", bas=.035)
+    return dict(p=garde_sens(t.T(M)), nom="PP_TIRETTE", os_=PP, atlas="P", densite=1.6, eclate=(-17, 0, 0), ref="[M] hls_vyb, t980_pilote_z [P] poignee_porte_pilote", libelle="Tirette chromée encastrée dans l'accoudoir, devant la bouche d'air")
+
+
+# APRES: tirette
+def plaque_pied():
+    """plaque argentee qui ferme le bas du renfoncement : tole polie, bourrelet en bas, bout arriere arrondi, deux pattes vers le fond [M] n330kt_ml_pil, bout avant croise avec t980_pilote_z [O] figure du manuel"""
+    M = np.eye(4); M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = (0, 1.0, 0), (-1.0, 0, 0), (0, 0, 1.0), (22.52, -2.69, -121.65); r, l = .225, 2.62          # X vers le haut, Y vers la cabine, Z vers le nez
+    p = X.lisse(extrusion([(1.23, .01), (1.23, .06), (.28, .06)] + [(r * math.cos(v * RAD), r * math.sin(v * RAD)) for v in range(24, 361, 21)], -l, l, fin="alu_poli_ext"), 40) + somme([revolution([(-.03, 0), (-.03, r * .90)] + [(r * math.sin(v * RAD) * .95, r * math.cos(v * RAD) * .99) for v in range(0, 91, 18)], 16, "alu_poli_ext", seuil=80).T(tra(0, 0, e * (l - .01)) @ rot("X", 0 if e > 0 else 180)) for e in (-1, 1)])
+    p = p + X.bloc(X.enveloppe([(.12, .04, .085), (1.145, .04, .085)], 10), -l - .06, -l + .10, .03, "alu_poli_ext") + somme([X.bloc([(.45, -1.98), (.75, -1.98), (.75, .02), (.45, .02)], e * 1.9 - .30, e * 1.9 + .30, .01, "noir_mat") for e in (-1, 1)])
+    return dict(p=p.T(M), nom="PP_PLAQUE_PIED", os_=PP, atlas="P", densite=1.3, eclate=(-14, -2, 0), ref="[O] figure du manuel [M] n330kt_ml_pil, t980_pilote_z", libelle="Plaque argentée sous l'accoudoir, contre laquelle se range le marchepied : tôle polie à bourrelet")
+
+
+def coutures():
+    """surpiqure claire pres du bord de l'accoudoir (decalcomanie) ; fin passepoil noir dans le raccord des garnitures claire et foncee ; rainure du panneau avant"""
+    P, N = np.array([pose_sur(f_acc, (17.5, float(pch(a, COUTURE)), a), (1.0, 0, 0)) for a in np.arange(-140.2, -119.6, .55)]).transpose(1, 0, 2); L = [RB.dict_ruban("PP_COUTURES", PP, RB.ruban(P, N, "couture_claire", leve=.006), "couture_claire", "Surpiqûre claire de l'accoudoir", "[M] t980_pilote_z, hls_vyb [P] poignee_porte_pilote", eclate=(-15, 0, 0))]
+    A = np.arange(-139.2, -119.7, .75); P, N = np.array([pose_sur(f_acc, (float(pose_sur(f_acc, (17.5, float(np.interp(a, _AF, _YT)) - .30, a), (1.0, 0, 0))[0][0]) + .52, 11.5, a), (0, -1.0, 0)) for a in A]).transpose(1, 0, 2); L.append(RB.dict_ruban("PP_COUTURE_ACC", PP, RB.ruban(P, N, "passepoil_sombre", section=RB.plat(.045), leve=.006), "passepoil_sombre", "Couture d'assemblage des deux cuirs de l'accoudoir, en haut de sa joue", "[P] poignee_porte_pilote, n964bl_46_pilote", eclate=(-15, 1, 0), niv=1))
+    P, N = raccord_(); L.append(RB.dict_ruban("PP_LISERE", PP, RB.ruban(P, N, "passepoil_sombre", section=RB.demi_rond(.040, 3), leve=-.012) + rainure_av(), "passepoil_sombre", "Fin passepoil noir du raccord entre garniture claire et garniture foncée, et rainure du panneau avant", "[P] n964bl_46_pilote, poignee_porte_pilote [M] n330kt_ml_pil", eclate=(-12, 0, 0), niv=2))
+    return L
+
+
+# APRES: coutures
+def rainure_av():
+    """rainure horizontale du panneau avant [M] n330kt_ml_pil"""
+    P, N = np.array([pose_sur(f_bas, (17.0, 1.95, a), (1.0, 0, 0)) for a in (-118.9, -118.5, -118.0, -117.4, -117.05, -116.88, -116.80)]).transpose(1, 0, 2); return RB.ruban(P, N, "passepoil_sombre", section=RB.plat(.06), leve=.008)
+
+
+# APRES: rainure_av
+def raccord_(pas=.22, tol=.010):
+    """ligne exacte du raccord entre garniture claire et garniture foncee : intersection de la face commune et de la limite, suivie de proche en proche des deux cotes jusqu'au pied du chant ; rend (points, normales)"""
+    f, g = lambda P: f_haut(P, 2), lambda P: vers_clair(P, REL(P)); gr = lambda h, p: (lambda q: np.array([q[2 * i] - q[2 * i + 1] for i in range(3)]) / .02)(h(np.array([p + s * v for v in np.eye(3) * .01 for s in (1, -1)])))
+
+    def pose(p):
+        for _ in range(6):
+            a, b, A, B = f(p[None])[0], g(p[None])[0], gr(f, p), gr(g, p); G = np.stack([A, B]); p = p - np.clip(np.linalg.lstsq(G, np.array([a, b]), rcond=1e-3)[0], -.08, .08)
+            if abs(a) + abs(b) < 2e-4: break
+        return p, _n(A), _n(np.cross(A, B))
+    p0 = pose(pose_sur(f, (17.0, float(lim_face(-130.0)), -130.0), (1.0, 0, 0))[0]); B_ = []
+    for sg in (1, -1):
+        L = []; p, n, t = p0; t = sg * t
+        for _ in range(160):
+            q, m, u = pose(p + pas * t); u = u if u @ t > 0 else -u; r = REL(q[None])
+            if r[2, 0] > d_bride(abs_ex(q)) - .10 or np.linalg.norm(q - p) < .3 * pas: break
+            p, n, t = q, m, u; L.append((p, n))
+        B_.append(L)
+    Q = B_[1][::-1] + [(p0[0], p0[1])] + B_[0]; P, N = np.array([q[0] for q in Q]), np.array([q[1] for q in Q])
+
+    def rec(i, j):
+        if j <= i + 1: return []
+        d = _n(P[j] - P[i]); v = P[i + 1:j] - P[i]; r = np.linalg.norm(v - (v @ d)[:, None] * d, axis=1); k = int(r.argmax()); return rec(i, i + 1 + k) + [i + 1 + k] + rec(i + 1 + k, j) if r[k] > tol else []
+    k = [0] + rec(0, len(P) - 1) + [len(P) - 1]; return P[k], N[k]

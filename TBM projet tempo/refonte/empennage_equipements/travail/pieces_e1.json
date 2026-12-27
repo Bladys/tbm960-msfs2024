@@ -1,0 +1,1188 @@
+{
+"QUEUE_ANTENNES_NAV": {
+"tri": 2232,
+"som": 1136,
+"lo": [
+-8.24,
+72.32,
+-363.3
+],
+"hi": [
+8.24,
+74.57,
+-349.17
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 422.7,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"antenne_blanche"
+]
+},
+"QUEUE_ARETE_DORSALE": {
+"tri": 1546,
+"som": 776,
+"lo": [
+-3.03,
+29.85,
+-314.2
+],
+"hi": [
+3.03,
+47.2,
+-242.4
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 1302.3,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"fuselage_ext",
+"interieur_noir"
+]
+},
+"QUEUE_BIELLETTES_D": {
+"tri": 576,
+"som": 298,
+"lo": [
+-43.03,
+22.71,
+-391.86
+],
+"hi": [
+-41.56,
+23.94,
+-388.4
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 5.4,
+"module": "empennage",
+"os": "QUEUE_BIELLES_PROF_D",
+"mat": [
+"acier_sombre",
+"cuivre"
+]
+},
+"QUEUE_BIELLETTES_G": {
+"tri": 576,
+"som": 298,
+"lo": [
+41.56,
+22.71,
+-391.86
+],
+"hi": [
+43.03,
+23.94,
+-388.4
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 5.4,
+"module": "empennage",
+"os": "QUEUE_BIELLES_PROF_G",
+"mat": [
+"acier_sombre",
+"cuivre"
+]
+},
+"QUEUE_BOUDIN_CORNE_D": {
+"tri": 572,
+"som": 288,
+"lo": [
+-95.93,
+27.81,
+-367.3
+],
+"hi": [
+-90.08,
+33.14,
+-361.44
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 144.7,
+"module": "empennage",
+"os": "QUEUE_PROFONDEUR_D",
+"mat": [
+"degivreur"
+]
+},
+"QUEUE_BOUDIN_CORNE_G": {
+"tri": 572,
+"som": 288,
+"lo": [
+90.08,
+27.81,
+-367.3
+],
+"hi": [
+95.93,
+33.14,
+-361.44
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 144.7,
+"module": "empennage",
+"os": "QUEUE_PROFONDEUR_G",
+"mat": [
+"degivreur"
+]
+},
+"QUEUE_BOUDIN_DERIVE": {
+"tri": 1970,
+"som": 1001,
+"lo": [
+-2.69,
+43.3,
+-363.76
+],
+"hi": [
+2.69,
+96.32,
+-309.6
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 1090.5,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"degivreur",
+"noir_brillant",
+"caoutchouc_noir",
+"gris_boitier"
+]
+},
+"QUEUE_BOUDIN_PLAN_D": {
+"tri": 1244,
+"som": 624,
+"lo": [
+-96.01,
+19.66,
+-360.43
+],
+"hi": [
+-8.02,
+32.52,
+-352.94
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 940.2,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"degivreur"
+]
+},
+"QUEUE_BOUDIN_PLAN_G": {
+"tri": 1244,
+"som": 624,
+"lo": [
+8.02,
+19.66,
+-360.43
+],
+"hi": [
+96.01,
+32.52,
+-352.94
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 940.2,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"degivreur"
+]
+},
+"QUEUE_CHARNIERES": {
+"tri": 2440,
+"som": 1284,
+"lo": [
+-89.34,
+17.51,
+-385.21
+],
+"hi": [
+89.34,
+94.44,
+-354.86
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 188.3,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"acier_phosphate",
+"visserie",
+"acier_sombre",
+"peinture_blanche",
+"plenum_beige",
+"noir_satin"
+]
+},
+"QUEUE_CONE": {
+"tri": 3426,
+"som": 1715,
+"lo": [
+-6.11,
+8.92,
+-403.57
+],
+"hi": [
+6.11,
+26.54,
+-363.6
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 1365.8,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"fuselage_ext",
+"gris_boitier",
+"interieur_noir"
+]
+},
+"QUEUE_CONGE_D": {
+"tri": 1256,
+"som": 630,
+"lo": [
+-10.11,
+16.18,
+-365.28
+],
+"hi": [
+-3.69,
+25.29,
+-350.49
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 209.0,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"fuselage_ext",
+"interieur_noir"
+]
+},
+"QUEUE_CONGE_G": {
+"tri": 1256,
+"som": 630,
+"lo": [
+3.69,
+16.18,
+-365.28
+],
+"hi": [
+10.11,
+25.29,
+-350.49
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 209.0,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"fuselage_ext",
+"interieur_noir"
+]
+},
+"QUEUE_DERIVE": {
+"tri": 958,
+"som": 481,
+"lo": [
+-4.19,
+26.75,
+-384.9
+],
+"hi": [
+4.19,
+95.6,
+-301.5
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 5370.1,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"fuselage_ext",
+"interieur_noir"
+]
+},
+"QUEUE_DETECTEUR_GIVRE": {
+"tri": 904,
+"som": 460,
+"lo": [
+-5.02,
+89.22,
+-369.65
+],
+"hi": [
+-1.89,
+91.98,
+-366.72
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 30.9,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"noir_satin",
+"acier_sombre"
+]
+},
+"QUEUE_DIRECTION_GOUVERNE": {
+"tri": 4018,
+"som": 2019,
+"lo": [
+-3.27,
+27.56,
+-400.2
+],
+"hi": [
+3.27,
+103.95,
+-339.02
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 3594.8,
+"module": "empennage",
+"os": "QUEUE_DIRECTION",
+"mat": [
+"fuselage_ext",
+"interieur_noir",
+"peinture_blanche",
+"noir_satin",
+"cuivre"
+]
+},
+"QUEUE_FEU": {
+"tri": 1032,
+"som": 530,
+"lo": [
+-0.98,
+19.21,
+-402.92
+],
+"hi": [
+0.98,
+21.24,
+-401.84
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 17.4,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"alu_brosse",
+"peinture_blanche",
+"noir_brillant",
+"noir_satin"
+]
+},
+"QUEUE_FEU_DIODES": {
+"tri": 292,
+"som": 192,
+"lo": [
+-0.37,
+19.58,
+-402.96
+],
+"hi": [
+0.37,
+20.71,
+-402.35
+],
+"atlas": "L",
+"niv": 5,
+"aire": 2.0,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"diode_blanche"
+]
+},
+"QUEUE_FEU_VERRE": {
+"tri": 1008,
+"som": 506,
+"lo": [
+-0.78,
+19.36,
+-403.55
+],
+"hi": [
+0.78,
+20.96,
+-402.31
+],
+"atlas": "V",
+"niv": 5,
+"aire": 10.5,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"verre_feu"
+]
+},
+"QUEUE_GUIGNOL_D": {
+"tri": 1310,
+"som": 667,
+"lo": [
+-44.73,
+22.19,
+-390.91
+],
+"hi": [
+-39.63,
+24.28,
+-385.13
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 99.9,
+"module": "empennage",
+"os": "QUEUE_PROFONDEUR_D",
+"mat": [
+"fuselage_ext",
+"interieur_noir",
+"acier_phosphate",
+"acier_sombre",
+"visserie"
+]
+},
+"QUEUE_GUIGNOL_G": {
+"tri": 1310,
+"som": 667,
+"lo": [
+39.63,
+22.19,
+-390.91
+],
+"hi": [
+44.73,
+24.28,
+-385.13
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 99.9,
+"module": "empennage",
+"os": "QUEUE_PROFONDEUR_G",
+"mat": [
+"fuselage_ext",
+"interieur_noir",
+"acier_phosphate",
+"acier_sombre",
+"visserie"
+]
+},
+"QUEUE_JOINTS": {
+"tri": 1724,
+"som": 882,
+"lo": [
+-5.9,
+16.67,
+-379.17
+],
+"hi": [
+5.9,
+31.76,
+-302.14
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 172.1,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"joint_caoutchouc",
+"joint_noir",
+"caoutchouc_noir"
+]
+},
+"QUEUE_OUIES": {
+"tri": 3264,
+"som": 1672,
+"lo": [
+-4.82,
+-6.47,
+-332.0
+],
+"hi": [
+4.82,
+0.76,
+-307.51
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 215.3,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"ventre_ext",
+"interieur_noir"
+]
+},
+"QUEUE_PERDITANCE_D": {
+"tri": 328,
+"som": 168,
+"lo": [
+-95.66,
+31.0,
+-395.87
+],
+"hi": [
+-94.88,
+31.81,
+-386.43
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 10.1,
+"module": "empennage",
+"os": "QUEUE_PROFONDEUR_D",
+"mat": [
+"gris_boitier",
+"caoutchouc_noir",
+"composite_noir",
+"cadmium_jaune"
+]
+},
+"QUEUE_PERDITANCE_DIRECTION": {
+"tri": 328,
+"som": 168,
+"lo": [
+-0.93,
+101.93,
+-405.74
+],
+"hi": [
+-0.12,
+102.95,
+-396.33
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 10.1,
+"module": "empennage",
+"os": "QUEUE_DIRECTION",
+"mat": [
+"gris_boitier",
+"caoutchouc_noir",
+"composite_noir",
+"cadmium_jaune"
+]
+},
+"QUEUE_PERDITANCE_G": {
+"tri": 328,
+"som": 168,
+"lo": [
+94.88,
+31.0,
+-395.87
+],
+"hi": [
+95.66,
+31.81,
+-386.43
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 10.1,
+"module": "empennage",
+"os": "QUEUE_PROFONDEUR_G",
+"mat": [
+"gris_boitier",
+"caoutchouc_noir",
+"composite_noir",
+"cadmium_jaune"
+]
+},
+"QUEUE_PLAN_D": {
+"tri": 1556,
+"som": 792,
+"lo": [
+-97.65,
+16.95,
+-382.52
+],
+"hi": [
+-2.0,
+32.7,
+-352.88
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 5352.2,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"fuselage_ext",
+"interieur_noir",
+"peinture_blanche",
+"noir_satin"
+]
+},
+"QUEUE_PLAN_G": {
+"tri": 1556,
+"som": 792,
+"lo": [
+2.0,
+16.95,
+-382.52
+],
+"hi": [
+97.65,
+32.7,
+-352.88
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 5352.2,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"fuselage_ext",
+"interieur_noir",
+"peinture_blanche",
+"noir_satin"
+]
+},
+"QUEUE_PROFONDEUR_DROITE": {
+"tri": 3298,
+"som": 1659,
+"lo": [
+-98.15,
+18.05,
+-399.28
+],
+"hi": [
+-1.97,
+33.09,
+-361.5
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 3114.9,
+"module": "empennage",
+"os": "QUEUE_PROFONDEUR_D",
+"mat": [
+"fuselage_ext",
+"interieur_noir",
+"acier_phosphate",
+"visserie"
+]
+},
+"QUEUE_PROFONDEUR_GAUCHE": {
+"tri": 3298,
+"som": 1659,
+"lo": [
+1.97,
+18.05,
+-399.28
+],
+"hi": [
+98.15,
+33.09,
+-361.5
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 3114.9,
+"module": "empennage",
+"os": "QUEUE_PROFONDEUR_G",
+"mat": [
+"fuselage_ext",
+"interieur_noir",
+"acier_phosphate",
+"visserie"
+]
+},
+"QUEUE_QUILLE_D": {
+"tri": 1078,
+"som": 553,
+"lo": [
+-8.31,
+-21.99,
+-331.56
+],
+"hi": [
+-6.0,
+1.44,
+-273.31
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 1179.2,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"fuselage_ext"
+]
+},
+"QUEUE_QUILLE_G": {
+"tri": 1078,
+"som": 553,
+"lo": [
+6.0,
+-21.99,
+-331.56
+],
+"hi": [
+8.31,
+1.44,
+-273.31
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 1179.2,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"fuselage_ext"
+]
+},
+"QUEUE_RIVETS_DERIVE": {
+"tri": 432,
+"som": 304,
+"lo": [
+-3.98,
+28.75,
+-338.61
+],
+"hi": [
+3.98,
+33.33,
+-303.73
+],
+"atlas": "Q",
+"niv": 1,
+"aire": 2.4,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"vis_peinte"
+]
+},
+"QUEUE_SAUMON": {
+"tri": 2703,
+"som": 1378,
+"lo": [
+-1.75,
+94.75,
+-374.06
+],
+"hi": [
+1.75,
+103.72,
+-361.1
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 175.4,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"fuselage_ext",
+"interieur_noir"
+]
+},
+"QUEUE_TAB_DIRECTION": {
+"tri": 220,
+"som": 112,
+"lo": [
+-1.02,
+27.41,
+-380.7
+],
+"hi": [
+0.98,
+55.68,
+-360.68
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 498.7,
+"module": "empennage",
+"os": "QUEUE_TAB_DIR",
+"mat": [
+"fuselage_ext"
+]
+},
+"QUEUE_TAB_DROITE": {
+"tri": 1006,
+"som": 519,
+"lo": [
+-66.11,
+20.47,
+-398.04
+],
+"hi": [
+-13.2,
+27.95,
+-389.15
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 577.1,
+"module": "empennage",
+"os": "QUEUE_TAB_PROF_D",
+"mat": [
+"fuselage_ext",
+"soute_gris",
+"acier_phosphate",
+"noir_satin"
+]
+},
+"QUEUE_TAB_GAUCHE": {
+"tri": 1006,
+"som": 519,
+"lo": [
+13.2,
+20.47,
+-398.04
+],
+"hi": [
+66.11,
+27.95,
+-389.15
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 577.1,
+"module": "empennage",
+"os": "QUEUE_TAB_PROF_G",
+"mat": [
+"fuselage_ext",
+"soute_gris",
+"acier_phosphate",
+"noir_satin"
+]
+},
+"QUEUE_TABLIER": {
+"tri": 260,
+"som": 132,
+"lo": [
+-2.46,
+26.2,
+-368.0
+],
+"hi": [
+2.46,
+28.04,
+-344.25
+],
+"atlas": "Q",
+"niv": 5,
+"aire": 207.5,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"fuselage_ext",
+"interieur_noir"
+]
+},
+"QUEUE_TOLE": {
+"tri": 662,
+"som": 678,
+"lo": [
+-8.43,
+-4.67,
+-386.32
+],
+"hi": [
+8.43,
+94.2,
+-243.87
+],
+"atlas": "H",
+"niv": 2,
+"aire": 88.1,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"tole"
+]
+},
+"QUEUE_TOLE_DIRECTION": {
+"tri": 180,
+"som": 202,
+"lo": [
+-2.78,
+29.36,
+-392.85
+],
+"hi": [
+2.78,
+92.95,
+-353.36
+],
+"atlas": "H",
+"niv": 2,
+"aire": 18.4,
+"module": "empennage",
+"os": "QUEUE_DIRECTION",
+"mat": [
+"tole"
+]
+},
+"QUEUE_TOLE_NOIRE": {
+"tri": 250,
+"som": 270,
+"lo": [
+-10.22,
+9.39,
+-365.39
+],
+"hi": [
+10.22,
+27.1,
+-353.0
+],
+"atlas": "N",
+"niv": 2,
+"aire": 13.1,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"tole_noire"
+]
+},
+"QUEUE_TOLE_PROFONDEUR_D": {
+"tri": 216,
+"som": 228,
+"lo": [
+-96.17,
+18.15,
+-392.6
+],
+"hi": [
+-3.85,
+31.53,
+-378.04
+],
+"atlas": "H",
+"niv": 2,
+"aire": 17.7,
+"module": "empennage",
+"os": "QUEUE_PROFONDEUR_D",
+"mat": [
+"tole"
+]
+},
+"QUEUE_TOLE_PROFONDEUR_G": {
+"tri": 216,
+"som": 228,
+"lo": [
+3.85,
+18.15,
+-392.6
+],
+"hi": [
+96.17,
+31.53,
+-378.04
+],
+"atlas": "H",
+"niv": 2,
+"aire": 17.7,
+"module": "empennage",
+"os": "QUEUE_PROFONDEUR_G",
+"mat": [
+"tole"
+]
+},
+"QUEUE_TOLE_TAB_DIR": {
+"tri": 30,
+"som": 34,
+"lo": [
+-0.98,
+29.36,
+-379.2
+],
+"hi": [
+0.71,
+55.35,
+-361.71
+],
+"atlas": "H",
+"niv": 2,
+"aire": 6.4,
+"module": "empennage",
+"os": "QUEUE_TAB_DIR",
+"mat": [
+"tole"
+]
+},
+"QUEUE_VIS_DERIVE": {
+"tri": 188,
+"som": 376,
+"lo": [
+-2.99,
+9.52,
+-386.32
+],
+"hi": [
+3.01,
+94.6,
+-254.33
+],
+"atlas": "U",
+"niv": 2,
+"aire": 44.2,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"couture"
+]
+},
+"QUEUE_VIS_DIRECTION": {
+"tri": 72,
+"som": 144,
+"lo": [
+-2.72,
+41.96,
+-392.09
+],
+"hi": [
+2.71,
+93.7,
+-353.83
+],
+"atlas": "U",
+"niv": 2,
+"aire": 19.9,
+"module": "empennage",
+"os": "QUEUE_DIRECTION",
+"mat": [
+"couture"
+]
+},
+"QUEUE_VIS_PLAN_D": {
+"tri": 280,
+"som": 560,
+"lo": [
+-95.09,
+11.52,
+-385.86
+],
+"hi": [
+-2.49,
+32.45,
+-350.74
+],
+"atlas": "U",
+"niv": 2,
+"aire": 57.7,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"couture"
+]
+},
+"QUEUE_VIS_PLAN_G": {
+"tri": 280,
+"som": 560,
+"lo": [
+2.49,
+11.52,
+-385.86
+],
+"hi": [
+95.09,
+32.45,
+-350.74
+],
+"atlas": "U",
+"niv": 2,
+"aire": 57.7,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"couture"
+]
+},
+"QUEUE_VIS_PROFONDEUR_D": {
+"tri": 60,
+"som": 120,
+"lo": [
+-95.75,
+19.14,
+-393.84
+],
+"hi": [
+-2.54,
+31.48,
+-378.16
+],
+"atlas": "H",
+"niv": 2,
+"aire": 6.7,
+"module": "empennage",
+"os": "QUEUE_PROFONDEUR_D",
+"mat": [
+"tole"
+]
+},
+"QUEUE_VIS_PROFONDEUR_G": {
+"tri": 60,
+"som": 120,
+"lo": [
+2.54,
+19.14,
+-393.84
+],
+"hi": [
+95.75,
+31.48,
+-378.16
+],
+"atlas": "H",
+"niv": 2,
+"aire": 6.7,
+"module": "empennage",
+"os": "QUEUE_PROFONDEUR_G",
+"mat": [
+"tole"
+]
+},
+"QUEUE_VIS_VENTRE": {
+"tri": 60,
+"som": 112,
+"lo": [
+-38.43,
+-4.6,
+-379.66
+],
+"hi": [
+38.43,
+27.16,
+-314.43
+],
+"atlas": "H",
+"niv": 2,
+"aire": 19.1,
+"module": "empennage",
+"os": "FUSELAGE",
+"mat": [
+"tole"
+]
+}
+}

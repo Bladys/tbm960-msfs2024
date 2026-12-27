@@ -1,0 +1,4 @@
+import re, time; from ras import *
+t = time.time(); L = [l for l in open("v5.py", encoding="utf-8") if "q08_pied" in l][0]; print(L[:260]); n = [tuple(float(v) for v in m.split(",")) for m in re.findall(r"\(([-\d. ]+,[-\d. ]+,[-\d. ]+)\)", L)]; print(n)
+h = M("TBM960_HELICE_LOD0.gltf"); h.anim("PROPELLER_PITCH", 1.0); H = h.pieces(sans=("CONE_OMBRE", "PROP_ROTATION_MESH")); ps = H + M("TBM960_MOTEUR_LOD0.gltf").pieces()
+d = np.array([.75, .45, .45]); d /= np.linalg.norm(d); c = np.array([0, 9., -1]); ID, Z = rendu(ps, c + d * 34, c, 27, 900, 720, "r7_pied.png", "cache", fond=(255, 0, 255)); h.anim("PROPELLER_PITCH", 0.0); H = h.pieces(sans=("CONE_OMBRE", "PROP_ROTATION_MESH")); rendu(H + M("TBM960_MOTEUR_LOD0.gltf").pieces(), c + d * 34, c, 27, 900, 720, "r7b_pied.png", "cache", fond=(255, 0, 255)); print(time.time() - t)

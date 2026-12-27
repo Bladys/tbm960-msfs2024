@@ -1,0 +1,11 @@
+{
+ "texte": "Conditions : temps calme, atmosphère standard, essais automatiques répétables. Sur les huit mesures de performance en vol, l'écart moyen est de 2,1 %. Le manuel ne chiffre pas la vivacité des commandes, la tenue au sol ni le freinage : ils ont été placés entre le PC-12 et le TBM 930 du simulateur, mesurés de la même façon.\n\nCe qui reste moins juste :",
+ "reste": [
+  "À 28 000 ft, il manque 3 % de vitesse : 316 kt au lieu de 326.",
+  "En finale, il demande 27 à 32 % de couple au lieu d'environ 24 % : l'hélice simulée ralentit à faible puissance.",
+  "Léger (6 250 lb), il touche à 73 kt au lieu de 65, et il s'arrête plus court que dans le manuel : 430 m au lieu de 560 avec la moitié des freins, à 7 107 lb.",
+  "Consommation à faible puissance : 287 lb/h au lieu de 259 à 120 kt et 10 000 ft. Au ralenti au sol, c'est l'inverse : 80 lb/h au lieu d'environ 147.",
+  "Température de turbine : le calcul du jeu monte trop lentement et finirait trop haut. Les écrans du poste calculent donc la leur, calée sur des films du vrai avion : 17 °C d'écart en moyenne au démarrage, à la mise en puissance et à l'atterrissage. La fenêtre de mise au point du jeu et l'enregistreur montrent l'autre valeur, moins juste."
+ ],
+ "essais_faits": "Le vol, le roulage, le freinage, le moteur et 59 ordres du poste ont été essayés dans le jeu pendant la nuit du 23 au 24 décembre 2026 ; les mesures sont plus bas."
+}

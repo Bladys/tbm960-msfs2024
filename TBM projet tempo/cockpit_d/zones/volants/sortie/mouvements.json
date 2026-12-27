@@ -1,0 +1,686 @@
+[
+ {
+  "noeud": "VOL_001_COLONNE",
+  "genre": "translation",
+  "axe": [
+   0.0,
+   -0.100703,
+   0.994917
+  ],
+  "pivot": [
+   12.55,
+   8.152,
+   -120.0
+  ],
+  "positions": {
+   "tiré": -132.0,
+   "neutre": 0,
+   "poussé": 36.0
+  },
+  "rappel": true
+ },
+ {
+  "noeud": "VOL_001",
+  "genre": "rotation",
+  "axe": [
+   0.0,
+   -0.100703,
+   0.994917
+  ],
+  "pivot": [
+   12.55,
+   8.152,
+   -120.0
+  ],
+  "positions": {
+   "gauche": -75.0,
+   "neutre": 0,
+   "droite": 75.0
+  },
+  "rappel": true,
+  "attache": "VOL_001_COLONNE"
+ },
+ {
+  "noeud": "VOL_003",
+  "genre": "translation",
+  "axe": [
+   -0.069756,
+   0.619635,
+   -0.781784
+  ],
+  "pivot": [
+   17.8,
+   12.20318,
+   -119.96063
+  ],
+  "positions": {
+   "relâché": 0,
+   "pressé": -1.4
+  },
+  "rappel": true,
+  "attache": "VOL_001"
+ },
+ {
+  "noeud": "VOL_004",
+  "genre": "translation",
+  "axe": [
+   -0.090633,
+   0.68426,
+   -0.723584
+  ],
+  "pivot": [
+   17.50669,
+   11.47287,
+   -120.61417
+  ],
+  "positions": {
+   "relâché": 0,
+   "pressé": -1.0
+  },
+  "rappel": true,
+  "attache": "VOL_001"
+ },
+ {
+  "noeud": "VOL_007",
+  "genre": "translation",
+  "axe": [
+   -0.017452,
+   0.267198,
+   -0.963484
+  ],
+  "pivot": [
+   8.56772,
+   12.59688,
+   -118.99016
+  ],
+  "positions": {
+   "relâché": 0,
+   "pressé": -1.4
+  },
+  "rappel": true,
+  "attache": "VOL_001"
+ },
+ {
+  "noeud": "VOL_009",
+  "genre": "translation",
+  "axe": [
+   0.069756,
+   0.619635,
+   -0.781784
+  ],
+  "pivot": [
+   7.3,
+   12.20318,
+   -119.96063
+  ],
+  "positions": {
+   "relâché": 0,
+   "pressé": -1.4
+  },
+  "rappel": true,
+  "attache": "VOL_001"
+ },
+ {
+  "noeud": "VOL_010",
+  "genre": "translation",
+  "axe": [
+   0.090633,
+   0.68426,
+   -0.723584
+  ],
+  "pivot": [
+   7.59331,
+   11.47287,
+   -120.61417
+  ],
+  "positions": {
+   "relâché": 0,
+   "pressé": -1.0
+  },
+  "rappel": true,
+  "attache": "VOL_001"
+ },
+ {
+  "noeud": "VOL_002",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   16.52047,
+   12.60869,
+   -118.98425
+  ],
+  "positions": {
+   "NOSE UP": -7,
+   "neutre": 0,
+   "NOSE DOWN": 7
+  },
+  "rappel": true,
+  "attache": "VOL_001"
+ },
+ {
+  "noeud": "VOL_002",
+  "genre": "rotation",
+  "axe": [
+   -0.0,
+   0.97237,
+   0.233445
+  ],
+  "pivot": [
+   16.52047,
+   12.60869,
+   -118.98425
+  ],
+  "positions": {
+   "Y L": -7,
+   "neutre": 0,
+   "Y R": 7
+  },
+  "rappel": true,
+  "attache": "VOL_001"
+ },
+ {
+  "noeud": "VOL_005",
+  "genre": "rotation",
+  "axe": [
+   0.940401,
+   0.137443,
+   -0.311056
+  ],
+  "pivot": [
+   17.13661,
+   11.75438,
+   -117.93251
+  ],
+  "positions": {
+   "relâchée": 0,
+   "pressée": 4
+  },
+  "rappel": true,
+  "attache": "VOL_001"
+ },
+ {
+  "noeud": "VOL_006",
+  "genre": "rotation",
+  "axe": [
+   0.940401,
+   -0.137443,
+   0.311056
+  ],
+  "pivot": [
+   7.96339,
+   11.75438,
+   -117.93251
+  ],
+  "positions": {
+   "relâchée": 0,
+   "pressée": 4
+  },
+  "rappel": true,
+  "attache": "VOL_001"
+ },
+ {
+  "noeud": "VOL_011",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   12.55,
+   7.82913,
+   -120.05777
+  ],
+  "positions": {
+   "fermée": 0,
+   "ouverte": 12
+  },
+  "rappel": true,
+  "attache": "VOL_001"
+ },
+ {
+  "noeud": "VOL_012_COLONNE",
+  "genre": "translation",
+  "axe": [
+   0.0,
+   -0.100703,
+   0.994917
+  ],
+  "pivot": [
+   -12.55,
+   8.152,
+   -120.0
+  ],
+  "positions": {
+   "tiré": -132.0,
+   "neutre": 0,
+   "poussé": 36.0
+  },
+  "rappel": true
+ },
+ {
+  "noeud": "VOL_012",
+  "genre": "rotation",
+  "axe": [
+   0.0,
+   -0.100703,
+   0.994917
+  ],
+  "pivot": [
+   -12.55,
+   8.152,
+   -120.0
+  ],
+  "positions": {
+   "gauche": -75.0,
+   "neutre": 0,
+   "droite": 75.0
+  },
+  "rappel": true,
+  "attache": "VOL_012_COLONNE"
+ },
+ {
+  "noeud": "VOL_014",
+  "genre": "translation",
+  "axe": [
+   0.069756,
+   0.619635,
+   -0.781784
+  ],
+  "pivot": [
+   -17.8,
+   12.20318,
+   -119.96063
+  ],
+  "positions": {
+   "relâché": 0,
+   "pressé": -1.4
+  },
+  "rappel": true,
+  "attache": "VOL_012"
+ },
+ {
+  "noeud": "VOL_015",
+  "genre": "translation",
+  "axe": [
+   0.090633,
+   0.68426,
+   -0.723584
+  ],
+  "pivot": [
+   -17.50669,
+   11.47287,
+   -120.61417
+  ],
+  "positions": {
+   "relâché": 0,
+   "pressé": -1.0
+  },
+  "rappel": true,
+  "attache": "VOL_012"
+ },
+ {
+  "noeud": "VOL_018",
+  "genre": "translation",
+  "axe": [
+   0.017452,
+   0.267198,
+   -0.963484
+  ],
+  "pivot": [
+   -8.56772,
+   12.59688,
+   -118.99016
+  ],
+  "positions": {
+   "relâché": 0,
+   "pressé": -1.4
+  },
+  "rappel": true,
+  "attache": "VOL_012"
+ },
+ {
+  "noeud": "VOL_020",
+  "genre": "translation",
+  "axe": [
+   -0.069756,
+   0.619635,
+   -0.781784
+  ],
+  "pivot": [
+   -7.3,
+   12.20318,
+   -119.96063
+  ],
+  "positions": {
+   "relâché": 0,
+   "pressé": -1.4
+  },
+  "rappel": true,
+  "attache": "VOL_012"
+ },
+ {
+  "noeud": "VOL_021",
+  "genre": "translation",
+  "axe": [
+   -0.090633,
+   0.68426,
+   -0.723584
+  ],
+  "pivot": [
+   -7.59331,
+   11.47287,
+   -120.61417
+  ],
+  "positions": {
+   "relâché": 0,
+   "pressé": -1.0
+  },
+  "rappel": true,
+  "attache": "VOL_012"
+ },
+ {
+  "noeud": "VOL_013",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   -16.52047,
+   12.60869,
+   -118.98425
+  ],
+  "positions": {
+   "NOSE UP": -7,
+   "neutre": 0,
+   "NOSE DOWN": 7
+  },
+  "rappel": true,
+  "attache": "VOL_012"
+ },
+ {
+  "noeud": "VOL_013",
+  "genre": "rotation",
+  "axe": [
+   -0.0,
+   0.97237,
+   0.233445
+  ],
+  "pivot": [
+   -16.52047,
+   12.60869,
+   -118.98425
+  ],
+  "positions": {
+   "Y L": -7,
+   "neutre": 0,
+   "Y R": 7
+  },
+  "rappel": true,
+  "attache": "VOL_012"
+ },
+ {
+  "noeud": "VOL_016",
+  "genre": "rotation",
+  "axe": [
+   0.940401,
+   -0.137443,
+   0.311056
+  ],
+  "pivot": [
+   -17.13661,
+   11.75438,
+   -117.93251
+  ],
+  "positions": {
+   "relâchée": 0,
+   "pressée": 4
+  },
+  "rappel": true,
+  "attache": "VOL_012"
+ },
+ {
+  "noeud": "VOL_017",
+  "genre": "rotation",
+  "axe": [
+   0.940401,
+   0.137443,
+   -0.311056
+  ],
+  "pivot": [
+   -7.96339,
+   11.75438,
+   -117.93251
+  ],
+  "positions": {
+   "relâchée": 0,
+   "pressée": 4
+  },
+  "rappel": true,
+  "attache": "VOL_012"
+ },
+ {
+  "noeud": "VOL_022",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   -12.55,
+   7.82913,
+   -120.05777
+  ],
+  "positions": {
+   "fermée": 0,
+   "ouverte": 12
+  },
+  "rappel": true,
+  "attache": "VOL_012"
+ },
+ {
+  "noeud": "PAL_001",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   15.85,
+   -3.4,
+   -105.2
+  ],
+  "positions": {
+   "reculée": -16.0,
+   "neutre": 0,
+   "avancée": 16.0
+  },
+  "rappel": true
+ },
+ {
+  "noeud": "PAL_002",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   15.85,
+   -10.4,
+   -105.2
+  ],
+  "positions": {
+   "relâchée": 0,
+   "freinée": 15.0
+  },
+  "rappel": true,
+  "attache": "PAL_001"
+ },
+ {
+  "noeud": "PAL_003",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   6.85,
+   -3.4,
+   -105.2
+  ],
+  "positions": {
+   "reculée": -16.0,
+   "neutre": 0,
+   "avancée": 16.0
+  },
+  "rappel": true
+ },
+ {
+  "noeud": "PAL_004",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   6.85,
+   -10.4,
+   -105.2
+  ],
+  "positions": {
+   "relâchée": 0,
+   "freinée": 15.0
+  },
+  "rappel": true,
+  "attache": "PAL_003"
+ },
+ {
+  "noeud": "PAL_006",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   -6.85,
+   -3.4,
+   -105.2
+  ],
+  "positions": {
+   "reculée": -16.0,
+   "neutre": 0,
+   "avancée": 16.0
+  },
+  "rappel": true
+ },
+ {
+  "noeud": "PAL_007",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   -6.85,
+   -10.4,
+   -105.2
+  ],
+  "positions": {
+   "relâchée": 0,
+   "freinée": 15.0
+  },
+  "rappel": true,
+  "attache": "PAL_006"
+ },
+ {
+  "noeud": "PAL_008",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   -15.85,
+   -3.4,
+   -105.2
+  ],
+  "positions": {
+   "reculée": -16.0,
+   "neutre": 0,
+   "avancée": 16.0
+  },
+  "rappel": true
+ },
+ {
+  "noeud": "PAL_009",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   -15.85,
+   -10.4,
+   -105.2
+  ],
+  "positions": {
+   "relâchée": 0,
+   "freinée": 15.0
+  },
+  "rappel": true,
+  "attache": "PAL_008"
+ },
+ {
+  "noeud": "PAL_005",
+  "genre": "rotation",
+  "axe": [
+   -0.996942,
+   0.078151,
+   -2e-06
+  ],
+  "pivot": [
+   23.05519,
+   0.73978,
+   -112.4
+  ],
+  "positions": {
+   "bloquée": 0,
+   "libérée": 20
+  },
+  "rappel": true
+ },
+ {
+  "noeud": "PAL_010",
+  "genre": "rotation",
+  "axe": [
+   -0.996942,
+   -0.078149,
+   -0.0
+  ],
+  "pivot": [
+   -23.05517,
+   0.73978,
+   -112.4
+  ],
+  "positions": {
+   "bloquée": 0,
+   "libérée": 20
+  },
+  "rappel": true
+ }
+]

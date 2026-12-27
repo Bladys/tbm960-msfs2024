@@ -1,0 +1,7 @@
+import sys; sys.path[:0] = [r"C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/atelier/travail/aile/integration/ailerons/outils"]
+from remplace import applique
+FD = r"C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/atelier/aile/"
+applique(FD + "pieces_aile_saumon.py", [
+('    """fonds des joints : noir entre l\'aile et le bout d\'aile et le long du boudin ; mastic pale autour de la glace et derriere la piece peinte [M] N2PD, N960DH : filet a peine plus sombre que la peinture"""\n    lh, lb = LIM_H.copy(), LIM_B.copy(); lh[0] += .25 * (lh[1] - lh[0]); lb[-1] += .25 * (lb[-2] - lb[-1])      # les rubans s\'arretent avant le bord de fuite\n',
+ '    """fonds des joints : noir entre l\'aile et le bout d\'aile et le long du boudin ; mastic pale autour de la glace et derriere la piece peinte [M] N2PD, N960DH : filet a peine plus sombre que la peinture. Les deux rubans noirs s\'arretent ou la peau de l\'aile s\'arrete, a la baie de l\'aileron : derriere, le bout d\'aile montre sa tranche et sa nervure blanche [P] OE-EKZ"""\n    def devant(L, a0):                                 # partie de la ligne en avant du bras a0, coupee juste a a0\n        a = pt(L[:, 0], L[:, 1])[:, 2]; g = a >= a0; k = int(np.nonzero(g[1:] != g[:-1])[0][0]); return np.concatenate([L[:k + 1][g[:k + 1]], [L[k] + (a0 - a[k]) / (a[k + 1] - a[k]) * (L[k + 1] - L[k])], L[k + 1:][g[k + 1:]]])\n    lh, lb = devant(LIM_H, -164.90), devant(LIM_B, -161.20)\n'),
+])

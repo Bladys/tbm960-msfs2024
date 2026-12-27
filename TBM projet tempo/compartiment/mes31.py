@@ -1,0 +1,12 @@
+from plan3 import *
+a = lambda X, Y: q(B874, 950, X, Y); b = lambda X, Y: q(B906, 950, X, Y); c = lambda X, Y: q(B877, 900, X, Y)
+print("bord de peau avant : 874", [np.round(plan("874", a(X, Y), (21.0, 0, 0), (1, 0, 0)), 2).tolist() for X, Y in ((128, 40), (126, 200), (124, 400), (128, 560), (135, 640))])
+print("bord de peau avant : 906", [np.round(plan("906", b(X, Y), (21.0, 0, 0), (1, 0, 0)), 2).tolist() for X, Y in ((70, 150), (52, 300), (48, 450), (50, 600))])
+print("seuil 874 (bord exterieur du joint)", [np.round(plan("874", a(X, Y), (21.6, 0, 0), (1, 0, 0)), 2).tolist() for X, Y in ((140, 650), (300, 770), (450, 870), (600, 980))])
+print("U : creux bas 874/906", tri({"874": a(560, 412), "906": b(500, 712)})); print("U : bord avant 874/906", tri({"874": a(378, 190), "906": b(290, 480)}))
+print("tube avant haut", tri({"874": a(555, 185), "906": b(455, 505)}), tri({"874": a(620, 130), "906": b(490, 462)}), "entree manchon", tri({"874": a(668, 105), "906": b(520, 440)}))
+for x in (17.5, 18.5, 19.3): print("tube avant bas, plan x", x, [np.round(plan("874", a(X, Y), (x, 0, 0), (1, 0, 0))[1:], 2).tolist() for X, Y in ((450, 385), (468, 440), (480, 500), (515, 575), (560, 625), (600, 665))])
+print("tige doree 874/906", [tri({"874": a(*p), "906": b(*r)}) for p, r in (((690, 570), (640, 842)), ((785, 568), (738, 838)), ((590, 578), (545, 862)))])
+print("projections de mon modele, 877 : courroie 60.62 / 60.2 bas", proj("877", [(13.35, 5.0 - 1.4, 60.4), (13.35, 3.6, 60.84), (13.35, 3.6, 60.0), (13.35, 3.6, 60.4)]).tolist(), "ventilateur bas", proj("877", [(13.35, 5.0 - 2.92, 59.05), (13.35, 5 - 2.92, 58.1)]).tolist())
+print("lu : courroie", c(490, 285), c(527, 285), "disque bas", c(470, 408), "poulie cannelee", c(695, 350), c(755, 350), "haut bas", c(725, 300), c(725, 400))
+for s in (60.0, 60.5, 61.0, 61.5): print("poulie cannelee s", s, proj("877", [(4.4, 2.1, s), (4.4, 2.1 + 1.86, s), (4.4, 2.1 - 1.86, s)]).tolist())

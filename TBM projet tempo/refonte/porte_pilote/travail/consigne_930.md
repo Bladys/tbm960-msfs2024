@@ -1,0 +1,14 @@
+
+## DU COORDINATEUR, 25/12 14 h : visite du TBM 930 avec l'utilisateur. À FAIRE par le correcteur (prioritaire, en plus des défauts du juge) ; le juge vérifie aussi ces points
+
+Images du joueur : `cockpit_d/references_930/photos_utilisateur_2512/930_porte_3..9.webp` et `cockpit_d/references_930/visite_2512/`. Elles servent à comprendre comment les pièces se rejoignent. Interdit d'en copier une forme, un texte ou une texture, ou de les livrer. Le vrai 960 l'emporte : `cockpit/recherche/photos/images/01a_planche_FWWRJ_sol_ecrans_allumes.jpg`, `n330kt_XF_grand.jpg`, `ref_t980_*`.
+
+1. **Porte et montant bord à bord (le défaut que l'utilisateur a signalé deux fois).** Vrai F-WWRJ et 930 : ligne fine, aucun joint noir large. CETTE CONSIGNE REMPLACE celle de la coque de 13 h 34 (« garde ta garniture où elle est »). Avancer le chant avant de `PP_GARNITURE_HAUT` de y 16 à y 26,5 (repère H) jusqu'à 2 à 3 mm de `COQ_PAROI_G`, bord arrondi régulier, sans dents. Il doit passer DEVANT les gâches, côté cabine, et les cacher porte fermée. Reculer la gâche basse de 7 à 8 mm avec la course de `PP_PENE_AV`, et la haute si elle dépasse. La coque retire son joint à lèvre et met un fond noir en retrait : lis `cockpit_d/zones/coque/POUR_LA_PORTE.md` s'il existe et prends sa dernière `coque_bas.blend`. Contrôle : porte à 0, puis 1°, 2°, 5°, 0,5 et 1, zéro croisement ; vue du vrai œil (12,76 ; 21,94 ; −142,34).
+2. **Repères de verrou.** Manuel du constructeur (porte de cabine ; appliqué ici à la porte pilote, par déduction) : tout verrouillé = « green marks visible ». Aujourd'hui ils restent verts porte ouverte : faux. Décision : groupe mobile `PP_REPERES` (celui proposé dans ton journal), lié au levier et aux pênes : vert verrouillé, vert caché et rouge visible dès que le levier tourne. Le rouge est une estimation [E]. Petites fenêtres presque à fleur, sombres en biais, pas de gros disque vert plein : la bague haute du montant est trop grande.
+3. **Embrasure de la glace, `PP_BORDS_EMBRASURE`** : bords avant et bas fondus dans la garniture, sans trait ni plaque plate ; joint noir continu et de largeur égale tout autour de la glace.
+4. **Prise de main du montant oblique** : aujourd'hui un rectangle à peine marqué, il se lit comme une plaque. Sur F-WWRJ c'est un bossage moulé à bords doux ; en faire un vrai relief avec un creux pour les doigts. Pas d'étiquette « HANDLE HERE » : je ne la vois pas sur F-WWRJ.
+5. **Plaque des limites sous la glace** : elle brille en blanc et devient illisible. Sur F-WWRJ : gris foncé mat, texte clair lisible.
+6. Petite ligne déchirée sur la garniture et fond de fente d'air trop noir : à reprendre si visible du siège.
+
+Déjà au niveau, ne pas y toucher : boudin gris, tranche noire et fixations dorées, cordon, bague alvéolée, tige basse, charnières, levier, poche, coutures.
+Même règle verte et rouge pour les repères de `porte_cabine`.

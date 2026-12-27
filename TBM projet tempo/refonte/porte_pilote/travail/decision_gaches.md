@@ -1,0 +1,7 @@
+
+## DÉCISION DU COORDINATEUR, 25/12 14 h 58 : montant déposé, gâches et lèvre (priorité 1 du correcteur)
+La coque a déposé son montant à arête nette (`cockpit_d/zones/coque/sortie/coque_bas.blend`, 14 h 54). Image de l'œil du pilote : `cockpit_d/zones/coque/sortie/images/etape6_montant_arete.png`. Tant que la porte ne bouge pas, il reste une fente d'environ 20 mm et deux bouts dorés visibles porte fermée. Les six points « visite du TBM 930 » ne sont PAS faits dans le tour 7 : ils sont tous à faire.
+1. Lèvre de `PP_GARNITURE_HAUT` : suivre `cockpit_d/zones/coque/POUR_LA_PORTE.md` (2,5 mm de l'arête, 3,5 mm d'épaisseur, face en pente douce sur 20 mm : elle est environ 10 mm trop haute aujourd'hui).
+2. Gâches (`gache`, `S_RECEPT`, pièce `PP_GACHES`) : le recul de 7 à 8 mm écrit plus haut est ANNULÉ, il ne suffit pas. Mesuré : 17 mm en bas, 9 mm en haut. Reculer la platine autant que le cadre le permet ; si la place manque, raccourcir la langue fendue pour le reste. Les pênes `PP_PENE_AV` et `PP_PENE_HAUT` suivent la gâche. Ne pas creuser la lèvre jusqu'à la percer.
+3. Réussi si : porte fermée, aucun doré visible depuis l'œil (12.76 ; 21.94 ; -142.34) ni depuis (11.4 ; 25.2 ; -135) ; aucun croisement lèvre × gâches × coque à 0, 1°, 2°, 5°, 0,5 et 1 ; pêne engagé dans sa gâche porte verrouillée ; porte ouverte, plaque dorée au fond de son échancrure.
+4. Contrôle avec la coque de 14 h 54 et une image porte fermée du même œil, à comparer à `etape6_montant_arete.png`.

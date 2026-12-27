@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.npy
+*.npz
+*.ktx2
+*.exe
+*.dll
+venv/
+node_modules/
+**/TBM960_Sons930/**/*.wav

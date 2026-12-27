@@ -1,0 +1,4 @@
+[{"nom":"z01_encoche_glace_pilote","oeil":[11,23,-135],"vers":[8.6,2.0,-0.3],"champ":40,"W":1000,"H":800},
+ {"nom":"z02_vert_pied_disj","oeil":[4,14,-140],"vers":[-26,-22,20],"champ":34,"W":1000,"H":800},
+ {"nom":"z03_bord_porte_planche","oeil":[11,25,-135],"vers":[11,-10,22],"champ":38,"W":1000,"H":800},
+ {"nom":"z04_disjoncteurs","oeil":[-9,8,-128],"vers":[-13,-9,5.5],"champ":44,"W":1100,"H":1100}]

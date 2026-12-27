@@ -1,0 +1,43 @@
+{
+ "zone": "console",
+ "heure": "23:46",
+ "uv": "ac9b1adbfb1ff0789eb325cec2f0ba49",
+ "taille": 2048,
+ "ech": 32,
+ "mediane": 0.0572509765625,
+ "quantiles": [
+  0.002288818359375,
+  0.0267791748046875,
+  0.0572509765625,
+  0.09210205078125,
+  0.166015625
+ ],
+ "pieces": {
+  "CON_008_LUM": 0.0002,
+  "CONSOLE_POMPE": 0.0044,
+  "CON_006": 0.0075,
+  "CONSOLE_VIS_01": 0.0083,
+  "CONSOLE_VIS_02": 0.0083,
+  "SOL_004": 0.0102,
+  "SOL_003": 0.0104,
+  "CONSOLE_PUITS": 0.0106,
+  "CON_002": 0.0169,
+  "SOL_002": 0.0173,
+  "SOL_001": 0.0189,
+  "CONSOLE_PLUME": 0.0205,
+  "CON_009": 0.0237,
+  "CONSOLE_DESSUS": 0.0247,
+  "CONSOLE_CAISSE": 0.0253,
+  "CON_005": 0.0261,
+  "CON_007": 0.0303,
+  "CON_010": 0.0335,
+  "CON_004": 0.0393,
+  "CONSOLE_GRAVURES": 0.0395,
+  "CON_008": 0.0438,
+  "CON_003": 0.0516,
+  "CON_001": 0.0637,
+  "CON_001_TOILE": 0.0685,
+  "CONSOLE_DOS": 0.0889
+ },
+ "deux_cuissons": true
+}

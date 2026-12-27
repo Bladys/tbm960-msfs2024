@@ -1,0 +1,2 @@
+. env_local.sh; py forme.py $2 | tail -2; py coupes.py c1a.png a -119.5,-119,-118.5,-118,-117,-116,-115,-113 cad=15,25,15,22 px=48 neuf=essai.npz sans=casquette
+py vues.py $1_ neuf=essai.npz taille=800x800 p03=0.36,0.52,-3.42:0.535,0.44,-2.95:.33 p08=0.30,0.62,-3.50:0.50,0.42,-2.95:.33 z=0.40,0.52,-3.30:0.535,0.40,-2.93:.33 h=0.40,0.75,-3.2:0.50,0.45,-2.92:.45 >/dev/null; py vues.py $1z_ neuf=essai.npz mode=zebre taille=800x800 p03=0.36,0.52,-3.42:0.535,0.44,-2.95:.25 >/dev/null; py pl.py $1.jpg 5 560 $1_p03.jpg $1_p08.jpg $1_z.jpg $1_h.jpg $1z_p03.jpg

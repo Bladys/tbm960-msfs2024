@@ -1,0 +1,8 @@
+# recuit l'issue corrigee, la finit, la rend, puis montre toute la zone aux niveaux 1 et 2
+cd "/h/TBM 980/TBM 960/TBM projet tempo"; . refonte/env.sh; export LIMITE=14000 ATLAS=2048; Z=refonte/escalier_coffre; L=$Z/images/fin2.log; : > $L; I="$R/escalier_coffre/images"; IP="$RP/escalier_coffre/images"; O_="$R/escalier_coffre/outils"; E2="$R/essais/issue"; P2="$RP/essais/issue"; X_="$P2/projet/texture"
+bl "$SF/cuire_fus.py" "$E2" TDAC > $P2/journaux/cuit.log 2>&1; echo "cuit $(date +%H:%M:%S)" >> $L
+for n in $("$PY" -X utf8 -B -c "import sys; sys.path.insert(0, sys.argv[1]); import jeux_fus as J; print(' '.join(J.JEUX[l]['mat'] for l in 'TDAC'))" "$SF" | tr -d '\r') TBM960_ETIQUETTES; do for q in ALBD COMP NORM; do rm -f "$X_/${n}_$q.png"; done; done
+"$PY" -X utf8 -B "$SF/peindre_fus.py" "$E2" "$E2/projet/texture" TDAC > "$P2/journaux/peint.log" 2>&1; "$PY" -X utf8 -B "$SF/etiquettes_fus.py" "$E2" "$E2/projet/texture" >> "$P2/journaux/peint.log" 2>&1; grep -E "Error|Traceback" "$P2/journaux/peint.log" >> $L
+for f in "$AP/projet/texture/TBM960_ETIQUETTES_"*.png; do n=$(basename "$f"); [ -e "$X_/$n" ] || cp "$f" "$X_/$n"; done; echo "peint $(date +%H:%M:%S)" >> $L
+bash $Z/images/_prep.sh; sed 's#t5#t6#g' "$IP/_suite_t5.txt" | grep -E "essais/issue/projet\"$|t6I|t6J" > "$IP/_suite_f2.txt"; for g in I J; do mkdir -p "$IP/t6$g"; grep -E "^$g;" $Z/outils/vues.txt | sed -E "s#^.;#$I/t6_#; s#^([^;]*);#\\1.png;#" > "$IP/_vues_t6$g.txt"; done; cat "$IP/_suite_l.txt" >> "$IP/_suite_f2.txt"
+bl "$O_/suite.py" "$I/_suite_f2.txt" 2>&1 | grep --line-buffered -vE "^\(|^$" | cut -c1-500 >> $L; echo "FIN" >> $L

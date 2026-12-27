@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{b000601a-090d-47ea-9b24-b96c00458926}" version="1.1">
+	<LODS>
+		<LOD minSize="63.1" ModelFile="TBM960_PORTES_LOD0.gltf"/>
+		<LOD minSize="27.5" ModelFile="TBM960_PORTES_LOD1.gltf"/>
+		<LOD minSize="14.4" ModelFile="TBM960_PORTES_LOD2.gltf"/>
+		<LOD minSize="4.4" ModelFile="TBM960_PORTES_LOD3.gltf"/>
+		<LOD minSize="0" ModelFile="TBM960_PORTES_LOD4.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Réglages communs des interactions, à charger avant les gabarits de clic -->
+		<Component ID="CONFIG">
+			<Parameters Type="Override">
+				<UseParametersFn Name="ASOBO_Configure_Global_Parameters"/>
+			</Parameters>
+		</Component>
+		<!-- Porte de cabine : poignee, porte, escalier puis main courante, dans cet ordre. Clic au sol, ou touche des portes du simulateur -->
+		<Component ID="OUVRANT_PORTE_CABINE">
+			<UseTemplate Name="ASOBO_CT_Interactive_Point_Toggle_Template">
+				<POINT_ID>'PorteCabine'_n</POINT_ID>
+				<IN_BASE_NAME>PORTE_CABINE_MESH</IN_BASE_NAME>
+				<IE_NAME>PORTE_CABINE</IE_NAME>
+				<ANIM_NAME>PORTE_CABINE</ANIM_NAME>
+				<TOGGLE_INTERACTIVE_POINT>(A:SIM ON GROUND, Bool) if{ (A:INTERACTIVE POINT GOAL:'PorteCabine'_n, Percent) ! 100 * (&gt;A:INTERACTIVE POINT GOAL:'PorteCabine'_n, Percent) }</TOGGLE_INTERACTIVE_POINT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Porte de cabine'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<Component ID="OUVRANT_PORTE_CABINE_2">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>ESCALIER_MESH</IN_BASE_NAME>
+				<IE_NAME>PORTE_CABINE_2</IE_NAME>
+				<ON_EVENT>(A:SIM ON GROUND, Bool) if{ (A:INTERACTIVE POINT GOAL:'PorteCabine'_n, Percent) ! 100 * (&gt;A:INTERACTIVE POINT GOAL:'PorteCabine'_n, Percent) }</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Porte de cabine'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Porte pilote : poignee, porte, puis marchepied. Clic au sol, ou touche des portes du simulateur -->
+		<Component ID="OUVRANT_PORTE_PILOTE">
+			<UseTemplate Name="ASOBO_CT_Interactive_Point_Toggle_Template">
+				<POINT_ID>'PortePilote'_n</POINT_ID>
+				<IN_BASE_NAME>PORTE_PILOTE_MESH</IN_BASE_NAME>
+				<IE_NAME>PORTE_PILOTE</IE_NAME>
+				<ANIM_NAME>PORTE_PILOTE</ANIM_NAME>
+				<TOGGLE_INTERACTIVE_POINT>(A:SIM ON GROUND, Bool) if{ (A:INTERACTIVE POINT GOAL:'PortePilote'_n, Percent) ! 100 * (&gt;A:INTERACTIVE POINT GOAL:'PortePilote'_n, Percent) }</TOGGLE_INTERACTIVE_POINT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Porte pilote'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Coffre avant : loquets, puis porte. Clic au sol, ou touche des portes du simulateur -->
+		<Component ID="OUVRANT_PORTE_COFFRE">
+			<UseTemplate Name="ASOBO_CT_Interactive_Point_Toggle_Template">
+				<POINT_ID>'CoffreAvant'_n</POINT_ID>
+				<IN_BASE_NAME>PORTE_SOUTE_MESH</IN_BASE_NAME>
+				<IE_NAME>PORTE_COFFRE</IE_NAME>
+				<ANIM_NAME>PORTE_COFFRE</ANIM_NAME>
+				<TOGGLE_INTERACTIVE_POINT>(A:SIM ON GROUND, Bool) if{ (A:INTERACTIVE POINT GOAL:'CoffreAvant'_n, Percent) ! 100 * (&gt;A:INTERACTIVE POINT GOAL:'CoffreAvant'_n, Percent) }</TOGGLE_INTERACTIVE_POINT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Coffre avant'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Issue de secours : poignee, bascule, puis depose. Clic au sol, ou touche des portes du simulateur -->
+		<Component ID="OUVRANT_ISSUE_SECOURS">
+			<UseTemplate Name="ASOBO_CT_Interactive_Point_Toggle_Template">
+				<POINT_ID>'IssueSecours'_n</POINT_ID>
+				<IN_BASE_NAME>ISSUE_MESH</IN_BASE_NAME>
+				<IE_NAME>ISSUE_SECOURS</IE_NAME>
+				<ANIM_NAME>ISSUE_SECOURS</ANIM_NAME>
+				<TOGGLE_INTERACTIVE_POINT>(A:SIM ON GROUND, Bool) if{ (A:INTERACTIVE POINT GOAL:'IssueSecours'_n, Percent) ! 100 * (&gt;A:INTERACTIVE POINT GOAL:'IssueSecours'_n, Percent) }</TOGGLE_INTERACTIVE_POINT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Issue de secours'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Issue de secours ouverte : elle est posee dans la cabine ; un clic dans la baie vide la remet en place. ISSUE_BAIE_MESH : voile invisible, pose par baie_issue.py -->
+		<Component ID="OUVRANT_ISSUE_SECOURS_2">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>ISSUE_BAIE_MESH</IN_BASE_NAME>
+				<IE_NAME>ISSUE_SECOURS_2</IE_NAME>
+				<ON_EVENT>(A:SIM ON GROUND, Bool) if{ (A:INTERACTIVE POINT GOAL:'IssueSecours'_n, Percent) ! 100 * (&gt;A:INTERACTIVE POINT GOAL:'IssueSecours'_n, Percent) }</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Issue de secours'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Lampe du coffre avant : elle suit la porte du coffre -->
+		<Component ID="ECLAIRAGE_COFFRE">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>2</UPDATE_FREQUENCY>
+				<UPDATE_CODE>(A:INTERACTIVE POINT OPEN:'CoffreAvant'_n, Percent) 3 &gt; sp0 l0 (L:1:TBM960_ECLAIRAGE_COFFRE, Bool) != (L:1:TBM960_ECLAIRAGE_COFFRE_PRET, Bool) ! or if{ 1 (&gt;L:1:TBM960_ECLAIRAGE_COFFRE_PRET, Bool) l0 (&gt;L:1:TBM960_ECLAIRAGE_COFFRE, Bool) 'CircuitCoffre'_n l0 (&gt;K:2:LOGO_LIGHTS_SET) }</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Lampes de cabine : elles suivent la porte de cabine et la porte pilote -->
+		<Component ID="ECLAIRAGE_CABINE">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>2</UPDATE_FREQUENCY>
+				<UPDATE_CODE>(A:INTERACTIVE POINT OPEN:'PorteCabine'_n, Percent) 3 &gt; (A:INTERACTIVE POINT OPEN:'PortePilote'_n, Percent) 3 &gt; or sp0 l0 (L:1:TBM960_ECLAIRAGE_CABINE, Bool) != (L:1:TBM960_ECLAIRAGE_CABINE_PRET, Bool) ! or if{ 1 (&gt;L:1:TBM960_ECLAIRAGE_CABINE_PRET, Bool) l0 (&gt;L:1:TBM960_ECLAIRAGE_CABINE, Bool) 'CircuitCabine'_n l0 (&gt;K:2:RECOGNITION_LIGHTS_SET) }</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Trappe de la prise de parc : elle s'ouvre d'un clic, et toute seule quand un groupe de parc se branche -->
+		<Component ID="TRAPPE_GPU_CLIC">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>GPU_TRAPPE_MESH</IN_BASE_NAME>
+				<IE_NAME>TRAPPE_GPU</IE_NAME>
+				<ON_EVENT>(A:SIM ON GROUND, Bool) if{ (L:1:TBM960_TRAPPE_GPU_OUVERTE, Bool) ! (L:1:TBM960_GPU_CABLE, number) 0 &gt; or (&gt;L:1:TBM960_TRAPPE_GPU_OUVERTE, Bool) }</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Prise de parc : trappe'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<Component ID="TRAPPE_GPU_MOUVEMENT">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>TRAPPE_GPU</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_TRAPPE_GPU_OUVERTE, Bool) 100 * (A:INTERACTIVE POINT OPEN:'PriseParc'_n, Percent) 0 &gt; 100 * max</ANIM_CODE>
+				<ANIM_LAG>85</ANIM_LAG>
+			</UseTemplate>
+		</Component>
+		<!-- Cable et prise du groupe de parc : caches tant qu'aucun groupe n'est branche ; ils n'apparaissent que trappe ouverte -->
+		<Component ID="CABLE_GPU">
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>GPU_CABLE</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CABLE_GPU</COMPONENT_ID>
+				<VISIBILITY_CODE>(A:INTERACTIVE POINT OPEN:'PriseParc'_n, Percent) 75 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Clic sur la prise, trappe ouverte : appelle le groupe de parc Raystudio (module TBM960_GroupeParc) et le branche ; nouveau clic, sur la prise ou sur la fiche branchée : il se débranche et repart. La trappe ne se referme pas sur le câble -->
+		<Component ID="GROUPE_DE_PARC_APPEL">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>PRISE_DE_PARC_MESH</IN_BASE_NAME>
+				<IE_NAME>GROUPE_DE_PARC</IE_NAME>
+				<ON_EVENT>(A:SIM ON GROUND, Bool) (A:INTERACTIVE POINT OPEN:'PriseParc'_n, Percent) 1 &lt; and if{ (L:1:TBM960_GPU_DEMANDE, number) ! sp0 l0 (&gt;L:1:TBM960_GPU_DEMANDE, number) l0 (&gt;L:1:TBM960_GPU_BRANCHER, number) }</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Groupe de parc : appeler, renvoyer'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

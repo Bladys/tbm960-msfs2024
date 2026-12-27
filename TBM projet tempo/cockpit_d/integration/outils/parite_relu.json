@@ -1,0 +1,130 @@
+{
+ "DISC_VOLANT_G": [
+  "3ee01c31",
+  "coupe aussi l'amortisseur de lacet, l'automanette et HOMESAFE"
+ ],
+ "DISC_VOLANT_D": [
+  "3ee01c31",
+  "coupe aussi l'amortisseur de lacet, l'automanette et HOMESAFE"
+ ],
+ "COMPENSATEURS": [
+  "c5fb9d91",
+  "chaque compensateur a son circuit et son disjoncteur ; la profondeur électrique demande AP/TRIMS sur ON"
+ ],
+ "AUTO_MOTEUR": [
+  "0fdb4020",
+  "signale en plus le départ automatique du simulateur"
+ ],
+ "LEGENDE_FUEL_AUTO": [
+  "d3e2dc00",
+  "alimentée par son propre circuit, FUEL SEL ; la plaque lumineuse est cachée quand elle est éteinte (même calcul que sa lumière), pour montrer l'inscription peinte derrière"
+ ],
+ "LEGENDE_FUEL_MAN": [
+  "c185236e",
+  "alimentée par son propre circuit, FUEL SEL ; la plaque lumineuse est cachée quand elle est éteinte (même calcul que sa lumière), pour montrer l'inscription peinte derrière"
+ ],
+ "AUTO_CARBURANT": [
+  "ac23fb4f",
+  "alimenté par son propre circuit, FUEL SEL ; écrit lui-même l'heure de son compteur : dans l'ancien poste, le train l'écrivait juste avant, et le changement automatique risquait de ne jamais venir"
+ ],
+ "RESET_STBY": [
+  "bcbd4cbf",
+  "réarme vraiment la génératrice de secours (l'ancien bouton ne faisait que bouger)"
+ ],
+ "VERTE_N": [
+  "f8c2c472",
+  "alimentée par son propre circuit, LDG SIG"
+ ],
+ "VERTE_L": [
+  "9a14440d",
+  "alimentée par son propre circuit, LDG SIG"
+ ],
+ "VERTE_R": [
+  "b720a8ac",
+  "alimentée par son propre circuit, LDG SIG"
+ ],
+ "GEAR_UNSAFE": [
+  "28fa981f",
+  "alimentée par son propre circuit, LDG SIG"
+ ],
+ "LEVIER_TRAIN": [
+  "9ef47893",
+  "alimentée par son propre circuit, LDG SIG"
+ ],
+ "AUTO_FEUX": [
+  "1f007a0c",
+  "ne contrarie plus PULSE"
+ ],
+ "MASTER_WARNING": [
+  "b404c7fe",
+  "acquitte aussi les nouvelles alarmes et celles du G3000"
+ ],
+ "MASTER_CAUTION": [
+  "2219b267",
+  "acquitte aussi les nouvelles alarmes et celles du G3000"
+ ],
+ "LUEUR_WARNING": [
+  "7c90f840",
+  "suit la liste d'alarmes du G3000 quand il répond, sinon notre calcul ; face lumineuse cachée quand elle est éteinte"
+ ],
+ "LUEUR_CAUTION": [
+  "d72b6869",
+  "suit la liste d'alarmes du G3000 quand il répond, sinon notre calcul ; face lumineuse cachée quand elle est éteinte"
+ ],
+ "ECRAN_G": [
+  "cd343fb2",
+  "s'allume avec son propre circuit ; luminosité réglable dans le G3000, sinon automatique comme avant"
+ ],
+ "ECRAN_C": [
+  "56635e2d",
+  "s'allume avec son propre circuit ; luminosité réglable dans le G3000, sinon automatique comme avant"
+ ],
+ "ECRAN_D": [
+  "d75a5296",
+  "s'allume avec son propre circuit ; luminosité réglable dans le G3000, sinon automatique comme avant"
+ ],
+ "TRAIN_SURVEILLANCE": [
+  "826c62c4",
+  "n'écrit plus l'heure du compteur de carburant (voir `AUTO_CARBURANT`) ; surveillance du train identique"
+ ],
+ "LEGENDE_GND_FEATHER": [
+  "de913109",
+  "la plaque lumineuse est cachée quand elle est éteinte (même calcul que sa lumière), pour montrer l'inscription peinte derrière"
+ ],
+ "LEGENDE_ALLUMAGE_AUTO": [
+  "7cc4ee23",
+  "la plaque lumineuse est cachée quand elle est éteinte (même calcul que sa lumière), pour montrer l'inscription peinte derrière"
+ ],
+ "LEGENDE_ALLUMAGE_ON": [
+  "0dab3291",
+  "la plaque lumineuse est cachée quand elle est éteinte (même calcul que sa lumière), pour montrer l'inscription peinte derrière"
+ ],
+ "COMPENSATEUR_PROFONDEUR": [
+  "1e444db9",
+  "zone de clic sur un petit pavé à part (`_PRISE`) ; glissement et surlignage restent sur la pièce visible, effet inchangé"
+ ],
+ "MANETTE": [
+  "4790c5d4",
+  "zone de clic sur un petit pavé à part (`_PRISE`) ; glissement et surlignage restent sur la pièce visible, effet inchangé"
+ ],
+ "GND_FEATHER_GARDE": [
+  "d7bca92f",
+  "zone de clic sur un petit pavé à part (`_PRISE`) ; glissement et surlignage restent sur la pièce visible, effet inchangé"
+ ],
+ "CAPOT_MOTEUR": [
+  "11c55532",
+  "zone de clic sur un petit pavé à part (`_PRISE`) ; glissement et surlignage restent sur la pièce visible, effet inchangé"
+ ],
+ "BARRE_SECOURS": [
+  "9939c222",
+  "zone de clic sur un petit pavé à part (`_PRISE`) ; glissement et surlignage restent sur la pièce visible, effet inchangé"
+ ],
+ "TRAIN": [
+  "43b6889b",
+  "zone de clic sur un petit pavé à part (`_PRISE`) ; glissement et surlignage restent sur la pièce visible, effet inchangé"
+ ],
+ "VOLETS": [
+  "13c186b6",
+  "zone de clic sur un petit pavé à part (`_PRISE`) ; glissement et surlignage restent sur la pièce visible, effet inchangé"
+ ]
+}

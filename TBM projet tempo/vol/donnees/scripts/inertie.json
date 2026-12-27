@@ -1,0 +1,418 @@
+{
+ "comparables": [
+  {
+   "avion": "PC-9/A sans carburant",
+   "masse_kg": 1866.1,
+   "envergure_m": 10.12,
+   "surface_m2": 16.29,
+   "corde_moyenne_m": 1.65,
+   "longueur_m": 10.14,
+   "Ixx": 2506,
+   "Iyy": 6622,
+   "Izz": 8467,
+   "Ixz": 197,
+   "kx_m": 1.16,
+   "ky_m": 1.88,
+   "kz_m": 2.13,
+   "rayon_reduit_x_2kx_sur_b": 0.229,
+   "rayon_reduit_y_2ky_sur_L": 0.372,
+   "rayon_reduit_z_4kz_sur_bplusL": 0.42,
+   "Izz_sur_Ixx_plus_Iyy": 0.928,
+   "source": "DSTO-TR-0479 (DTIC ADA387483) page 54 du PDF"
+  },
+  {
+   "avion": "PC-9/A avec 400 kg de carburant",
+   "masse_kg": 2266.1,
+   "envergure_m": 10.12,
+   "surface_m2": 16.29,
+   "corde_moyenne_m": 1.65,
+   "longueur_m": 10.14,
+   "Ixx": 4977,
+   "Iyy": 6635,
+   "Izz": 10942,
+   "Ixz": 199,
+   "kx_m": 1.48,
+   "ky_m": 1.71,
+   "kz_m": 2.2,
+   "rayon_reduit_x_2kx_sur_b": 0.293,
+   "rayon_reduit_y_2ky_sur_L": 0.338,
+   "rayon_reduit_z_4kz_sur_bplusL": 0.434,
+   "Izz_sur_Ixx_plus_Iyy": 0.942,
+   "source": "même document, mêmes formules"
+  },
+  {
+   "avion": "Beech 99, plein complet",
+   "masse_kg": 4036.2,
+   "envergure_m": 13.98,
+   "surface_m2": 26.01,
+   "corde_moyenne_m": 1.98,
+   "longueur_m": 13.58,
+   "Ixx": 16900,
+   "Iyy": 23900,
+   "Izz": 38900,
+   "Ixz": 3520,
+   "kx_m": 2.05,
+   "ky_m": 2.43,
+   "kz_m": 3.1,
+   "rayon_reduit_x_2kx_sur_b": 0.293,
+   "rayon_reduit_y_2ky_sur_L": 0.358,
+   "rayon_reduit_z_4kz_sur_bplusL": 0.451,
+   "Izz_sur_Ixx_plus_Iyy": 0.953,
+   "source": "NASA TM-72863 pages 17-18 du PDF"
+  },
+  {
+   "avion": "Navion",
+   "masse_kg": 1246.3,
+   "envergure_m": 10.18,
+   "surface_m2": 16.72,
+   "corde_moyenne_m": 1.74,
+   "longueur_m": 8.38,
+   "Ixx": 1421,
+   "Iyy": 4067,
+   "Izz": 4786,
+   "Ixz": 0,
+   "kx_m": 1.07,
+   "ky_m": 1.81,
+   "kz_m": 1.96,
+   "rayon_reduit_x_2kx_sur_b": 0.21,
+   "rayon_reduit_y_2ky_sur_L": 0.431,
+   "rayon_reduit_z_4kz_sur_bplusL": 0.422,
+   "Izz_sur_Ixx_plus_Iyy": 0.872,
+   "source": "NASA CR-96008 page 106 du PDF"
+  }
+ ],
+ "equipements_officiels_TBM900": [
+  {
+   "element": "hélice 5 pales et cône",
+   "masse_kg": 77.6,
+   "bras_m": 1.095,
+   "page_pdf": 708
+  },
+  {
+   "element": "régulateurs d'hélice",
+   "masse_kg": 2.35,
+   "bras_m": 1.5,
+   "page_pdf": 708
+  },
+  {
+   "element": "moteur PT6A-66D (226,0 kg) ; PT6E-66XT sec 241,8 kg",
+   "masse_kg": 241.8,
+   "bras_m": 2.025,
+   "page_pdf": 709
+  },
+  {
+   "element": "silentblocs moteur",
+   "masse_kg": 2.4,
+   "bras_m": 2.025,
+   "page_pdf": 709
+  },
+  {
+   "element": "atterrisseur avant",
+   "masse_kg": 24.3,
+   "bras_m": 2.38,
+   "page_pdf": 692
+  },
+  {
+   "element": "roue et pneu avant",
+   "masse_kg": 4.45,
+   "bras_m": 2.275,
+   "page_pdf": 693
+  },
+  {
+   "element": "groupe hydraulique",
+   "masse_kg": 4.7,
+   "bras_m": 2.15,
+   "page_pdf": 692
+  },
+  {
+   "element": "radiateur d'huile",
+   "masse_kg": 4.75,
+   "bras_m": 2.3,
+   "page_pdf": 711
+  },
+  {
+   "element": "huile moteur (PIM 960 p584)",
+   "masse_kg": 11.2,
+   "bras_m": 2.09,
+   "page_pdf": 584
+  },
+  {
+   "element": "démarreur-génératrice",
+   "masse_kg": 14.51,
+   "bras_m": 2.815,
+   "page_pdf": 683
+  },
+  {
+   "element": "alternateur de secours",
+   "masse_kg": 5.9,
+   "bras_m": 2.663,
+   "page_pdf": 683
+  },
+  {
+   "element": "batterie au plomb",
+   "masse_kg": 39.0,
+   "bras_m": 2.85,
+   "page_pdf": 683
+  },
+  {
+   "element": "coffret électrique",
+   "masse_kg": 6.5,
+   "bras_m": 3.255,
+   "page_pdf": 683
+  },
+  {
+   "element": "pompes et bloc carburant",
+   "masse_kg": 4.78,
+   "bras_m": 3.2,
+   "page_pdf": 689
+  },
+  {
+   "element": "atterrisseurs principaux (2)",
+   "masse_kg": 48.8,
+   "bras_m": 5.09,
+   "page_pdf": 692
+  },
+  {
+   "element": "roues, pneus et freins principaux (2 x 18,45)",
+   "masse_kg": 36.9,
+   "bras_m": 5.19,
+   "page_pdf": 692
+  },
+  {
+   "element": "sièges avant (2 x 25)",
+   "masse_kg": 50.0,
+   "bras_m": 4.671,
+   "page_pdf": 685
+  },
+  {
+   "element": "commande de volets",
+   "masse_kg": 7.04,
+   "bras_m": 5.55,
+   "page_pdf": 688
+  },
+  {
+   "element": "oxygène",
+   "masse_kg": 10.31,
+   "bras_m": 5.76,
+   "page_pdf": 702
+  },
+  {
+   "element": "carburant inutilisable (PIM 960 p584)",
+   "masse_kg": 27.2,
+   "bras_m": 4.7,
+   "page_pdf": 584
+  }
+ ],
+ "a_vide": {
+  "masse_kg": 2170,
+  "bras_cg_m": 4.727,
+  "Ixx": 5000,
+  "Iyy": 10200,
+  "Izz": 14300,
+  "Ixx_bornes": [
+   4000,
+   6200
+  ],
+  "Iyy_bornes": [
+   8600,
+   11500
+  ],
+  "methode": "Ixx : moyenne de (rayons du PC-9/A ramenés à l'envergure) = 4700 et (addition de masses) = 5400 ; Iyy : un tiers rayons PC-9/A (8600), deux tiers addition de masses avec la liste d'équipements officielle du TBM 900 et le centrage à vide officiel (11000) ; Izz = 0,94 x (Ixx + Iyy), rapport mesuré sur le PC-9/A (0,93-0,94) et le Beech 99 (0,95)",
+  "slug_ft2": [
+   3720,
+   7510,
+   10550
+  ]
+ },
+ "carburant": [
+  {
+   "total_usg": 292,
+   "masse_kg": 888,
+   "y_moyen_m": 2.99,
+   "k_x_m": 3.22,
+   "Ixx_carburant": 9200
+  },
+  {
+   "total_usg": 219,
+   "masse_kg": 666,
+   "y_moyen_m": 2.51,
+   "k_x_m": 2.68,
+   "Ixx_carburant": 4800
+  },
+  {
+   "total_usg": 146,
+   "masse_kg": 444,
+   "y_moyen_m": 2.07,
+   "k_x_m": 2.2,
+   "Ixx_carburant": 2200
+  },
+  {
+   "total_usg": 73,
+   "masse_kg": 222,
+   "y_moyen_m": 1.58,
+   "k_x_m": 1.68,
+   "Ixx_carburant": 600
+  }
+ ],
+ "charge": [
+  {
+   "cas": "essai 2 984 kg (6 579 lb) : 444 kg de carburant, 370 kg d'occupants et bagages",
+   "masse_kg": 2984,
+   "Ixx": 7200,
+   "Iyy": 10800,
+   "Izz": 17000,
+   "slug_ft2": [
+    5340,
+    7980,
+    12520
+   ]
+  },
+  {
+   "cas": "masse maximale 3 354 kg (7 394 lb) : 789 kg de carburant, 395 kg de charge",
+   "masse_kg": 3354,
+   "Ixx": 12100,
+   "Iyy": 10900,
+   "Izz": 21600,
+   "slug_ft2": [
+    8900,
+    8040,
+    15930
+   ]
+  },
+  {
+   "cas": "masse maximale 3 454 kg (7 615 lb) : 889 kg de carburant, 395 kg de charge",
+   "masse_kg": 3454,
+   "Ixx": 14300,
+   "Iyy": 10900,
+   "Izz": 23700,
+   "slug_ft2": [
+    10550,
+    8050,
+    17490
+   ]
+  }
+ ],
+ "Cl_plein_braquage": {
+  "valeur": 0.035,
+  "bornes": [
+   0.027,
+   0.045
+  ],
+  "Clp": -0.51,
+  "methode": "essai de vol du constructeur cité par l'AAIB : 69 USG d'écart entre réservoirs tenus ailes horizontales à 70 KIAS avec le plein débattement ; le remplissage des deux réservoirs n'est pas publié, d'où les bornes"
+ },
+ "pb_2V_plein_braquage": 0.069,
+ "roulis": [
+  {
+   "cas": "approche, volets LDG",
+   "kias": 85,
+   "alt_ft": 500,
+   "taux_etabli_deg_s": 26,
+   "constante_de_temps_s": 0.37,
+   "temps_pour_60_deg_s": 2.6
+  },
+  {
+   "cas": "montée",
+   "kias": 124,
+   "alt_ft": 3000,
+   "taux_etabli_deg_s": 42,
+   "constante_de_temps_s": 0.25,
+   "temps_pour_60_deg_s": 1.7
+  },
+  {
+   "cas": "palier",
+   "kias": 170,
+   "alt_ft": 10000,
+   "taux_etabli_deg_s": 64,
+   "constante_de_temps_s": 0.2,
+   "temps_pour_60_deg_s": 1.1
+  },
+  {
+   "cas": "palier",
+   "kias": 180,
+   "alt_ft": 15000,
+   "taux_etabli_deg_s": 73,
+   "constante_de_temps_s": 0.21,
+   "temps_pour_60_deg_s": 1.0
+  },
+  {
+   "cas": "palier",
+   "kias": 230,
+   "alt_ft": 10000,
+   "taux_etabli_deg_s": 86,
+   "constante_de_temps_s": 0.15,
+   "temps_pour_60_deg_s": 0.9
+  }
+ ],
+ "reglement_roulis": {
+  "decollage_s": {
+   "6579": 5.45,
+   "7394": 6.07,
+   "7615": 6.24
+  },
+  "approche_s": {
+   "6250": 4.11,
+   "6579": 4.26,
+   "7110": 4.5
+  }
+ },
+ "derivees_E": {
+  "CLa_voilure": 4.9,
+  "CLa_avion": 5.62,
+  "CLa_avion_par_deg": 0.098,
+  "deflexion_dEps_dAlpha": 0.34,
+  "volume_empennage_horizontal": 1.0,
+  "bras_empennage_m": 5.58,
+  "Cmq": -33,
+  "Cm_alpha_point": -10,
+  "Cm_delta_profondeur": -2.5,
+  "point_neutre_pct_corde": [
+   44,
+   56
+  ],
+  "Cm_alpha_au_centrage_28pct": -1.24,
+  "Cm_alpha_bornes": [
+   -1.57,
+   -0.9
+  ],
+  "volume_derive": 0.071,
+  "bras_derive_m": 5.3,
+  "Cnr": -0.18,
+  "Cn_beta": 0.122,
+  "Cn_delta_direction": -0.106,
+  "Clp": -0.51,
+  "Cl_plein_braquage_gauchissement": 0.035
+ },
+ "modes_E": [
+  {
+   "cas": "croisière d'essai",
+   "kias": 180,
+   "alt_ft": 15000,
+   "courte_periode_puls_rad_s": 4.6,
+   "courte_periode_amortissement": 0.57,
+   "phugoide_periode_s": 54,
+   "roulis_hollandais_periode_s": 2.1,
+   "roulis_hollandais_amortissement_sans_dihedre": 0.15
+  },
+  {
+   "cas": "montée",
+   "kias": 124,
+   "alt_ft": 5000,
+   "courte_periode_puls_rad_s": 3.3,
+   "courte_periode_amortissement": 0.65,
+   "phugoide_periode_s": 32,
+   "roulis_hollandais_periode_s": 3.1,
+   "roulis_hollandais_amortissement_sans_dihedre": 0.17
+  },
+  {
+   "cas": "approche",
+   "kias": 85,
+   "alt_ft": 1000,
+   "courte_periode_puls_rad_s": 2.2,
+   "courte_periode_amortissement": 0.67,
+   "phugoide_periode_s": 20,
+   "roulis_hollandais_periode_s": 4.7,
+   "roulis_hollandais_amortissement_sans_dihedre": 0.18
+  }
+ ]
+}

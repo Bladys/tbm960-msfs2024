@@ -1,0 +1,3 @@
+# construit la version brute (ou UV) de la copie de travail : bat.sh [uv]
+export BLENDER_SYSTEM_SCRIPTS="" PYTHONDONTWRITEBYTECODE=1 PYTHONIOENCODING=utf-8; W="C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad"; B52="/c/Program Files/Blender Foundation/Blender 5.2/blender.exe"; O="--background --factory-startup --disable-autoexec -noaudio --offline-mode --python-exit-code 7"
+b=brut; [ "$1" = uv ] && b=""; "$B52" $O --python "$W/train/travail/capot/src/construire_moteur.py" -- "$W/train/travail/capot/sortie" $b < /dev/null > "$W/train/travail/capot/sortie/journal${1:-_brut}.txt" 2>&1; c=$?; grep -v "No mesh data to join" "$W/train/travail/capot/sortie/journal${1:-_brut}.txt" | tail -${2:-14} | cut -c1-900; echo "code $c"

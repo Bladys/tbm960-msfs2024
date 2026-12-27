@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{c0f60c18-7dbc-41fd-9317-c0c6dc112d4f}" version="1.1">
+	<LODS>
+		<LOD minSize="30.4" ModelFile="TBM960_FUSELAGE_LOD0.gltf"/>
+		<LOD minSize="17.9" ModelFile="TBM960_FUSELAGE_LOD1.gltf"/>
+		<LOD minSize="7.8" ModelFile="TBM960_FUSELAGE_LOD2.gltf"/>
+		<LOD minSize="2.2" ModelFile="TBM960_FUSELAGE_LOD3.gltf"/>
+		<LOD minSize="0" ModelFile="TBM960_FUSELAGE_LOD4.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Réglages communs des interactions, à charger avant les gabarits de clic -->
+		<Component ID="CONFIG">
+			<Parameters Type="Override">
+				<UseParametersFn Name="ASOBO_Configure_Global_Parameters"/>
+			</Parameters>
+		</Component>
+		<!-- Porte de remplissage d'oxygene, dans le carenage droit -->
+		<Component ID="TRAPPE_OXYGENE">
+			<UseTemplate Name="ASOBO_CT_Toggle_Interaction_Template">
+				<IN_BASE_NAME>KARMAN_PORTE_OXY_MESH</IN_BASE_NAME>
+				<IE_NAME>TRAPPE_OXYGENE</IE_NAME>
+				<ANIM_NAME>TRAPPE_OXYGENE</ANIM_NAME>
+				<VAR_NAME>TBM960_TRAPPE_OXYGENE_OUVERTE</VAR_NAME>
+				<VAR_SCOPE>L:1</VAR_SCOPE>
+				<SET_CONDITION>(A:SIM ON GROUND, Bool)</SET_CONDITION>
+				<LERP_MANUALLY>True</LERP_MANUALLY>
+				<PROGRESS_VAR_NAME>TBM960_TRAPPE_OXYGENE_POSITION</PROGRESS_VAR_NAME>
+				<PROGRESS_PER_SECOND>1</PROGRESS_PER_SECOND>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Oxygène'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

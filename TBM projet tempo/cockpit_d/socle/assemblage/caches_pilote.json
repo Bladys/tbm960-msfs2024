@@ -1,0 +1,3393 @@
+[
+ {
+  "noeud": "CEN_020_LUM_DROITE",
+  "zone": "planche_centre",
+  "pixels": 4,
+  "visible": null,
+  "avis": "tournee vers l'arriere ou de profil"
+ },
+ {
+  "noeud": "CEN_020_LUM_GAUCHE",
+  "zone": "planche_centre",
+  "pixels": 5,
+  "visible": null,
+  "avis": "tournee vers l'arriere ou de profil"
+ },
+ {
+  "noeud": "CEN_027",
+  "zone": "planche_centre",
+  "pixels": 316,
+  "visible": 0.77,
+  "jeu": 0.76,
+  "penche": 0.81,
+  "cache_par": [
+   [
+    "CEN_025",
+    "planche_centre",
+    0.23,
+    10
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "CEN_028",
+  "zone": "planche_centre",
+  "pixels": 567,
+  "visible": 0.38,
+  "jeu": 0.42,
+  "penche": 0.46,
+  "cache_par": [
+   [
+    "COCKPIT_PLANCHE_CENTRE",
+    "planche_centre",
+    0.56,
+    10
+   ],
+   [
+    "CEN_015",
+    "planche_centre",
+    0.04,
+    20
+   ],
+   [
+    "CEN_015_LUM",
+    "planche_centre",
+    0.01,
+    11
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "CEN_040",
+  "zone": "planche_cotes",
+  "pixels": 302,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0.81,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    132
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "CEN_040_LUM_DUMP",
+  "zone": "planche_cotes",
+  "pixels": 27,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    132
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "CEN_040_LUM_NORM",
+  "zone": "planche_cotes",
+  "pixels": 26,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    131
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "CEN_041",
+  "zone": "planche_cotes",
+  "pixels": 399,
+  "visible": 0.0,
+  "jeu": 0.09,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    128
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "CEN_042",
+  "zone": "planche_cotes",
+  "pixels": 54,
+  "visible": 0.28,
+  "jeu": 0.65,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.72,
+    131
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "CEN_043",
+  "zone": "planche_cotes",
+  "pixels": 318,
+  "visible": 0.0,
+  "jeu": 0.21,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    135
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "CEN_044",
+  "zone": "planche_cotes",
+  "pixels": 319,
+  "visible": 0.13,
+  "jeu": 0.08,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.87,
+    136
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "CEN_045",
+  "zone": "planche_cotes",
+  "pixels": 57,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    144
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "CEN_045_LUM_BLANC",
+  "zone": "planche_cotes",
+  "pixels": 23,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    144
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "CEN_045_LUM_VERT",
+  "zone": "planche_cotes",
+  "pixels": 22,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    144
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "CEN_046",
+  "zone": "planche_cotes",
+  "pixels": 61,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    147
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "CEN_046_LUM_BLANC",
+  "zone": "planche_cotes",
+  "pixels": 24,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    147
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "CEN_046_LUM_VERT",
+  "zone": "planche_cotes",
+  "pixels": 24,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    147
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "CEN_GMC711_LUM",
+  "zone": "planche_centre",
+  "pixels": 283,
+  "visible": 0.49,
+  "jeu": 0.55,
+  "penche": 0.59,
+  "cache_par": [
+   [
+    "COCKPIT_PLANCHE_CENTRE",
+    "planche_centre",
+    0.12,
+    1
+   ],
+   [
+    "CEN_027",
+    "planche_centre",
+    0.07,
+    7
+   ],
+   [
+    "CEN_024",
+    "planche_centre",
+    0.07,
+    11
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "CON_002",
+  "zone": "console",
+  "pixels": 739,
+  "visible": 0.0,
+  "jeu": 0.05,
+  "penche": 0.23,
+  "cache_par": [
+   [
+    "CON_001",
+    "console",
+    0.96,
+    38
+   ],
+   [
+    "CON_003",
+    "console",
+    0.04,
+    29
+   ]
+  ],
+  "avis": "cache par sa propre zone"
+ },
+ {
+  "noeud": "CON_003",
+  "zone": "console",
+  "pixels": 79,
+  "visible": 0.7,
+  "jeu": 0.7,
+  "penche": 0.89,
+  "cache_par": [
+   [
+    "CON_001",
+    "console",
+    0.3,
+    3
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "CON_004",
+  "zone": "console",
+  "pixels": 77,
+  "visible": 0.27,
+  "jeu": 0.0,
+  "penche": 0.55,
+  "cache_par": [
+   [
+    "CON_001",
+    "console",
+    0.73,
+    11
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "CON_005",
+  "zone": "console",
+  "pixels": 585,
+  "visible": 0.07,
+  "jeu": 0.35,
+  "penche": 0.09,
+  "cache_par": [
+   [
+    "CON_001",
+    "console",
+    0.9,
+    77
+   ],
+   [
+    "COCKPIT_CONSOLE",
+    "console",
+    0.03,
+    8
+   ]
+  ],
+  "avis": "cache par sa propre zone"
+ },
+ {
+  "noeud": "CON_006",
+  "zone": "console",
+  "pixels": 7269,
+  "visible": 0.28,
+  "jeu": 0.21,
+  "penche": 0.59,
+  "cache_par": [
+   [
+    "COCKPIT_CONSOLE",
+    "console",
+    0.72,
+    27
+   ]
+  ],
+  "avis": "cache par sa propre zone"
+ },
+ {
+  "noeud": "CON_007",
+  "zone": "console",
+  "pixels": 597,
+  "visible": 0.62,
+  "jeu": 0.5,
+  "penche": 0.76,
+  "cache_par": [
+   [
+    "COCKPIT_CONSOLE",
+    "console",
+    0.38,
+    7
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "CON_008",
+  "zone": "console",
+  "pixels": 351,
+  "visible": 0.76,
+  "jeu": 0.79,
+  "penche": 0.81,
+  "cache_par": [
+   [
+    "CON_009",
+    "console",
+    0.21,
+    4
+   ],
+   [
+    "COCKPIT_CONSOLE",
+    "console",
+    0.04,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "CON_008_LUM",
+  "zone": "console",
+  "pixels": 62,
+  "visible": 0.76,
+  "jeu": 0.68,
+  "penche": 0.69,
+  "cache_par": [
+   [
+    "CON_009",
+    "console",
+    0.24,
+    4
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "CON_010",
+  "zone": "console",
+  "pixels": 1844,
+  "visible": 0.79,
+  "jeu": 0.87,
+  "penche": 0.75,
+  "cache_par": [
+   [
+    "COCKPIT_CONSOLE",
+    "console",
+    0.21,
+    10
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_001",
+  "zone": "plafond",
+  "pixels": 29,
+  "visible": 0.24,
+  "jeu": 0.16,
+  "penche": 0.29,
+  "cache_par": [
+   [
+    "DIS_002",
+    "plafond",
+    0.76,
+    7
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_009",
+  "zone": "plafond",
+  "pixels": 40,
+  "visible": 0.65,
+  "jeu": 0.64,
+  "penche": 0.74,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.35,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_010",
+  "zone": "plafond",
+  "pixels": 38,
+  "visible": 0.63,
+  "jeu": 0.68,
+  "penche": 0.75,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.37,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_011",
+  "zone": "plafond",
+  "pixels": 40,
+  "visible": 0.68,
+  "jeu": 0.68,
+  "penche": 0.78,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_012",
+  "zone": "plafond",
+  "pixels": 39,
+  "visible": 0.72,
+  "jeu": 0.67,
+  "penche": 0.79,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.28,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_013",
+  "zone": "plafond",
+  "pixels": 39,
+  "visible": 0.67,
+  "jeu": 0.69,
+  "penche": 0.74,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_014",
+  "zone": "plafond",
+  "pixels": 38,
+  "visible": 0.68,
+  "jeu": 0.68,
+  "penche": 0.81,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.32,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_015",
+  "zone": "plafond",
+  "pixels": 36,
+  "visible": 0.67,
+  "jeu": 0.65,
+  "penche": 0.74,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_016",
+  "zone": "plafond",
+  "pixels": 36,
+  "visible": 0.69,
+  "jeu": 0.68,
+  "penche": 0.74,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.31,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_017",
+  "zone": "plafond",
+  "pixels": 40,
+  "visible": 0.72,
+  "jeu": 0.68,
+  "penche": 0.79,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.28,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_019",
+  "zone": "plafond",
+  "pixels": 40,
+  "visible": 0.68,
+  "jeu": 0.68,
+  "penche": 0.75,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_020",
+  "zone": "plafond",
+  "pixels": 39,
+  "visible": 0.67,
+  "jeu": 0.68,
+  "penche": 0.71,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_021",
+  "zone": "plafond",
+  "pixels": 42,
+  "visible": 0.67,
+  "jeu": 0.67,
+  "penche": 0.75,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_022",
+  "zone": "plafond",
+  "pixels": 42,
+  "visible": 0.69,
+  "jeu": 0.69,
+  "penche": 0.73,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.31,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_023",
+  "zone": "plafond",
+  "pixels": 40,
+  "visible": 0.7,
+  "jeu": 0.64,
+  "penche": 0.73,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.3,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_024",
+  "zone": "plafond",
+  "pixels": 40,
+  "visible": 0.7,
+  "jeu": 0.69,
+  "penche": 0.75,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.3,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_025",
+  "zone": "plafond",
+  "pixels": 41,
+  "visible": 0.68,
+  "jeu": 0.63,
+  "penche": 0.74,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.32,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_026",
+  "zone": "plafond",
+  "pixels": 40,
+  "visible": 0.68,
+  "jeu": 0.71,
+  "penche": 0.81,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_027",
+  "zone": "plafond",
+  "pixels": 37,
+  "visible": 0.7,
+  "jeu": 0.65,
+  "penche": 0.72,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.3,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_028",
+  "zone": "plafond",
+  "pixels": 37,
+  "visible": 0.73,
+  "jeu": 0.69,
+  "penche": 0.73,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.27,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_029",
+  "zone": "plafond",
+  "pixels": 43,
+  "visible": 0.67,
+  "jeu": 0.67,
+  "penche": 0.75,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_030",
+  "zone": "plafond",
+  "pixels": 41,
+  "visible": 0.68,
+  "jeu": 0.66,
+  "penche": 0.77,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.32,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_031",
+  "zone": "plafond",
+  "pixels": 43,
+  "visible": 0.65,
+  "jeu": 0.67,
+  "penche": 0.75,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.35,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_032",
+  "zone": "plafond",
+  "pixels": 43,
+  "visible": 0.65,
+  "jeu": 0.68,
+  "penche": 0.71,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.35,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_033",
+  "zone": "plafond",
+  "pixels": 40,
+  "visible": 0.65,
+  "jeu": 0.64,
+  "penche": 0.72,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.35,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_034",
+  "zone": "plafond",
+  "pixels": 39,
+  "visible": 0.67,
+  "jeu": 0.68,
+  "penche": 0.74,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_035",
+  "zone": "plafond",
+  "pixels": 40,
+  "visible": 0.68,
+  "jeu": 0.69,
+  "penche": 0.79,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_038",
+  "zone": "plafond",
+  "pixels": 39,
+  "visible": 0.67,
+  "jeu": 0.66,
+  "penche": 0.7,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_039",
+  "zone": "plafond",
+  "pixels": 43,
+  "visible": 0.67,
+  "jeu": 0.67,
+  "penche": 0.71,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_040",
+  "zone": "plafond",
+  "pixels": 44,
+  "visible": 0.68,
+  "jeu": 0.67,
+  "penche": 0.69,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.32,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_041",
+  "zone": "plafond",
+  "pixels": 42,
+  "visible": 0.74,
+  "jeu": 0.67,
+  "penche": 0.76,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.26,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_042",
+  "zone": "plafond",
+  "pixels": 42,
+  "visible": 0.74,
+  "jeu": 0.67,
+  "penche": 0.72,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.26,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_043",
+  "zone": "plafond",
+  "pixels": 43,
+  "visible": 0.67,
+  "jeu": 0.68,
+  "penche": 0.74,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_045",
+  "zone": "plafond",
+  "pixels": 39,
+  "visible": 0.67,
+  "jeu": 0.68,
+  "penche": 0.72,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_046",
+  "zone": "plafond",
+  "pixels": 42,
+  "visible": 0.64,
+  "jeu": 0.64,
+  "penche": 0.75,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.36,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_047",
+  "zone": "plafond",
+  "pixels": 39,
+  "visible": 0.69,
+  "jeu": 0.71,
+  "penche": 0.72,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.31,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_048",
+  "zone": "plafond",
+  "pixels": 38,
+  "visible": 0.68,
+  "jeu": 0.66,
+  "penche": 0.74,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.32,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_049",
+  "zone": "plafond",
+  "pixels": 45,
+  "visible": 0.62,
+  "jeu": 0.67,
+  "penche": 0.7,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.38,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_050",
+  "zone": "plafond",
+  "pixels": 45,
+  "visible": 0.62,
+  "jeu": 0.67,
+  "penche": 0.72,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.38,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_051",
+  "zone": "plafond",
+  "pixels": 46,
+  "visible": 0.63,
+  "jeu": 0.67,
+  "penche": 0.72,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.37,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_052",
+  "zone": "plafond",
+  "pixels": 43,
+  "visible": 0.67,
+  "jeu": 0.63,
+  "penche": 0.72,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_053",
+  "zone": "plafond",
+  "pixels": 44,
+  "visible": 0.7,
+  "jeu": 0.7,
+  "penche": 0.73,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.3,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_054",
+  "zone": "plafond",
+  "pixels": 46,
+  "visible": 0.7,
+  "jeu": 0.64,
+  "penche": 0.7,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.3,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_055",
+  "zone": "plafond",
+  "pixels": 46,
+  "visible": 0.7,
+  "jeu": 0.68,
+  "penche": 0.71,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.3,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_056",
+  "zone": "plafond",
+  "pixels": 44,
+  "visible": 0.7,
+  "jeu": 0.63,
+  "penche": 0.72,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.3,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_057",
+  "zone": "plafond",
+  "pixels": 43,
+  "visible": 0.67,
+  "jeu": 0.69,
+  "penche": 0.71,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_059",
+  "zone": "plafond",
+  "pixels": 45,
+  "visible": 0.62,
+  "jeu": 0.64,
+  "penche": 0.72,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.38,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_060",
+  "zone": "plafond",
+  "pixels": 45,
+  "visible": 0.62,
+  "jeu": 0.63,
+  "penche": 0.69,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.38,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_061",
+  "zone": "plafond",
+  "pixels": 45,
+  "visible": 0.64,
+  "jeu": 0.64,
+  "penche": 0.69,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.36,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_062",
+  "zone": "plafond",
+  "pixels": 44,
+  "visible": 0.66,
+  "jeu": 0.64,
+  "penche": 0.66,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.34,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_063",
+  "zone": "plafond",
+  "pixels": 43,
+  "visible": 0.65,
+  "jeu": 0.61,
+  "penche": 0.7,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.35,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_064",
+  "zone": "plafond",
+  "pixels": 39,
+  "visible": 0.67,
+  "jeu": 0.66,
+  "penche": 0.7,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_065",
+  "zone": "plafond",
+  "pixels": 42,
+  "visible": 0.64,
+  "jeu": 0.65,
+  "penche": 0.71,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.36,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_066",
+  "zone": "plafond",
+  "pixels": 43,
+  "visible": 0.65,
+  "jeu": 0.67,
+  "penche": 0.71,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.35,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_067",
+  "zone": "plafond",
+  "pixels": 42,
+  "visible": 0.67,
+  "jeu": 0.65,
+  "penche": 0.72,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_068",
+  "zone": "plafond",
+  "pixels": 41,
+  "visible": 0.66,
+  "jeu": 0.64,
+  "penche": 0.7,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.34,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_069",
+  "zone": "plafond",
+  "pixels": 45,
+  "visible": 0.62,
+  "jeu": 0.65,
+  "penche": 0.69,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.38,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_070",
+  "zone": "plafond",
+  "pixels": 42,
+  "visible": 0.69,
+  "jeu": 0.62,
+  "penche": 0.72,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.31,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_071",
+  "zone": "plafond",
+  "pixels": 41,
+  "visible": 0.66,
+  "jeu": 0.64,
+  "penche": 0.7,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.34,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_072",
+  "zone": "plafond",
+  "pixels": 42,
+  "visible": 0.67,
+  "jeu": 0.62,
+  "penche": 0.69,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_073",
+  "zone": "plafond",
+  "pixels": 41,
+  "visible": 0.66,
+  "jeu": 0.63,
+  "penche": 0.73,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.34,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_074",
+  "zone": "plafond",
+  "pixels": 41,
+  "visible": 0.66,
+  "jeu": 0.68,
+  "penche": 0.73,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.34,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_075",
+  "zone": "plafond",
+  "pixels": 41,
+  "visible": 0.68,
+  "jeu": 0.61,
+  "penche": 0.73,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.32,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_077",
+  "zone": "plafond",
+  "pixels": 39,
+  "visible": 0.67,
+  "jeu": 0.67,
+  "penche": 0.7,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_078",
+  "zone": "plafond",
+  "pixels": 39,
+  "visible": 0.62,
+  "jeu": 0.66,
+  "penche": 0.7,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.38,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_079",
+  "zone": "plafond",
+  "pixels": 36,
+  "visible": 0.58,
+  "jeu": 0.7,
+  "penche": 0.71,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.42,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_080",
+  "zone": "plafond",
+  "pixels": 40,
+  "visible": 0.65,
+  "jeu": 0.67,
+  "penche": 0.69,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.35,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_082",
+  "zone": "plafond",
+  "pixels": 35,
+  "visible": 0.63,
+  "jeu": 0.66,
+  "penche": 0.68,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.37,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_083",
+  "zone": "plafond",
+  "pixels": 40,
+  "visible": 0.65,
+  "jeu": 0.66,
+  "penche": 0.69,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.35,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_084",
+  "zone": "plafond",
+  "pixels": 38,
+  "visible": 0.63,
+  "jeu": 0.67,
+  "penche": 0.68,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.37,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DIS_085",
+  "zone": "plafond",
+  "pixels": 33,
+  "visible": 0.67,
+  "jeu": 0.0,
+  "penche": 0.68,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.33,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DRO_002_06",
+  "zone": "planche_centre",
+  "pixels": 125,
+  "visible": 0.01,
+  "jeu": 0.0,
+  "penche": 0.79,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    0.91,
+    121
+   ],
+   [
+    "COCKPIT_PLANCHE_CENTRE",
+    "planche_centre",
+    0.08,
+    2
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "DRO_002_07",
+  "zone": "planche_centre",
+  "pixels": 112,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0.79,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    1.0,
+    135
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "DRO_002_08",
+  "zone": "planche_centre",
+  "pixels": 103,
+  "visible": 0.15,
+  "jeu": 0.07,
+  "penche": 0.78,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    0.79,
+    143
+   ],
+   [
+    "COCKPIT_PLANCHE_CENTRE",
+    "planche_centre",
+    0.07,
+    2
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "DRO_002_09",
+  "zone": "planche_centre",
+  "pixels": 95,
+  "visible": 0.77,
+  "jeu": 0.89,
+  "penche": 0.79,
+  "cache_par": [
+   [
+    "COCKPIT_PLANCHE_CENTRE",
+    "planche_centre",
+    0.16,
+    2
+   ],
+   [
+    "VOL_012",
+    "volants",
+    0.07,
+    152
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DRO_002_11",
+  "zone": "planche_centre",
+  "pixels": 79,
+  "visible": 0.8,
+  "jeu": 0.84,
+  "penche": 0.78,
+  "cache_par": [
+   [
+    "COCKPIT_PLANCHE_CENTRE",
+    "planche_centre",
+    0.2,
+    3
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DRO_002_12",
+  "zone": "planche_centre",
+  "pixels": 72,
+  "visible": 0.78,
+  "jeu": 0.87,
+  "penche": 0.78,
+  "cache_par": [
+   [
+    "COCKPIT_PLANCHE_CENTRE",
+    "planche_centre",
+    0.22,
+    2
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "DRO_006",
+  "zone": "planche_cotes",
+  "pixels": 884,
+  "visible": 0.35,
+  "jeu": 0.0,
+  "penche": 0.83,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    0.52,
+    141
+   ],
+   [
+    "COCKPIT_PLANCHE_COTES",
+    "planche_cotes",
+    0.13,
+    9
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "DRO_007",
+  "zone": "planche_cotes",
+  "pixels": 789,
+  "visible": 0.49,
+  "jeu": 0.52,
+  "penche": 0.49,
+  "cache_par": [
+   [
+    "COCKPIT_PLANCHE_COTES",
+    "planche_cotes",
+    0.27,
+    58
+   ],
+   [
+    "DRO_008",
+    "planche_cotes",
+    0.23,
+    4
+   ]
+  ],
+  "avis": "cache par sa propre zone"
+ },
+ {
+  "noeud": "DRO_010_LUM",
+  "zone": "coque",
+  "pixels": 28,
+  "visible": 0.0,
+  "jeu": 0.98,
+  "penche": 0,
+  "cache_par": [
+   [
+    "VOL_022",
+    "volants",
+    1.0,
+    169
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "DRO_011",
+  "zone": "coque",
+  "pixels": 756,
+  "visible": 0.08,
+  "jeu": 0.54,
+  "penche": 0.79,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    0.83,
+    134
+   ],
+   [
+    "COCKPIT_COQUE",
+    "coque",
+    0.08,
+    9
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_010_01",
+  "zone": "planche_centre",
+  "pixels": 140,
+  "visible": 0.1,
+  "jeu": 0.0,
+  "penche": 0.94,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.85,
+    114
+   ],
+   [
+    "COCKPIT_PLANCHE_CENTRE",
+    "planche_centre",
+    0.05,
+    2
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_010_12",
+  "zone": "planche_centre",
+  "pixels": 140,
+  "visible": 0.1,
+  "jeu": 0.0,
+  "penche": 0.93,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.85,
+    116
+   ],
+   [
+    "COCKPIT_PLANCHE_CENTRE",
+    "planche_centre",
+    0.05,
+    2
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_014",
+  "zone": "planche_cotes",
+  "pixels": 51,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    135
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_015_VERRE",
+  "zone": "coque",
+  "pixels": 489,
+  "visible": 0.0,
+  "jeu": 0.15,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_002",
+    "volants",
+    0.68,
+    151
+   ],
+   [
+    "VOL_001",
+    "volants",
+    0.32,
+    129
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_019",
+  "zone": "planche_cotes",
+  "pixels": 426,
+  "visible": 0.0,
+  "jeu": 0.99,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.94,
+    142
+   ],
+   [
+    "VOL_004",
+    "volants",
+    0.06,
+    145
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_019_LUM_AUTO",
+  "zone": "planche_cotes",
+  "pixels": 25,
+  "visible": 0.0,
+  "jeu": 1.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    142
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_019_LUM_MAN",
+  "zone": "planche_cotes",
+  "pixels": 19,
+  "visible": 0.0,
+  "jeu": 1.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    142
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_020",
+  "zone": "planche_cotes",
+  "pixels": 420,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.95,
+    141
+   ],
+   [
+    "VOL_004",
+    "volants",
+    0.05,
+    143
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_020_LUM_OFF",
+  "zone": "planche_cotes",
+  "pixels": 15,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    141
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_020_LUM_ON_BLEU",
+  "zone": "planche_cotes",
+  "pixels": 19,
+  "visible": 0.0,
+  "jeu": null,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    141
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_020_LUM_ON_VERT",
+  "zone": "planche_cotes",
+  "pixels": 19,
+  "visible": 0.0,
+  "jeu": null,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0,
+    141
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_021",
+  "zone": "planche_cotes",
+  "pixels": 63,
+  "visible": 0.52,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.48,
+    136
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_021_LUM_BLANC",
+  "zone": "planche_cotes",
+  "pixels": 30,
+  "visible": 0.6,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.4,
+    137
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_021_LUM_BLEU",
+  "zone": "planche_cotes",
+  "pixels": 30,
+  "visible": 0.6,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.4,
+    137
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_021_LUM_ROUGE",
+  "zone": "planche_cotes",
+  "pixels": 31,
+  "visible": 0.61,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.39,
+    137
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_021_LUM_VERT",
+  "zone": "planche_cotes",
+  "pixels": 30,
+  "visible": 0.6,
+  "jeu": 0.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.4,
+    137
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_033",
+  "zone": "planche_cotes",
+  "pixels": 578,
+  "visible": 0.0,
+  "jeu": 0.02,
+  "penche": 0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.66,
+    92
+   ],
+   [
+    "VOL_011",
+    "volants",
+    0.34,
+    98
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_038",
+  "zone": "planche_cotes",
+  "pixels": 310,
+  "visible": 0.4,
+  "jeu": 0.88,
+  "penche": 0.81,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.49,
+    136
+   ],
+   [
+    "GAU_039",
+    "planche_cotes",
+    0.12,
+    5
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_038_LUM_OFF",
+  "zone": "planche_cotes",
+  "pixels": 10,
+  "visible": 0.3,
+  "jeu": 1.0,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.7,
+    135
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "GAU_039",
+  "zone": "planche_cotes",
+  "pixels": 374,
+  "visible": 0.59,
+  "jeu": 0.99,
+  "penche": 0.98,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.4,
+    134
+   ],
+   [
+    "COCKPIT_PLANCHE_COTES",
+    "planche_cotes",
+    0.01,
+    2
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "PAL_002",
+  "zone": "volants",
+  "pixels": 4814,
+  "visible": 0.0,
+  "jeu": 0.93,
+  "penche": 0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.5,
+    389
+   ],
+   [
+    "VOL_011",
+    "volants",
+    0.5,
+    431
+   ],
+   [
+    "PAL_001",
+    "volants",
+    0.0,
+    6
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "PAL_003",
+  "zone": "volants",
+  "pixels": 1869,
+  "visible": 0.22,
+  "jeu": 0.99,
+  "penche": 0.9,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.78,
+    458
+   ],
+   [
+    "COCKPIT_VOLANTS",
+    "volants",
+    0.0,
+    31
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "PAL_004",
+  "zone": "volants",
+  "pixels": 4805,
+  "visible": 0.09,
+  "jeu": 0.93,
+  "penche": 0.05,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.47,
+    423
+   ],
+   [
+    "COCKPIT_PLANCHE_COTES",
+    "planche_cotes",
+    0.29,
+    281
+   ],
+   [
+    "GAU_029",
+    "planche_cotes",
+    0.09,
+    307
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "PAL_005",
+  "zone": "volants",
+  "pixels": 437,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0.43,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.59,
+    267
+   ],
+   [
+    "COCKPIT_COQUE",
+    "coque",
+    0.23,
+    45
+   ],
+   [
+    "COCKPIT_PLANCHE_COTES",
+    "planche_cotes",
+    0.17,
+    88
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "PAL_006",
+  "zone": "volants",
+  "pixels": 1940,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0,
+  "cache_par": [
+   [
+    "COCKPIT_CONSOLE",
+    "console",
+    0.95,
+    342
+   ],
+   [
+    "CON_009",
+    "console",
+    0.03,
+    341
+   ],
+   [
+    "CON_008",
+    "console",
+    0.02,
+    335
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (console)"
+ },
+ {
+  "noeud": "PAL_007",
+  "zone": "volants",
+  "pixels": 4932,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0,
+  "cache_par": [
+   [
+    "COCKPIT_PLANCHE_COTES",
+    "planche_cotes",
+    0.51,
+    284
+   ],
+   [
+    "COCKPIT_CONSOLE",
+    "console",
+    0.43,
+    319
+   ],
+   [
+    "CEN_032_VERRE",
+    "planche_centre",
+    0.04,
+    265
+   ]
+  ],
+  "avis": "a verifier"
+ },
+ {
+  "noeud": "PAL_009",
+  "zone": "volants",
+  "pixels": 5004,
+  "visible": 0.4,
+  "jeu": 0.9,
+  "penche": 0.24,
+  "cache_par": [
+   [
+    "COCKPIT_PLANCHE_COTES",
+    "planche_cotes",
+    0.5,
+    284
+   ],
+   [
+    "CEN_036_VERRE",
+    "planche_centre",
+    0.05,
+    265
+   ],
+   [
+    "PAL_008",
+    "volants",
+    0.05,
+    4
+   ]
+  ],
+  "avis": "a verifier"
+ },
+ {
+  "noeud": "PAL_010",
+  "zone": "volants",
+  "pixels": 398,
+  "visible": 0.24,
+  "jeu": 0.93,
+  "penche": 0.62,
+  "cache_par": [
+   [
+    "VOL_022",
+    "volants",
+    0.61,
+    289
+   ],
+   [
+    "VOL_012",
+    "volants",
+    0.16,
+    283
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "POR_013",
+  "zone": "coque",
+  "pixels": 2308,
+  "visible": 0.22,
+  "jeu": 0.12,
+  "penche": 0.38,
+  "cache_par": [
+   [
+    "GAU_034",
+    "coque",
+    0.78,
+    23
+   ]
+  ],
+  "avis": "cache par sa propre zone"
+ },
+ {
+  "noeud": "SIE_001_01",
+  "zone": "sieges",
+  "pixels": 16,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0.22,
+  "cache_par": [
+   [
+    "SIE_005_01_ASSISE",
+    "sieges",
+    1.0,
+    40
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (siege)"
+ },
+ {
+  "noeud": "SIE_001_02",
+  "zone": "sieges",
+  "pixels": 23,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0.23,
+  "cache_par": [
+   [
+    "SIE_005_02_ASSISE",
+    "sieges",
+    1.0,
+    43
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (siege)"
+ },
+ {
+  "noeud": "SIE_002_01",
+  "zone": "sieges",
+  "pixels": 466,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0,
+  "cache_par": [
+   [
+    "SIE_005_01_ASSISE",
+    "sieges",
+    1.0,
+    227
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (siege)"
+ },
+ {
+  "noeud": "SIE_002_02",
+  "zone": "sieges",
+  "pixels": 537,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0,
+  "cache_par": [
+   [
+    "SIE_005_02_ASSISE",
+    "sieges",
+    1.0,
+    234
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (siege)"
+ },
+ {
+  "noeud": "SIE_003_01",
+  "zone": "sieges",
+  "pixels": 522,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0.69,
+  "cache_par": [
+   [
+    "SIE_005_01_ASSISE",
+    "sieges",
+    1.0,
+    147
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (siege)"
+ },
+ {
+  "noeud": "SIE_005_01",
+  "zone": "sieges",
+  "pixels": 16358,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0,
+  "cache_par": [
+   [
+    "SIE_005_01_ASSISE",
+    "sieges",
+    0.78,
+    246
+   ],
+   [
+    "SIE_013_01_HARNAIS",
+    "sieges",
+    0.13,
+    344
+   ],
+   [
+    "SIE_005_01_DOSSIER",
+    "sieges",
+    0.09,
+    340
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "SIE_005_01_ASSISE",
+  "zone": "sieges",
+  "pixels": 80396,
+  "visible": 0.79,
+  "jeu": 0.73,
+  "penche": 0.84,
+  "cache_par": [
+   [
+    "SIE_005_01_DOSSIER",
+    "sieges",
+    0.11,
+    188
+   ],
+   [
+    "SIE_013_01_HARNAIS",
+    "sieges",
+    0.08,
+    156
+   ],
+   [
+    "SIE_012_01",
+    "sieges",
+    0.02,
+    23
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "SIE_005_02",
+  "zone": "sieges",
+  "pixels": 19933,
+  "visible": 0.29,
+  "jeu": 0.25,
+  "penche": 0.36,
+  "cache_par": [
+   [
+    "SIE_005_02_ASSISE",
+    "sieges",
+    0.58,
+    230
+   ],
+   [
+    "SIE_005_02_DOSSIER",
+    "sieges",
+    0.1,
+    327
+   ],
+   [
+    "SIE_003_02",
+    "sieges",
+    0.02,
+    104
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "SIE_005_02_DOSSIER",
+  "zone": "sieges",
+  "pixels": 197639,
+  "visible": 0.72,
+  "jeu": 0.58,
+  "penche": 0.82,
+  "cache_par": [
+   [
+    "SIE_006_02",
+    "sieges",
+    0.18,
+    72
+   ],
+   [
+    "SIE_013_02_HARNAIS",
+    "sieges",
+    0.09,
+    30
+   ],
+   [
+    "SIE_005_02_ASSISE",
+    "sieges",
+    0.0,
+    13
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (siege)"
+ },
+ {
+  "noeud": "SIE_016_03",
+  "zone": "sieges",
+  "pixels": 655,
+  "visible": 0.44,
+  "jeu": 0.59,
+  "penche": 0.62,
+  "cache_par": [
+   [
+    "SIE_023_02_MASQUE",
+    "sieges",
+    0.49,
+    45
+   ],
+   [
+    "SIE_017_02",
+    "sieges",
+    0.07,
+    45
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (siege)"
+ },
+ {
+  "noeud": "SIE_018_01",
+  "zone": "sieges",
+  "pixels": 174,
+  "visible": 0.71,
+  "jeu": 0.69,
+  "penche": 0.72,
+  "cache_par": [
+   [
+    "SIE_019_01",
+    "sieges",
+    0.29,
+    7
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "SIE_018_02",
+  "zone": "sieges",
+  "pixels": 342,
+  "visible": 0.76,
+  "jeu": 0.72,
+  "penche": 0.91,
+  "cache_par": [
+   [
+    "SIE_019_02",
+    "sieges",
+    0.24,
+    9
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "SIE_019_01",
+  "zone": "sieges",
+  "pixels": 68,
+  "visible": 0.75,
+  "jeu": 0.84,
+  "penche": 0.79,
+  "cache_par": [
+   [
+    "SIE_018_01",
+    "sieges",
+    0.25,
+    3
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "SIE_019_02",
+  "zone": "sieges",
+  "pixels": 164,
+  "visible": 0.55,
+  "jeu": 0.68,
+  "penche": 0.67,
+  "cache_par": [
+   [
+    "SIE_018_02",
+    "sieges",
+    0.45,
+    4
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "SIE_021_01",
+  "zone": "sieges",
+  "pixels": 139,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0,
+  "cache_par": [
+   [
+    "SIE_023_01_MASQUE",
+    "sieges",
+    1.0,
+    7
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "SIE_021_02",
+  "zone": "sieges",
+  "pixels": 180,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0,
+  "cache_par": [
+   [
+    "SIE_023_02_MASQUE",
+    "sieges",
+    1.0,
+    22
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (siege)"
+ },
+ {
+  "noeud": "SOL_001",
+  "zone": "console",
+  "pixels": 6730,
+  "visible": 0.46,
+  "jeu": 0.62,
+  "penche": 0.51,
+  "cache_par": [
+   [
+    "COCKPIT_CONSOLE",
+    "console",
+    0.52,
+    287
+   ],
+   [
+    "SOL_002",
+    "console",
+    0.01,
+    6
+   ]
+  ],
+  "avis": "cache par sa propre zone"
+ },
+ {
+  "noeud": "SOL_002",
+  "zone": "console",
+  "pixels": 1209,
+  "visible": 0.09,
+  "jeu": 0.64,
+  "penche": 0,
+  "cache_par": [
+   [
+    "COCKPIT_CONSOLE",
+    "console",
+    0.91,
+    308
+   ]
+  ],
+  "avis": "cache par sa propre zone"
+ },
+ {
+  "noeud": "SOL_003",
+  "zone": "console",
+  "pixels": 190,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0,
+  "cache_par": [
+   [
+    "COCKPIT_CONSOLE",
+    "console",
+    1.0,
+    298
+   ]
+  ],
+  "avis": "cache par sa propre zone"
+ },
+ {
+  "noeud": "SOL_004",
+  "zone": "console",
+  "pixels": 1040,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0,
+  "cache_par": [
+   [
+    "SOL_001",
+    "console",
+    0.64,
+    26
+   ],
+   [
+    "COCKPIT_CONSOLE",
+    "console",
+    0.36,
+    309
+   ]
+  ],
+  "avis": "cache par sa propre zone"
+ },
+ {
+  "noeud": "SUP_007",
+  "zone": "plafond",
+  "pixels": 1781,
+  "visible": 0.7,
+  "jeu": 0.95,
+  "penche": 0.87,
+  "cache_par": [
+   [
+    "SUP_006",
+    "plafond",
+    0.22,
+    21
+   ],
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.08,
+    2
+   ]
+  ],
+  "avis": "cache par sa propre zone"
+ },
+ {
+  "noeud": "SUP_014",
+  "zone": "plafond",
+  "pixels": 149,
+  "visible": 0.03,
+  "jeu": 0.08,
+  "penche": 0.0,
+  "cache_par": [
+   [
+    "SUP_015",
+    "plafond",
+    0.93,
+    5
+   ],
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.04,
+    3
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "SUP_016",
+  "zone": "plafond",
+  "pixels": 55,
+  "visible": 0.04,
+  "jeu": 0.03,
+  "penche": 0.39,
+  "cache_par": [
+   [
+    "SUP_015",
+    "plafond",
+    0.95,
+    22
+   ],
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.02,
+    9
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (plafond, verifie par la zone)"
+ },
+ {
+  "noeud": "SUP_016_LUM_BLEU",
+  "zone": "plafond",
+  "pixels": 22,
+  "visible": 0.05,
+  "jeu": 0.0,
+  "penche": 0.45,
+  "cache_par": [
+   [
+    "SUP_015",
+    "plafond",
+    0.91,
+    23
+   ],
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.05,
+    8
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (plafond, verifie par la zone)"
+ },
+ {
+  "noeud": "SUP_016_LUM_VERT",
+  "zone": "plafond",
+  "pixels": 22,
+  "visible": 0.05,
+  "jeu": 0.0,
+  "penche": 0.46,
+  "cache_par": [
+   [
+    "SUP_015",
+    "plafond",
+    0.91,
+    23
+   ],
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.05,
+    8
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (plafond, verifie par la zone)"
+ },
+ {
+  "noeud": "SUP_018",
+  "zone": "plafond",
+  "pixels": 44,
+  "visible": 0.64,
+  "jeu": 0.95,
+  "penche": 0.91,
+  "cache_par": [
+   [
+    "SUP_017",
+    "plafond",
+    0.32,
+    17
+   ],
+   [
+    "SUP_018_LUM_VERT",
+    "plafond",
+    0.05,
+    1
+   ]
+  ],
+  "avis": "cache par sa propre zone"
+ },
+ {
+  "noeud": "SUP_018_LUM_BLEU",
+  "zone": "plafond",
+  "pixels": 17,
+  "visible": 0.53,
+  "jeu": 1.0,
+  "penche": 0.78,
+  "cache_par": [
+   [
+    "SUP_017",
+    "plafond",
+    0.47,
+    18
+   ]
+  ],
+  "avis": "cache par sa propre zone"
+ },
+ {
+  "noeud": "SUP_018_LUM_VERT",
+  "zone": "plafond",
+  "pixels": 17,
+  "visible": 0.53,
+  "jeu": 1.0,
+  "penche": 0.79,
+  "cache_par": [
+   [
+    "SUP_017",
+    "plafond",
+    0.47,
+    18
+   ]
+  ],
+  "avis": "cache par sa propre zone"
+ },
+ {
+  "noeud": "SUP_022",
+  "zone": "plafond",
+  "pixels": 106,
+  "visible": 0.44,
+  "jeu": 0.67,
+  "penche": 0.49,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.56,
+    5
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "SUP_023_LUM",
+  "zone": "coque",
+  "pixels": 5,
+  "visible": null,
+  "avis": "tournee vers l'arriere ou de profil"
+ },
+ {
+  "noeud": "SUP_025",
+  "zone": "plafond",
+  "pixels": 832,
+  "visible": 0.49,
+  "jeu": 0.72,
+  "penche": 0.97,
+  "cache_par": [
+   [
+    "COCKPIT_COQUE",
+    "coque",
+    0.42,
+    40
+   ],
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.09,
+    31
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (plafond, verifie par la zone)"
+ },
+ {
+  "noeud": "SUP_025_LUM",
+  "zone": "plafond",
+  "pixels": 240,
+  "visible": 0.76,
+  "jeu": 0.9,
+  "penche": 1.0,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.12,
+    33
+   ],
+   [
+    "COCKPIT_COQUE",
+    "coque",
+    0.09,
+    35
+   ],
+   [
+    "SUP_025",
+    "plafond",
+    0.02,
+    1
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (plafond, verifie par la zone)"
+ },
+ {
+  "noeud": "SUP_027",
+  "zone": "plafond",
+  "pixels": 3049,
+  "visible": 0.14,
+  "jeu": 0.2,
+  "penche": 0.26,
+  "cache_par": [
+   [
+    "COCKPIT_COQUE",
+    "coque",
+    0.81,
+    32
+   ],
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.05,
+    4
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (plafond, verifie par la zone)"
+ },
+ {
+  "noeud": "SUP_030_02",
+  "zone": "plafond",
+  "pixels": 1533,
+  "visible": 0.71,
+  "jeu": 0.78,
+  "penche": 0.9,
+  "cache_par": [
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.26,
+    23
+   ],
+   [
+    "COCKPIT_COQUE",
+    "coque",
+    0.03,
+    32
+   ]
+  ],
+  "avis": "cache par sa propre zone"
+ },
+ {
+  "noeud": "SUP_033",
+  "zone": "plafond",
+  "pixels": 111,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0.98,
+  "cache_par": [
+   [
+    "COCKPIT_COQUE",
+    "coque",
+    1.0,
+    28
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (plafond, verifie par la zone)"
+ },
+ {
+  "noeud": "SUP_034",
+  "zone": "plafond",
+  "pixels": 80,
+  "visible": 0.41,
+  "jeu": 0.29,
+  "penche": 0.92,
+  "cache_par": [
+   [
+    "COCKPIT_COQUE",
+    "coque",
+    0.51,
+    16
+   ],
+   [
+    "COCKPIT_PLAFOND",
+    "plafond",
+    0.07,
+    18
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (plafond, verifie par la zone)"
+ },
+ {
+  "noeud": "VOL_001_COLONNE",
+  "zone": "volants",
+  "pixels": 5254,
+  "visible": 0.45,
+  "jeu": 0.39,
+  "penche": 0.48,
+  "cache_par": [
+   [
+    "COCKPIT_PLANCHE_CENTRE",
+    "planche_centre",
+    0.19,
+    73
+   ],
+   [
+    "VOL_001",
+    "volants",
+    0.13,
+    16
+   ],
+   [
+    "COCKPIT_PLANCHE_COTES",
+    "planche_cotes",
+    0.12,
+    26
+   ]
+  ],
+  "avis": "a verifier"
+ },
+ {
+  "noeud": "VOL_005",
+  "zone": "volants",
+  "pixels": 45,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0,
+  "cache_par": [
+   [
+    "VOL_002",
+    "volants",
+    1.0,
+    46
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "VOL_006",
+  "zone": "volants",
+  "pixels": 55,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.98,
+    26
+   ],
+   [
+    "VOL_007",
+    "volants",
+    0.02,
+    32
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "VOL_012_COLONNE",
+  "zone": "volants",
+  "pixels": 7175,
+  "visible": 0.07,
+  "jeu": 0.06,
+  "penche": 0.33,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    0.35,
+    126
+   ],
+   [
+    "COCKPIT_PLANCHE_COTES",
+    "planche_cotes",
+    0.24,
+    31
+   ],
+   [
+    "COCKPIT_PLANCHE_CENTRE",
+    "planche_centre",
+    0.22,
+    81
+   ]
+  ],
+  "avis": "enfoncee dans son propre support : normal"
+ },
+ {
+  "noeud": "VOL_016",
+  "zone": "volants",
+  "pixels": 42,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    1.0,
+    28
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ },
+ {
+  "noeud": "VOL_017",
+  "zone": "volants",
+  "pixels": 180,
+  "visible": 0.0,
+  "jeu": 0.0,
+  "penche": 0.35,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    1.0,
+    23
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant, colonne ou palonnier)"
+ }
+]

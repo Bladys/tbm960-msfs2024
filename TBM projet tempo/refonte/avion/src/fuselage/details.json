@@ -1,0 +1,33 @@
+{
+ "CUIR": {
+  "cote_mm": 128.0,
+  "pixels": 2048,
+  "comp": 1
+ },
+ "CUIR_PERFORE": {
+  "cote_mm": 128.0,
+  "pixels": 2048,
+  "comp": 1
+ },
+ "GARNITURE": {
+  "cote_mm": 44.0,
+  "pixels": 1024
+ },
+ "MOQUETTE": {
+  "cote_mm": 192.0,
+  "pixels": 2048,
+  "comp": 1
+ },
+ "CIEL": {
+  "cote_mm": 64.0,
+  "pixels": 1024
+ },
+ "COMPOSITE": {
+  "cote_mm": 64.0,
+  "pixels": 1024
+ },
+ "PEINTURE": {
+  "cote_mm": 64.0,
+  "pixels": 1024
+ }
+}

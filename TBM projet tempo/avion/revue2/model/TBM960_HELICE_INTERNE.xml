@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{a50a9acf-5b98-4157-b8a8-3d414d7ab424}" version="1.1">
+	<LODS>
+		<LOD minSize="60.0" ModelFile="TBM960_HELICE_INTERNE_LOD0.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Calage des pales : image = 90 moins l'angle à la station 30 in. Drapeau 86,1° = image 3,9 ; petit pas 19,5° = 70,5 ; inversion -9,3° = 99,3 -->
+		<Component ID="HELICE_CALAGE">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>PROPELLER_PITCH</ANIM_NAME>
+				<ANIM_CODE>90 (A:PROP BETA:1, degrees) - dnor</ANIM_CODE>
+				<ANIM_LENGTH>360</ANIM_LENGTH>
+				<ANIM_LAG>100</ANIM_LAG>
+				<ANIM_WRAP>True</ANIM_WRAP>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

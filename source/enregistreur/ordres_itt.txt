@@ -1,0 +1,9 @@
+# temperature de turbine : ralenti, arret, demarrage a la main (les lignes "suivi" notent seulement la valeur)
+Ralenti : temperature | - | 0 | 0 | TURB ENG ITT:1;Celsius | 525 | 30 | 4
+Ralenti : gaz d'echappement | - | 0 | 0 | ENG EXHAUST GAS TEMPERATURE:1;Celsius | 300 | 300 | 2
+Arret : robinet ferme | FUELSYSTEM_VALVE_CLOSE | 1 | 0 | FUELSYSTEM VALVE SWITCH:1;Bool | 0 | .1 | 3
+Arret : moteur eteint | - | 0 | 0 | GENERAL ENG COMBUSTION:1;Bool | 0 | .1 | 25
+suivi arret 5 s | - | 0 | 0 | TURB ENG ITT:1;Celsius | -999 | 1 | 8
+suivi arret 10 s | - | 0 | 0 | TURB ENG ITT:1;Celsius | -999 | 1 | 8
+suivi arret 20 s | - | 0 | 0 | TURB ENG ITT:1;Celsius | -999 | 1 | 8
+suivi arret 30 s | - | 0 | 0 | TURB ENG ITT:1;Celsius | -999 | 1 | 8

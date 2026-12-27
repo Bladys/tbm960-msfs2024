@@ -1,0 +1,7 @@
+import os,re
+G="H:/TBM 980/TBM 960/TBM projet tempo/cockpit_d/zones/planche_cotes/src/construit.py"; t=open(G,encoding="utf-8").read()
+def une(t,a,b): assert t.count(a)==1,(t.count(a),a[:90]); return t.replace(a,b)
+t=une(t,'MA.ajoute("face_grise", (150, 153, 155), .32, libelle="face grise de DUMP"); MA.ajoute("face_claire", (206, 209, 213), .26, libelle="face claire d\'ANCILL"); MA.ajoute("face_micro", (92, 93, 96), .32, libelle="face de MICRO")      # plus claires que lues sur les photos : au fond d\'un puits, l\'ombre cuite en retire plus de la moitie','MA.ajoute("face_grise", (112, 114, 117), .32, libelle="face grise de DUMP"); MA.ajoute("face_claire", (140, 142, 146), .28, libelle="face gris clair d\'ANCILL et de MICRO")      # rapport de clarte avec la tole voisine lu sur les photos A, D, E et 03a (1,3 a 1,4 pour DUMP, 1,7 a 2,4 pour les deux autres), corrige de l\'ombre cuite au fond du puits (0,59)')
+open(G+".neuf","w",encoding="utf-8").write(t); os.replace(G+".neuf",G)
+H="H:/TBM 980/TBM 960/TBM projet tempo/cockpit_d/zones/planche_cotes/src/places.py"; u=open(H,encoding="utf-8").read(); u=une(u,'"face_micro", nom="MICRO"','"face_claire", nom="MICRO"'); open(H+".neuf","w",encoding="utf-8").write(u); os.replace(H+".neuf",H)
+K="H:/TBM 980/TBM 960/TBM projet tempo/cockpit_d/zones/planche_cotes/travail/enchaine.sh"; v=open(K,encoding="utf-8",newline="").read(); v=une(v,'grep -v "','grep --line-buffered -v "'); open(K+".neuf","w",encoding="utf-8",newline="\n").write(v); os.replace(K+".neuf",K); print("ok")

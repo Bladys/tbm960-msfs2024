@@ -1,0 +1,2727 @@
+{
+ "heure": "22:45",
+ "defauts": [],
+ "recouvrements": [
+  {
+   "zones": [
+    "coque",
+    "plafond"
+   ],
+   "noeuds": [
+    "COQ_PLAFOND",
+    "SUP_026"
+   ],
+   "croisements": 170,
+   "centre": [
+    -0.32,
+    32.39,
+    -153.26
+   ],
+   "de": [
+    -3.35,
+    32.36,
+    -155.56
+   ],
+   "a": [
+    3.27,
+    32.45,
+    -150.78
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "plafond"
+   ],
+   "noeuds": [
+    "COQ_PLAFOND",
+    "SUP_030_01_FIXE"
+   ],
+   "croisements": 130,
+   "centre": [
+    6.78,
+    32.04,
+    -138.73
+   ],
+   "de": [
+    5.12,
+    31.74,
+    -140.87
+   ],
+   "a": [
+    9.21,
+    32.24,
+    -136.5
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "plafond"
+   ],
+   "noeuds": [
+    "COQ_PLAFOND",
+    "SUP_030_02_FIXE"
+   ],
+   "croisements": 130,
+   "centre": [
+    -6.78,
+    32.04,
+    -138.73
+   ],
+   "de": [
+    -9.21,
+    31.74,
+    -140.87
+   ],
+   "a": [
+    -5.12,
+    32.24,
+    -136.5
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "plafond"
+   ],
+   "noeuds": [
+    "COQ_PLAFOND",
+    "SUP_028_FIXE"
+   ],
+   "croisements": 130,
+   "centre": [
+    6.74,
+    32.08,
+    -165.3
+   ],
+   "de": [
+    5.07,
+    31.77,
+    -167.29
+   ],
+   "a": [
+    9.18,
+    32.24,
+    -163.31
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "plafond"
+   ],
+   "noeuds": [
+    "COQ_PLAFOND",
+    "SUP_029_FIXE"
+   ],
+   "croisements": 130,
+   "centre": [
+    -6.74,
+    32.08,
+    -165.3
+   ],
+   "de": [
+    -9.18,
+    31.77,
+    -167.29
+   ],
+   "a": [
+    -5.07,
+    32.24,
+    -163.31
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "plafond"
+   ],
+   "noeuds": [
+    "COQ_PLAFOND",
+    "SUP_024_FIXE"
+   ],
+   "croisements": 113,
+   "centre": [
+    7.67,
+    31.97,
+    -152.2
+   ],
+   "de": [
+    5.51,
+    31.73,
+    -155.53
+   ],
+   "a": [
+    9.46,
+    32.2,
+    -150.77
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "plafond"
+   ],
+   "noeuds": [
+    "COQ_PLAFOND",
+    "SUP_025_FIXE"
+   ],
+   "croisements": 113,
+   "centre": [
+    -7.67,
+    31.97,
+    -152.2
+   ],
+   "de": [
+    -9.46,
+    31.73,
+    -155.53
+   ],
+   "a": [
+    -5.51,
+    32.2,
+    -150.77
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "plafond"
+   ],
+   "noeuds": [
+    "COQ_PLAFOND",
+    "SUP_035_FIXE"
+   ],
+   "croisements": 71,
+   "centre": [
+    -2.47,
+    32.33,
+    -135.67
+   ],
+   "de": [
+    -3.31,
+    32.0,
+    -137.02
+   ],
+   "a": [
+    -1.6,
+    32.42,
+    -134.24
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "plafond"
+   ],
+   "noeuds": [
+    "COQ_PLAFOND",
+    "SUP_033_FIXE"
+   ],
+   "croisements": 57,
+   "centre": [
+    -2.47,
+    32.4,
+    -138.48
+   ],
+   "de": [
+    -3.31,
+    32.36,
+    -139.81
+   ],
+   "a": [
+    -1.6,
+    32.43,
+    -137.21
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "plafond"
+   ],
+   "noeuds": [
+    "COQ_PLAFOND",
+    "SUP_027_FIXE"
+   ],
+   "croisements": 51,
+   "centre": [
+    -0.11,
+    32.45,
+    -148.31
+   ],
+   "de": [
+    -0.72,
+    32.45,
+    -149.54
+   ],
+   "a": [
+    0.6,
+    32.45,
+    -147.06
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "plafond"
+   ],
+   "noeuds": [
+    "COQ_PLAFOND",
+    "SUP_OUVERTURE_02"
+   ],
+   "croisements": 42,
+   "centre": [
+    2.35,
+    32.4,
+    -140.64
+   ],
+   "de": [
+    1.52,
+    32.36,
+    -141.48
+   ],
+   "a": [
+    3.25,
+    32.43,
+    -140.08
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "plafond"
+   ],
+   "noeuds": [
+    "COQ_PLAFOND",
+    "SUP_OUVERTURE_01"
+   ],
+   "croisements": 42,
+   "centre": [
+    2.35,
+    32.38,
+    -136.43
+   ],
+   "de": [
+    1.53,
+    32.33,
+    -137.06
+   ],
+   "a": [
+    3.25,
+    32.43,
+    -135.79
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "plafond"
+   ],
+   "noeuds": [
+    "COQ_PLAFOND",
+    "SUP_027_ETIQUETTE"
+   ],
+   "croisements": 38,
+   "centre": [
+    -0.88,
+    32.44,
+    -148.53
+   ],
+   "de": [
+    -1.25,
+    32.44,
+    -149.23
+   ],
+   "a": [
+    -0.58,
+    32.45,
+    -147.55
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "plafond"
+   ],
+   "noeuds": [
+    "COQ_PAROI_D",
+    "DIS_COFFRET"
+   ],
+   "croisements": 5,
+   "centre": [
+    -23.59,
+    0.12,
+    -115.33
+   ],
+   "de": [
+    -23.59,
+    -1.0,
+    -115.33
+   ],
+   "a": [
+    -23.07,
+    0.12,
+    -115.33
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "planche_centre"
+   ],
+   "noeuds": [
+    "COQ_CASQUETTE",
+    "PLANCHE_STRUCTURE"
+   ],
+   "croisements": 20,
+   "centre": [
+    0.0,
+    18.62,
+    -112.77
+   ],
+   "de": [
+    -18.71,
+    18.52,
+    -113.06
+   ],
+   "a": [
+    18.71,
+    18.71,
+    -112.68
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "planche_centre"
+   ],
+   "noeuds": [
+    "COQ_CASQUETTE",
+    "PLANCHE_DESSOUS_JOINTS"
+   ],
+   "croisements": 6,
+   "centre": [
+    -0.1,
+    18.88,
+    -112.95
+   ],
+   "de": [
+    -17.11,
+    18.86,
+    -112.98
+   ],
+   "a": [
+    16.9,
+    18.9,
+    -112.92
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "planche_cotes"
+   ],
+   "noeuds": [
+    "COQ_PAROI_G",
+    "PLC_FOND"
+   ],
+   "croisements": 52,
+   "centre": [
+    23.15,
+    11.58,
+    -113.28
+   ],
+   "de": [
+    23.11,
+    10.29,
+    -113.45
+   ],
+   "a": [
+    23.26,
+    13.03,
+    -113.07
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_PAROI_G",
+    "SIE_023_02"
+   ],
+   "croisements": 190,
+   "centre": [
+    19.31,
+    26.83,
+    -149.7
+   ],
+   "de": [
+    16.11,
+    24.75,
+    -154.03
+   ],
+   "a": [
+    20.63,
+    29.76,
+    -147.25
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_ARRIERE_PROVISOIRE",
+    "SIE_023_01_MASQUE"
+   ],
+   "croisements": 90,
+   "centre": [
+    -18.01,
+    26.07,
+    -157.75
+   ],
+   "de": [
+    -19.35,
+    24.53,
+    -163.11
+   ],
+   "a": [
+    -18.01,
+    26.07,
+    -157.75
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_ARRIERE_PROVISOIRE",
+    "SIE_023_02_MASQUE"
+   ],
+   "croisements": 89,
+   "centre": [
+    19.35,
+    24.53,
+    -157.75
+   ],
+   "de": [
+    19.35,
+    24.53,
+    -157.75
+   ],
+   "a": [
+    19.35,
+    24.53,
+    -157.75
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_PAROI_D",
+    "SIE_023_01"
+   ],
+   "croisements": 76,
+   "centre": [
+    -16.89,
+    29.27,
+    -152.42
+   ],
+   "de": [
+    -18.46,
+    27.89,
+    -161.48
+   ],
+   "a": [
+    -16.08,
+    29.79,
+    -147.44
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_ARRIERE_PROVISOIRE",
+    "SIE_RAILS_G"
+   ],
+   "croisements": 36,
+   "centre": [
+    7.1,
+    -15.6,
+    -168.27
+   ],
+   "de": [
+    7.1,
+    -15.6,
+    -168.27
+   ],
+   "a": [
+    7.1,
+    -15.6,
+    -168.27
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_ARRIERE_PROVISOIRE",
+    "SIE_RAILS_D"
+   ],
+   "croisements": 36,
+   "centre": [
+    -14.2,
+    -15.6,
+    -168.27
+   ],
+   "de": [
+    -14.2,
+    -15.6,
+    -168.27
+   ],
+   "a": [
+    -14.2,
+    -15.6,
+    -168.27
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_PLANCHER",
+    "SIE_RAILS_G"
+   ],
+   "croisements": 32,
+   "centre": [
+    10.1,
+    -15.6,
+    -117.9
+   ],
+   "de": [
+    4.81,
+    -15.69,
+    -119.0
+   ],
+   "a": [
+    15.39,
+    -15.6,
+    -117.9
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_PLANCHER",
+    "SIE_RAILS_D"
+   ],
+   "croisements": 32,
+   "centre": [
+    -10.1,
+    -15.6,
+    -117.9
+   ],
+   "de": [
+    -15.39,
+    -15.69,
+    -119.0
+   ],
+   "a": [
+    -4.81,
+    -15.6,
+    -117.9
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_ARRIERE_PROVISOIRE",
+    "SIE_017_01"
+   ],
+   "croisements": 27,
+   "centre": [
+    -18.01,
+    26.07,
+    -157.75
+   ],
+   "de": [
+    -18.01,
+    26.07,
+    -157.75
+   ],
+   "a": [
+    -18.01,
+    26.07,
+    -157.75
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_ARRIERE_PROVISOIRE",
+    "SIE_017_02"
+   ],
+   "croisements": 23,
+   "centre": [
+    19.35,
+    24.53,
+    -157.75
+   ],
+   "de": [
+    19.35,
+    24.53,
+    -157.75
+   ],
+   "a": [
+    19.35,
+    24.53,
+    -157.75
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_ARRIERE_PROVISOIRE",
+    "SIE_016_02"
+   ],
+   "croisements": 22,
+   "centre": [
+    -18.01,
+    26.07,
+    -157.75
+   ],
+   "de": [
+    -19.35,
+    24.53,
+    -163.11
+   ],
+   "a": [
+    -18.01,
+    26.07,
+    -157.75
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_ARRIERE_PROVISOIRE",
+    "SIE_016_04"
+   ],
+   "croisements": 20,
+   "centre": [
+    19.35,
+    24.53,
+    -157.75
+   ],
+   "de": [
+    19.35,
+    24.53,
+    -157.75
+   ],
+   "a": [
+    19.35,
+    24.53,
+    -157.75
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_ARRIERE_PROVISOIRE",
+    "SIE_021_02"
+   ],
+   "croisements": 16,
+   "centre": [
+    19.35,
+    24.53,
+    -157.75
+   ],
+   "de": [
+    19.35,
+    24.53,
+    -157.75
+   ],
+   "a": [
+    19.35,
+    24.53,
+    -157.75
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_ARRIERE_PROVISOIRE",
+    "SIE_021_01"
+   ],
+   "croisements": 16,
+   "centre": [
+    -18.68,
+    25.3,
+    -160.43
+   ],
+   "de": [
+    -19.35,
+    24.53,
+    -163.11
+   ],
+   "a": [
+    -18.01,
+    26.07,
+    -157.75
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_PAROI_D",
+    "SIE_CASQUE"
+   ],
+   "croisements": 15,
+   "centre": [
+    -19.7,
+    26.41,
+    -146.51
+   ],
+   "de": [
+    -20.18,
+    25.68,
+    -146.83
+   ],
+   "a": [
+    -19.62,
+    26.53,
+    -146.15
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_ARRIERE_PROVISOIRE",
+    "SIE_018_02"
+   ],
+   "croisements": 14,
+   "centre": [
+    19.35,
+    24.53,
+    -157.75
+   ],
+   "de": [
+    19.35,
+    24.53,
+    -157.75
+   ],
+   "a": [
+    19.35,
+    24.53,
+    -157.75
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_ARRIERE_PROVISOIRE",
+    "SIE_016_03"
+   ],
+   "croisements": 13,
+   "centre": [
+    19.35,
+    24.53,
+    -157.75
+   ],
+   "de": [
+    19.35,
+    24.53,
+    -157.75
+   ],
+   "a": [
+    19.35,
+    24.53,
+    -157.75
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_ARRIERE_PROVISOIRE",
+    "SIE_016_01"
+   ],
+   "croisements": 13,
+   "centre": [
+    -18.01,
+    26.07,
+    -157.75
+   ],
+   "de": [
+    -18.01,
+    26.07,
+    -157.75
+   ],
+   "a": [
+    -18.01,
+    26.07,
+    -157.75
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "sieges"
+   ],
+   "noeuds": [
+    "COQ_ARRIERE_PROVISOIRE",
+    "SIE_018_01"
+   ],
+   "croisements": 13,
+   "centre": [
+    -18.01,
+    26.07,
+    -157.75
+   ],
+   "de": [
+    -18.01,
+    26.07,
+    -157.75
+   ],
+   "a": [
+    -18.01,
+    26.07,
+    -157.75
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "volants"
+   ],
+   "noeuds": [
+    "COQ_PLANCHER",
+    "PAL_001_FIXE"
+   ],
+   "croisements": 16,
+   "centre": [
+    11.55,
+    -15.6,
+    -99.79
+   ],
+   "de": [
+    11.55,
+    -15.6,
+    -106.0
+   ],
+   "a": [
+    11.55,
+    -15.6,
+    -99.79
+   ]
+  },
+  {
+   "zones": [
+    "coque",
+    "volants"
+   ],
+   "noeuds": [
+    "COQ_PLANCHER",
+    "PAL_006_FIXE"
+   ],
+   "croisements": 16,
+   "centre": [
+    -8.65,
+    -15.6,
+    -99.79
+   ],
+   "de": [
+    -11.55,
+    -15.6,
+    -106.0
+   ],
+   "a": [
+    -8.65,
+    -15.6,
+    -97.57
+   ]
+  }
+ ],
+ "confondues": {
+  "COQ_PLANCHER / SIE_RAILS_G": 13,
+  "COQ_PLANCHER / SIE_RAILS_D": 11,
+  "COQ_PAROI_D / SIE_023_01": 2
+ },
+ "trous": [
+  {
+   "oeil": "pilote",
+   "perdus": 34275,
+   "part": 28.56,
+   "directions": [
+    {
+     "cap": -100,
+     "site": 10,
+     "rayons": 137
+    },
+    {
+     "cap": -30,
+     "site": 10,
+     "rayons": 135
+    },
+    {
+     "cap": -100,
+     "site": -5,
+     "rayons": 134
+    },
+    {
+     "cap": -95,
+     "site": -10,
+     "rayons": 134
+    },
+    {
+     "cap": 80,
+     "site": -5,
+     "rayons": 134
+    },
+    {
+     "cap": -55,
+     "site": -15,
+     "rayons": 133
+    },
+    {
+     "cap": 55,
+     "site": 0,
+     "rayons": 133
+    },
+    {
+     "cap": -100,
+     "site": 0,
+     "rayons": 132
+    },
+    {
+     "cap": -105,
+     "site": 10,
+     "rayons": 131
+    },
+    {
+     "cap": -80,
+     "site": -15,
+     "rayons": 130
+    },
+    {
+     "cap": -80,
+     "site": 5,
+     "rayons": 130
+    },
+    {
+     "cap": -105,
+     "site": 15,
+     "rayons": 130
+    },
+    {
+     "cap": -70,
+     "site": -15,
+     "rayons": 128
+    },
+    {
+     "cap": -15,
+     "site": 5,
+     "rayons": 128
+    },
+    {
+     "cap": -80,
+     "site": -20,
+     "rayons": 127
+    },
+    {
+     "cap": -85,
+     "site": 10,
+     "rayons": 127
+    },
+    {
+     "cap": 0,
+     "site": -5,
+     "rayons": 127
+    },
+    {
+     "cap": 60,
+     "site": -5,
+     "rayons": 127
+    },
+    {
+     "cap": 15,
+     "site": 5,
+     "rayons": 127
+    },
+    {
+     "cap": -70,
+     "site": 5,
+     "rayons": 127
+    },
+    {
+     "cap": 100,
+     "site": -5,
+     "rayons": 126
+    },
+    {
+     "cap": -110,
+     "site": 15,
+     "rayons": 126
+    },
+    {
+     "cap": -30,
+     "site": 0,
+     "rayons": 126
+    },
+    {
+     "cap": -5,
+     "site": 5,
+     "rayons": 126
+    },
+    {
+     "cap": -30,
+     "site": 5,
+     "rayons": 126
+    },
+    {
+     "cap": 35,
+     "site": 0,
+     "rayons": 125
+    },
+    {
+     "cap": -80,
+     "site": 0,
+     "rayons": 125
+    },
+    {
+     "cap": 85,
+     "site": -15,
+     "rayons": 125
+    },
+    {
+     "cap": -95,
+     "site": 15,
+     "rayons": 125
+    },
+    {
+     "cap": -80,
+     "site": -10,
+     "rayons": 125
+    },
+    {
+     "cap": 10,
+     "site": 5,
+     "rayons": 125
+    },
+    {
+     "cap": 5,
+     "site": 0,
+     "rayons": 125
+    },
+    {
+     "cap": 90,
+     "site": 0,
+     "rayons": 124
+    },
+    {
+     "cap": -110,
+     "site": -15,
+     "rayons": 124
+    },
+    {
+     "cap": 45,
+     "site": 5,
+     "rayons": 123
+    },
+    {
+     "cap": -30,
+     "site": -5,
+     "rayons": 122
+    },
+    {
+     "cap": -105,
+     "site": -5,
+     "rayons": 122
+    },
+    {
+     "cap": -110,
+     "site": -5,
+     "rayons": 122
+    },
+    {
+     "cap": -110,
+     "site": 0,
+     "rayons": 122
+    },
+    {
+     "cap": 60,
+     "site": 0,
+     "rayons": 121
+    }
+   ]
+  },
+  {
+   "oeil": "jeu",
+   "perdus": 42890,
+   "part": 35.74,
+   "directions": [
+    {
+     "cap": 80,
+     "site": 5,
+     "rayons": 136
+    },
+    {
+     "cap": -65,
+     "site": 5,
+     "rayons": 133
+    },
+    {
+     "cap": -105,
+     "site": 5,
+     "rayons": 133
+    },
+    {
+     "cap": -105,
+     "site": 10,
+     "rayons": 132
+    },
+    {
+     "cap": -50,
+     "site": -15,
+     "rayons": 131
+    },
+    {
+     "cap": 35,
+     "site": 10,
+     "rayons": 130
+    },
+    {
+     "cap": -30,
+     "site": -5,
+     "rayons": 129
+    },
+    {
+     "cap": -5,
+     "site": 0,
+     "rayons": 127
+    },
+    {
+     "cap": 5,
+     "site": 5,
+     "rayons": 127
+    },
+    {
+     "cap": -100,
+     "site": 5,
+     "rayons": 126
+    },
+    {
+     "cap": -65,
+     "site": -10,
+     "rayons": 126
+    },
+    {
+     "cap": -45,
+     "site": 10,
+     "rayons": 125
+    },
+    {
+     "cap": -100,
+     "site": 10,
+     "rayons": 124
+    },
+    {
+     "cap": -85,
+     "site": -20,
+     "rayons": 124
+    },
+    {
+     "cap": -15,
+     "site": 5,
+     "rayons": 124
+    },
+    {
+     "cap": -25,
+     "site": -15,
+     "rayons": 124
+    },
+    {
+     "cap": -45,
+     "site": 25,
+     "rayons": 123
+    },
+    {
+     "cap": -95,
+     "site": -5,
+     "rayons": 123
+    },
+    {
+     "cap": 75,
+     "site": 5,
+     "rayons": 123
+    },
+    {
+     "cap": -60,
+     "site": 0,
+     "rayons": 123
+    },
+    {
+     "cap": -40,
+     "site": 15,
+     "rayons": 123
+    },
+    {
+     "cap": -70,
+     "site": -5,
+     "rayons": 123
+    },
+    {
+     "cap": 55,
+     "site": 5,
+     "rayons": 123
+    },
+    {
+     "cap": -75,
+     "site": 25,
+     "rayons": 123
+    },
+    {
+     "cap": 0,
+     "site": 5,
+     "rayons": 123
+    },
+    {
+     "cap": -105,
+     "site": -10,
+     "rayons": 122
+    },
+    {
+     "cap": 70,
+     "site": -5,
+     "rayons": 122
+    },
+    {
+     "cap": -110,
+     "site": -5,
+     "rayons": 122
+    },
+    {
+     "cap": -50,
+     "site": 0,
+     "rayons": 122
+    },
+    {
+     "cap": -65,
+     "site": 10,
+     "rayons": 121
+    },
+    {
+     "cap": -35,
+     "site": -25,
+     "rayons": 121
+    },
+    {
+     "cap": -60,
+     "site": 10,
+     "rayons": 121
+    },
+    {
+     "cap": -60,
+     "site": 15,
+     "rayons": 120
+    },
+    {
+     "cap": -55,
+     "site": -5,
+     "rayons": 120
+    },
+    {
+     "cap": -95,
+     "site": 15,
+     "rayons": 120
+    },
+    {
+     "cap": -55,
+     "site": 10,
+     "rayons": 119
+    },
+    {
+     "cap": -15,
+     "site": 0,
+     "rayons": 119
+    },
+    {
+     "cap": -30,
+     "site": 0,
+     "rayons": 119
+    },
+    {
+     "cap": -30,
+     "site": -25,
+     "rayons": 119
+    },
+    {
+     "cap": 30,
+     "site": 5,
+     "rayons": 119
+    }
+   ]
+  },
+  {
+   "oeil": "copilote",
+   "perdus": 30070,
+   "part": 25.06,
+   "directions": [
+    {
+     "cap": 95,
+     "site": 0,
+     "rayons": 144
+    },
+    {
+     "cap": 60,
+     "site": -15,
+     "rayons": 135
+    },
+    {
+     "cap": 105,
+     "site": -15,
+     "rayons": 132
+    },
+    {
+     "cap": 15,
+     "site": 0,
+     "rayons": 131
+    },
+    {
+     "cap": 5,
+     "site": -5,
+     "rayons": 131
+    },
+    {
+     "cap": 75,
+     "site": -10,
+     "rayons": 131
+    },
+    {
+     "cap": 110,
+     "site": -5,
+     "rayons": 129
+    },
+    {
+     "cap": 20,
+     "site": 5,
+     "rayons": 129
+    },
+    {
+     "cap": 30,
+     "site": 0,
+     "rayons": 129
+    },
+    {
+     "cap": 85,
+     "site": 5,
+     "rayons": 128
+    },
+    {
+     "cap": 60,
+     "site": -5,
+     "rayons": 128
+    },
+    {
+     "cap": -100,
+     "site": -5,
+     "rayons": 128
+    },
+    {
+     "cap": -25,
+     "site": -5,
+     "rayons": 127
+    },
+    {
+     "cap": -10,
+     "site": 5,
+     "rayons": 127
+    },
+    {
+     "cap": 15,
+     "site": 5,
+     "rayons": 127
+    },
+    {
+     "cap": 90,
+     "site": 5,
+     "rayons": 126
+    },
+    {
+     "cap": 95,
+     "site": -10,
+     "rayons": 126
+    },
+    {
+     "cap": 10,
+     "site": 5,
+     "rayons": 125
+    },
+    {
+     "cap": -85,
+     "site": -10,
+     "rayons": 125
+    },
+    {
+     "cap": 85,
+     "site": -5,
+     "rayons": 125
+    },
+    {
+     "cap": -5,
+     "site": 0,
+     "rayons": 125
+    },
+    {
+     "cap": -60,
+     "site": -5,
+     "rayons": 124
+    },
+    {
+     "cap": 65,
+     "site": -15,
+     "rayons": 124
+    },
+    {
+     "cap": 50,
+     "site": -15,
+     "rayons": 124
+    },
+    {
+     "cap": 60,
+     "site": -10,
+     "rayons": 124
+    },
+    {
+     "cap": 10,
+     "site": -10,
+     "rayons": 124
+    },
+    {
+     "cap": -105,
+     "site": 0,
+     "rayons": 124
+    },
+    {
+     "cap": 105,
+     "site": -20,
+     "rayons": 124
+    },
+    {
+     "cap": -85,
+     "site": -15,
+     "rayons": 123
+    },
+    {
+     "cap": -60,
+     "site": 0,
+     "rayons": 122
+    },
+    {
+     "cap": 65,
+     "site": -5,
+     "rayons": 122
+    },
+    {
+     "cap": 55,
+     "site": -15,
+     "rayons": 122
+    },
+    {
+     "cap": -80,
+     "site": -5,
+     "rayons": 122
+    },
+    {
+     "cap": 0,
+     "site": 0,
+     "rayons": 121
+    },
+    {
+     "cap": 5,
+     "site": 0,
+     "rayons": 121
+    },
+    {
+     "cap": 90,
+     "site": -20,
+     "rayons": 121
+    },
+    {
+     "cap": -55,
+     "site": 0,
+     "rayons": 121
+    },
+    {
+     "cap": -10,
+     "site": -5,
+     "rayons": 121
+    },
+    {
+     "cap": 10,
+     "site": -5,
+     "rayons": 120
+    },
+    {
+     "cap": -35,
+     "site": 0,
+     "rayons": 120
+    }
+   ]
+  }
+ ],
+ "faces_vues_de_dos": [
+  {
+   "noeud": "COQ_PIEDS_G",
+   "zone": "coque",
+   "rayons": 6,
+   "part": 0.01,
+   "centre": [
+    22.93,
+    0.15,
+    -113.75
+   ]
+  },
+  {
+   "noeud": "SIE_005_02_ASSISE",
+   "zone": "sieges",
+   "rayons": 3,
+   "part": 0.0,
+   "centre": [
+    -5.26,
+    -12.96,
+    -142.56
+   ]
+  },
+  {
+   "noeud": "SIE_005_01_ASSISE",
+   "zone": "sieges",
+   "rayons": 3,
+   "part": 0.0,
+   "centre": [
+    5.33,
+    -13.43,
+    -130.57
+   ]
+  },
+  {
+   "noeud": "COQ_PAROI_D",
+   "zone": "coque",
+   "rayons": 2,
+   "part": 0.0,
+   "centre": [
+    -22.78,
+    6.43,
+    -114.32
+   ]
+  },
+  {
+   "noeud": "COQ_PAROI_G",
+   "zone": "coque",
+   "rayons": 1,
+   "part": 0.0,
+   "centre": [
+    17.51,
+    27.26,
+    -134.0
+   ]
+  },
+  {
+   "noeud": "SUP_015",
+   "zone": "plafond",
+   "rayons": 1,
+   "part": 0.01,
+   "centre": [
+    -2.88,
+    30.6,
+    -132.91
+   ]
+  }
+ ],
+ "caches": [
+  {
+   "noeud": "PAL_003",
+   "zone": "volants",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "CONSOLE_DESSUS",
+   "zone_qui_cache": "console",
+   "part_cachee": 0.88
+  },
+  {
+   "noeud": "PAL_006",
+   "zone": "volants",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "CONSOLE_DESSUS",
+   "zone_qui_cache": "console",
+   "part_cachee": 0.98
+  },
+  {
+   "noeud": "PAL_007",
+   "zone": "volants",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "CONSOLE_DESSUS",
+   "zone_qui_cache": "console",
+   "part_cachee": 0.56
+  },
+  {
+   "noeud": "PAL_006",
+   "zone": "volants",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "CONSOLE_DOS",
+   "zone_qui_cache": "console",
+   "part_cachee": 0.48
+  },
+  {
+   "noeud": "PAL_007",
+   "zone": "volants",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "CONSOLE_DOS",
+   "zone_qui_cache": "console",
+   "part_cachee": 0.48
+  },
+  {
+   "noeud": "SIE_016_01",
+   "zone": "sieges",
+   "oeil": "pilote",
+   "visible": 0.35,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.65
+  },
+  {
+   "noeud": "SIE_016_01",
+   "zone": "sieges",
+   "oeil": "jeu",
+   "visible": 0.38,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.62
+  },
+  {
+   "noeud": "SIE_016_01",
+   "zone": "sieges",
+   "oeil": "copilote",
+   "visible": 0.12,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.54
+  },
+  {
+   "noeud": "SIE_016_02",
+   "zone": "sieges",
+   "oeil": "pilote",
+   "visible": 0.6,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.38
+  },
+  {
+   "noeud": "SIE_016_02",
+   "zone": "sieges",
+   "oeil": "jeu",
+   "visible": 0.44,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.52
+  },
+  {
+   "noeud": "SIE_016_03",
+   "zone": "sieges",
+   "oeil": "pilote",
+   "visible": 0.15,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.56
+  },
+  {
+   "noeud": "SIE_016_03",
+   "zone": "sieges",
+   "oeil": "jeu",
+   "visible": 0.06,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.79
+  },
+  {
+   "noeud": "SIE_016_03",
+   "zone": "sieges",
+   "oeil": "copilote",
+   "visible": 0.31,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.69
+  },
+  {
+   "noeud": "SIE_016_04",
+   "zone": "sieges",
+   "oeil": "jeu",
+   "visible": 0.69,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.31
+  },
+  {
+   "noeud": "SIE_016_04",
+   "zone": "sieges",
+   "oeil": "copilote",
+   "visible": 0.54,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.44
+  },
+  {
+   "noeud": "SIE_021_01",
+   "zone": "sieges",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.42
+  },
+  {
+   "noeud": "SIE_021_01",
+   "zone": "sieges",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.29
+  },
+  {
+   "noeud": "SIE_021_01",
+   "zone": "sieges",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.33
+  },
+  {
+   "noeud": "SIE_021_02",
+   "zone": "sieges",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.35
+  },
+  {
+   "noeud": "SIE_021_02",
+   "zone": "sieges",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.29
+  },
+  {
+   "noeud": "SIE_021_02",
+   "zone": "sieges",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "COQ_ARRIERE_PROVISOIRE",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.44
+  },
+  {
+   "noeud": "DIS_001",
+   "zone": "plafond",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "COQ_PAROI_D",
+   "zone_qui_cache": "coque",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "DIS_002",
+   "zone": "plafond",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "COQ_PAROI_D",
+   "zone_qui_cache": "coque",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "DIS_003",
+   "zone": "plafond",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "COQ_PAROI_D",
+   "zone_qui_cache": "coque",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "DIS_004",
+   "zone": "plafond",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "COQ_PAROI_D",
+   "zone_qui_cache": "coque",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "DIS_005",
+   "zone": "plafond",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "COQ_PAROI_D",
+   "zone_qui_cache": "coque",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "DIS_006",
+   "zone": "plafond",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "COQ_PAROI_D",
+   "zone_qui_cache": "coque",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "DIS_007",
+   "zone": "plafond",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "COQ_PAROI_D",
+   "zone_qui_cache": "coque",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "DIS_008",
+   "zone": "plafond",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "COQ_PAROI_D",
+   "zone_qui_cache": "coque",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "PAL_010",
+   "zone": "volants",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "COQ_PIEDS_D",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.44
+  },
+  {
+   "noeud": "PAL_005",
+   "zone": "volants",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "COQ_PIEDS_G",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.23
+  },
+  {
+   "noeud": "PAL_005",
+   "zone": "volants",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "COQ_PIEDS_G",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.52
+  },
+  {
+   "noeud": "SUP_024",
+   "zone": "plafond",
+   "oeil": "copilote",
+   "visible": 0.6,
+   "cache_par": "COQ_PLAFOND",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.38
+  },
+  {
+   "noeud": "SUP_025",
+   "zone": "plafond",
+   "oeil": "pilote",
+   "visible": 0.65,
+   "cache_par": "COQ_PLAFOND",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.33
+  },
+  {
+   "noeud": "SUP_027",
+   "zone": "plafond",
+   "oeil": "pilote",
+   "visible": 0.02,
+   "cache_par": "COQ_PLAFOND",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.98
+  },
+  {
+   "noeud": "SUP_027",
+   "zone": "plafond",
+   "oeil": "jeu",
+   "visible": 0.21,
+   "cache_par": "COQ_PLAFOND",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.75
+  },
+  {
+   "noeud": "SUP_027",
+   "zone": "plafond",
+   "oeil": "copilote",
+   "visible": 0.12,
+   "cache_par": "COQ_PLAFOND",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.62
+  },
+  {
+   "noeud": "SUP_033",
+   "zone": "plafond",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "COQ_PLAFOND",
+   "zone_qui_cache": "coque",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "SUP_033",
+   "zone": "plafond",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "COQ_PLAFOND",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.98
+  },
+  {
+   "noeud": "SUP_033",
+   "zone": "plafond",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "COQ_PLAFOND",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.88
+  },
+  {
+   "noeud": "SUP_034",
+   "zone": "plafond",
+   "oeil": "pilote",
+   "visible": 0.12,
+   "cache_par": "COQ_PLAFOND",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.62
+  },
+  {
+   "noeud": "SUP_034",
+   "zone": "plafond",
+   "oeil": "jeu",
+   "visible": 0.48,
+   "cache_par": "COQ_PLAFOND",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.46
+  },
+  {
+   "noeud": "SUP_034",
+   "zone": "plafond",
+   "oeil": "copilote",
+   "visible": 0.6,
+   "cache_par": "COQ_PLAFOND",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.29
+  },
+  {
+   "noeud": "SOL_003",
+   "zone": "console",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "COQ_PLANCHER",
+   "zone_qui_cache": "coque",
+   "part_cachee": 0.25
+  },
+  {
+   "noeud": "PAL_004",
+   "zone": "volants",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "CEN_032",
+   "zone_qui_cache": "planche_cotes",
+   "part_cachee": 0.44
+  },
+  {
+   "noeud": "PAL_007",
+   "zone": "volants",
+   "oeil": "copilote",
+   "visible": 0.06,
+   "cache_par": "CEN_036",
+   "zone_qui_cache": "planche_cotes",
+   "part_cachee": 0.23
+  },
+  {
+   "noeud": "PAL_009",
+   "zone": "volants",
+   "oeil": "pilote",
+   "visible": 0.44,
+   "cache_par": "CEN_036",
+   "zone_qui_cache": "planche_cotes",
+   "part_cachee": 0.23
+  },
+  {
+   "noeud": "PAL_002",
+   "zone": "volants",
+   "oeil": "copilote",
+   "visible": 0.44,
+   "cache_par": "PLQ_PRESS_ECS",
+   "zone_qui_cache": "planche_cotes",
+   "part_cachee": 0.4
+  },
+  {
+   "noeud": "VOL_012_COLONNE",
+   "zone": "volants",
+   "oeil": "pilote",
+   "visible": 0.02,
+   "cache_par": "PLQ_VOLANT_D",
+   "zone_qui_cache": "planche_cotes",
+   "part_cachee": 0.23
+  },
+  {
+   "noeud": "VOL_001_COLONNE",
+   "zone": "volants",
+   "oeil": "jeu",
+   "visible": 0.25,
+   "cache_par": "PLQ_VOLANT_G",
+   "zone_qui_cache": "planche_cotes",
+   "part_cachee": 0.21
+  },
+  {
+   "noeud": "DIS_085",
+   "zone": "plafond",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "SIE_005_02_ASSISE",
+   "zone_qui_cache": "sieges",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "GAU_034",
+   "zone": "coque",
+   "oeil": "copilote",
+   "visible": 0.19,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.81
+  },
+  {
+   "noeud": "POR_013",
+   "zone": "coque",
+   "oeil": "copilote",
+   "visible": 0.19,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.67
+  },
+  {
+   "noeud": "GAU_010_01",
+   "zone": "planche_centre",
+   "oeil": "pilote",
+   "visible": 0.15,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.81
+  },
+  {
+   "noeud": "GAU_010_02",
+   "zone": "planche_centre",
+   "oeil": "jeu",
+   "visible": 0.06,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.94
+  },
+  {
+   "noeud": "GAU_010_05",
+   "zone": "planche_centre",
+   "oeil": "copilote",
+   "visible": 0.19,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.75
+  },
+  {
+   "noeud": "GAU_010_06",
+   "zone": "planche_centre",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "GAU_010_07",
+   "zone": "planche_centre",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.94
+  },
+  {
+   "noeud": "GAU_010_12",
+   "zone": "planche_centre",
+   "oeil": "pilote",
+   "visible": 0.15,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.83
+  },
+  {
+   "noeud": "GAU_010_12",
+   "zone": "planche_centre",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "CEN_040",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "CEN_040",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "CEN_041",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "CEN_041",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.04,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.94
+  },
+  {
+   "noeud": "CEN_042",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.25,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.75
+  },
+  {
+   "noeud": "CEN_042",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.62,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.38
+  },
+  {
+   "noeud": "CEN_043",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "CEN_043",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.25,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.75
+  },
+  {
+   "noeud": "CEN_044",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.15,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.85
+  },
+  {
+   "noeud": "CEN_044",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.06,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.94
+  },
+  {
+   "noeud": "CEN_045",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "CEN_045",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "CEN_046",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "CEN_046",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "GAU_014",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "GAU_014",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "GAU_019",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.96
+  },
+  {
+   "noeud": "GAU_020",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.92
+  },
+  {
+   "noeud": "GAU_020",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "GAU_020",
+   "zone": "planche_cotes",
+   "oeil": "copilote",
+   "visible": 0.52,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.48
+  },
+  {
+   "noeud": "GAU_021",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.52,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.48
+  },
+  {
+   "noeud": "GAU_021",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "GAU_021",
+   "zone": "planche_cotes",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "GAU_022",
+   "zone": "planche_cotes",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "GAU_023",
+   "zone": "planche_cotes",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "GAU_024",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "GAU_024",
+   "zone": "planche_cotes",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "GAU_029",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.4,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.6
+  },
+  {
+   "noeud": "GAU_032",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "GAU_033",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.71
+  },
+  {
+   "noeud": "GAU_033",
+   "zone": "planche_cotes",
+   "oeil": "copilote",
+   "visible": 0.25,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.73
+  },
+  {
+   "noeud": "GAU_038",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.5
+  },
+  {
+   "noeud": "GAU_039",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.44,
+   "cache_par": "VOL_001",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.54
+  },
+  {
+   "noeud": "GAU_010_01",
+   "zone": "planche_centre",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_002",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.98
+  },
+  {
+   "noeud": "GAU_033",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_011",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.98
+  },
+  {
+   "noeud": "DRO_011",
+   "zone": "coque",
+   "oeil": "pilote",
+   "visible": 0.08,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.79
+  },
+  {
+   "noeud": "DRO_011",
+   "zone": "coque",
+   "oeil": "jeu",
+   "visible": 0.6,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.4
+  },
+  {
+   "noeud": "DRO_010",
+   "zone": "plafond",
+   "oeil": "copilote",
+   "visible": 0.21,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.75
+  },
+  {
+   "noeud": "DRO_002_01",
+   "zone": "planche_centre",
+   "oeil": "copilote",
+   "visible": 0.06,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.88
+  },
+  {
+   "noeud": "DRO_002_05",
+   "zone": "planche_centre",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "DRO_002_06",
+   "zone": "planche_centre",
+   "oeil": "pilote",
+   "visible": 0.02,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.88
+  },
+  {
+   "noeud": "DRO_002_06",
+   "zone": "planche_centre",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "DRO_002_07",
+   "zone": "planche_centre",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "DRO_002_07",
+   "zone": "planche_centre",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "DRO_002_08",
+   "zone": "planche_centre",
+   "oeil": "pilote",
+   "visible": 0.23,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.75
+  },
+  {
+   "noeud": "DRO_002_08",
+   "zone": "planche_centre",
+   "oeil": "jeu",
+   "visible": 0.04,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.96
+  },
+  {
+   "noeud": "DRO_002_12",
+   "zone": "planche_centre",
+   "oeil": "copilote",
+   "visible": 0.15,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.79
+  },
+  {
+   "noeud": "CEN_039",
+   "zone": "planche_cotes",
+   "oeil": "copilote",
+   "visible": 0.27,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.73
+  },
+  {
+   "noeud": "DRO_006",
+   "zone": "planche_cotes",
+   "oeil": "pilote",
+   "visible": 0.4,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.52
+  },
+  {
+   "noeud": "DRO_006",
+   "zone": "planche_cotes",
+   "oeil": "jeu",
+   "visible": 0.0,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "DRO_006",
+   "zone": "planche_cotes",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "VOL_012",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.5
+  },
+  {
+   "noeud": "DRO_010",
+   "zone": "plafond",
+   "oeil": "pilote",
+   "visible": 0.0,
+   "cache_par": "VOL_022",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  },
+  {
+   "noeud": "DRO_007",
+   "zone": "planche_cotes",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "VOL_022",
+   "zone_qui_cache": "volants",
+   "part_cachee": 0.98
+  },
+  {
+   "noeud": "DRO_008",
+   "zone": "planche_cotes",
+   "oeil": "copilote",
+   "visible": 0.0,
+   "cache_par": "VOL_022",
+   "zone_qui_cache": "volants",
+   "part_cachee": 1.0
+  }
+ ],
+ "triangles": {
+  "coque": 38205,
+  "planche_centre": 29107,
+  "planche_cotes": 41206,
+  "console": 26857,
+  "volants": 34896,
+  "plafond": 38502,
+  "sieges": 44840
+ }
+}

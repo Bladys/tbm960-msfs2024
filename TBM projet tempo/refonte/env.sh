@@ -1,0 +1,10 @@
+# a lire au debut de chaque commande bash :  . "/c/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/env.sh"
+# copie de travail de l'avion pour la refonte : on ne touche jamais a TBM projet tempo/avion (version 0.7.0 stable)
+. "/c/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/essai_env.sh"
+export B52WIN="C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" BOPT="$O" PYTHONUTF8=1
+R="$W/refonte"; RP="$SP/refonte"; A="$R/avion"; AP="$RP/avion"          # R, A : chemins Windows sans espace ; RP, AP : les memes pour bash
+S="$A/src"; SF="$A/src/fuselage"; TM="$A/travail_m"; TT="$A/travail"; TF="$A/travail_fus"; J="$A/projet"
+bl() { local att=0 dit= tr=0; while [ -e "/h/TBM 980/TBM 960/TBM projet tempo/refonte/PAUSE_JEU" ] || { att=0; read -r att < "/h/TBM 980/TBM 960/TBM projet tempo/refonte/ATTENTE"; [ "$att" = 1 ]; } 2>/dev/null || [ -d "/h/TBM 980/TBM 960/TBM projet tempo/refonte/DEPART" ] || ! mkdir "/h/TBM 980/TBM 960/TBM projet tempo/refonte/DEPART" 2>/dev/null; do tr=$((${tr:-0} + 1)); [ $((tr % 15)) = 0 ] && [ -d "/h/TBM 980/TBM 960/TBM projet tempo/refonte/DEPART" ] && [ -n "$(find "/h/TBM 980/TBM 960/TBM projet tempo/refonte/DEPART" -maxdepth 0 -mmin +1 2>/dev/null)" ] && rmdir "/h/TBM 980/TBM 960/TBM projet tempo/refonte/DEPART" 2>/dev/null; [ -n "$dit" ] || { echo "(file d'attente : le PC est partage entre tous les agents, ce calcul part tout seul des qu'une place se libere ; ne le relance pas. Calcul long : en arriere-plan, avec LIMITE=2400)" >&2; dit=1; }; sleep $((5 + RANDOM % 5)); done; local s="$1"; shift; timeout "${LIMITE:-580}" "$B52" $BOPT --python "$s" -- "$@" < /dev/null 2>&1 | grep -v -E "^(Blender 5|Read blend|Saved \"|Fra:|Info: |00:|$)|use_nodes|DeprecationWarning"; }      # bl <script> <arguments>
+export OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-4} OMP_NUM_THREADS=${OMP_NUM_THREADS:-4} MKL_NUM_THREADS=${MKL_NUM_THREADS:-4}      # PC partage : quatre fils par script Python
+
+[ -s "/h/TBM 980/TBM 960/TBM projet tempo/refonte/AVIS" ] && cat "/h/TBM 980/TBM 960/TBM projet tempo/refonte/AVIS"; true          # avis court du coordinateur aux equipes en cours

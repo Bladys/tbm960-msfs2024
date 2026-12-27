@@ -1,0 +1,3 @@
+pas du compensateur | ELEV_TRIM_UP | 0 | 0 | ELEVATOR TRIM POSITION;Degrees | 0.2 | 5 | 1
+pas du compensateur, deuxieme | ELEV_TRIM_UP | 0 | 0 | ELEVATOR TRIM POSITION;Degrees | 0.4 | 5 | 1
+retour | ELEV_TRIM_DN | 0 | 0 | ELEVATOR TRIM POSITION;Degrees | 0.2 | 5 | 1

@@ -1,0 +1,331 @@
+[
+{
+"nom": "MVOLET_ACCOUPLEMENT",
+"atlas": "X",
+"tri": 219,
+"avant": 338,
+"vus_avant": 238
+},
+{
+"nom": "MVOLET_ARBRE_E",
+"atlas": "X",
+"tri": 177,
+"avant": 188,
+"vus_avant": 11
+},
+{
+"nom": "MVOLET_ARBRE_I",
+"atlas": "X",
+"tri": 354,
+"avant": 376,
+"vus_avant": 140
+},
+{
+"nom": "MVOLET_ATTACHES_C",
+"atlas": "X",
+"tri": 892,
+"avant": 1327,
+"vus_avant": 445
+},
+{
+"nom": "MVOLET_AXES_E",
+"atlas": "X",
+"tri": 1476,
+"avant": 1999,
+"vus_avant": 1441
+},
+{
+"nom": "MVOLET_AXES_I",
+"atlas": "X",
+"tri": 1740,
+"avant": 2175,
+"vus_avant": 1570
+},
+{
+"nom": "MVOLET_BIELLE_1",
+"atlas": "X",
+"tri": 888,
+"avant": 886,
+"vus_avant": 852
+},
+{
+"nom": "MVOLET_BIELLE_2",
+"atlas": "X",
+"tri": 936,
+"avant": 922,
+"vus_avant": 870
+},
+{
+"nom": "MVOLET_BIELLE_3",
+"atlas": "X",
+"tri": 936,
+"avant": 922,
+"vus_avant": 859
+},
+{
+"nom": "MVOLET_BIELLE_4",
+"atlas": "X",
+"tri": 823,
+"avant": 841,
+"vus_avant": 698
+},
+{
+"nom": "MVOLET_CARENAGE_FIXE_C",
+"atlas": "Y",
+"tri": 1963,
+"avant": 2123,
+"vus_avant": 1867
+},
+{
+"nom": "MVOLET_CARENAGE_FIXE_E",
+"atlas": "Y",
+"tri": 1902,
+"avant": 1993,
+"vus_avant": 1660
+},
+{
+"nom": "MVOLET_CARENAGE_FIXE_I",
+"atlas": "Y",
+"tri": 1958,
+"avant": 2119,
+"vus_avant": 2003
+},
+{
+"nom": "MVOLET_CARENAGE_MOBILE_C",
+"atlas": "Y",
+"tri": 1898,
+"avant": 2171,
+"vus_avant": 1961
+},
+{
+"nom": "MVOLET_CARENAGE_MOBILE_E",
+"atlas": "Y",
+"tri": 1330,
+"avant": 1410,
+"vus_avant": 1323
+},
+{
+"nom": "MVOLET_CARENAGE_MOBILE_I",
+"atlas": "Y",
+"tri": 1576,
+"avant": 1751,
+"vus_avant": 1632
+},
+{
+"nom": "MVOLET_CHAPE_C",
+"atlas": "X",
+"tri": 1489,
+"avant": 1665,
+"vus_avant": 1180
+},
+{
+"nom": "MVOLET_CHAPES",
+"atlas": "X",
+"tri": 934,
+"avant": 1613,
+"vus_avant": 754
+},
+{
+"nom": "MVOLET_CHARIOT_E",
+"atlas": "X",
+"tri": 1500,
+"avant": 2000,
+"vus_avant": 1691
+},
+{
+"nom": "MVOLET_CHARIOT_I",
+"atlas": "X",
+"tri": 1748,
+"avant": 2340,
+"vus_avant": 1930
+},
+{
+"nom": "MVOLET_CORPS_E",
+"atlas": "X",
+"tri": 700,
+"avant": 1100,
+"vus_avant": 90
+},
+{
+"nom": "MVOLET_CORPS_I",
+"atlas": "X",
+"tri": 700,
+"avant": 1100,
+"vus_avant": 202
+},
+{
+"nom": "MVOLET_ECROU_E",
+"atlas": "X",
+"tri": 990,
+"avant": 1214,
+"vus_avant": 829
+},
+{
+"nom": "MVOLET_ECROU_I",
+"atlas": "X",
+"tri": 1022,
+"avant": 1214,
+"vus_avant": 881
+},
+{
+"nom": "MVOLET_FERRURES",
+"atlas": "X",
+"tri": 2592,
+"avant": 3064,
+"vus_avant": 2184
+},
+{
+"nom": "MVOLET_FUSELAGE_BIELLE",
+"atlas": "X",
+"tri": 340,
+"avant": 316,
+"vus_avant": 316
+},
+{
+"nom": "MVOLET_GALET_C",
+"atlas": "X",
+"tri": 342,
+"avant": 360,
+"vus_avant": 279
+},
+{
+"nom": "MVOLET_GALET_E1",
+"atlas": "X",
+"tri": 342,
+"avant": 360,
+"vus_avant": 302
+},
+{
+"nom": "MVOLET_GALET_E2",
+"atlas": "X",
+"tri": 342,
+"avant": 360,
+"vus_avant": 290
+},
+{
+"nom": "MVOLET_GALET_I1",
+"atlas": "X",
+"tri": 342,
+"avant": 360,
+"vus_avant": 289
+},
+{
+"nom": "MVOLET_GALET_I2",
+"atlas": "X",
+"tri": 342,
+"avant": 360,
+"vus_avant": 283
+},
+{
+"nom": "MVOLET_LANIERES",
+"atlas": "X",
+"tri": 584,
+"avant": 644,
+"vus_avant": 633
+},
+{
+"nom": "MVOLET_MOTEUR",
+"atlas": "X",
+"tri": 868,
+"avant": 868,
+"vus_avant": 776
+},
+{
+"nom": "MVOLET_PALIER_1",
+"atlas": "X",
+"tri": 696,
+"avant": 637,
+"vus_avant": 390
+},
+{
+"nom": "MVOLET_PALIER_2",
+"atlas": "X",
+"tri": 696,
+"avant": 637,
+"vus_avant": 381
+},
+{
+"nom": "MVOLET_PALIER_3",
+"atlas": "X",
+"tri": 696,
+"avant": 637,
+"vus_avant": 359
+},
+{
+"nom": "MVOLET_PALIER_AILERON",
+"atlas": "X",
+"tri": 678,
+"avant": 729,
+"vus_avant": 609
+},
+{
+"nom": "MVOLET_RAIL_C",
+"atlas": "X",
+"tri": 1520,
+"avant": 1544,
+"vus_avant": 985
+},
+{
+"nom": "MVOLET_RAIL_E",
+"atlas": "X",
+"tri": 3566,
+"avant": 3772,
+"vus_avant": 2335
+},
+{
+"nom": "MVOLET_RAIL_I",
+"atlas": "X",
+"tri": 3238,
+"avant": 3406,
+"vus_avant": 2461
+},
+{
+"nom": "MVOLET_SORTIE",
+"atlas": "X",
+"tri": 381,
+"avant": 619,
+"vus_avant": 547
+},
+{
+"nom": "MVOLET_SUPPORT_E",
+"atlas": "X",
+"tri": 577,
+"avant": 1278,
+"vus_avant": 204
+},
+{
+"nom": "MVOLET_SUPPORT_I",
+"atlas": "X",
+"tri": 624,
+"avant": 1356,
+"vus_avant": 362
+},
+{
+"nom": "MVOLET_VERIN_E",
+"atlas": "X",
+"tri": 2142,
+"avant": 3390,
+"vus_avant": 1789
+},
+{
+"nom": "MVOLET_VERIN_I",
+"atlas": "X",
+"tri": 1031,
+"avant": 1941,
+"vus_avant": 1203
+},
+{
+"nom": "MVOLET_VIS_E",
+"atlas": "X",
+"tri": 1458,
+"avant": 1684,
+"vus_avant": 1494
+},
+{
+"nom": "MVOLET_VIS_I",
+"atlas": "X",
+"tri": 1474,
+"avant": 1704,
+"vus_avant": 1575
+}
+]

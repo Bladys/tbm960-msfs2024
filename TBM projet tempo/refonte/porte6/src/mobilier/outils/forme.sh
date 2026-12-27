@@ -1,0 +1,4 @@
+# construit des modules dans l'atelier prive et les sort en npz.   bash forme.sh sieges[,cabine_meubles,escalier]
+cd "/h/TBM 980/TBM 960/TBM projet tempo"; PWD_W="H:/TBM 980/TBM 960/TBM projet tempo"; . refonte/env.sh; AM="H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte6/atelier_mobilier"; MO=refonte/porte6/src/mobilier
+cp $MO/*.py refonte/porte6/atelier_mobilier/src/fuselage/; for m in $(echo $1 | tr , ' '); do f="$AM/fus/modules/mod_$m"; bl "$AM/src/fuselage/construire_fus.py" "$AM/fus" module=$m "dans=$AM/fus/modules" > "refonte/porte6/atelier_mobilier/fus/journaux/f_$m.log" 2>&1; grep -E "Error|error|assert|line [0-9]+|triangles|range" refonte/porte6/atelier_mobilier/fus/journaux/f_$m.log | tail -8 | cut -c1-300; done
+for m in $(echo $1 | tr , ' '); do f="$AM/fus/modules/mod_$m"; bl "$PWD_W/refonte/porte6/src/mobilier/outils/mod2npz.py" "$f.blend" "$AM/fus/forme_$m.npz" "$AM/src/fuselage" | tail -1; done

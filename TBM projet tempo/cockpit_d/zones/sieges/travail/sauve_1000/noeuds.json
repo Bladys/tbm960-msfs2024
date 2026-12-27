@@ -1,0 +1,910 @@
+[
+{
+"nom": "SIE_005_01",
+"pivot": [
+0.0,
+-393.0,
+95.0
+],
+"parent": null,
+"mats": [
+"acier",
+"noir_satin",
+"peinture_satinee"
+],
+"ilots": [
+"caisse_av#0",
+"caisse_av#1",
+"caisse_av#2",
+"caisse_av#3",
+"fourreau#0",
+"fourreau#1",
+"fourreau#2",
+"longeron#0",
+"longeron#1",
+"longeron#2",
+"longeron#3",
+"tiroir#0",
+"tiroir#1",
+"tiroir#2",
+"tiroir#3",
+"tiroir_prise#0",
+"tiroir_prise#1",
+"traverse_ar#0",
+"traverse_ar#1",
+"traverse_ar#2"
+],
+"cotes": [
+1,
+-1
+],
+"noms": null
+},
+{
+"nom": "SIE_005_01_ASSISE",
+"pivot": [
+0.0,
+-203.0,
+140.0
+],
+"parent": "SIE_005_01",
+"mats": [
+"acier",
+"alu_anodise_noir",
+"cuir:bourrelet",
+"cuir:cache",
+"cuir:centre",
+"cuir:coque",
+"cuir:flanc",
+"cuir:ruban",
+"cuir_jupe",
+"noir_satin"
+],
+"ilots": [
+"cale#0",
+"cale#1",
+"cale#2",
+"cale#3",
+"chauff_c#0",
+"chauff_c#1",
+"chauff_c#2",
+"chauff_c#3",
+"cuir:assise_arriere",
+"cuir:assise_bavette",
+"cuir:assise_bec",
+"cuir:assise_bourrelet",
+"cuir:assise_bourrelet_bec",
+"cuir:assise_centre",
+"cuir:assise_centre_bec",
+"cuir:assise_dessous",
+"cuir:assise_flanc",
+"cuir:assise_flanc_bec",
+"cuir:assise_ruban",
+"cuir:assise_ruban_bec",
+"flasque#0",
+"flasque#1",
+"flasque#2",
+"jupe#0",
+"jupe#1",
+"jupe#10",
+"jupe#11",
+"jupe#12",
+"jupe#13",
+"jupe#14",
+"jupe#15",
+"jupe#16",
+"jupe#17",
+"jupe#18",
+"jupe#19",
+"jupe#2",
+"jupe#20",
+"jupe#21",
+"jupe#22",
+"jupe#23",
+"jupe#24",
+"jupe#25",
+"jupe#26",
+"jupe#27",
+"jupe#28",
+"jupe#29",
+"jupe#3",
+"jupe#30",
+"jupe#31",
+"jupe#32",
+"jupe#33",
+"jupe#34",
+"jupe#35",
+"jupe#36",
+"jupe#37",
+"jupe#38",
+"jupe#39",
+"jupe#4",
+"jupe#40",
+"jupe#41",
+"jupe#42",
+"jupe#43",
+"jupe#44",
+"jupe#45",
+"jupe#46",
+"jupe#47",
+"jupe#48",
+"jupe#49",
+"jupe#5",
+"jupe#50",
+"jupe#51",
+"jupe#52",
+"jupe#53",
+"jupe#54",
+"jupe#55",
+"jupe#56",
+"jupe#57",
+"jupe#58",
+"jupe#59",
+"jupe#6",
+"jupe#60",
+"jupe#61",
+"jupe#62",
+"jupe#63",
+"jupe#64",
+"jupe#65",
+"jupe#66",
+"jupe#67",
+"jupe#68",
+"jupe#69",
+"jupe#7",
+"jupe#70",
+"jupe#71",
+"jupe#72",
+"jupe#73",
+"jupe#74",
+"jupe#75",
+"jupe#76",
+"jupe#77",
+"jupe#78",
+"jupe#79",
+"jupe#8",
+"jupe#9",
+"jupe_bouts#0",
+"jupe_bouts#1",
+"jupe_bouts#10",
+"jupe_bouts#11",
+"jupe_bouts#12",
+"jupe_bouts#13",
+"jupe_bouts#14",
+"jupe_bouts#15",
+"jupe_bouts#16",
+"jupe_bouts#17",
+"jupe_bouts#18",
+"jupe_bouts#19",
+"jupe_bouts#2",
+"jupe_bouts#20",
+"jupe_bouts#21",
+"jupe_bouts#22",
+"jupe_bouts#23",
+"jupe_bouts#24",
+"jupe_bouts#25",
+"jupe_bouts#3",
+"jupe_bouts#4",
+"jupe_bouts#5",
+"jupe_bouts#6",
+"jupe_bouts#7",
+"jupe_bouts#8",
+"jupe_bouts#9",
+"tige#0",
+"tige#1"
+],
+"cotes": [
+1,
+-1
+],
+"noms": null
+},
+{
+"nom": "SIE_005_01_DOSSIER",
+"pivot": [
+0.0,
+-137.0,
+-75.0
+],
+"parent": "SIE_005_01_ASSISE",
+"mats": [
+"acier",
+"alu_anodise_noir",
+"chrome",
+"coque_siege",
+"cuir:bourrelet",
+"cuir:cache",
+"cuir:centre",
+"cuir:coque",
+"cuir:entaille",
+"cuir:flanc",
+"cuir:joue",
+"cuir:ruban",
+"cuir:tete"
+],
+"ilots": [
+"bras_dossier#0",
+"bras_dossier#1",
+"bras_dossier#2",
+"bras_dossier#3",
+"bras_dossier#4",
+"bras_dossier#5",
+"bras_dossier#6",
+"bras_dossier#7",
+"cuir:dossier_bas",
+"cuir:dossier_bourrelet",
+"cuir:dossier_centre",
+"cuir:dossier_coque",
+"cuir:dossier_coque_bord",
+"cuir:dossier_flanc",
+"cuir:dossier_haut",
+"cuir:dossier_ruban",
+"cuir:tete_bande",
+"cuir:tete_entaille",
+"cuir:tete_entaille_d",
+"cuir:tete_entaille_g",
+"cuir:tete_joue",
+"dos_ar#0",
+"dos_b0#0",
+"dos_b1#0",
+"dos_de#0",
+"moyeu#0",
+"moyeu#1"
+],
+"cotes": [
+1,
+-1
+],
+"noms": null
+},
+{
+"nom": "SIE_006_01",
+"pivot": [
+-251.5,
+109.17738376171059,
+-118.9624353765743
+],
+"parent": "SIE_005_01_DOSSIER",
+"mats": [
+"alu_satine",
+"cuir:bras",
+"cuir:bras_joue"
+],
+"ilots": [
+"cuir:bras_bande",
+"cuir:bras_joue",
+"embout#0",
+"embout#1",
+"embout#2",
+"embout#3"
+],
+"cotes": [
+1,
+-1
+],
+"noms": null
+},
+{
+"nom": "SIE_013_01",
+"pivot": [
+4.0,
+-110.24798139195941,
+98.0
+],
+"parent": "SIE_005_01_ASSISE",
+"mats": [
+"acier_ceinture",
+"cuir:cache",
+"cuir:sangle",
+"noir_brillant",
+"noir_satin",
+"sangle"
+],
+"ilots": [
+"boucle_corps#0",
+"boucle_corps#1",
+"boucle_corps#2",
+"cuir:positionneur_b0",
+"cuir:positionneur_b1",
+"cuir:positionneur_chant0",
+"cuir:positionneur_chant1",
+"cuir:positionneur_face",
+"cuir:ventrale_a_b0",
+"cuir:ventrale_a_b1",
+"cuir:ventrale_a_chant0",
+"cuir:ventrale_a_chant1",
+"cuir:ventrale_a_face",
+"cuir:ventrale_e_b0",
+"cuir:ventrale_e_b1",
+"cuir:ventrale_e_chant0",
+"cuir:ventrale_e_chant1",
+"cuir:ventrale_e_face",
+"languette#0",
+"languette#1",
+"languette#2",
+"reglage_court#0",
+"reglage_court#1",
+"reglage_court#10",
+"reglage_court#11",
+"reglage_court#12",
+"reglage_court#13",
+"reglage_court#14",
+"reglage_court#15",
+"reglage_court#2",
+"reglage_court#3",
+"reglage_court#4",
+"reglage_court#5",
+"reglage_court#6",
+"reglage_court#7",
+"reglage_court#8",
+"reglage_court#9"
+],
+"cotes": [
+1,
+-1
+],
+"noms": null
+},
+{
+"nom": "SIE_013_01_HARNAIS",
+"pivot": [
+4.0,
+-110.99185,
+44.5396
+],
+"parent": "SIE_005_01_ASSISE",
+"mats": [
+"acier_ceinture",
+"cuir:cache",
+"cuir:sangle",
+"noir_satin",
+"sangle"
+],
+"ilots": [
+"cuir:harnais_a_b0",
+"cuir:harnais_a_b1",
+"cuir:harnais_a_chant0",
+"cuir:harnais_a_chant1",
+"cuir:harnais_e_b0",
+"cuir:harnais_e_b1",
+"cuir:harnais_e_chant0",
+"cuir:harnais_e_chant1",
+"cuir:harnais_face",
+"reglage#0",
+"reglage#1",
+"reglage#10",
+"reglage#11",
+"reglage#12",
+"reglage#13",
+"reglage#14",
+"reglage#15",
+"reglage#2",
+"reglage#3",
+"reglage#4",
+"reglage#5",
+"reglage#6",
+"reglage#7",
+"reglage#8",
+"reglage#9"
+],
+"cotes": [
+1,
+-1
+],
+"noms": null
+},
+{
+"nom": "SIE_012_01",
+"pivot": [
+4.0,
+-110.24798139195941,
+98.0
+],
+"parent": "SIE_013_01",
+"mats": [
+"noir_brillant"
+],
+"ilots": [
+"boucle_couronne#0",
+"boucle_couronne#1",
+"boucle_couronne#2",
+"boucle_couronne#3"
+],
+"cotes": [
+1,
+-1
+],
+"noms": null
+},
+{
+"nom": "SIE_002_01",
+"pivot": [
+0.0,
+-341.0,
+286.5
+],
+"parent": "SIE_005_01_ASSISE",
+"mats": [
+"acier",
+"noir_mat"
+],
+"ilots": [
+"poignee_av#0",
+"poignee_av#1",
+"poignee_av#2",
+"poignee_av#3"
+],
+"cotes": [
+1,
+-1
+],
+"noms": null
+},
+{
+"nom": "SIE_003_01",
+"pivot": [
+-203.2,
+-262.0,
+170.0
+],
+"parent": "SIE_005_01_ASSISE",
+"mats": [
+"acier",
+"noir_satin"
+],
+"ilots": [
+"palette3#0",
+"palette3#1",
+"palette3#2",
+"palette3#3",
+"palette3#4",
+"palette3#5"
+],
+"cotes": [
+1,
+-1
+],
+"noms": null
+},
+{
+"nom": "SIE_004_01",
+"pivot": [
+-225.2,
+-200.0,
+-24.0
+],
+"parent": "SIE_005_01_ASSISE",
+"mats": [
+"acier",
+"noir_satin"
+],
+"ilots": [
+"palette4#0",
+"palette4#1",
+"palette4#2",
+"palette4#3",
+"palette4#4",
+"palette4#5"
+],
+"cotes": [
+1,
+-1
+],
+"noms": null
+},
+{
+"nom": "SIE_001_01",
+"pivot": [
+-115.09916730877315,
+-205.11754524878577,
+397.7420038577174
+],
+"parent": "SIE_005_01_ASSISE",
+"mats": [
+"noir_mat"
+],
+"ilots": [
+"chauff_b#0",
+"chauff_b#1",
+"chauff_b#2"
+],
+"cotes": [
+1,
+-1
+],
+"noms": null
+},
+{
+"nom": "SIE_RAILS",
+"pivot": [
+0.0,
+0.0,
+0.0
+],
+"parent": null,
+"mats": [
+"alu_rail"
+],
+"ilots": [
+"rail#0",
+"rail_bout00#0",
+"rail_bout01#0",
+"rail_bout10#0",
+"rail_bout11#0"
+],
+"cotes": [
+1,
+-1
+],
+"noms": [
+"SIE_RAILS_G",
+"SIE_RAILS_D"
+]
+},
+{
+"nom": "SIE_023_01",
+"pivot": [
+168.26374649280024,
+695.960412575494,
+-276.31336807009245
+],
+"parent": null,
+"mats": [
+"noir_mat"
+],
+"ilots": [
+"boitier_masque#0",
+"boitier_masque#1",
+"boitier_masque#2",
+"coupelle#0",
+"coupelle#1",
+"coupelle#2"
+],
+"cotes": [
+1,
+-1
+],
+"noms": [
+"SIE_023_02",
+"SIE_023_01"
+]
+},
+{
+"nom": "SIE_023_01_MASQUE",
+"pivot": [
+168.26374649280024,
+695.960412575494,
+-276.31336807009245
+],
+"parent": "SIE_023_01",
+"mats": [
+"alu_satine",
+"bleu_gris",
+"collier_brun",
+"masque_gris",
+"noir_mat",
+"noir_satin",
+"tresse_verte",
+"tuyau_noir",
+"verre_temoin"
+],
+"ilots": [
+"bruit#0",
+"bruit#1",
+"bruit#2",
+"collier5#0",
+"collier5#1",
+"collier5#2",
+"embout_mask2#0",
+"embout_mask2#1",
+"embout_mask2#2",
+"embout_mask3#0",
+"embout_mask3#1",
+"embout_mask3#2",
+"embout_mask4#0",
+"embout_mask4#1",
+"embout_mask4#2",
+"nez#0",
+"nez#1",
+"nez#2",
+"nez#3",
+"nez#4",
+"nez#5",
+"raccord7#0",
+"raccord7#1",
+"raccord7#2",
+"regulateur#0",
+"regulateur#1",
+"regulateur#2",
+"regulateur#3",
+"regulateur#4",
+"regulateur#5",
+"regulateur#6",
+"temoin_corps#0",
+"temoin_corps#1",
+"temoin_corps#2",
+"temoin_corps#3",
+"temoin_corps#4",
+"temoin_corps#5",
+"temoin_corps#6",
+"temoin_corps#7",
+"temoin_corps#8",
+"tresse_verte0#0",
+"tresse_verte0#1",
+"tresse_verte0#2",
+"tresse_verte1#0",
+"tresse_verte1#1",
+"tresse_verte1#2",
+"tuyau_noir6#0",
+"tuyau_noir6#1",
+"tuyau_noir6#2",
+"visage#0",
+"visage#1",
+"visage#2",
+"visage#3"
+],
+"cotes": [
+1,
+-1
+],
+"noms": [
+"SIE_023_02_MASQUE",
+"SIE_023_01_MASQUE"
+]
+},
+{
+"nom": "SIE_021_01",
+"pivot": [
+192.7592105129765,
+616.2582240756882,
+-425.8258132961488
+],
+"parent": "SIE_023_01_MASQUE",
+"mats": [
+"rouge_vif"
+],
+"ilots": [
+"temoin_bague#0",
+"temoin_bague#1",
+"temoin_bague#2",
+"temoin_bague#3"
+],
+"cotes": [
+1,
+-1
+],
+"noms": [
+"SIE_021_02",
+"SIE_021_01"
+]
+},
+{
+"nom": "SIE_016_01",
+"pivot": [
+165.76319861644788,
+665.1886508984692,
+-363.50319607800907
+],
+"parent": "SIE_023_01_MASQUE",
+"mats": [
+"rouge_vif"
+],
+"ilots": [
+"ailette0#0",
+"ailette0#1",
+"ailette0#2"
+],
+"cotes": [
+1,
+-1
+],
+"noms": [
+"SIE_016_03",
+"SIE_016_01"
+]
+},
+{
+"nom": "SIE_016_02",
+"pivot": [
+200.28048762193785,
+617.4003404597494,
+-328.81322425438213
+],
+"parent": "SIE_023_01_MASQUE",
+"mats": [
+"rouge_vif"
+],
+"ilots": [
+"ailette1#0",
+"ailette1#1",
+"ailette1#2"
+],
+"cotes": [
+1,
+-1
+],
+"noms": [
+"SIE_016_04",
+"SIE_016_02"
+]
+},
+{
+"nom": "SIE_017_01",
+"pivot": [
+159.83422366647366,
+644.7173267878677,
+-350.90468050735535
+],
+"parent": "SIE_023_01_MASQUE",
+"mats": [
+"noir_satin"
+],
+"ilots": [
+"SIE_017#0",
+"SIE_017#1",
+"SIE_017#2",
+"SIE_017#3",
+"SIE_017#4"
+],
+"cotes": [
+1,
+-1
+],
+"noms": [
+"SIE_017_02",
+"SIE_017_01"
+]
+},
+{
+"nom": "SIE_018_01",
+"pivot": [
+165.84813166987206,
+638.02267103872,
+-317.8031859886556
+],
+"parent": "SIE_023_01_MASQUE",
+"mats": [
+"noir_satin"
+],
+"ilots": [
+"SIE_018#0",
+"SIE_018#1",
+"SIE_018#2",
+"SIE_018#3",
+"SIE_018#4"
+],
+"cotes": [
+1,
+-1
+],
+"noms": [
+"SIE_018_02",
+"SIE_018_01"
+]
+},
+{
+"nom": "SIE_019_01",
+"pivot": [
+164.64316924504078,
+637.1634677909586,
+-317.78784539606636
+],
+"parent": "SIE_023_01_MASQUE",
+"mats": [
+"noir_brillant"
+],
+"ilots": [
+"SIE_019#0",
+"SIE_019#1",
+"SIE_019#2"
+],
+"cotes": [
+1,
+-1
+],
+"noms": [
+"SIE_019_02",
+"SIE_019_01"
+]
+},
+{
+"nom": "SIE_020_01",
+"pivot": [
+152.81411481108495,
+665.8512362916531,
+-282.2719077144824
+],
+"parent": "SIE_023_01_MASQUE",
+"mats": [
+"gris_fonce"
+],
+"ilots": [
+"SIE_020#0",
+"SIE_020#1",
+"SIE_020#2",
+"SIE_020#3"
+],
+"cotes": [
+1,
+-1
+],
+"noms": [
+"SIE_020_02",
+"SIE_020_01"
+]
+},
+{
+"nom": "SIE_022_01",
+"pivot": [
+121.66540356673704,
+732.8478412921929,
+-511.6526346355923
+],
+"parent": "SIE_023_01_MASQUE",
+"mats": [
+"noir_satin"
+],
+"ilots": [
+"SIE_022#0",
+"SIE_022#1",
+"SIE_022#2"
+],
+"cotes": [
+1,
+-1
+],
+"noms": [
+"SIE_022_02",
+"SIE_022_01"
+]
+},
+{
+"nom": "SIE_CASQUE",
+"pivot": [
+163.82999999999998,
+657.8599999999999,
+-162.56000000000014
+],
+"parent": null,
+"mats": [
+"noir_mat",
+"noir_satin"
+],
+"ilots": [
+"casque_arceau#0",
+"casque_arceau#1",
+"casque_arceau#2",
+"casque_coque#0",
+"casque_coque#1",
+"casque_coque#2",
+"casque_coussin#0",
+"casque_coussin#1",
+"casque_coussin#2",
+"casque_coussinet#0",
+"casque_coussinet#1",
+"casque_coussinet#2",
+"casque_fourche#0",
+"casque_fourche#1",
+"casque_fourche#2",
+"casque_micro#0",
+"casque_micro#1",
+"casque_micro#2",
+"casque_perche#0",
+"casque_perche#1",
+"casque_perche#2",
+"patere_plaque#0",
+"patere_plaque#1",
+"patere_plaque#2",
+"patere_tige#0",
+"patere_tige#1",
+"patere_tige#2"
+],
+"cotes": [
+-1
+],
+"noms": [
+"SIE_CASQUE_G",
+"SIE_CASQUE"
+]
+}
+]

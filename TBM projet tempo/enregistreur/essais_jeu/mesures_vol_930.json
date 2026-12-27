@@ -1,0 +1,157 @@
+{
+ "Asobo TBM 930 Passengers": {
+  "acceleration palier": {
+   "trainee a 120 kt, lb": 454.32141134010726,
+   "CD a 120 kt": 0.04555897456569727,
+   "trainee a 150 kt, lb": 487.51573830920836,
+   "CD a 150 kt": 0.031563693017518116,
+   "trainee a 180 kt, lb": 668.5308169812154,
+   "CD a 180 kt": 0.030454603790687415,
+   "trainee a 200 kt, lb": 810.4594047783118,
+   "CD a 200 kt": 0.029464944761754076,
+   "trainee a 230 kt, lb": 1009.89420335104,
+   "CD a 230 kt": 0.02812814627137366,
+   "vitesse atteinte kt": 232.7713,
+   "couple %": 96.12549,
+   "acceleration a 150 kt, kt/s": 3.0917014087775145
+  },
+  "ralentissement palier": {
+   "trainee a 120 kt, lb": 265.15330049239367,
+   "CD a 120 kt": 0.02800610395661321,
+   "trainee a 150 kt, lb": 471.86905386044566,
+   "CD a 150 kt": 0.030623443721904516,
+   "trainee a 180 kt, lb": 587.4097437920295,
+   "CD a 180 kt": 0.026962966883155907,
+   "trainee a 200 kt, lb": 731.5963148164784,
+   "CD a 200 kt": 0.026620016280758656,
+   "trainee a 230 kt, lb": 890.4042253959815,
+   "CD a 230 kt": 0.025342667182221452
+  },
+  "montee 124": {
+   "vario ft/min": 2890.017,
+   "vitesse kt": 127.2217,
+   "couple %": 95.94841,
+   "masse lb": 5518.388,
+   "assiette deg": 13.460435,
+   "traction lb": 1437.4325,
+   "altitude ft": 5468.867,
+   "ailerons tenus, %": 0.30175779999999996
+  },
+  "plane ralenti 120": {
+   "vario ft/min": -1464.032,
+   "vitesse kt": 111.701,
+   "couple %": 5.508431,
+   "masse lb": 5513.65,
+   "assiette deg": -3.063999,
+   "traction lb": -99.12497,
+   "altitude ft": 5798.853,
+   "ailerons tenus, %": -0.1347656
+  },
+  "palier 120": {
+   "couple %": 21.62972,
+   "vitesse kt": 119.8363,
+   "assiette deg": 2.8465939999999996,
+   "debit lb/h": 183.4318,
+   "vario residuel ft/min": -4.532553500000001
+  },
+  "palier 150": {
+   "couple %": 30.849245,
+   "vitesse kt": 148.97905,
+   "assiette deg": 1.114189,
+   "debit lb/h": 354.79044999999996,
+   "vario residuel ft/min": -42.698814999999996
+  },
+  "palier 200": {
+   "couple %": 74.09863,
+   "vitesse kt": 200.5023,
+   "assiette deg": -0.01158916,
+   "debit lb/h": 441.0666,
+   "vario residuel ft/min": 0.9069021
+  },
+  "decrochage lisse": {
+   "vitesse mini kt": 65.26205,
+   "avertisseur a kt": 82.62566,
+   "vitesse quand la portance casse, kt": 69.7144,
+   "incidence maxi deg": 18.6384,
+   "roulis maxi deg (+ gauche)": -69.69209,
+   "assiette maxi deg": 14.29289,
+   "chute maxi ft/min": -1526.289,
+   "masse lb": 5498.4
+  },
+  "decrochage decollage": {
+   "vitesse mini kt": 59.22775,
+   "avertisseur a kt": 74.26145,
+   "vitesse quand la portance casse, kt": 63.64352,
+   "incidence maxi deg": 19.02467,
+   "roulis maxi deg (+ gauche)": -70.75821,
+   "assiette maxi deg": 14.77254,
+   "chute maxi ft/min": -1521.338,
+   "masse lb": 5495.937
+  },
+  "decrochage atterrissage": {
+   "vitesse mini kt": 49.74711,
+   "avertisseur a kt": 61.16388,
+   "vitesse quand la portance casse, kt": 53.67149,
+   "incidence maxi deg": 20.64277,
+   "roulis maxi deg (+ gauche)": -56.83664,
+   "assiette maxi deg": 11.58726,
+   "chute maxi ft/min": -1501.466,
+   "masse lb": 5493.687
+  },
+  "roulis droite 170": {
+   "de 30 a 30 deg, s": 1.400299072265625,
+   "taux maxi deg/s": 45.91046,
+   "derapage maxi deg": 0.4195424
+  },
+  "roulis droite 90": {
+   "de 30 a 30 deg, s": 2.0688018798828125,
+   "taux maxi deg/s": 30.23376,
+   "derapage maxi deg": 0.802388
+  },
+  "impulsion tangage 170": {
+   "facteur de charge en 0,6 s": 1.430306,
+   "periode s": 2.6215362548828125,
+   "amortissement": 0.3063231285799591,
+   "facteur de charge maxi": 1.601161
+  },
+  "impulsion lacet 170": {
+   "periode s": 1.4113998413085938,
+   "amortissement": 0.22461478982323807,
+   "derapage maxi deg": 10.95802,
+   "roulis apres 12 s deg": -11.53803
+  },
+  "phugoide 170": {
+   "periode s": 46.94719696044922,
+   "amortissement": 0.703796011276728,
+   "roulis final deg": 0.64115
+  },
+  "sortie train seul": {
+   "variation d'assiette deg": -1.8175648999999998,
+   "ecart d'altitude maxi ft": 23.324000000000524
+  },
+  "ralentissement train seul": {
+   "trainee a 120 kt, lb": 441.0341052016519,
+   "CD a 120 kt": 0.045030731620518585,
+   "trainee a 150 kt, lb": 611.4559287642858,
+   "CD a 150 kt": 0.04112230983187312
+  },
+  "sortie volets decollage": {
+   "variation d'assiette deg": -2.49307953,
+   "ecart d'altitude maxi ft": 29.14100000000053
+  },
+  "ralentissement volets decollage": {
+   "trainee a 120 kt, lb": 369.42908096703445,
+   "CD a 120 kt": 0.0378345508833306
+  },
+  "sortie train et volets atterrissage": {
+   "variation d'assiette deg": -3.1304708000000003,
+   "ecart d'altitude maxi ft": 22.96900000000005
+  },
+  "polaire au ralenti": {
+   "CD0": 0.028467477174370003,
+   "k": 0.007362972152379229,
+   "finesse maxi": 34.53575341681828,
+   "traction a 150 kt lb": -124.9927
+  }
+ }
+}

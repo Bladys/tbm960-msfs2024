@@ -1,0 +1,2 @@
+Vitesse moitie | SIM_RATE_DECR | 0 | 0 | SIMULATION RATE;number | 0.5 | 0.01 | 2
+Vitesse quart | SIM_RATE_DECR | 0 | 0 | SIMULATION RATE;number | 0.25 | 0.01 | 2

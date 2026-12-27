@@ -1,0 +1,4 @@
+# rend plusieurs vues d'un fichier fini ; DECOR=1 devant la commande : la cabine de la 0.7.0 autour, sans ses anciens sieges. usage : bash refonte/sieges/voit.sh <fichier.blend> <prefixe d'image> "<vues>" [options de regarde.py...]     journal : <prefixe>.log
+. "/c/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/env.sh"
+F="$1"; P="$2"; N="$3"; shift 3; [ -n "$DECOR" ] && set -- "$@" contexte="$J/TBM960_FUSELAGE.blend" remplace=sieges,CABINE_SIEGES_PASSAGERS,CABINE_SURPIQURES_PASSAGERS,CABINE_CEINTURES_PASSAGERS,CABINE_PIEDS_PASSAGERS,CABINE_ACCOUDOIRS_SIEGES; mapfile -t Q < <("$PY" "$R/sieges/vues.py" "$P" $N | tr -d '\r')
+LIMITE=${LIMITE:-1500} bl "$R/sieges/regarde_s.py" "$F" "${Q[@]}" expo=.5 "lampes=0,31,-185,14;0,31,-215,14;0,31,-245,14" "$@" 2>&1 | grep -E "image|Error|Traceback|contexte|line"

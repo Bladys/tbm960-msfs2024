@@ -1,0 +1,276 @@
+{
+ "pixels": 720000,
+ "devant": 62,
+ "part": 8.61111111111111e-05,
+ "taille": 200,
+ "pieces": [
+  {
+   "noeud": "FUSELAGE_MESH",
+   "matiere": "TBM960_FUSELAGE_AV",
+   "permis": "",
+   "pixels": 335,
+   "devant": 31,
+   "boite": [
+    [
+     -26.0,
+     10.4,
+     -129.2
+    ],
+    [
+     21.4,
+     31.4,
+     -102.1
+    ]
+   ],
+   "lieux": [
+    {
+     "vers": [
+      -0.1,
+      28.9,
+      -115.4
+     ],
+     "pixels": 95,
+     "devant": 12,
+     "ecart_mm": 9999.0
+    },
+    {
+     "vers": [
+      0.0,
+      30.5,
+      -119.2
+     ],
+     "pixels": 106,
+     "devant": 8,
+     "ecart_mm": 9999.0
+    },
+    {
+     "vers": [
+      -0.0,
+      26.6,
+      -110.4
+     ],
+     "pixels": 34,
+     "devant": 6,
+     "ecart_mm": 9999.0
+    },
+    {
+     "vers": [
+      -0.2,
+      24.4,
+      -105.7
+     ],
+     "pixels": 13,
+     "devant": 3,
+     "ecart_mm": 9999.0
+    },
+    {
+     "vers": [
+      -2.0,
+      22.5,
+      -102.7
+     ],
+     "pixels": 1,
+     "devant": 1,
+     "ecart_mm": 12.6
+    },
+    {
+     "vers": [
+      2.0,
+      22.5,
+      -102.4
+     ],
+     "pixels": 1,
+     "devant": 1,
+     "ecart_mm": 4.5
+    },
+    {
+     "vers": [
+      -21.7,
+      24.0,
+      -125.7
+     ],
+     "pixels": 15,
+     "devant": 0,
+     "ecart_mm": 9999.0
+    },
+    {
+     "vers": [
+      -25.3,
+      14.0,
+      -115.6
+     ],
+     "pixels": 12,
+     "devant": 0,
+     "ecart_mm": 9999.0
+    }
+   ],
+   "vues": [
+    "copilote vers nez",
+    "milieu vers droite",
+    "milieu vers gauche",
+    "milieu vers haut",
+    "milieu vers nez",
+    "pilote vers nez"
+   ]
+  },
+  {
+   "noeud": "CABINE_MESH",
+   "matiere": "TBM960_CABINE",
+   "permis": "",
+   "pixels": 211,
+   "devant": 31,
+   "boite": [
+    [
+     8.7,
+     -9.9,
+     -147.7
+    ],
+    [
+     23.1,
+     30.7,
+     -113.9
+    ]
+   ],
+   "lieux": [
+    {
+     "vers": [
+      22.0,
+      15.8,
+      -115.6
+     ],
+     "pixels": 18,
+     "devant": 10,
+     "ecart_mm": 10.2
+    },
+    {
+     "vers": [
+      19.5,
+      26.3,
+      -145.9
+     ],
+     "pixels": 71,
+     "devant": 5,
+     "ecart_mm": 9999.0
+    },
+    {
+     "vers": [
+      19.9,
+      21.2,
+      -123.2
+     ],
+     "pixels": 4,
+     "devant": 4,
+     "ecart_mm": 0.7
+    },
+    {
+     "vers": [
+      22.0,
+      19.8,
+      -147.6
+     ],
+     "pixels": 3,
+     "devant": 3,
+     "ecart_mm": 1.5
+    },
+    {
+     "vers": [
+      22.9,
+      14.4,
+      -147.6
+     ],
+     "pixels": 3,
+     "devant": 3,
+     "ecart_mm": 2.2
+    },
+    {
+     "vers": [
+      8.7,
+      30.6,
+      -122.5
+     ],
+     "pixels": 2,
+     "devant": 2,
+     "ecart_mm": 0.4
+    },
+    {
+     "vers": [
+      17.8,
+      26.5,
+      -131.8
+     ],
+     "pixels": 2,
+     "devant": 2,
+     "ecart_mm": 0.2
+    },
+    {
+     "vers": [
+      9.0,
+      30.6,
+      -122.7
+     ],
+     "pixels": 1,
+     "devant": 1,
+     "ecart_mm": 0.3
+    }
+   ],
+   "vues": [
+    "copilote vers bas",
+    "copilote vers gauche",
+    "milieu vers bas",
+    "milieu vers gauche",
+    "milieu vers haut",
+    "pilote vers bas",
+    "pilote vers gauche",
+    "pilote vers nez"
+   ]
+  },
+  {
+   "noeud": "MP_BAS_MESH",
+   "matiere": "TBM960_OUVRANTS",
+   "permis": "marchepied de la porte pilote, replie",
+   "pixels": 25,
+   "devant": 0,
+   "boite": [
+    [
+     17.4,
+     -11.3,
+     -122.3
+    ],
+    [
+     17.5,
+     -11.1,
+     -118.4
+    ]
+   ],
+   "lieux": [
+    {
+     "vers": [
+      17.5,
+      -11.1,
+      -120.2
+     ],
+     "pixels": 19,
+     "devant": 0,
+     "ecart_mm": 134.5
+    },
+    {
+     "vers": [
+      17.4,
+      -11.2,
+      -120.1
+     ],
+     "pixels": 6,
+     "devant": 0,
+     "ecart_mm": 135.3
+    }
+   ],
+   "vues": [
+    "copilote vers bas",
+    "milieu vers bas",
+    "pilote vers bas"
+   ]
+  }
+ ],
+ "texte": "vieilles pieces devant le poste neuf, vues des trois places de l'equipage : 62 points sur 720000 (0.09 pour mille)",
+ "ok": true
+}

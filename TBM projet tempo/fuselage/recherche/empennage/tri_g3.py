@@ -1,0 +1,6 @@
+exec(open("tri_g.py",encoding="utf8").read().split('if __name__')[0])
+print("front block on the wing root rib"); t("forward end",(1199,396),(915,452)); t("rear end",(1178,394.5),(899.5,456.5)); t("middle",(1188,395.5),(907,454))
+print("rear block"); t("forward end",(1073,404),(849,480)); t("rear end",(1058,404),(836.5,480)); t("bright corner",(1059.5,404),(841.5,484))
+print("low corner of the opening / rear strip"); t("",(1034.5,405.5),(831,488.5))
+print("front strip upper end"); t("",(1238,387.8),(925,440.3)); t("bolt",(1278.5,403.5),(937.8,446.5))
+print("vertical bracket seen at 1218-1233"); t("",(1218,385),(913.5,441.5))

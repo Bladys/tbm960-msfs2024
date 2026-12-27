@@ -1,0 +1,14 @@
+"""refonte11 : axe a tete plate sur la chape avant du tube a ressort (passe sous le verin a -28 degres), graisseur devant la cloison."""
+f = "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/train/src/pieces_train_direction.py"; t = open(f, encoding="utf-8").read()
+def r(a, b, n=1):
+    global t
+    assert t.count(a) == n, (t.count(a), a[:90]); t = t.replace(a, b)
+r('def boulon(l, d=.25, plat=None, h=None, ecrou_="creneaux", fin="visserie", fin_e=None, tourne_=0.0):\n    """Boulon complet : tete six pans, rondelles, fut, ecrou a creneaux goupille ou ecrou frein."""\n    plat = plat or 1.75 * d; h = h or .62 * d; e = .05; fe = fin_e or fin; rr = .60 * plat; p = six_pans(plat, h, fin=fin).T(tra(0, 0, -e) @ rot("X", 180) @ rot("Z", tourne_)) + rondelle(-e, rr, e - .004, fin=fin) + rond(-.02, l + .02, d / 2, 8, fin)',
+  'def boulon(l, d=.25, plat=None, h=None, ecrou_="creneaux", fin="visserie", fin_e=None, tourne_=0.0, plate=False):\n    """Boulon complet : tete six pans (ou axe a tete ronde plate, sans rondelle), rondelles, fut, ecrou a creneaux goupille ou ecrou frein."""\n    plat = plat or 1.75 * d; h = h or .62 * d; e = .05; fe = fin_e or fin; rr = .60 * plat; p = rond(-.02, l + .02, d / 2, 8, fin)\n    p = p + (revolution([(-h, 0), (-h, .80 * d), (-h + .02, .86 * d), (0, .86 * d), (0, 0)], 14, fin, seuil=30) if plate else six_pans(plat, h, fin=fin).T(tra(0, 0, -e) @ rot("X", 180) @ rot("Z", tourne_)) + rondelle(-e, rr, e - .004, fin=fin))')
+r('def axe_chape(e, d=.25, tete=.155):\n    """Boulon d\'articulation d\'une chape de demi-largeur e : tete dessus (+x local), ecrou a creneaux goupille dessous."""\n    return boulon(2 * e, d, 1.75 * d, tete, "creneaux", "visserie", "cadmium_jaune", tourne_=8)',
+  'def axe_chape(e, d=.25, tete=.155, plate=False):\n    """Boulon d\'articulation d\'une chape de demi-largeur e : tete dessus (+x local), ecrou a creneaux goupille dessous."""\n    return boulon(2 * e, d, 1.75 * d, tete, "creneaux", "visserie", "cadmium_jaune", tourne_=8, plate=plate)')
+r('axe_chape(E_RESSORT, .28)', 'axe_chape(E_RESSORT, .28, .075, True)')
+r("    zg = zt - (.2817 * 32.4 - 2.6) / (32.4 - 2.6 - 7.7) * (zt - zc); p = p + (revolution(", "    zg = (A_GRAISSEUR - A[2]) / d[2]; p = p + (revolution(")
+r("A_FIN_TUBE = -97.55                               # axe de la fourche arriere : le tube est raccourci pour tenir dans le volume modelise [E] ; piece reelle : K.PEDALES_LOIN\n",
+  "A_FIN_TUBE = -97.55                               # axe de la fourche arriere : le tube est raccourci pour tenir dans le volume modelise [E] ; piece reelle : K.PEDALES_LOIN\nA_GRAISSEUR = -88.0                               # graisseur, a -96,5 sur la piece reelle : sur le tube raccourci il traverserait le passe-cloison, il est pose devant et n'y touche jamais [E]\n")
+open(f, "w", encoding="utf-8", newline="\n").write(t); print("ok")

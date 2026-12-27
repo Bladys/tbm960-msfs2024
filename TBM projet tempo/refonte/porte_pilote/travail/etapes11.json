@@ -1,0 +1,103 @@
+[
+ {
+  "nom": "construit",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/construire_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote",
+   "modules=porte_pilote,vitrage",
+   "nom=fus1.blend"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/journaux/construit.log",
+  "stop": 1
+ },
+ {
+  "nom": "compte",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/outils/compte.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/fus1.blend",
+   "porte_pilote"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/compte11.txt"
+ },
+ {
+  "nom": "controle",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/controle_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/fus1.blend",
+   "porte_pilote"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/controle11.log"
+ },
+ {
+  "nom": "collisions",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/collisions_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/fus1.blend",
+   "module=porte_pilote",
+   "min=.04",
+   "etats=pilote"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/collisions11.log"
+ },
+ {
+  "nom": "cuit",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/cuire_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote",
+   "PDACBT"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/journaux/cuit.log",
+  "stop": 1
+ },
+ {
+  "nom": "peint",
+  "commande": [
+   "C:/Program Files/Git/usr/bin/bash.exe",
+   "-l",
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/outils/essai_module.sh",
+   "porte_pilote",
+   "porte_pilote,vitrage",
+   "PDACBT",
+   "1024",
+   "p"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/peint11.log",
+  "stop": 0
+ },
+ {
+  "nom": "finit",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/finaliser_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote",
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/projet"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/journaux/finit.log",
+  "stop": 1
+ },
+ {
+  "nom": "vues",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/outils/vues.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/projet/TBM960_FUSELAGE.blend",
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/images/apres_",
+   "vues=voyants,siege5,a3",
+   "contexte=C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/projet/TBM960_FUSELAGE.blend",
+   "remplace=porte_pilote,vitrage",
+   "passes=32"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/vues11.log"
+ },
+ {
+  "nom": "coin",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/outils/coin.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/projet/TBM960_FUSELAGE.blend",
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/images/coin11_",
+   "vues=coin,large,zebre,ar,bas,gros,prise,ouverte,tourne",
+   "rayons=1",
+   "croise=1",
+   "passes=32"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/coin11.log"
+ }
+]

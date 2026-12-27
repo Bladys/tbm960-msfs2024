@@ -1,0 +1,2 @@
+camera : a moi
+pose -0.30 0.62 0.02 -0.30 0.30 0.70 45  -> envoye

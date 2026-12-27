@@ -1,0 +1,3 @@
+# plusieurs lots de vues a la suite. usage : bash suite_vues.sh <fichier .blend> <dossier> <journal> lot lot ...
+B="$1"; D="$2"; J="$3"; shift 3; cd "/h/TBM 980/TBM 960/TBM projet tempo"; : > "$J"
+for l in "$@"; do bash refonte/ailes/outils/vues_ailes.sh "$B" "$D" $l >> "$J" 2>&1; done; echo "FIN suite $(date +%H:%M:%S)" >> "$J"

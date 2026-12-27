@@ -1,0 +1,22 @@
+pret, 21 etapes, echelle 1.319
+etape  0 : heure 19,00  moment 3  capteur 0,183  luminosite voulue 0.006 relue 0,006
+etape  1 : heure 19,00  moment 3  capteur 0,183  luminosite voulue 0.012 relue 0,012
+etape  2 : heure 19,00  moment 3  capteur 0,183  luminosite voulue 0.02 relue 0,02
+etape  3 : heure 18,26  moment 3  capteur 0,776  luminosite voulue 0.006 relue 0,006
+etape  4 : heure 18,26  moment 3  capteur 0,767  luminosite voulue 0.012 relue 0,012
+etape  5 : heure 18,26  moment 3  capteur 0,758  luminosite voulue 0.025 relue 0,025
+etape  6 : heure 18,01  moment 2  capteur 18,675  luminosite voulue 0.008 relue 0,008
+etape  7 : heure 18,01  moment 2  capteur 18,36  luminosite voulue 0.016 relue 0,016
+etape  8 : heure 18,01  moment 2  capteur 18,069  luminosite voulue 0.03 relue 0,03
+etape  9 : heure 17,76  moment 2  capteur 295,316  luminosite voulue 0.015 relue 0,015
+etape 10 : heure 17,77  moment 2  capteur 293,537  luminosite voulue 0.03 relue 0,03
+etape 11 : heure 17,77  moment 2  capteur 291,859  luminosite voulue 0.07 relue 0,07
+etape 12 : heure 17,52  moment 2  capteur 1568,726  luminosite voulue 0.04 relue 0,04
+etape 13 : heure 17,52  moment 2  capteur 1563,204  luminosite voulue 0.1 relue 0,1
+etape 14 : heure 17,52  moment 2  capteur 1557,801  luminosite voulue 0.25 relue 0,25
+etape 15 : heure 17,01  moment 1  capteur 5667,537  luminosite voulue 0.15 relue 0,15
+etape 16 : heure 17,01  moment 1  capteur 5662,913  luminosite voulue 0.4 relue 0,4
+etape 17 : heure 17,01  moment 1  capteur 5657,798  luminosite voulue 1 relue 1
+etape 18 : heure 16,01  moment 1  capteur 9300,773  luminosite voulue 0.8 relue 0,8
+etape 19 : heure 16,01  moment 1  capteur 9299,626  luminosite voulue 1.6 relue 1,6
+etape 20 : heure 16,01  moment 1  capteur 9298,806  luminosite voulue 3 relue 3

@@ -1,0 +1,16 @@
+{
+ "lettre": "G",
+ "heure": "27/12 03:19",
+ "taille": 2048,
+ "ech": 512,
+ "fus": 1798336582.9387918,
+ "pieces": {
+  "CABINE_ARMOIRES": 0.0243,
+  "CABINE_ARMOIRES_FERRURES": 0.0062,
+  "CABINE_DOUBLURE": 0.0914,
+  "CABINE_MUR_BAS_D": 0.2159,
+  "CABINE_MUR_BAS_G": 0.1049,
+  "CABINE_PLINTHE": 0.1931,
+  "CABINE_RAILS": 0.0138
+ }
+}

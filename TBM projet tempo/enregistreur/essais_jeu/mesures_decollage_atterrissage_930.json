@@ -1,0 +1,32 @@
+{
+ "Asobo TBM 930 Passengers": {
+  "decollage": {
+   "distance jusqu'a la rotation ft": 1183.7507193835988,
+   "temps s": 20.30500030517578,
+   "masse lb": 5465.698,
+   "acceleration a 40 kt g": 0.2590228037568151,
+   "ecart de cap maxi deg": 1.7989899999999892,
+   "palonnier moyen % (+ droite)": 3.869288399443786,
+   "distance de roulage ft": 1296.0679696096624,
+   "vitesse au decollage kt": 80.49364,
+   "distance pour 50 ft, ft": 1898.2719242348794,
+   "vitesse a 50 ft kt": 90.31177
+  },
+  "atterrissage": {
+   "finale : couple %": 16.67094,
+   "finale : vitesse kt": 81.41142,
+   "finale : assiette deg": -0.5960586,
+   "finale : chute ft/min": -488.7405,
+   "masse lb": 5459.744,
+   "duree de l'arrondi s": 3.2408981323242188,
+   "vitesse au toucher kt": 79.45867,
+   "chute au toucher ft/min": -354.6915,
+   "assiette au toucher deg": 1.145522,
+   "enfoncement maxi %": 100.0,
+   "facteur de charge maxi": 1.135888,
+   "temps en l'air apres le toucher s": 2.6772656648055366,
+   "freinage moyen g": 0.38229671419169725,
+   "distance de freinage ft": 822.0577850647711
+  }
+ }
+}

@@ -1,0 +1,11 @@
+# essai du train principal, un seul Blender a la fois : bash essai_tp.sh <1024|2048|4096> <lettres> <etapes parmi r s u p e f>      r reunit les trois modules deja construits (essais/train_principal/modules), s serre les ilots de J et P, u cuit, p peint, e etiquettes, f finit
+. "/c/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/train_principal/outils/env_tp.sh"; export ATLAS=$1; L=$2; ET=$3; X="$EP/projet/texture"; h() { echo "$1 $(date +%H:%M:%S)"; }; export LIMITE=3000
+voit() { grep -E "Error|Traceback|assert|px/in|RESULTAT|ECHEC|finie|absent|terminee|remplissage|rempli" "$1" | grep -v Deprecation | tail -${2:-6} | cut -c1-240; }
+MAT=$("$PY" -X utf8 -B -c "import sys; sys.path.insert(0, sys.argv[1]); import chemin, famille as FA; print(' '.join('TBM960_' + n for l, n, t in FA.ATLAS if l in sys.argv[2]))" "$CO" "$L" | tr -d '\r')
+attend; h debut; libre
+case $ET in *r*) bl "$CO/construire.py" "$ES" "pieces=$ES/modules" modules=${MODS:-jambe,roue_princ,puits} > "$EP/journaux/reunit.log" 2>&1; voit "$EP/journaux/reunit.log" 12; h reuni;; esac
+case $ET in *s*) attend; SL=$(echo "$L" | grep -o "[JP]" | paste -sd, -); bl "$Z/outils/serre/serre_uv.py" "$ES/ens1.blend" lettres=$SL trace="$Z/travail" > "$EP/journaux/serre.log" 2>&1; grep "planche\|impossible\|Error" "$EP/journaux/serre.log" | cut -c1-200; h serre;; esac
+case $ET in *u*) attend; bl "$CO/cuire.py" "$ES" $L > "$EP/journaux/cuit.log" 2>&1; voit "$EP/journaux/cuit.log" 3; h cuit;; esac
+case $ET in *p*) attend; for n in $MAT; do for d in "$X" "$X.BLANC_NEUTRE" "$X.NOIR_INTEGRAL"; do for q in ALBD COMP NORM; do rm -f "$d/${n}_$q.png"; done; done; done; PYTHONPATH="$CO" "$PY" -X utf8 -B "${PEINDRE:-$Z/outils/essai_peindre/peindre.py}" "$ES" "$ES/projet/texture" $L > "$EP/journaux/peint.log" 2>&1; voit "$EP/journaux/peint.log" 4; h peint;; esac
+case $ET in *e*) attend; rm -f "$X"/TBM960_*ETIQUETTES_*.png; "$PY" -X utf8 -B "$CO/etiquettes.py" "$ES" "$ES/projet/texture" 2>&1 | tail -1 | cut -c1-200; h etiquettes;; esac
+case $ET in *f*) attend; bl "$CO/finaliser.py" "$ES" "$ES/projet" > "$EP/journaux/finit.log" 2>&1; voit "$EP/journaux/finit.log" 4; ls -la "$EP/projet/"*.blend | awk '{print $5,$9}'; h fini;; esac

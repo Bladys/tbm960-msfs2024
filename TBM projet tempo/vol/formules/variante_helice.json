@@ -1,0 +1,10 @@
+{
+ "_lisez_moi": "Essai a part, pour le ralenti au sol et l'inversion (point 5 de critique.md) : python perf.py --helice --cles variante_helice.json. A ne pas melanger avec le premier essai de l'autre variante.",
+ "PROPELLER/prop_mod_use_absorbed_torque": 1,
+ "PROPELLER/prop_mod_aoa_lift_delta_deg": 4,
+ "PROPELLER/minimum_on_ground_beta": 2,
+ "PROPELLER/prop_betathreshold": 1e-08,
+ "PROPELLER/prop_rpm_limiter_ff_governor_max_rpm": 1900,
+ "PROPELLER/prop_rpm_limiter_ff_governor_pid": "200, 50, 0.2",
+ "PROPELLER/prop_rpm_limiter_ff_governor_active_below_throttle_pos": -0.02
+}

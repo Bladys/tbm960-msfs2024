@@ -1,0 +1,7 @@
+import io, contextlib
+with contextlib.redirect_stdout(io.StringIO()): from relief_test import *
+np.set_printoptions(precision=2, suppress=True, linewidth=200)
+PT = {"PENE_AR": MV.PENES["PP_PENE_AR"][0], "PENE_HAUT": MV.PENES["PP_PENE_HAUT"][0], "PENE_AV": MV.PENES["PP_PENE_AV"][0], "PENE_BAS": MV.PENES["PP_PENE_BAS"][0], "vis haute": (21.61, 26.24, -144.35), "vis mi": (24.95, 14.6, -145.1), "ferrure porte": (25.0, 11.95, -144.9), "teton": (25.2, 7.55, -143.7), "vis doree": (25.5, 2.75, -141.9), "anneau porte": (22.5, -2.9, -140.0), "gache basse": (24.8, -5.3, -136.5), "vis basse": (24.7, -7.4, -133.0), "voyant ar": (20.7, 23.6, -144.5), "voyant av": (21.83, 16.56, -120.46), "voyant av hls": (22.3, 15.8, -119.8), "voyant obl": (20.3, 24.0, -130.33), "voyant bas": (24.18, 4.8, -135.7), "vis haut avant": (19.6, 25.1, -135.1), "vis b1": (23.2, -9.1, -124.4), "vis b2": (23.3, -8.2, -120.2), "vis claire": (23.6, -1.06, -118.8), "ferrure cadre": (24.85, 12.02, -145.23), "anneau cadre": (22.52, -2.56, -139.74), "cordon B": MV.CORDON[1], "cordon A": MV.CORDON[0], "ancre porte": (25.36, 1.81, -117.29)}
+for n, p in PT.items():
+    r = REL(np.array([p], float))[:, 0]; s = float(abscisse([p])[0]); h = habit(np.array([s]))[0]; e = np.interp(-r[2], -h[:7, 1], h[:7, 0]); eb, pp = (r[5], r[7]); ec = eb - pp * (r[11] - r[2]); ef = r[6] - r[8] * (r[11] - r[2])
+    print("%-14s s %6.2f e %5.2f d %5.2f w %5.2f | chant clair e %.2f fonce e %.2f | D %.2f db %.2f | cadre e %.2f" % (n, s, r[3], r[2], r[4], ec, ef, r[10], r[11], e))

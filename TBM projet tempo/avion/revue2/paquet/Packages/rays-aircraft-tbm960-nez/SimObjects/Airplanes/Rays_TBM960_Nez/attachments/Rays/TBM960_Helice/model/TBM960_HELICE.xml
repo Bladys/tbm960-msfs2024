@@ -1,0 +1,12 @@
+<ModelInfo>
+	<LODS>
+		<LOD minSize="60.0" ModelFile="TBM960_HELICE_LOD0.gltf"/>
+		<LOD minSize="25.0" ModelFile="TBM960_HELICE_LOD1.gltf"/>
+		<LOD minSize="8.0" ModelFile="TBM960_HELICE_LOD2.gltf"/>
+		<LOD minSize="2.0" ModelFile="TBM960_HELICE_LOD3.gltf"/>
+		<LOD minSize="0.0" ModelFile="TBM960_HELICE_LOD4.gltf"/>
+	</LODS>
+	<Behaviors Compiled="True" Version="2" Revision="1">
+		<IncludeBase RelativeFile="TBM960_HELICE.behavior.xml"/>
+	</Behaviors>
+</ModelInfo>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{63c98772-6fb2-49b6-a47c-6289600b5f26}" version="1.1">
+	<LODS>
+		<LOD minSize="34" ModelFile="TBM960_CALES_GAUCHE_LOD0.gltf"/>
+		<LOD minSize="12" ModelFile="TBM960_CALES_GAUCHE_LOD1.gltf"/>
+		<LOD minSize="4" ModelFile="TBM960_CALES_GAUCHE_LOD2.gltf"/>
+		<LOD minSize="1.2" ModelFile="TBM960_CALES_GAUCHE_LOD3.gltf"/>
+		<LOD minSize="0" ModelFile="TBM960_CALES_GAUCHE_LOD4.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Réglages communs des interactions, à charger avant les gabarits de clic -->
+		<Component ID="CONFIG">
+			<Parameters Type="Override">
+				<UseParametersFn Name="ASOBO_Configure_Global_Parameters"/>
+			</Parameters>
+		</Component>
+		<!-- Cales montrées avion au sol, train sorti, quand l'état « cales » du simulateur est à 1 ; zones de clic invisibles pour les retirer et les remettre -->
+		<Component ID="CALES_GAUCHE">
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CALES_DE_ROUE_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CALES_DE_ROUE_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(A:COVER ON:0, Bool) (A:SIM ON GROUND, Bool) and (A:GEAR POSITION:1, percent) 99 &gt; and</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CALES_RETIRER</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CALES_RETIRER</COMPONENT_ID>
+				<VISIBILITY_CODE>(A:COVER ON:0, Bool) (A:SIM ON GROUND, Bool) and (A:GEAR POSITION:1, percent) 99 &gt; and</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CALES_POSER</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CALES_POSER</COMPONENT_ID>
+				<VISIBILITY_CODE>(A:COVER ON:0, Bool) ! (A:SIM ON GROUND, Bool) and (A:GROUND VELOCITY, knots) 0.5 &lt; and</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>CALES_RETIRER</IN_BASE_NAME>
+				<IE_NAME>CALES_GAUCHE_RETIRER</IE_NAME>
+				<ON_EVENT>0 (&gt;A:COVER ON:0, Bool) 0 0 (&gt;K:2:COVER_SET)</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Cales de roue : retirer'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+				<MOUSERECT_HIGHLIGHT_NODE_ID>CALES_DE_ROUE_MESH</MOUSERECT_HIGHLIGHT_NODE_ID>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>CALES_POSER</IN_BASE_NAME>
+				<IE_NAME>CALES_GAUCHE_POSER</IE_NAME>
+				<ON_EVENT>1 (&gt;A:COVER ON:0, Bool) 1 0 (&gt;K:2:COVER_SET)</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Cales de roue : poser'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

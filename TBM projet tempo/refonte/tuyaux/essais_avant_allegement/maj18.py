@@ -1,0 +1,22 @@
+p = "refonte/tuyaux/essais/neuf3.py"; s = open(p, encoding="utf-8").read()
+def r(a, b, n=1):
+    global s
+    assert s.count(a) == n, (s.count(a), a[:90]); s = s.replace(a, b)
+r("return g + (.09 * r * min(1, w * r * 2) * np.clip(U @ (k / max(w, 1e-9)), 0, 1) ** 1.5 * math.cos(math.pi * d / e) if plis and plis[0] <= d <= plis[1] and w * r > .13 else 0 * a)", "return g + (.10 * r * min(1, w * r * 2) * np.clip(U @ (k / max(w, 1e-9)), 0, 1) ** 1.5 * math.cos(math.pi * d / e) if plis and plis[0] <= d <= plis[1] and w * r > .19 else 0 * a)")
+r("and np.interp(k * e, L, c) * r > .13]", "and np.interp(k * e, L, c) * r > .19]")
+# colliers des gaines annelees avec elles ; colliers doubles d'huile sans feuillard separe
+r('.90, "alu_brut"); n_ = n_ + _collier_vis(*au_long(X, .42), .96, .32, (1, .2, .4), pres=False)', '.90, "alu_brut") + _collier_vis(*au_long(X, .42), .96, .32, (1, .2, .4), pres=False)')
+r('26, "gaine_noire", ang=10); n_ = n_ + _collier_vis(', '26, "gaine_noire", ang=10) + _collier_vis(')
+r('.82, "alu_brut"); n_ = n_ + _collier_vis(*au_long(X, lb - .30)', '.82, "alu_brut") + _collier_vis(*au_long(X, lb - .30)')
+r('.30, "alu_brut"); n_ = n_ + _collier_vis(*au_long(X, .45), .335, .26, (1, .3, 0), n=14, pres=False)', '.30, "alu_brut") + _collier_vis(*au_long(X, .45), .335, .26, (1, .3, 0), n=14, pres=False)')
+r("l=.5, lp=max(.30, e_), ep=.10, vis=False, n=14)", "acier=None, l=.5, lp=max(.30, e_), ep=.10, vis=False, n=12)", 2)
+open(p, "w", encoding="utf-8", newline="\n").write(s)
+p = "refonte/tuyaux/essais/neuf2.py"; s = open(p, encoding="utf-8").read()
+r("n, fin, ferme=True, seuil=50) + revolution([(-l * .19, b - .02), (-l * .19, b + .03), (l * .19, b + .03), (l * .19, b - .02)], n, acier, ferme=True)", "n, fin, ferme=True, seuil=50) + (revolution([(-l * .19, b - .02), (-l * .19, b + .03), (l * .19, b + .03), (l * .19, b - .02)], n, acier, ferme=True) if acier else Piece())")
+r("-l * .30, l * .30, .015, acier, bas=.015)", "-l * .30, l * .30, .015, acier or \"inox\", bas=.015)")
+r("vis=True, ep=.11, n=18):", "vis=True, ep=.11, n=16):")
+open(p, "w", encoding="utf-8", newline="\n").write(s)
+p = "refonte/tuyaux/essais/remplace_lignes.py"; s = open(p, encoding="utf-8").read()
+r("    def gaine(pts, r, n=24):", "    def gaine(pts, r, n=20):")
+r("return _silicone(pts, r, n, plis=(0, 99))'''", "return _silicone(pts, r, n, plis=(0, 99), ang=11)'''")
+open(p, "w", encoding="utf-8", newline="\n").write(s)

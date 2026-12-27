@@ -1,0 +1,3 @@
+from edite import ch
+ch("neuf_alentour_3.py",[('V(11.62, 1.92, 54.75), V(11.80, 1.80, 56.0), V(11.55, 1.75, 57.5), V(10.9, 1.85, 59.2), V(10.1, 1.95, 61.2), X4(1.6','V(11.45, 1.86, 54.75), V(10.2, 1.55, 55.9), V(9.05, 1.30, 57.2), V(8.72, 1.22, 58.4), V(8.45, 1.18, 60.3), V(8.0, 1.22, 62.1), V(7.85, 1.30, 62.7), X4(1.6'),
+ ('.10, 10, "gaine_noire")[0]\n\n\ndef courroies','.10, 10, "gaine_noire")[0] + PM.bride_coussin(V(8.72, 1.22, 58.4), (0, 0, 1), .10, (-1, 0, 0), lp=.62, l=.34, n=12) + PM.bride_coussin(V(7.85, 1.30, 62.7), (0, 0, 1), .10, (-1, .1, 0), lp=.72, l=.34, n=12)      # deux colliers : bord du boitier d\'accessoires, collier du demarreur ; il passe sous le brin de la courroie etroite\n\n\ndef courroies')])

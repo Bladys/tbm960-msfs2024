@@ -1,0 +1,1 @@
+Touche de drapeau du jeu | TOGGLE_FEATHER_SWITCH_1 | 0 | 0 | L:1:TBM960_GND_FEATHER_DEMANDE;number | 1 | .1 | 2

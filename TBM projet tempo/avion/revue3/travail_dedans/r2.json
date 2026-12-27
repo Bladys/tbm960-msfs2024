@@ -1,0 +1,6 @@
+{"suf":"_ouv","etat":{"PORTE_CABINE":100,"PORTE_PILOTE":100,"COFFRE_AVANT":100},"points":[
+ {"nom":"o_cabine","oeil":[48,12,-224],"vers":[-1,-0.25,0.05],"w":2600,"latmax":0.75,"lonmax":0.95},
+ {"nom":"o_pilote","oeil":[48,18,-124],"vers":[-1,-0.3,-0.1],"w":2600,"latmax":0.75,"lonmax":0.95},
+ {"nom":"o_coffre","oeil":[38,8,-84],"vers":[-1,-0.3,0],"w":2200,"latmax":0.75,"lonmax":0.95},
+ {"nom":"o_pilote_bas","oeil":[42,6,-118],"vers":[-1,-0.1,-0.4],"w":2200,"latmax":0.75,"lonmax":0.95}
+]}

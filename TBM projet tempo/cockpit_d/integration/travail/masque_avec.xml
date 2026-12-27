@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{8b1c6d52-3a7e-4f0b-9c55-2e960c0c9601}" version="1.1">
+	<LODS>
+		<LOD minSize="60" ModelFile="TBM960_COCKPIT_LOD0.gltf"/>
+		<LOD minSize="16" ModelFile="TBM960_COCKPIT_LOD1.gltf"/>
+		<LOD minSize="5" ModelFile="TBM960_COCKPIT_LOD2.gltf"/>
+		<LOD minSize="1.8" ModelFile="TBM960_COCKPIT_LOD3.gltf"/>
+		<LOD minSize="0" ModelFile="TBM960_COCKPIT_LOD4.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\InteriorDefs.xml"/>
+		<!-- TBM 960 : comportements du poste détaillé. Écrit par cockpit_d/comportements/genere.py : ne pas corriger à la main -->
+		<!-- Jeux de positions, de bas en haut ou de gauche à droite. Le texte entre apostrophes est celui de la bulle -->
+		<ParametersFn Name="TBM960_Positions_Marche">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>OFF</POS_0>
+					<POS_1>ON</POS_1>
+					<POS_OFF_TOOLTIP_CODE>'Arrêt'</POS_OFF_TOOLTIP_CODE>
+					<POS_ON_TOOLTIP_CODE>'Marche'</POS_ON_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Barre">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>ISOLE</POS_0>
+					<POS_1>NORMAL</POS_1>
+					<POS_ISOLE_TOOLTIP_CODE>'Baissée : tout est coupé'</POS_ISOLE_TOOLTIP_CODE>
+					<POS_NORMAL_TOOLTIP_CODE>'Levée : normal'</POS_NORMAL_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Source">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>OFF</POS_0>
+					<POS_1>BATT</POS_1>
+					<POS_2>GPU</POS_2>
+					<POS_OFF_TOOLTIP_CODE>'Arrêt (OFF)'</POS_OFF_TOOLTIP_CODE>
+					<POS_BATT_TOOLTIP_CODE>'Batterie (BATT)'</POS_BATT_TOOLTIP_CODE>
+					<POS_GPU_TOOLTIP_CODE>'Groupe de parc (GPU)'</POS_GPU_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Generatrice">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>OFF</POS_0>
+					<POS_1>MAIN</POS_1>
+					<POS_2>STBY</POS_2>
+					<POS_OFF_TOOLTIP_CODE>'Arrêt (OFF)'</POS_OFF_TOOLTIP_CODE>
+					<POS_MAIN_TOOLTIP_CODE>'Principale (MAIN)'</POS_MAIN_TOOLTIP_CODE>
+					<POS_STBY_TOOLTIP_CODE>'Secours (ST-BY)'</POS_STBY_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Mode_Moteur">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>OFF</POS_0>
+					<POS_1>RUN</POS_1>
+					<POS_OFF_TOOLTIP_CODE>'Arrêt (OFF)'</POS_OFF_TOOLTIP_CODE>
+					<POS_RUN_TOOLTIP_CODE>'Marche (RUN)'</POS_RUN_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Pompe">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>OFF</POS_0>
+					<POS_1>ON</POS_1>
+					<POS_2>AUTO</POS_2>
+					<POS_OFF_TOOLTIP_CODE>'Arrêt (OFF)'</POS_OFF_TOOLTIP_CODE>
+					<POS_ON_TOOLTIP_CODE>'Marche (ON)'</POS_ON_TOOLTIP_CODE>
+					<POS_AUTO_TOOLTIP_CODE>'Automatique (AUTO)'</POS_AUTO_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_AP_Trims">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>OFF</POS_0>
+					<POS_1>AP_OFF</POS_1>
+					<POS_2>ON</POS_2>
+					<POS_OFF_TOOLTIP_CODE>'Tout coupé (OFF)'</POS_OFF_TOOLTIP_CODE>
+					<POS_AP_OFF_TOOLTIP_CODE>'Pilote automatique coupé (AP OFF)'</POS_AP_OFF_TOOLTIP_CODE>
+					<POS_ON_TOOLTIP_CODE>'Marche (ON)'</POS_ON_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Demarreur">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>OFF</POS_0>
+					<POS_1>ON</POS_1>
+					<POS_OFF_TOOLTIP_CODE>'Arrêt'</POS_OFF_TOOLTIP_CODE>
+					<POS_ON_TOOLTIP_CODE>'Marche ou abandon (ON/ABORT)'</POS_ON_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Phares">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>OFF</POS_0>
+					<POS_1>TAXI</POS_1>
+					<POS_2>LDG</POS_2>
+					<POS_OFF_TOOLTIP_CODE>'Arrêt (OFF)'</POS_OFF_TOOLTIP_CODE>
+					<POS_TAXI_TOOLTIP_CODE>'Roulage (TAXI)'</POS_TAXI_TOOLTIP_CODE>
+					<POS_LDG_TOOLTIP_CODE>'Atterrissage (LDG)'</POS_LDG_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Selecteur">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>LEFT</POS_0>
+					<POS_1>RIGHT</POS_1>
+					<POS_2>OFF</POS_2>
+					<POS_LEFT_TOOLTIP_CODE>'Gauche (L)'</POS_LEFT_TOOLTIP_CODE>
+					<POS_RIGHT_TOOLTIP_CODE>'Droite (R)'</POS_RIGHT_TOOLTIP_CODE>
+					<POS_OFF_TOOLTIP_CODE>'Fermé (OFF)'</POS_OFF_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Frein_Parc">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>RELEASED</POS_0>
+					<POS_1>ON</POS_1>
+					<POS_RELEASED_TOOLTIP_CODE>'Desserré (OFF)'</POS_RELEASED_TOOLTIP_CODE>
+					<POS_ON_TOOLTIP_CODE>'Serré (ON)'</POS_ON_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Train">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>DOWN</POS_0>
+					<POS_1>UP</POS_1>
+					<POS_DOWN_TOOLTIP_CODE>'Sorti (DN)'</POS_DOWN_TOOLTIP_CODE>
+					<POS_UP_TOOLTIP_CODE>'Rentré (UP)'</POS_UP_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Volets">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>UP</POS_0>
+					<POS_1>TO</POS_1>
+					<POS_2>LDG</POS_2>
+					<POS_UP_TOOLTIP_CODE>'Rentrés (UP)'</POS_UP_TOOLTIP_CODE>
+					<POS_TO_TOOLTIP_CODE>'Décollage (TO)'</POS_TO_TOOLTIP_CODE>
+					<POS_LDG_TOOLTIP_CODE>'Atterrissage (LDG)'</POS_LDG_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Comp_Ailerons">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>LEFT</POS_0>
+					<POS_1>NEUTRAL</POS_1>
+					<POS_2>RIGHT</POS_2>
+					<POS_LEFT_TOOLTIP_CODE>'À gauche (L)'</POS_LEFT_TOOLTIP_CODE>
+					<POS_NEUTRAL_TOOLTIP_CODE>'Repos'</POS_NEUTRAL_TOOLTIP_CODE>
+					<POS_RIGHT_TOOLTIP_CODE>'À droite (R)'</POS_RIGHT_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Balise">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>ARM</POS_0>
+					<POS_1>ON</POS_1>
+					<POS_ARM_TOOLTIP_CODE>'Armée (ARM/OFF)'</POS_ARM_TOOLTIP_CODE>
+					<POS_ON_TOOLTIP_CODE>'Émission (ON)'</POS_ON_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Masques_Passagers">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>DEPLOY</POS_0>
+					<POS_1>STBY</POS_1>
+					<POS_DEPLOY_TOOLTIP_CODE>'Sortir les masques (DEPLOY)'</POS_DEPLOY_TOOLTIP_CODE>
+					<POS_STBY_TOOLTIP_CODE>'Attente (STBY)'</POS_STBY_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Oxygene">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>ON</POS_0>
+					<POS_1>OFF</POS_1>
+					<POS_ON_TOOLTIP_CODE>'Ouvert (ON)'</POS_ON_TOOLTIP_CODE>
+					<POS_OFF_TOOLTIP_CODE>'Fermé (OFF)'</POS_OFF_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Barre_Liaison">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>NORM</POS_0>
+					<POS_1>EMER</POS_1>
+					<POS_NORM_TOOLTIP_CODE>'Normal (NORM)'</POS_NORM_TOOLTIP_CODE>
+					<POS_EMER_TOOLTIP_CODE>'Secours (EMER)'</POS_EMER_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Disjoncteur">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>OFF</POS_0>
+					<POS_1>ON</POS_1>
+					<POS_OFF_TOOLTIP_CODE>'Enfoncé'</POS_OFF_TOOLTIP_CODE>
+					<POS_ON_TOOLTIP_CODE>'Tiré : circuit coupé'</POS_ON_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Affichage">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>NORMAL</POS_0>
+					<POS_1>SECOURS</POS_1>
+					<POS_NORMAL_TOOLTIP_CODE>'Normal'</POS_NORMAL_TOOLTIP_CODE>
+					<POS_SECOURS_TOOLTIP_CODE>'Secours (BACKUP)'</POS_SECOURS_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Air_Moteur">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>OFF</POS_0>
+					<POS_1>AUTO</POS_1>
+					<POS_OFF_TOOLTIP_CODE>'Fermé (OFF/RST)'</POS_OFF_TOOLTIP_CODE>
+					<POS_AUTO_TOOLTIP_CODE>'Automatique (AUTO)'</POS_AUTO_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Ventilation">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>OFF</POS_0>
+					<POS_1>AUTO</POS_1>
+					<POS_2>V1</POS_2>
+					<POS_3>V2</POS_3>
+					<POS_4>V3</POS_4>
+					<POS_5>V4</POS_5>
+					<POS_OFF_TOOLTIP_CODE>'Arrêt (OFF)'</POS_OFF_TOOLTIP_CODE>
+					<POS_AUTO_TOOLTIP_CODE>'Automatique (AUTO)'</POS_AUTO_TOOLTIP_CODE>
+					<POS_V1_TOOLTIP_CODE>'Vitesse 1'</POS_V1_TOOLTIP_CODE>
+					<POS_V2_TOOLTIP_CODE>'Vitesse 2'</POS_V2_TOOLTIP_CODE>
+					<POS_V3_TOOLTIP_CODE>'Vitesse 3'</POS_V3_TOOLTIP_CODE>
+					<POS_V4_TOOLTIP_CODE>'Vitesse 4'</POS_V4_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Vitesse_Voulue">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>FMS</POS_0>
+					<POS_1>MAN</POS_1>
+					<POS_FMS_TOOLTIP_CODE>'Donnée par le FMS'</POS_FMS_TOOLTIP_CODE>
+					<POS_MAN_TOOLTIP_CODE>'À la main (MAN)'</POS_MAN_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Tirette">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>CLOSED</POS_0>
+					<POS_1>OPEN</POS_1>
+					<POS_CLOSED_TOOLTIP_CODE>'Poussée : normal'</POS_CLOSED_TOOLTIP_CODE>
+					<POS_OPEN_TOOLTIP_CODE>'Tirée : ouvert'</POS_OPEN_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Chauffage_Siege">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>LOW</POS_0>
+					<POS_1>OFF</POS_1>
+					<POS_2>HI</POS_2>
+					<POS_LOW_TOOLTIP_CODE>'Faible (I)'</POS_LOW_TOOLTIP_CODE>
+					<POS_OFF_TOOLTIP_CODE>'Arrêt (O)'</POS_OFF_TOOLTIP_CODE>
+					<POS_HI_TOOLTIP_CODE>'Fort (II)'</POS_HI_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Melange">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>N</POS_0>
+					<POS_1>PUR</POS_1>
+					<POS_N_TOOLTIP_CODE>'Air et oxygène (N)'</POS_N_TOOLTIP_CODE>
+					<POS_PUR_TOOLTIP_CODE>'Oxygène pur (100 %)'</POS_PUR_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Surpression">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>NORMAL</POS_0>
+					<POS_1>EMERGENCY</POS_1>
+					<POS_NORMAL_TOOLTIP_CODE>'Normal'</POS_NORMAL_TOOLTIP_CODE>
+					<POS_EMERGENCY_TOOLTIP_CODE>'Surpression (EMERGENCY)'</POS_EMERGENCY_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Ferme_Ouvert">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>CLOSED</POS_0>
+					<POS_1>OPEN</POS_1>
+					<POS_CLOSED_TOOLTIP_CODE>'Fermé'</POS_CLOSED_TOOLTIP_CODE>
+					<POS_OPEN_TOOLTIP_CODE>'Ouvert'</POS_OPEN_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Trois_Sens">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>P0</POS_0>
+					<POS_1>P1</POS_1>
+					<POS_2>P2</POS_2>
+					<POS_P0_TOOLTIP_CODE>'Vers l’avant'</POS_P0_TOOLTIP_CODE>
+					<POS_P1_TOOLTIP_CODE>'Au milieu'</POS_P1_TOOLTIP_CODE>
+					<POS_P2_TOOLTIP_CODE>'Vers l’arrière'</POS_P2_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Trois_Hauteurs">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>P0</POS_0>
+					<POS_1>P1</POS_1>
+					<POS_2>P2</POS_2>
+					<POS_P0_TOOLTIP_CODE>'Vers le haut'</POS_P0_TOOLTIP_CODE>
+					<POS_P1_TOOLTIP_CODE>'Au milieu'</POS_P1_TOOLTIP_CODE>
+					<POS_P2_TOOLTIP_CODE>'Vers le bas'</POS_P2_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Bouche_Ronde">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>P0</POS_0>
+					<POS_1>P1</POS_1>
+					<POS_2>P2</POS_2>
+					<POS_3>P3</POS_3>
+					<POS_4>P4</POS_4>
+					<POS_P0_TOOLTIP_CODE>'Vers le bas'</POS_P0_TOOLTIP_CODE>
+					<POS_P1_TOOLTIP_CODE>'Vers la gauche'</POS_P1_TOOLTIP_CODE>
+					<POS_P2_TOOLTIP_CODE>'Tout droit'</POS_P2_TOOLTIP_CODE>
+					<POS_P3_TOOLTIP_CODE>'Vers la droite'</POS_P3_TOOLTIP_CODE>
+					<POS_P4_TOOLTIP_CODE>'Vers le haut'</POS_P4_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Selecteur_Secours">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>NORMAL</POS_0>
+					<POS_1>SECOURS</POS_1>
+					<POS_NORMAL_TOOLTIP_CODE>'Enfoncé : normal'</POS_NORMAL_TOOLTIP_CODE>
+					<POS_SECOURS_TOOLTIP_CODE>'Tiré : pompe à main vers le train'</POS_SECOURS_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<ParametersFn Name="TBM960_Positions_Poignee">
+			<ReturnParameters>
+				<UseParametersFn Name="ASOBO_Auto_Define_Positions_And_Tooltips_Helper">
+					<POS_0>CLOSED</POS_0>
+					<POS_1>OPEN</POS_1>
+					<POS_CLOSED_TOOLTIP_CODE>'Bloquée'</POS_CLOSED_TOOLTIP_CODE>
+					<POS_OPEN_TOOLTIP_CODE>'Libérée'</POS_OPEN_TOOLTIP_CODE>
+				</UseParametersFn>
+			</ReturnParameters>
+		</ParametersFn>
+		<Component ID="MASQUE_01">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>SIE_023_01_MASQUE</IN_BASE_NAME>
+				<NODE_ID>SIE_023_01_MASQUE_PRISE</NODE_ID>
+				<MOUSERECT_HIGHLIGHT_NODE_ID>SIE_023_01_MASQUE</MOUSERECT_HIGHLIGHT_NODE_ID>
+				<PART_ID>SIE_023_01_MASQUE</PART_ID>
+				<ANIM_NAME>SIE_023_01_MASQUE</ANIM_NAME>
+				<IE_TYPE>SAFETY</IE_TYPE>
+				<IE_NAME>MASQUE_01</IE_NAME>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Masque à oxygène (pilote) : mettre ou ranger'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_VALUE>(L:1:TBM960_MASQUE_01, number) if{ 'Mis' } els{ 'Rangé' }</IE_TOOLTIP_VALUE>
+				<IE_TOOLTIP_VALUE_ID/>
+				<ON_EVENT>(L:1:TBM960_MASQUE_01, number) ! sp9 l9 (&gt;L:1:TBM960_MASQUE_01, number) 10 (&gt;L:1:TBM960_MASQUE_01_T, number) l9 if{ (L:1:TBM960_MASQUE_01_ESSAI, number) 5 max (&gt;L:1:TBM960_MASQUE_01_ESSAI, number) }</ON_EVENT>
+				<SOUND_EVENT_GROUP>CONTROLS</SOUND_EVENT_GROUP>
+				<SOUND_EVENT_TYPE_ID>12</SOUND_EVENT_TYPE_ID>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

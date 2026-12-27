@@ -1,0 +1,5 @@
+exec(open("H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte6/src/travail_prise/v5/essai.py").read())
+Y=dict(CAM)
+for a,d in dict(av=(0,0,3),ar=(0,0,-3),ht=(0,2.5,0),bs=(0,-2.5,0),g=(2,0,0),dr=(-3,0,0)).items(): Y["p_"+a]=EYE+np.array(d)
+Y["copilote"]=EYE*[-1,1,1]; Y["rang2"]=EYE+np.array([0,0,-40.]); Y["rang2_d"]=EYE*[-1,1,1]+np.array([0,0,-40.])
+tableau(eyes=Y)

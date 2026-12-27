@@ -1,0 +1,5 @@
+import sys; exec(open(sys.argv[2]+"/hcam.py",encoding="utf-8").read())
+dessin("n960dh",(3020,960,3840,1480),2.2,"v_n960dh.jpg")
+dessin("fhahf651",(2180,820,3240,1320),1.8,"v_hf651.jpg")
+dessin("fhahf554",(1650,820,2560,1300),2.1,"v_hf554.jpg")
+dessin("n961pg",(100,1500,1650,2300),1.2,"v_n961pg.jpg",sg=-1)

@@ -1,0 +1,4 @@
+Manette au ralenti | THROTTLE1_SET | 0 | 0 | GENERAL ENG THROTTLE LEVER POSITION:1;percent | 0 | 1 | 1
+Frein de parc | PARKING_BRAKE_SET | 1 | 0 | BRAKE PARKING POSITION;Bool | 1 | .1 | 2
+Demarrage automatique | ENGINE_AUTO_START | 0 | 0 | GENERAL ENG COMBUSTION:1;Bool | 1 | .1 | 60
+Ralenti atteint | - | 0 | 0 | TURB ENG N1:1;percent | 60 | 8 | 60

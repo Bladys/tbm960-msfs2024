@@ -1,0 +1,8 @@
+exec(open("C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/nez3/haut2/outils/ed1.py",encoding="utf-8").read().split("# ---- cotes")[0])
+t,c=lit("pieces_train_direction.py")
+t=rem(t,'''axe_chape(E_U, .30).T(rot("Z", 180 if a is A else 0))).T(M)''','''(axe_chape(E_U, .30, .10, plate=True).T(rot("Z", 180)) if a is A else axe_chape(E_U, .30))).T(M)''')
+t=rem(t,'''Le boulon avant est monte tete en bas [E] : ecrou en bas, il toucherait la peau du capot au-dela de 20 deg de braquage."""''','''Le boulon avant est un axe a tete plate, tete en bas [E] : ecrou en bas, il entrerait dans la peau du capot au-dela de 16 deg de braquage."""''')
+ecrit("pieces_train_direction.py",t,c)
+t,c=lit("cotes_train.py")
+t=rem(t,'''DIR_V2 = dict(bras=4.35, angle=120.0, y=26.45)                 # T : deuxieme bras du levier en V, vers l'exterieur et l'arriere : il recoit la bielle qui vient du levier-relais''','''DIR_V2 = dict(bras=4.35, angle=120.0, y=26.57)                 # T : deuxieme bras du levier en V, vers l'exterieur et l'arriere : il recoit la bielle qui vient du levier-relais ; bout releve de 0,12 in : la bielle passe a plus de 0,1 in de la peau du capot a tous les braquages [E]''')
+ecrit("cotes_train.py",t,c); print("ok")

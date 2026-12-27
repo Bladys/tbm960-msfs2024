@@ -1,0 +1,674 @@
+# -*- coding: utf-8 -*-
+"""Module `vitrage` : pare-brise, glace laterale droite, glace de la porte pilote, sept hublots, issue de secours.
+Repere H = (x, y, a) en pouces ; carte (u, a) : developpement de la peau vu de dehors ; e = ecart hors du contour d'une ouverture (negatif : devant le verre), d = hauteur hors de la peau (negatif : vers la cabine).
+Tout se deduit de F.contour(...) : si les contours communs sont corriges, le module suit.
+Mesures : photos redressees dans la carte de chaque ouverture (N330KT, F-HAHF, N961PG calees ; TBM 960 et 980 de face, calees par moi). Profondeurs des encadrements : parallaxe entre deux photos. Vis du cadre au pas de 50 mm (1,97 in)."""
+import math, importlib
+import numpy as np
+from geo import *
+import formes as X
+import tolerie as T
+import surface_fuselage as S
+import cotes_fuselage as F
+
+J = F.JEU; G_, D_ = 1, -1
+K0 = T.Carte(0)                                   # carte du toit et du pare-brise : u vers la droite de l'avion (u = -x pres de l'axe)
+PAS = 1.97                                        # 50 mm
+DECORS = []
+CREME, NOIR, GRIS = "garniture_claire", "garniture_noire", "garniture_grise"
+
+
+# ================================================================== outils : contours
+def leger(K, C, tol=.014, lmax=2.6, ferme=True, plan=None):
+    """contour allege : le moins de points possible pour que la corde s'ecarte de moins de tol de la peau, segments de lmax au plus. Garde les coins vifs. plan : tolerance plus serree dans le plan de la tole (coins des hublots)."""
+    C = T.serre(T.propre(T.direct(C)), .35, .35) if ferme else T.serre(np.asarray(C, float), .35, .35, False)
+    if ferme:
+        e0, e1 = C - np.roll(C, 1, 0), np.roll(C, -1, 0) - C; an = np.abs(np.arctan2(e0[:, 0] * e1[:, 1] - e0[:, 1] * e1[:, 0], (e0 * e1).sum(1))); C = np.roll(C, -int(an.argmax()), 0); D = np.r_[C, C[:1]]
+    else:
+        D = C
+    P = K.point(D); N = K.normale(D) if plan else None; L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; I = [0]; n = len(D) - 1
+    while I[-1] < n:
+        i = I[-1]; j = i + 1
+        while j < n and L[j + 1] - L[i] <= lmax:
+            w = P[j + 1] - P[i]; l = np.linalg.norm(w); m = P[i + 1:j + 1] - P[i]
+            if np.linalg.norm(np.cross(m, w), axis=1).max() / max(l, 1e-9) > tol: break
+            if plan and np.abs(m @ np.cross(w / max(l, 1e-9), N[i])).max() > plan: break
+            j += 1
+        I.append(j)
+    return D[I[:-1]] if ferme else D[I]
+
+
+def courbe(C, pas=.1):
+    """contour ferme repasse par une courbe lisse (cubique periodique) qui garde tous ses points : F.contour n'en a qu'un tous les .3 a .55 in, trop peu pour des coins vus de pres"""
+    C = T.serre(T.propre(T.direct(C)), .7, .7); n = len(C); i = np.arange(n); D = np.roll(C, -1, 0) - C; h = np.linalg.norm(D, axis=1); g = np.roll(h, 1); A = np.zeros((n, n)); A[i, i - 1] = g; A[i, i] = 2 * (g + h); A[i, (i + 1) % n] = h; D = D / h[:, None]; M = np.linalg.solve(A, 6 * (D - np.roll(D, 1, 0))); Q = []
+    for j in range(n): k = (j + 1) % n; m = max(1, math.ceil(h[j] / pas)); t = (np.arange(m) / m * h[j])[:, None]; r = h[j] - t; Q.append((M[j] * r ** 3 + M[k] * t ** 3) / (6 * h[j]) + (C[j] / h[j] - M[j] * h[j] / 6) * r + (C[k] / h[j] - M[k] * h[j] / 6) * t)
+    return np.concatenate(Q)
+
+
+def vers(ce, P, lignes):
+    """pour chaque point P, le point de la premiere ligne brisee rencontree en allant de ce vers P : place les levres d'un encadrement sans que les rayons se croisent aux coins"""
+    P = np.asarray(P, float); d = P - ce; d /= np.linalg.norm(d, axis=1, keepdims=True); t = np.full(len(P), np.inf)
+    for l in lignes:
+        l = np.asarray(l, float) - ce; A, E = l[:-1], np.diff(l, axis=0); de = d[:, None, 0] * E[None, :, 1] - d[:, None, 1] * E[None, :, 0]; de = np.where(np.abs(de) < 1e-12, 1e-12, de); q = (A[:, 0] * E[:, 1] - A[:, 1] * E[:, 0])[None] / de; s = (A[None, :, 0] * d[:, None, 1] - A[None, :, 1] * d[:, None, 0]) / de
+        t = np.minimum(t, np.where((s > -1e-6) & (s < 1 + 1e-6) & (q > 0), q, np.inf).min(1))
+    return ce + d * np.where(np.isfinite(t), t, 0)[:, None], np.isfinite(t)
+
+
+def lisse_boucle(C, l=.5, pas=.15):
+    """boucle fermee dont les coins sont fondus sur une longueur l"""
+    C = np.asarray(C, float); n = int(T.longueur(C)[-1] / pas); Q = T.au_long(C, np.arange(n) * T.longueur(C)[-1] / n); m = int(3 * l / pas); g = np.exp(-.5 * (np.arange(-m, m + 1) * pas / l) ** 2); g /= g.sum(); return np.stack([np.convolve(np.r_[Q[-m:, i], Q[:, i], Q[:m, i]], g, "valid") for i in (0, 1)], 1)
+
+
+def prolonge(L, l=3.0):
+    """ligne ouverte allongee de l aux deux bouts"""
+    L = np.asarray(L, float); a, b = L[0] - L[1], L[-1] - L[-2]; return np.r_[[L[0] + a / np.linalg.norm(a) * l], L, [L[-1] + b / np.linalg.norm(b) * l]]
+
+
+def coupe(C, p, n):
+    """partie du contour C situee du cote ou (q - p).n > 0"""
+    C = np.asarray(C, float); n = np.asarray(n, float); h = (C - p) @ n; Q = []
+    for i in range(len(C)):
+        j = (i + 1) % len(C)
+        if h[i] >= 0: Q.append(C[i])
+        if (h[i] >= 0) != (h[j] >= 0): Q.append(C[i] + (C[j] - C[i]) * h[i] / (h[i] - h[j]))
+    return T.propre(np.array(Q))
+
+
+def rect_ua(u0, u1, a0, a1, r=.2):
+    """rectangle a coins arrondis dans la carte"""
+    return T.arrondi([(u0, a0), (u1, a0), (u1, a1), (u0, a1)], r, max(.08, r * .45))
+
+
+def sur(C, L, s):
+    """points d'une ligne ouverte aux abscisses s (L : abscisses de ses points)"""
+    return np.stack([np.interp(s, L, C[:, i]) for i in (0, 1)], 1)
+
+
+def pouces(K, C):
+    """abscisses des points d'une ligne ouverte comptees sur la peau, en vrais pouces : la carte K0 n'est pas isometrique sur la verriere (jusqu'a 14 % d'ecart le long du bord arriere du pare-brise)"""
+    return np.r_[0, np.cumsum(np.linalg.norm(np.diff(K.point(C), axis=0), axis=1))]
+
+
+def reg(s0, s1, pas=PAS):
+    """abscisses regulieres de s0 a s1, pas le plus proche du pas demande"""
+    return np.linspace(s0, s1, max(1, round(abs(s1 - s0) / pas)) + 1)
+
+
+# ================================================================== outils : solides
+def couronne(K, R, D, fins="joint_noir", ferme=True, bouts=True):
+    """Solide de section fermee : R (points, m, 2) places dans la carte K, D (points, m) hauteurs. fins : une finition, une liste par segment de profil, ou une fonction (i, q) -> finition."""
+    R = np.asarray(R, float); k, m = R.shape[:2]; D = np.broadcast_to(np.asarray(D, float), (k, m)); V = K.point(R.reshape(-1, 2), D.ravel()); L = T.longueur(R[:, 0], ferme); e = np.linalg.norm(R - R[:, :1], axis=2)[0]; pp = np.stack([e, D[0]], 1); pp = np.r_[pp, pp[:1]]; H = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pp, axis=0), axis=1))]
+    i0 = k // 3; a, b = R[i0], R[(i0 + 1) % k]; g = b.mean(0) - a.mean(0); g = np.array([g[1], -g[0]]) / np.linalg.norm(g); x = (a - a[0]) @ g; y = D[i0]; s = .5 * float((x * np.roll(y, -1) - np.roll(x, -1) * y).sum())
+    fi = fins if callable(fins) else (lambda i, q: fins) if isinstance(fins, str) else (lambda i, q: fins[q]); Q, U, M = [], [], []
+    for i in range(k if ferme else k - 1):
+        j = (i + 1) % k; b = math.floor(L[i] / 90.0) * 500.0
+        for q in range(m):
+            r = (q + 1) % m; f = (i * m + q, j * m + q, j * m + r, i * m + r); u = [(b + L[i], H[q]), (b + L[i + 1], H[q]), (b + L[i + 1], H[q + 1]), (b + L[i], H[q + 1])]
+            if s > 0: f, u = f[::-1], u[::-1]
+            Q.append(f); U.append(u); M.append(fi(i, q))
+    if not ferme and bouts:
+        for i, sg in ((0, 1), (k - 1, -1)):
+            f = [i * m + q for q in range(m)]; g = R[min(i + 1, k - 1)] - R[max(i - 1, 0)]; g = g.mean(0); g = np.array([g[1], -g[0]]) / np.linalg.norm(g); u = [(9000 + sg * 40 + float((R[i, q] - R[i, 0]) @ g), float(D[i, q])) for q in range(m)]; f, u = (f, u) if (sg > 0) == (s > 0) else (f[::-1], u[::-1]); Q.append(tuple(f)); U.append(u); M.append(fi(min(i, k - 2), 0))
+    return Piece().ajoute(V, Q, U, M)
+
+
+def anneau(K, C, prof, fins="joint_noir", ferme=True, bouts=True, dz=0.0):
+    """Section prof = [(e, d), ...] le long du contour C de la carte K ; prof peut varier : tableau (points, m, 2). dz : hauteur ajoutee, par point."""
+    C = np.asarray(C, float); pr = np.asarray(prof, float); pr = np.broadcast_to(pr, (len(C),) + pr.shape) if pr.ndim == 2 else pr; W = T._dehors(C, ferme)
+    return couronne(K, C[:, None] + pr[..., :1] * W[:, None], pr[..., 1] + np.broadcast_to(dz, len(C))[:, None], fins, ferme, bouts)
+
+
+def stations(s, table):
+    """profils interpoles : table [(abscisse, [(e, d), ...]), ...] -> tableau (len(s), m, 2)"""
+    x = np.array([t[0] for t in table], float); P = np.array([t[1] for t in table], float); return np.stack([np.stack([np.interp(s, x, P[:, q, i]) for i in (0, 1)], 1) for q in range(P.shape[1])], 1)
+
+
+def lames(nom, L):
+    """Objet verre : L = [(K, C, d0, d1, maille, finition), ...] ; deux faces a normales exactes et une ceinture chacune. La premiere lame est dessinee d'abord (la plus a l'interieur)."""
+    VV, FF, NN, UU, MM = [], [], [], [], []; o = 0
+    for z, (K, C, d0, d1, maille, fin) in enumerate(L):
+        P, Tr, bo, _ = T.triangule(C, (), maille); A, N = K.point(P), K.normale(P); b = np.array(bo[0]); n, k = len(P), len(b); r = Tr[:, ::-1]; VV += [A + d1 * N, A + d0 * N]
+        FF += [tuple(t) for t in (Tr + o).tolist()] + [tuple(t) for t in (r + o + n).tolist()]; NN += [N[Tr].reshape(-1, 3), -N[r].reshape(-1, 3)]; UU += [P[Tr].reshape(-1, 2) + [z * 300, 0], (P[r] * [-1, 1]).reshape(-1, 2) + [2000 + z * 300, 0]]
+        t = A[np.roll(b, -1)] - A[np.roll(b, 1)]; X_ = np.cross(t, N[b]); X_ /= np.linalg.norm(X_, axis=1, keepdims=True); s = T.longueur(P[b]); q, qn, qu = [], [], []
+        for i in range(k):
+            l = (i + 1) % k; q.append((int(b[i]) + o, int(b[i]) + o + n, int(b[l]) + o + n, int(b[l]) + o)); qn += [X_[i], X_[i], X_[l], X_[l]]; f = 4000 + z * 300 + math.floor(s[i] / 90) * 500; qu += [(f + s[i], d1), (f + s[i], d0), (f + s[i + 1], d0), (f + s[i + 1], d1)]
+        FF += q; NN.append(np.array(qn)); UU.append(np.array(qu)); MM += [fin] * (2 * len(Tr) + k); o += 2 * n
+    return T._objet(nom, np.concatenate(VV), FF, np.concatenate(NN), np.concatenate(UU), MM)
+
+
+def plaque(K, C, d0, d1, b=.04, fin="plastique_noir", dessous=True):
+    """petite plaque epousant la peau : contour C, faces a d1 (cote peau) et d0 (cote cabine), aretes cassees de b sur la face d0 (et sur d1 si dessous=False)."""
+    C = T.propre(T.direct(C)); n = len(C); I = T.decale(C, -b); V = np.concatenate([K.point(I, d0), K.point(C, d0 + b), K.point(C, d1 - (0 if dessous else b)), K.point(C if dessous else I, d1)]); m = 3 if dessous else 4; V = V[:m * n]; L = T.longueur(C); Q, U = [], []
+    Q.append(tuple(range(n))[::-1]); U.append([(-x, y) for x, y in I[::-1]]); Q.append(tuple((m - 1) * n + i for i in range(n))); U.append([(x + 60, y) for x, y in (C if dessous else I)])
+    for i in range(n):
+        j = (i + 1) % n
+        for q in range(m - 1): Q.append((q * n + i, q * n + j, (q + 1) * n + j, (q + 1) * n + i)); U.append([(200 + L[i], q * .5), (200 + L[i + 1], q * .5), (200 + L[i + 1], q * .5 + .5), (200 + L[i], q * .5 + .5)])
+    return Piece().ajoute(V, Q, U, fin)
+
+
+# ================================================================== outils : vis posees sur la tole maillee
+_TOLES = {}
+
+
+def _arbre(quoi):
+    """facettes reelles de la tole sur laquelle on pose vis et mastic : "peau" (troncon avant), "porte" (porte pilote) ou un objet garde par garde(). Les facettes de la peau s'ecartent de la surface exacte (jusqu'a .12 in dans le creux de la couture) : sans cela les vis y seraient noyees."""
+    if quoi not in _TOLES:
+        try:
+            import bpy
+            if quoi == "peau": m = importlib.import_module("pieces_fus_peau"); O = [m.panneau_peau("_essai_vitrage_" + c, "AV", c) for c in "GD"]
+            else: m = importlib.import_module("pieces_fus_porte_pilote"); O = [d["p"] for d in m.porte_tole()]
+            _TOLES[quoi] = _bvh(O)
+            for o in O: me = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
+        except Exception as x:
+            print("  tole", quoi, "non lue, vis posees sur la surface exacte :", repr(x)[:160]); _TOLES[quoi] = None
+    return _TOLES[quoi]
+
+
+def _bvh(O):
+    from mathutils.bvhtree import BVHTree
+    V, Q, n = [], [], 0
+    for o in O:
+        me = o.data; v = np.empty(3 * len(me.vertices)); me.vertices.foreach_get("co", v); v = v.reshape(-1, 3) / F.IN; V.append(np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1)); Q += [tuple(i + n for i in p.vertices) for p in me.polygons]; n += len(v)
+    return BVHTree.FromPolygons(np.concatenate(V).tolist(), Q)
+
+
+def hauteur(quoi, P, N, l=.8):
+    """hauteur de la tole maillee au-dessus des points P de la surface exacte (normales N)"""
+    A = _arbre(quoi); z = np.zeros(len(P))
+    if A is not None:
+        for i, (p, n) in enumerate(zip(P, N)):
+            h = A.ray_cast((p + n * l).tolist(), (-n).tolist(), 2 * l)
+            if h[0] is not None: z[i] = l - h[3]
+    return z
+
+
+def vis(d=.40, h=.011, n=12, fin="vis_peinte"):
+    """Tete fraisee affleurante, de la couleur de la tole : un fin cerne gris (jeu de la fraisure, .02 in), la tete, puis l'empreinte cruciforme peu contrastee ; 2 n triangles. La tole n'est pas percee sous les vis : la tete n'en depasse que de .3 mm [P] N330KT, F-HAHF, 960 et 980 de face"""
+    A = 2 * math.pi * (np.arange(n) + .5) / n; rond = lambda r, z: [(r * math.cos(t), r * math.sin(t), z) for t in A]; a, b = .29 * d, .062 * d; bras = lambda p, q, z: [(-p, -q, z), (p, -q, z), (p, q, z), (-p, q, z)]
+    E = rond(d / 2, h - .007) + rond(d / 2 - .02, h) + bras(a, b, h + .002) + bras(b, a, h + .003); Q = [tuple(range(n)), tuple(range(n, 2 * n)), tuple(range(2 * n, 2 * n + 4)), tuple(range(2 * n + 4, 2 * n + 8))]
+    return Piece().ajoute(E, Q, [[E[p][:2] for p in f] for f in Q], ["gris_boitier", fin, "soute_gris", "soute_gris"])
+
+
+def seme(K, P, d=.40, quoi="peau", n=12):
+    """vis aux points (u, a) de la carte K, couchees sur les facettes de la tole ; empreintes tournees au hasard, toujours pareil"""
+    P = np.asarray(P, float).reshape(-1, 2); g = np.random.RandomState(960 + len(P)).uniform(0, 90, len(P)); v = vis(d, n=n); M = T.reperes(K, P, 0.0); w = np.arange(8) * math.pi / 4; o = np.c_[np.r_[0, .52 * d * np.cos(w)], np.r_[0, .52 * d * np.sin(w)], np.zeros(9)]
+    Q = M[:, None, :3, 3] + np.einsum("kij,lj->kli", M[:, :3, :3], o); N = np.repeat(M[:, None, :3, 2], 9, 1); z = hauteur(quoi, Q.reshape(-1, 3), N.reshape(-1, 3)).reshape(-1, 9); A = np.c_[np.ones(9), o[:, :2]]; c = np.linalg.lstsq(A, z.T, rcond=None)[0]; r = (z.T - A @ c).max(0); L = []
+    for i, m in enumerate(M):
+        n = np.array([-c[1, i], -c[2, i], 1.0]); n /= np.linalg.norm(n); x = np.array([1.0, 0, 0]) - n[0] * n; x /= np.linalg.norm(x); q = np.eye(4); q[:3, 0], q[:3, 1], q[:3, 2] = x, np.cross(n, x), n; q[2, 3] = c[0, i] + r[i]; L.append(v.T(m @ q @ rot("Z", g[i])))
+    return somme(L)
+
+
+def coque(p, nom):
+    """objet Blender d'un maillage sans fond (tetes de vis) : le recalcul des normales de geo.en_maillage retourne au hasard des coques ouvertes (17 vis du pare-brise sur 150) ; le sens ecrit par seme est le bon, on le garde"""
+    return objet(p, nom, recalcul=False)
+
+
+def filet(K, C, l=.06, h=.014, plat=True, fin="gris_boitier", quoi="peau", ecart=.009, lmax=3.4):
+    """trait de joint gris fonce (ou cordon de mastic : plat=False) le long de la ligne ouverte C, coins vifs gardes, couche sur les facettes de la tole avec le moins de stations possible : la corde reste a moins de ecart de la ligne, son dos au-dessus de la tole et son pied dedans. l : demi-largeur (nombre, ou une valeur par point de C) ; h : hauteur ; plat : simple ruban a flancs rentrants, pour les joints fins"""
+    C = np.asarray(C, float); L = T.longueur(C, False); t = np.diff(C, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); an = np.abs(np.arctan2(t[:-1, 0] * t[1:, 1] - t[:-1, 1] * t[1:, 0], (t[:-1] * t[1:]).sum(1))); co = [0] + (1 + np.nonzero(an > .22)[0]).tolist() + [len(C) - 1]; s, vif = [], [0]
+    for i, j in zip(co[:-1], co[1:]): n = max(1, int((L[j] - L[i]) / .12)); s.append(L[i] + (L[j] - L[i]) * np.arange(n) / n); vif.append(vif[-1] + n)
+    s = np.r_[np.concatenate(s), L[-1]]; Q = T.au_long(C, s, False); lo = np.interp(s, L, np.broadcast_to(np.asarray(l, float), len(C))); t = np.diff(Q, axis=0); t /= np.linalg.norm(t, axis=1, keepdims=True); n = np.stack([t[:, 1], -t[:, 0]], 1); n0, n1 = np.r_[n[:1], n], np.r_[n, n[-1:]]; W = (n0 + n1) / np.maximum(1 + (n0 * n1).sum(1), .5)[:, None]
+    N = K.normale(Q); P = K.point(Q); z = np.stack([hauteur(quoi, K.point(Q + (e * lo)[:, None] * W), K.normale(Q + (e * lo)[:, None] * W)) for e in (-1, 0, 1)]); hi, ba = z.max(0), z.min(0); X_ = P + hi[:, None] * N; B = K.point(Q + .05 * W) - P; B /= np.linalg.norm(B, axis=1, keepdims=True); I = [0]
+    while I[-1] < len(Q) - 1:
+        i = I[-1]; j = i + 1; fin_ = min(v for v in vif if v > i)
+        while j < fin_ and s[j + 1] - s[i] <= lmax:
+            k = np.arange(i + 1, j + 1); f = ((s[k] - s[i]) / (s[j + 1] - s[i]))[:, None]; v = X_[i] + f * (X_[j + 1] - X_[i]) - P[k]; d = (v * N[k]).sum(1)
+            if np.abs((v * B[k]).sum(1)).max() > ecart or (d - hi[k]).min() < -.55 * h or (d - ba[k]).max() > .038: break
+            j += 1
+        I.append(j)
+    e, d = ((-1, 1, 0), (h, h, -.05)) if plat else ((-1, -.62, .62, 1), (-.05, h, h, -.05)); I = np.array(I); return couronne(K, Q[I][:, None] + (lo[I][:, None] * [e])[..., None] * W[I][:, None], hi[I][:, None] + [d], fin, ferme=False)      # flancs raides : largeur vue constante malgre les facettes
+
+
+# ================================================================== pare-brise
+def _pb():
+    """contours utiles du pare-brise, cote gauche : (carte, contour, U = du coin bas interieur au coin haut interieur dans K0 (u = -x), les memes points dans H, bouts bas et haut du montant (H), demi-largeur du montant xm(a))"""
+    K, C = F.contour("pare_brise_g"); D = T.serre(C, .25, .25); P = K.point(D); ib = int((P[:, 2] - 2 * P[:, 0]).argmax()); ih = int((-P[:, 2] - 2 * P[:, 0]).argmax()); Q = np.roll(D, -ib, 0); R = np.roll(P, -ib, 0); n = (ih - ib) % len(D)
+    A, M = (R[:n + 1], np.r_[R[n:], R[:1]]) if R[:n + 1, 0].max() > 10 else (np.r_[R[n:], R[:1]][::-1], R[:n + 1]); M = M[np.argsort(M[:, 2])]; a0, a1 = P[ih, 2], P[ib, 2]; g = (M[:, 2] > a0 + .35) & (M[:, 2] < a1 - .35); xa, xx = M[g, 2], M[g, 0]
+    return K, C, K0.de_points(A), A, P[ib], P[ih], lambda a: np.interp(a, xa, xx)
+
+
+def couture():
+    """couture basse du cadre dans K0, de l'extremite droite (V) a l'extremite gauche ; abscisse 0 au milieu"""
+    t = np.linspace(-1.2915, 1.2915, 181); C = K0.de_theta(np.stack([t, S.a_couture(t)], 1)); L = T.longueur(C, False); return C, L - L[-1] / 2
+
+
+ARC_HAUT = [(0, -125.7), (3, -125.72), (6, -125.9), (9, -126.3), (10.5, -126.65), (12, -127.2), (14, -128.3), (16, -129.65), (17.69, -131.12)]      # joint du haut du cadre (|x|, a) : moyenne des vues de face du 960 et du 980 et de N330KT [M]
+
+
+def arc_haut():
+    P = np.array(ARC_HAUT, float); x = np.linspace(-17.69, 17.69, 73); a = np.array(S.pchip(P[:, 0], P[:, 1])(np.abs(x)), float).ravel(); C = K0.dessus(np.stack([x, a], 1)); L = T.longueur(C, False); return C, L - L[-1] / 2
+
+
+#   joints du cadre, lissés au ras de la tole : points H du cote gauche, moyenne de quatre photos (960, 980, N330KT, N961PG) recalees chacune sur le bord des glaces [M]. Sur une livree claire (F-HAHF) ils se lisent en traits gris fonce de .12 in, sur une livree foncee (N330KT) en traits clairs : la livree du modele est claire
+POINTE, NOEUD, SOMMET = (25.90, 9.22, -106.15), (25.81, 11.65, -109.5), (25.53, 13.43, -112.05)              # pointe du V, pied de la coupure, haut de la branche droite
+COUPURE = [(25.02, 15.15, -108.5), (25.38, 14.0, -108.72), (25.69, 12.55, -108.98), NOEUD]; COIN_HAUT = [(18.45, 28.88, -128.5), (18.57, 28.97, -129.25), (17.69, 30.2, -131.12)]      # du coin bas et du coin haut du verre vers les joints
+ARRIERE_D = [(25.81, 13.22, -147.03), (25.51, 16.08, -147.04), (25.09, 18.85, -147.05), (24.45, 21.63, -147.07), (23.53, 24.23, -147.09), (22.52, 26.25, -147.11), (21.32, 28.09, -147.13), (20.72, 28.88, -147.15)]      # droit comme le bord arriere de la glace et ses deux rangees de vis
+
+
+#   vis du cadre : rangee de la couture (vrais pouces depuis l'axe, a .5 in de la couture ; sept photos redressees le long de la couture), bord arriere du verre (hauteurs y), coin bas, rangee espacee le long de la porte pilote, coin de la glace droite [M] ecart entre photos de .1 a .4 in
+VIS_COUTURE = [1.1, 3.2, 5.2, 7.3, 9.2, 11.1, 13.0, 15.0, 17.0, 19.05, 21.1, 23.2, 25.45, 27.55, 29.6, 31.5]; VIS_ARRIERE = [17.0, 18.05, 19.18, 20.27, 21.39, 22.53, 23.65, 24.73, 25.78, 26.91, 27.88]
+VIS_COIN = [(25.82, 10.2, -106.5), (22.85, 15.17, -101.4), (23.85, 14.33, -102.6), (24.75, 13.2, -104.1), (25.3, 12.16, -105.3), (25.45, 12.48, -106.65), (25.44, 13.65, -108.2), (25.22, 14.72, -109.75), (24.83, 15.8, -111.35), (25.78, 11.36, -108.1), (25.69, 12.6, -110.0)]
+VIS_PORTE = [(25.43, 13.97, -111.95), (25.01, 15.39, -113.2), (24.65, 16.38, -114.4), (23.95, 18.28, -117.15), (23.26, 20.18, -119.95), (22.57, 22.09, -122.65), (21.80, 24.05, -125.2), (21.03, 25.92, -127.85), (20.2, 27.7, -130.45)]; VIS_POINTE_D = [(25.24, 14.6, -112.45)]
+
+
+def trace(P, c=1):
+    """points H releves a gauche -> ligne de K0 (c = -1 : la symetrique, a droite)"""
+    return K0.de_points(np.asarray(P, float) * [c, 1, 1])
+
+
+def panneau_droit():
+    """contour H du panneau de tole de la glace droite, du haut de la branche du V au joint du haut du cadre : parallele au bord de la glace, a 2,1 in devant, 1,8 in dessous, 2,25 in dessus [M] 980 et N961PG ; coins arriere arrondis de .4 in [P] 980"""
+    K, C = F.contour("vitre_droite"); D = T.serre(C, .3, .3); W = T._dehors(D)[::-1]; D = D[::-1]; H = K.point(D); k = int(H[:, 1].argmax()); D, W, H = (np.roll(q, -k, 0) for q in (D, W, H)); n = np.arange(len(D))      # parcours : haut avant, bord avant, bas, arriere, haut
+    i0 = int(np.nonzero(H[:, 1] < 12.2)[0][0]); i1 = int(np.nonzero((n > i0) & (H[:, 2] < -138.7))[0][0]); bas = D[i0:i1] + np.interp(-D[i0:i1, 1], [117.7, 122.7], [2.12, 1.80])[:, None] * W[i0:i1]
+    m = np.nonzero((n > i1) & (H[:, 1] > 26) & (H[:, 2] > -142.2) & (H[:, 2] < -135.7))[0]; haut = D[m] + 2.25 * W[m]; loin = lambda p, q, a: q + (q - p) * (a - q[1]) / (q[1] - p[1]); r = np.array(ARRIERE_D) * [-1, 1, 1]
+    c0, c1 = K.point(np.linspace(bas[-1], loin(bas[-9], bas[-1], -147.03), 9)[1:]), K.point(np.linspace(loin(haut[8], haut[0], -147.16), haut[0], 7)[:-1]); r = r[(r[:, 1] > c0[-1, 1] + .25) & (r[:, 1] < c1[0, 1] - .25)]
+    e = .42; rond = lambda p, c, q: (lambda a, b: np.array([(1 - t) ** 2 * a + 2 * t * (1 - t) * c + t * t * b for t in np.linspace(0, 1, 6)]))(c + (p - c) * e / np.linalg.norm(p - c), c + (q - c) * e / np.linalg.norm(q - c)); loin_ = lambda L, c: L[np.linalg.norm(L - c, axis=1) > e + .05]
+    c0, c1 = np.r_[loin_(c0, c0[-1]), rond(c0[-2], c0[-1], r[0])], np.r_[rond(r[-1], c1[0], c1[1]), loin_(c1, c1[0])]
+    return np.concatenate([[np.array(SOMMET) * [-1, 1, 1]], K.point(bas), c0, r, c1, K.point(haut), np.array([(19.25, 29.47, -134.5), (18.75, 29.62, -133.0), (18.2, 29.93, -131.85)]) * [-1, 1, 1]])
+
+
+def dehors(C, nom, e, pas=.02):
+    """partie de la ligne C de K0 situee hors de l'ouverture nom decalee de e"""
+    C = np.asarray(C, float); L = T.longueur(C, False); s = np.unique(np.r_[L, np.arange(0, L[-1], pas)]); Q = T.au_long(C, s, False); k, c = F.contour(nom, e); m = ~T.dedans(k.de_points(K0.point(Q)), c); i = np.nonzero(m)[0]; i0, i1 = i[0], i[-1]; g = (L > s[i0] + .05) & (L < s[i1] - .05); return np.r_[Q[i0:i0 + 1], C[g], Q[i1:i1 + 1]]
+
+
+def joints_cadre():
+    """joints du cadre dans K0 : [(ligne, demi-largeur par point, fin), ...]. Trait large (.12 in) : de la porte pilote a la pointe gauche du V, la couture, la pointe droite, le haut de la branche droite. Joints fins : le tour du panneau de la glace droite puis le joint du haut jusqu'a la porte pilote ; coupures aux coins du pare-brise et de la glace droite"""
+    CC, _ = couture(); CC = CC[::-1]; CA, _ = arc_haut(); s, n = np.array(SOMMET), np.array(NOEUD); g = dehors(trace([POINTE, NOEUD, SOMMET, (25.19, 14.81, -114.1), (24.9, 15.5, -115.1)]), "pilote", J + .012)[::-1]; d = trace([POINTE, NOEUD, s + (s - n) * .015], -1)
+    h = dehors(trace([COIN_HAUT[2], (19.05, 29.5, -133.15), (20.07, 28.45, -133.35), (20.6, 27.9, -133.45)]), "pilote", J + .012); fin = np.r_[K0.de_points(panneau_droit()), CA[::2], h[1:]]
+    R = [(np.r_[g, CC, d], np.r_[np.full(len(g) - 1, .056), .058, np.full(len(CC), .062), .058, .056, .056], False), (fin, .044, True)]
+    for c, v in ((1, "pare_brise_g"), (-1, "pare_brise_d")): R += [(dehors(trace(COUPURE, c), v, .03), .054, False), (dehors(trace(COIN_HAUT, c), v, .03), .044, True)]
+    return R + [(dehors(trace([(25.70, 12.3, -115.65), (25.82, 11.5, -113.78)], -1), "vitre_droite", .03), .044, True), (dehors(trace([(19.72, 29.35, -136.55), (20.3, 28.72, -136.5), (21.15, 27.6, -136.4)], -1), "vitre_droite", .03), .044, True)]
+
+
+#   joints : filet noir etroit qui couvre la tranche du verre et mord de .02 in sur la tole (premier point : levre, posee par levre() sur les facettes ; dessous, la section rentre vers le verre : un flanc tourne vers la tole depasserait en biais partout ou une facette est plus basse que la surface exacte) ; l'encadrement commence dessous [M] profondeurs deduites de deux photos chacune
+JOINT_PB = [(.060, .008), (-.11, -.009), (-.13, -.09)]; JOINT_PB_MONTANT = [(.052, .008), (-.11, -.009), (-.18, -.42)]
+JOINT_PILOTE = [(.060, .008), (-.15, -.009), (-.165, -.37)]; JOINT_DROITE = [(.060, .008), (-.15, -.009), (-.155, -.12)]
+JOINT_H = [(.16, -.085), (-.15, -.010), (-.165, -.34)]                                                         # filet noir de .15 in en surface ; sa tranche, vue a travers la glace, est grise [M] N961PG, F-HAHF
+FOND = [(1.13, -2.755), (1.15, -2.60)]                                                                        # collerette posee sur la garniture (F.COLLERETTE) ; le bord de la garniture (coupee a e = .8, d de -2.5 a -2.6) entre dans l'encadrement
+
+
+def levre(K, C, pr, quoi="peau"):
+    """profil de joint, un par point de C, dont la levre (premier point) passe .008 in au-dessus des facettes de la tole, aux points comme entre eux : le bord vu est la courbe du joint, pas le polygone du trou"""
+    pr = np.array(np.broadcast_to(np.asarray(pr, float), (len(C),) + np.shape(pr)[-2:])); n = len(C); Q = C + pr[:, 0, :1] * T._dehors(C); t = (np.arange(8) / 8)[:, None, None]; M = (Q[None] * (1 - t) + np.roll(Q, -1, 0)[None] * t).reshape(-1, 2); P, N = K.point(M), K.normale(M); z = np.clip(hauteur(quoi, P, N), -.02, .15).reshape(8, n); A, B = K.point(Q), K.normale(Q); pr[:, 0, 1] = z[0] + .008
+    for _ in range(4): X_ = A + pr[:, 0, 1:] * B; Y = X_[None] * (1 - t) + np.roll(X_, -1, 0)[None] * t; f = np.maximum(z + .008 - ((Y.reshape(-1, 3) - P) * N).sum(1).reshape(8, n), 0).max(0); pr[:, 0, 1] += np.maximum(f, np.roll(f, 1))      # f : ce qui manque a chaque corde
+    return pr
+
+
+def repere_pb(LU, P):
+    """abscisse normalisee du bord du verre gauche : 0 a 27,5 bord bas, 27,5 a 52,5 bord arriere, au-dela bord haut (72 au montant)"""
+    n = len(P); i = int(P[:, 0].argmax()); j = i + int(P[i:, 2].argmin()); a, b = LU[i], LU[j]; return lambda s: np.where(s < a, 27.5 - (a - s), np.where(s < b, 27.5 + 25 * (s - a) / (b - a), 52.5 + (s - b)))
+
+
+def pare_brise(L):
+    K, C, U, P, Cb, Ch, xm = _pb(); ab, ah = Cb[2], Ch[2]; LU = T.longueur(U, False); W = T._dehors(U, False); W = W if (W[len(W) // 2] @ [-1, 0]) > 0 else -W; norme = repere_pb(LU, P)
+    for nom, cote, lib in (("pare_brise_g", "G", "gauche, devant le pilote"), ("pare_brise_d", "D", "droit")):
+        k, c = F.contour(nom, -.09); o = lames("VITRE_PB_" + cote, [(k, leger(k, c, .016, 3.4), -.47, -.02, (3.2, 4.4), "vitre")]); L.append(dict(p=o, nom="VITRE_PB_" + cote, os_="FUSELAGE", libelle="Pare-brise " + lib + " : glace galbée chauffante, qui suit la forme du nez", ref="[M] [R]", eclate=(14 if cote == "G" else -14, 14, 16), atlas="V"))
+    j = Piece()
+    for nom in ("pare_brise_g", "pare_brise_d"):
+        k, c = F.contour(nom); c = leger(k, courbe(c), .010, 3.2, plan=.006); X_ = k.point(c); m = (np.abs(np.abs(X_[:, 0]) - xm(X_[:, 2])) < .25) & (X_[:, 2] < ab - .25) & (X_[:, 2] > ah + .25); pr = np.where(m[:, None, None], np.array(JOINT_PB_MONTANT)[None], np.array(JOINT_PB)[None]); pr[~m & (X_[:, 2] > -103.4), 2, 1] = -.20; pr[~m & (X_[:, 2] < ah + 1.2) & (np.abs(X_[:, 0]) < 5.5), 2, 1] = -.16; j = j + anneau(k, c, levre(k, c, pr), "joint_noir")      # tranche plus profonde en bas et pres du montant : elle ferme l'interstice sous la tole, au-dessus de l'encadrement
+    L.append(dict(p=j, nom="VITRE_PB_JOINT", os_="FUSELAGE", libelle="Joint noir des deux glaces du pare-brise, affleurant entre le verre et le cadre", ref="[M] [P]", eclate=(0, 8, 9), atlas="A"))
+    # couvre-joint du montant central : bande plate rapportee, vissee par deux rangees
+    a0, a1 = ab - .42, ah - .22; bord = lambda a: xm(np.clip(a, ah + .4, ab - .4)) - .045; z = np.linspace(a0 - .05, a1 + .05, 8); q = np.r_[[(bord(a0) - .05, a0)], np.stack([bord(z), z], 1), [(bord(a1) - .05, a1)]]; q = np.r_[q * [-1, 1], q[::-1]]; q = K0.dessus(np.stack([-q[:, 0], q[:, 1]], 1))
+    o = T.tole("VITRE_PB_COUVRE_JOINT", K0, q, d0=-.02, d1=.045, maille=(1.5, 3.0), biseau=.03, bord=(1.6, 3.4)); _TOLES["couvre"] = _bvh([o])
+    L.append(dict(p=o, nom="VITRE_PB_COUVRE_JOINT", os_="FUSELAGE", libelle="Couvre-joint central : bande plate vissée sur le montant, entre les deux glaces", ref="[M] sur deux photos de face", eclate=(0, 14, 13), atlas="A"))
+    # traits de la couture basse, du V, des coupures et des deux bouts du montant
+    CC, LL = couture(); m = somme([filet(K0, c, l, .014 if i == 0 else .011 + .001 * (i % 2)) for i, (c, l, f) in enumerate(joints_cadre())])
+    for av in (a0 + .05, a1 - .05): w = float(bord(av)) - .02; m = m + filet(K0, K0.dessus([(-w, av), (0, av), (w, av)]), .045)
+    ac = float(S.a_couture(np.array([0.0]))[0]); m = m + anneau(K0, K0.dessus([(0, ac + 1.25), (0, ac), (0, ac - 1.25)]), [(-.42, -.13), (.42, -.13), (.42, -.19), (-.42, -.19)], "fuselage_ext", ferme=False)      # eclisse sous le raccord des deux toles a x = 0
+    L.append(dict(p=m, nom="VITRE_PB_MASTIC", os_="FUSELAGE", libelle="Joints lissés du cadre, gris foncé : couture du nez jusqu\u0027à la pointe du V, coupures aux coins des glaces, tour du panneau de la glace droite, joint du haut, bouts du montant", ref="[P] [M]", eclate=(0, 6, 8), atlas="A"))
+    # vis du cadre : places moyennes de quatre photos (N330KT, N961PG, 960, 980), abscisses en vrais pouces
+    s = np.array(VIS_COUTURE); s = np.r_[-s[::-1], s]; R1 = T.decale(CC, 1.0, False); e = .5 if (R1[len(R1) // 2] - CC[len(CC) // 2])[1] < 0 else -.5; l = pouces(K0, CC); v = seme(K0, sur(T.decale(CC, e, False), l - l[-1] / 2, s), .40)
+    CA, _ = arc_haut(); l = pouces(K0, CA); s = 1.0 + 2.0 * np.arange(9); s = np.r_[-s[::-1], s]; v = v + seme(K0, sur(CA + [0, .62], l - l[-1] / 2, s), .38)                               # rangee exterieure du haut, pres du joint
+    a = reg(ab - 1.9, ah + 1.0, 1.9); v = v + seme(K0, np.r_[K0.dessus(np.stack([bord(a) - .41, a], 1)), K0.dessus(np.stack([-bord(a) + .41, a], 1))], .30, "couvre", 10)      # sur le couvre-joint
+    k, c = F.contour("pare_brise_g", .5); c = T.serre(c, .1, .1); q = k.point(c); g = np.nonzero((q[:, 0] > 18.6) & (q[:, 2] < -109.5))[0]; g = g[np.argsort(q[g, 1])]; H = np.stack([np.interp(VIS_ARRIERE, q[g, 1], q[g, i]) for i in range(3)], 1)      # rangee interieure, a .5 in du verre : bord arriere
+    g = np.nonzero((q[:, 1] > 27.5) & (q[:, 0] > Ch[0] + .3) & (q[:, 0] < 17.75))[0]; g = g[np.argsort(-q[g, 0])]; l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q[g], axis=0), axis=1))]; s = reg(0, l[-1] - .45, 1.98); H = np.r_[H, np.stack([np.interp(s, l, q[g, i]) for i in range(3)], 1)]      # puis bord haut
+    for c in (1, -1): v = v + seme(K0, K0.de_points(np.r_[np.array(VIS_COIN), H, np.array(VIS_PORTE if c > 0 else VIS_POINTE_D)] * [c, 1, 1]), .38)
+    L.append(dict(p=coque(v, "VITRE_PB_VIS"), nom="VITRE_PB_VIS", os_="FUSELAGE", libelle="Vis à tête fraisée du cadre de pare-brise, de 10 mm, affleurantes et peintes avec la tôle, au pas de 50 mm", ref="[M] rangées relevées sur N330KT, F-HAHF, N961PG et sur les vues de face", eclate=(0, 16, 18), atlas="A", niv=1, ouvert=1))
+    L.append(dict(p=cadre_pb(U, P, LU, W, norme), nom="VITRE_PB_CADRE_INT", os_="FUSELAGE", libelle="Encadrement intérieur du pare-brise : tranche grise, filet noir et lèvre claire ; sombre contre la casquette", ref="[M] lèvres par parallaxe entre deux photos, teinte claire vue du poste [P], fond [E]", eclate=(0, -9, -14), atlas="C", densite=.7))
+    L.append(dict(p=montant_pb(ab, ah, xm), nom="VITRE_PB_MONTANT_INT", os_="FUSELAGE", libelle="Habillage intérieur du montant central, plus large que la bande extérieure", ref="[M] largeur et profondeur par parallaxe entre deux photos", eclate=(0, -7, -10), atlas="C"))
+    L.append(dict(p=degivrage(U, W, LU, P, norme, ab, Cb[0]), nom="VITRE_PB_DEGIVRAGE", os_="FUSELAGE", libelle="Dégivrage électrique du pare-brise : borniers, barres d'alimentation claires, connecteurs et fils", ref="[M] sur les vues de face", eclate=(0, 4, 4), atlas="C"))
+
+
+#   levre de l'encadrement du pare-brise : (abscisse normalisee, ecart e au verre, profondeur D), ajustee sur les vues de face du 960 et du 980 et sur N330KT [M] ; profondeur du bandeau du haut mal determinee (+- .5)
+LEVRE_PB = np.array([(0, -.26, 1.25), (25, -.26, 1.25), (26.7, -.26, 1.9), (28.4, -.28, 2.0), (33.5, -.34, 2.03), (35.5, -.40, 2.05), (38.4, -.54, 2.12), (41.4, -.68, 2.20), (43.6, -.78, 2.24), (45.4, -.86, 2.28), (47.6, -.96, 2.33), (48.4, -1.0, 2.35), (56.8, -.44, 1.2), (57.4, -.40, 1.15), (58.3, -.38, 1.08), (59, -.45, 1.02), (60, -.66, .94),
+                     (61, -.80, .88), (62, -.88, .84), (63, -.86, .82), (64, -.76, .82), (65, -.68, .83), (66, -.58, .84), (67.5, -.46, .84), (69, -.38, .84), (70.5, -.32, .84), (74, -.28, .84)])
+#   au coin haut la levre quitte le bord du verre et coupe le coin en biais : (abscisse normalisee, u, a, D), points 3D obtenus par triangulation des deux vues de face [M]
+COIN_PB = np.array([(48.2, -21.42, -124.98, 2.35), (49.0, -20.95, -125.55, 2.27), (49.9, -20.5, -126.0, 2.17), (50.7, -20.1, -126.4, 2.07), (51.5, -19.7, -126.75, 1.97), (52.2, -19.3, -127.1, 1.91), (52.9, -18.85, -127.48, 1.88), (53.6, -18.4, -127.76, 1.84), (54.2, -18.0, -127.82, 1.76), (54.8, -17.6, -127.62, 1.63), (55.4, -17.2, -127.27, 1.48),
+                    (56.1, -16.7, -126.85, 1.35), (56.8, -16.15, -126.37, 1.23)])
+
+#   bavette noire du bas : du bord du verre jusque sous le dessus de la casquette, pour que ni la planche ni le plancher ne se voient entre les deux : (abscisse normalisee, x, y, a), points pris .3 in en dedans du bord de CABINE_CASQUETTE et .08 in sous son dessus
+BAVETTE = np.array([(-4.8, 2.07, 18.95, -97.83), (-2, 3.19, 18.96, -97.96), (1, 6.18, 18.79, -98.05), (4, 9.1, 18.45, -98.14), (7, 11.94, 17.99, -98.24), (9, 13.75, 17.6, -98.33), (11, 15.41, 17.24, -98.61), (13, 16.9, 16.92, -99.17), (15, 18.3, 16.65, -100.04), (17, 19.56, 16.43, -101.12), (19, 20.73, 16.22, -102.34),
+                    (21, 21.25, 16.28, -104.12), (22, 21.51, 16.3, -105.01), (23, 21.8, 16.29, -105.77), (24, 21.9, 16.36, -106.6), (25, 21.95, 16.46, -107.5), (26, 21.78, 16.7, -108.25), (27, 21.73, 16.78, -108.65), (28, 21.72, 16.82, -109.1), (29, 21.78, 16.92, -109.7), (29.6, 21.84, 16.97, -110.05), (30.4, 21.78, 16.75, -110.7), (31.2, 21.74, 16.4, -111.45), (32.3, 21.74, 16.15, -112.3), (34.4, 21.2, 16.5, -114.2)])
+
+
+def sous_peau(X):
+    """points (x, y, a) a quelques pouces sous la peau -> (u, a) du pied de la normale et hauteur d : le pied est approche par retouches, de_points seul se trompe loin de la peau"""
+    Q = X = np.asarray(X, float)
+    for _ in range(14): P = K0.de_points(Q); N = K0.normale(P); d = ((X - K0.point(P)) * N).sum(1); Q = X - d[:, None] * N
+    return P, d
+
+
+def cadre_pb(U, P, LU, W, norme):
+    """encadrement interieur d'une seule piece autour des deux glaces, du verre vers la cabine : tranche grise, filet noir, arete claire arrondie, tablette claire jusqu'a la levre, puis fond pose sur la garniture. Bas noir, prolonge en bavette jusque sous la casquette [M] photo de face du 960"""
+    m = norme(LU); a, b = float(np.interp(48.0, m, LU)), float(np.interp(58.2, m, LU)); H = np.r_[leger(K0, U[m < 26.0], .09, 5.5, False), leger(K0, U[(m > 26.8) & (m < 29.6)], .045, 3.6, False, plan=.02), leger(K0, U[(m > 29.6) & (LU < a - .3)], .045, 3.6, False, plan=.02)[1:], sur(U, LU, np.interp([48.2, 49, 49.9, 50.6, 51.2, 51.8, 52.4, 53, 53.5, 54, 54.5, 55, 55.6, 56.3, 57.2, 58.2], m, LU)), sur(U, LU, np.interp([59.1, 60, 60.9, 61.8, 62.9, 64.1, 65.6, 67.4], m, LU)), leger(K0, U[m > 69.3], .045, 3.6, False)]      # coin haut et renflement du bandeau serres
+    H = np.r_[[[0.0, H[0, 1]]], H, [[0.0, H[-1, 1]]]]; B = T.direct(np.r_[H, H[::-1][1:-1] * [-1, 1]]); n = len(B); mi = np.where(B[:, :1] > 0, [[-1, 1]], [[1, 1]]); i = np.linalg.norm((B * mi)[:, None] - U[None], axis=2).argmin(1); s = m[i]; M = np.array([-1, 1])
+    eL, dL = np.interp(m, LEVRE_PB[:, 0], LEVRE_PB[:, 1]), np.interp(s, LEVRE_PB[:, 0], LEVRE_PB[:, 2]); e_ = lambda g: U[g] + eL[g][:, None] * W[g]; hb, co, hh = prolonge(e_(np.nonzero(m <= 26)[0]))[1:], prolonge(e_(np.nonzero((m >= 28) & (m <= 48.3))[0])), prolonge(e_(np.nonzero(m >= 57.4)[0]))[:-1]; lig = [hb, hb * M, co, co * M, hh, hh * M, np.array([hb[0], hb[0] * M]), np.array([hh[-1], hh[-1] * M])]      # trois levres prolongees, coupees l'une par l'autre, puis coins fondus
+    ce = np.array([0.0, -111.0]); t = np.linspace(0, 2 * math.pi, 721)[:-1]; lev, _ = vers(ce, ce + np.stack([np.cos(t), np.sin(t)], 1), lig); lev = lisse_boucle(lev, .45); Lv, _ = vers(ce, B, [np.r_[lev, lev[:1]]]); w = T._dehors(B); g = B - Lv; g /= np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-6)
+    p0 = vers(ce, sur(U, LU, np.interp([48.1], m, LU)), [np.r_[lev, lev[:1]]])[0] - COIN_PB[:1, 1:3]      # raccord du biais a la levre courante, qui suit le contour du verre : l'ecart du bout avant s'efface en 7 in, sans cran
+    c_ = (s > 48.1) & (s < 57); Lv[c_] = (np.stack([np.interp(s[c_], COIN_PB[:, 0], COIN_PB[:, k]) for k in (1, 2)], 1) + p0 * np.clip((55.1 - s[c_]) / 7, 0, 1)[:, None]) * mi[c_]; dL[c_] = np.interp(s[c_], COIN_PB[:, 0], COIN_PB[:, 3]); g[c_] = w[c_]
+    c_ = s >= 57; Lv[c_] = (B + np.interp(s, LEVRE_PB[:, 0], LEVRE_PB[:, 1])[:, None] * w)[c_]; g[c_] = w[c_]      # bandeau du haut : la levre se compte depuis le bord du verre ; le rayon tire du centre la manquait de 1 a 3 in pres du coin, ou les levres prolongees ne se coupent pas
+    rampe = lambda v: v * v * (3 - 2 * v); cote = rampe(np.clip((s - 26.8) / 1.0, 0, 1) * np.clip((57.5 - s) / 7.0, 0, 1)); f = np.clip((s - 58.2) / 1.6, 0, 1); co_ = np.exp(-((s - 52.3) / 1.6) ** 2); ht = rampe(np.clip((s - 56.6) / 1.6, 0, 1))[:, None]      # f, ht : bande du haut, moins profonde ; co_ : arete claire coupee en rond au coin
+    pr = lambda e: B + np.broadcast_to(np.asarray(e, float), n)[:, None] * w; z = lambda a, b: a + (b - a) * f; R = [pr(-.015), pr(-.045 - .255 * co_), pr(-.09 - .25 * co_), pr(-.11 - .30 * co_), pr(-.21 - .34 * co_), Lv, Lv + .04 * g, np.where((s < 27)[:, None], pr(.25), (1 - ht) * (Lv + (.62 - .20 * cote)[:, None] * g) + ht * pr(.45)), pr(1.05), pr(1.15)]
+    D = [np.where(np.abs(B[:, 0]) < 3.0, -.14, -.062), z(-.46, -.26), z(-.55, -.31), z(-.59, -.34), z(-.74, -.46), -dL + .16 + .12 * cote, -dL, -2.45 - .27 * cote, np.full(n, -2.76), np.full(n, -2.60)]
+    zo = (s > 48.6) & (s < 54.8); av = (s > 47.95) & (s < 48.6); ta = np.clip((54.6 - s) / 1.8, .04, 1)      # coin haut : la tranche passe sous la glace par une tablette grise, puis le filet noir finit en pointe ; rien n'entre dans le verre
+    for q, r, d in ((1, -.045, -.50), (2, -.045 - .255 * co_, -.515), (3, -.045 - .255 * co_ - .045 * ta, -.515 - .06 * ta)): R[q], D[q] = np.where(zo[:, None], pr(r), R[q]), np.where(zo, d, D[q])
+    R[3], D[3] = np.where(av[:, None], pr(-.096), R[3]), np.where(av, -.558, D[3])      # l'arete se referme juste avant : le filet passe d'un rang a l'autre sans surepaisseur
+    bv = s < 35.0; X = np.stack([np.interp(s[bv], BAVETTE[:, 0], BAVETTE[:, k]) for k in (1, 2, 3)], 1); X[:, 0] *= np.where(np.abs(B[bv, 0]) < .01, 0, -np.sign(B[bv, 0]))      # la carte K0 a u < 0 a gauche (x > 0)
+    k = rampe(np.clip((s - 29.2) / 1.2, 0, 1)) * bv; R[6], D[6] = R[6] + k[:, None] * (R[7] - R[6]), D[6] + k * (D[7] - D[6]); R[7], D[7] = R[7].copy(), D[7].copy(); R[7][bv], D[7][bv] = sous_peau(X)      # la bande claire descend jusqu'a la joue de la casquette, dont la bavette affleure le bord avant (a = -110), puis s'effile vers le coin [P] 960 et 980
+
+    def fin(i, q):
+        z = .5 * (s[i] + s[(i + 1) % n]); c0, c1 = zo[i], zo[(i + 1) % n]
+        if q in (1, 2) and (c0 or c1) and z < 54.4: return NOIR if q == 2 or not (c0 and c1) else "cadre_porte_gris"      # coin haut
+        if q in (6, 7) and max(s[i], s[(i + 1) % n]) < 35.0: return "noir_mat" if q == 6 else NOIR                    # dessus de la bavette, de la teinte de la casquette, et son dessous
+        if z < 26.8 or (q == 1 and not 54.4 < z < 59.6) or (q == 6 and z > 56.5): return NOIR                       # dessous du bandeau du haut, tourne vers l'avant : dans l'ombre sur les photos, invisible du poste
+        if q == 0 and (z < 54.4 or 59.6 < z < 66.2): return "cadre_porte_gris"                                       # tranche : claire sur les trois photos (960, 980, N330KT), pas sombre
+        return CREME                                       # une seule teinte au coin : le gris qu on y voit sur les photos est une ombre
+    return couronne(K0, np.stack(R, 1), np.stack(D, 1), fin)
+
+
+def montant_pb(ab, ah, xm):
+    """habillage interieur du montant : tranche noire jusqu'a .56 in, puis flancs clairs plus larges que la bande exterieure : demi-largeur de 2,0 in en bas a 2,3 in en haut, a une profondeur de 2,2 a 2,6 in [M] ; le bout haut entre dans le bandeau de l'encadrement"""
+    a = np.r_[np.linspace(ab + .25, ah - .30, 9), ah - 1.0]; w = xm(np.clip(a, ah + .4, ab - .4)); E = np.interp(-a, [98, 122], [2.0, 2.3]) - w; D = np.interp(-a, [98, 105, 113], [2.2, 2.45, 2.6]); D[-1] -= .28; R, H = [], []
+    for e, d in ((w - .08, 0 * a - .30), (w + .10, 0 * a - .56), (w + .16, 0 * a - .62), (w + E, -D + .26), (w + E - .05, -D), (w + E - .32, -D - .13)): R.append(e); H.append(d)
+    R = np.stack(R + [-r for r in R[::-1]], 1); H = np.stack(H + H[::-1], 1); return couronne(K0, np.stack([np.roll(R, -1, 1), np.repeat(a[:, None], 12, 1)], 2), np.roll(H, -1, 1), [CREME] * 9 + [NOIR, CREME, NOIR], ferme=False)      # premier point decale : les deux bouts sont clairs
+
+
+def degivrage(U, W, LU, P, norme, ab, xb):
+    """les barres et le connecteur du haut sont noyes dans la glace feuilletee (d -.47 a -.02), le reste est derriere : rien ne la traverse a moitie. borniers pales pres du montant avec leur boucle de fil, barre claire au bord bas jusqu'a |x| = 14,4, barre au bord haut et son connecteur, fils vers la casquette [M]"""
+    p = Piece(); mi = len(P) // 2; ib = lambda x: int(np.abs(P[:mi, 0] - x).argmin()); m = norme(LU); ih = lambda s: int(np.abs(m - s).argmin()); x0, x1 = xb + .38, xb + 3.60; bo = K0.dessus(X.rect(x1 - x0, 2.10, .12, (x0 + x1) / 2, ab - 1.15, 90)); barre = [(-.31, -.37), (.31, -.37), (.27, -.43), (-.27, -.43)]; barh = [(-.19, -.16), (.19, -.16), (.17, -.22), (-.17, -.22)]
+    q0 = U - .31 * W; bloc_ = lambda s0, l, e, h: (lambda i: np.array([U[i] + np.array([W[i][1], -W[i][0]]) * x + W[i] * (y + e) for x, y in ((-l / 2, -h / 2), (l / 2, -h / 2), (l / 2, h / 2), (-l / 2, h / 2))]))(ih(s0)); con, con2, con3 = bloc_(60.25, 1.9, -.49, .72), bloc_(60.1, .84, -.62, 1.05), bloc_(64.9, .80, -.78, .55)
+    for c in (1, -1):
+        g = np.array([c, 1]); p = p + plaque(K0, bo * g, -.98, -.60, .06, "plastique_blanc") + plaque(K0, con * g, -.34, -.22, .04, CREME) + plaque(K0, con2 * g, -.72, -.60, .04, "cadre_porte_gris") + plaque(K0, con3 * g, -.92, -.78, .04, "cadre_porte_gris")
+        p = p + anneau(K0, leger(K0, (U - .74 * W)[ib(x1 - .1):ib(14.4)] * g, .02, 3.4, False), barre, "plastique_blanc", ferme=False) + anneau(K0, leger(K0, q0[ih(61.6):ih(66.4)] * g, .02, 3.4, False), barh, "cadre_porte_gris", ferme=False)
+        z = K0.point(K0.dessus([(xb + 1.22, ab - .62), (xb + .92, ab - .66), (xb + .80, ab - .98), (xb + .92, ab - 1.30), (xb + 1.22, ab - 1.34)]) * g, -.565); p = p + X.cable(list(z), .045, 5, "gaine_noire", pas=.7)
+        z = K0.point(K0.dessus([(xb + .9, ab - 1.0), (xb + 2.9, ab - 1.0)]) * g, -.95)
+        for f, y in enumerate(z): p = p + X.cable([y, y + [c * .1, -.35, -.35], y + [c * .3, -1.4, -.9 - .3 * f]], .05, 5, "gaine_noire", pas=2.0)
+    return p
+
+
+# ================================================================== glaces laterales
+def aerateur(K, C, cote):
+    """piece noire du coin avant bas des glaces laterales (sortie de desembuage), derriere le verre, avec ses deux vis claires [P]. Pilote : toute la pointe avant ; droite : le coin bas seulement [M]"""
+    D = T.serre(T.decale(T.direct(C), -.20), .3, .3); P = K.point(D)
+    if cote > 0:
+        L = lambda a0, a1, bas: D[(D[:, 1] > a0) & (D[:, 1] < a1) & ((P[:, 1] < 13) == bas)]; b, d = L(-120.6, -119.8, True).mean(0), L(-119.3, -118.5, False).mean(0); g = d - b; n = np.array([g[1], -g[0]]); n = n if n[1] > 0 else -n; q = coupe(D, b, n); f = g / np.linalg.norm(g); n = n / np.linalg.norm(n)
+    else:
+        b, d = np.array([0.0, -118.7]), np.array([2.4, -119.7]); g = d - b; f = g / np.linalg.norm(g); n = np.array([g[1], -g[0]]); n = n if n[1] > 0 else -n; n = n / np.linalg.norm(n); q = coupe(coupe(D, b, n), np.array([-1.2, 0]), (1, 0))
+    p = plaque(K, leger(K, T.arrondi(q, .06, .06) if len(q) < 8 else q, .03, 1.6), -.86, -.60, .05, "plastique_noir"); ce = q.mean(0); Z = np.array([(1.0, -117.5), (1.0, -119.1)]) if cote > 0 else np.array([ce + f * .55 - n * .45, ce - f * .55 - n * .45])
+    if cote > 0: Z = K.de_theta(np.stack([T.tour(T.Carte(70).theta(Z[:, 0], Z[:, 1])), Z[:, 1]], 1))
+    return p + somme([revolution([(-.02, 0), (-.02, .15), (.03, .15), (.055, .11), (.055, 0)], 12, "plastique_blanc").T(M) for M in T.reperes(K, Z, -.60)])
+
+
+#   encadrement de la glace de droite : tranche grise, levre claire a d -.50 qui mord sur la glace de .60 in a l'arriere, .40 en bas, .25 en haut et devant [M] N961PG, puis embrasure : le fond a deux stations (cas general, bord bas)
+FOND_DROITE, FOND_DROITE_BAS = [(.28, -1.55), (.74, -2.65)], [(-.10, -1.30), (.56, -2.60)]
+
+
+def cadre_droite(k, c):
+    b = leger(k, c, .022, 3.8); W = T._dehors(b); N = (k.point(b + .3 * W) - k.point(b)) / .3; bas = np.clip((-N[:, 1] - .45) / .3, 0, 1); lev = .35 + .25 * np.clip(-N[:, 2], 0, 1) + .05 * bas - .13 * np.clip(N[:, 1], 0, 1); un = np.ones(len(b)); w = bas[:, None, None]
+    tete = np.stack([np.stack([-.05 * un, -.10 * un], 1), np.stack([-.11 * un, -.37 * un], 1), np.stack([-lev, -.50 * un], 1)], 1); suite = np.broadcast_to(np.array(FOND, float), (len(b), len(FOND), 2))
+    return anneau(k, b, np.concatenate([tete, (1 - w) * np.array(FOND_DROITE) + w * np.array(FOND_DROITE_BAS), suite], 1), [GRIS] + [CREME] * (4 + len(FOND)))
+
+
+def cadre_pilote(k, c):
+    """encadrement interieur de la glace pilote : la tranche noire du joint descend a .37 in (profondeur apparente), puis une tablette claire va d'une arete a une levre qui mord sur la glace : 1,5 in a 1,1 in de profondeur a l'arriere, .8 devant, .3 a .4 a .65 in de profondeur en haut, en bas et le long de la diagonale [M] N330KT, F-HAHF ; puis embrasure evasee ; collerette arretee a e = 1,02 : le pene arriere de la porte bascule juste derriere"""
+    V = k.flanc(np.array(F._PAN["vitre_pilote"][2], float), 1); ce = V.mean(0); E = [.39, .35, 1.5, .28, .8]; R = [1.6, 4.6, 3.2, 2.0, 1.5]; n = len(V); dr = []
+    for i in range(n): p, q = V[i], V[(i + 1) % n]; t = (q - p) / np.linalg.norm(q - p); w = np.array([t[1], -t[0]]); w = w if w @ (ce - p) > 0 else -w; dr.append((p + E[i] * w, t))
+    co = []
+    for i in range(n): (p, t), (q, r) = dr[i - 1], dr[i]; s = np.linalg.solve(np.stack([t, -r], 1), q - p); co.append(p + s[0] * t)
+    lev = T.arrondi(co, R, .3); lig = [np.r_[lev, lev[:1]]]; b = leger(k, c, .035, 3.8); mi = lambda x: .5 * (x + np.roll(x, -1, 0))
+    for _ in range(3): m = mi(b); g = np.nonzero(np.linalg.norm(vers(ce, m, lig)[0] - mi(vers(ce, b, lig)[0]), axis=1) > .05)[0]; b = np.insert(b, g + 1, m[g], axis=0)      # points ajoutes la ou la levre tourne plus vite que le bord
+    L, _ = vers(ce, b, lig); g = b - L; g /= np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-6); W = T._dehors(b); pr = lambda e: b + e * W
+    q = np.clip((k.point(b + .3 * W)[:, 2] - k.point(b)[:, 2]) / .3 / .25 - 2.7, 0, 1); P_ = np.maximum(np.interp(np.abs(T.distance(L, c)), [.38, 1.45], [.65, 1.12]), .65 + .47 * q * q * (3 - 2 * q)); un = np.ones(len(b))      # profondeur de la levre : elle suit la largeur de la tablette ; pointe avant : passe derriere la piece noire
+    X_ = [(pr(-.04), -.33 * un), (pr(-.17), -.39 * un), (L, -P_), (L + .05 * g, -P_ - .16), (pr(.70), -2.64 * un)] + [(pr(e - .13), d * un) for e, d in FOND]; return couronne(k, np.stack([x for x, _ in X_], 1), np.stack([d for _, d in X_], 1), CREME)
+
+
+def laterale(L, nom, base, lib, os_, atl, ecl, joint, cadre, ref):
+    k, c = F.contour(nom); L.append(dict(p=lames(base, [(k, leger(k, T.decale(c, -.12), .014, 3.2), -.36, -.02, (3.4, 4.6), "vitre")]), nom=base, os_=os_, libelle=lib, ref="[M] [R]", eclate=ecl, atlas="V")); e = np.array(ecl, float); C = "D" if atl == "D" else "C"
+    b = leger(k, courbe(c), .014, 3.6, plan=.006); L.append(dict(p=anneau(k, b, levre(k, b, joint, "porte" if atl == "D" else "peau"), "joint_noir"), nom=base + "_JOINT", os_=os_, libelle="Joint noir de la glace, affleurant entre le verre et la tôle", ref="[M] [P]", eclate=tuple(e * .6), atlas=atl))
+    L.append(dict(p=cadre(k, c), nom=base + "_CADRE_INT", os_=os_, libelle="Encadrement intérieur de la glace : embrasure évasée claire, sa collerette recouvre la garniture", ref=ref, eclate=tuple(-e * .45), atlas=C, densite=.8))
+    L.append(dict(p=aerateur(k, c, F.cote(nom)), nom=base + "_AERATEUR", os_=os_, libelle="Sortie d'air noire du coin avant : elle désembue la glace", ref="[P] forme, rôle [E]", eclate=tuple(-e * .25), atlas=C))
+    return k, c
+
+
+def laterales(L):
+    k, c = laterale(L, "vitre_droite", "VITRE_DROITE", "Glace latérale droite du poste de pilotage", "FUSELAGE", "A", (-16, 3, 0), JOINT_DROITE, cadre_droite, "[M] entonnoir relevé sur N961PG, fond [E]")
+    LD = T.longueur(T.serre(c, .2, .2)); base = T.serre(c, .2, .2); W = T._dehors(base); s = np.r_[2.72 + 1.90 * np.arange(11), 23.3, 25.2, 27.12, 28.1, 30.14, 32.2, 34.2]; s0 = _origine_droite(k, base, LD); r1 = T.au_long(base, s0 + s) + .5 * np.stack([np.interp((s0 + s) % LD[-1], LD, np.r_[W[:, i], W[:1, i]]) for i in (0, 1)], 1)
+    haut = np.stack([[-18.3, -18.15, -17.98, -17.88, -17.71, -17.58, -17.42, -17.26, -17.08], [-132.3, -134.3, -135.89, -136.98, -138.97, -140.98, -143.06, -144.89, -146.7]], 1); ar1 = np.stack([[-15.5, -13.47, -11.48, -9.6, -7.75, -5.95, -4.2, -2.5, -.82], [-144.93, -145.54, -145.47, -145.41, -145.37, -145.32, -145.27, -145.24, -145.22]], 1); ar2 = np.stack([-15.65 + 1.82 * np.arange(8), np.full(8, -146.7)], 1)
+    L.append(dict(p=coque(seme(k, np.r_[r1, haut, ar1, ar2], .38), "VITRE_DROITE_VIS"), nom="VITRE_DROITE_VIS", os_="FUSELAGE", libelle="Vis du cadre de la glace latérale droite : une rangée devant, deux en haut et à l'arrière", ref="[M] N961PG", eclate=(-20, 4, 0), atlas="A", niv=1, ouvert=1))
+    k, c = laterale(L, "vitre_pilote", "VITRE_PILOTE", "Glace de la porte pilote", "PORTE_PILOTE", "D", (16, 3, 0), JOINT_PILOTE, cadre_pilote, "[M] lèvre relevée par parallaxe sur N330KT, fond [E]")
+    P = T.le_long(T.serre(c, .3, .3), PAS, .45); L.append(dict(p=coque(seme(k, P, .30, "porte", 10), "VITRE_PILOTE_VIS"), nom="VITRE_PILOTE_VIS", os_="PORTE_PILOTE", libelle="Petites vis affleurantes tout autour de la glace de la porte pilote", ref="[M] N330KT, F-HAHF", eclate=(20, 4, 0), atlas="D", niv=1, ouvert=1))
+
+
+def _origine_droite(k, base, L):
+    """abscisse du point du contour de la glace droite d'ou les vis ont ete relevees : le premier point du contour commun (coin avant)"""
+    q = F.contour("vitre_droite")[1][0]; return float(L[int(np.linalg.norm(base - q, axis=1).argmin())])
+
+
+# ================================================================== hublots
+#   Dehors : joint noir, puis tranche grise, puis levre claire (e -.34, d -.52) [M] N330KT, N961PG, F-HAHF : le lisere clair qui double le bord ; au-dela, paroi grise. Dedans : la vitre teintee (pave tactile imprime en bas) affleure presque la garniture, dans une rainure sombre ; deux gradins se devinent
+#   derriere elle par transparence, et une embrasure lisse remonte a la garniture [M] EB237652 (F-HAHF) et guide officiel : bord de la vitre teintee a e = .0 +- .1, profondeur 2,2 a 2,6 aussi d'apres N961PG vu du dehors
+CADRE_H = [(-.16, -.33), (-.34, -.52), (-.33, -.92), (-.20, -1.10), (-.17, -1.52), (-.04, -1.64), (.05, -2.25), (.15, -2.47), (.40, -2.635), (.74, -2.69), (1.15, -2.58)]
+D_TEINTE = -2.20                                  # face de la vitre teintee, cote cabine
+D_PAVE = D_TEINTE - .022                          # face du pave tactile
+
+
+def hublot(nom, base):
+    """glace d'un hublot : vitre exterieure bombee, et vitre interieure teintee a opacite reglable, au ras de la garniture"""
+    k, c = F.contour(nom); return lames(base, [(k, leger(k, T.decale(c, -.05), .05, 3.8), D_TEINTE, D_TEINTE + .10, (9.0, 9.0), "vitre_cabine"), (k, leger(k, T.decale(c, -.11), .028, 3.8), -.33, -.03, (4.0, 5.0), "vitre_cabine")])
+
+
+def cadre_hublot(nom, dz=0.0):
+    k, c = F.contour(nom); pr = [(e, d if d > -2.5 else d + dz) for e, d in CADRE_H]; return anneau(k, leger(k, c, .045, 5.0, plan=.031), pr, [CREME, GRIS, GRIS, GRIS, GRIS, "gris_boitier"] + [CREME] * 5)
+
+
+def pave(nom):
+    """pave tactile noir au bas du hublot (opacite de la vitre), imprime sur la vitre teintee : trapeze a coins hauts tres arrondis, 3,85 in a la base, 1,3 in de haut [M] EB237652"""
+    k, c = F.contour(nom); P = k.point(c); b = c[P[:, 1] < P[:, 1].min() + .25].mean(0); s = 1 if F.cote(nom) > 0 else -1; q = T.arrondi([(1.93, .07), (1.43, 1.37), (-1.43, 1.37), (-1.93, .07)], [.0, .50, .50, .0], .22); return k, np.stack([b[0] + s * q[:, 1], b[1] + q[:, 0]], 1), b, s
+
+
+def etiquette_pave(nom, piece, k, b, s):
+    c = F.cote(nom); q = np.array([[b[0] + s * .58, b[1]]]); DECORS.append(dict(nom="pave_" + nom.lower(), sur=piece, o=tuple(k.point(q, D_PAVE)[0]), n=tuple(-k.normale(q)[0]), x=(0, 0, c), l=2.62, h=.68, plat="mediane", libelle="Repères du réglage d'opacité du hublot", ref="[M] EB237652"))
+
+
+def hublots(L):
+    AV, AR = ("F1", "R1"), ("F2", "R3", "R4"); lieu = dict(F1="premier hublot gauche", F2="deuxième hublot gauche", F3="hublot de la porte de cabine", R1="premier hublot droit", R2="hublot de l'issue de secours", R3="troisième hublot droit", R4="quatrième hublot droit"); os_ = dict(F3="PORTE_CABINE", R2="ISSUE")
+    for h in ("F1", "F2", "F3", "R1", "R2", "R3", "R4"):
+        c = F.cote(h); L.append(dict(p=hublot(h, "VITRE_HUBLOT_" + h), nom="VITRE_HUBLOT_" + h, os_=os_.get(h, "FUSELAGE"), libelle="Vitres du " + lieu[h] + " : glace extérieure bombée et vitre intérieure teintée, à opacité réglable", ref="[M] [R]", eclate=(16 * c, 3, 0), atlas="V"))
+    for noms, suf, g, atl in ((AV, "AV", "FUSELAGE", "A"), (AR, "AR", "FUSELAGE", "B"), (("F3",), "F3", "PORTE_CABINE", "D"), (("R2",), "R2", "ISSUE", "D")):
+        p = Piece()
+        for h in noms: k, c = F.contour(h); p = p + anneau(k, leger(k, c, .020, 3.8), JOINT_H, ["joint_noir", GRIS, "joint_noir"])
+        L.append(dict(p=p, nom="VITRE_HUBLOT_JOINT_" + suf, os_=g, libelle="Joint noir de hublot, affleurant entre la vitre et la tôle", ref="[M] [P]", eclate=(0, 9, 0) if len(noms) > 1 else (9 * F.cote(noms[0]), 2, 0), atlas=atl))
+    for noms, suf, g, atl in ((AV + AR, "FUS", "FUSELAGE", "C"), (("F3",), "F3", "PORTE_CABINE", "D"), (("R2",), "R2", "ISSUE", "D")):
+        p = Piece(); piece = "VITRE_HUBLOT_CADRE_" + suf
+        for h in noms: k, C, b, s = pave(h); p = p + cadre_hublot(h, -.12 if h == "R2" else 0.0) + plaque(k, C, D_PAVE, D_TEINTE + .03, .015, "ecran"); etiquette_pave(h, piece, k, b, s)
+        L.append(dict(p=p, nom=piece, os_=g, libelle="Encadrement clair de hublot : lèvre et gradins derrière la vitre teintée, rainure noire, embrasure lisse et collerette sur la garniture ; pavé tactile qui règle l'opacité", ref="[M] EB237652 et guide officiel, profondeurs [M] par parallaxe", eclate=(0, -8, 0) if len(noms) > 1 else (-8 * F.cote(noms[0]), 0, 0), atlas=atl, densite=.8))
+
+
+# ================================================================== lignes peintes
+LIGNES = []                                       # les joints du cadre sont remplis de mastic clair sur les quatre photos : modelises avec la couture (joints_cadre), pas peints
+
+
+# ================================================================== issue de secours (groupe ISSUE) : panneau bouchon qui s'ouvre vers l'interieur
+#   Repere local des poignees : origine sur la peau (u -22,9 ; a -182,9), X vers l'avant, Y vers le toit, Z vers le dehors. Bord haut de l'ouverture a Y = +1,63.
+KI, A_P = T.Carte(-75), -182.9                    # milieu des poignees, du cache et du hublot R2 [M] dehors -182,9 ; dedans -182,3 (F-HAHF) et -183,4 (guide)
+HAUT_GARNI = -27.0; A_GARNI = (-171.3, -193.7)    # ligne haute et bords de la garniture mobile [M] EB237652, guide officiel
+A_TABLE = (-172.47, -193.03)                      # troncon mobile de la tablette et du panneau de cuir, entre les bouts fixes de `cabine`
+CACHE_U, CACHE_A = (-25.7, -19.1), 2.95           # cache de la poignee [M] guide officiel (u -25,7 a -18,9), EB237652 (largeur 5,7 a 6,2)
+LOGE = [(-25.55, 2.68), (-25.55, -2.68), (-19.85, -2.68), (-19.85, 2.68)]      # logement de la poignee, derriere le cache (u, a - A_P)
+AXE_Y, AXE_Z = 1.10, -1.95                        # axe de la poignee interieure
+
+
+def _ci(tol=.02, lmax=3.4):
+    k, c = F.contour("issue"); return leger(k, c, tol, lmax)
+
+
+def _vers_le_haut(C, W):
+    """part de la normale du contour dirigee vers le toit (0 sur les cotes et en bas, 1 en haut) et vers le bas"""
+    return np.clip(-W[:, 0], 0, 1), np.clip(W[:, 0], 0, 1)
+
+
+def coupe_garniture_issue(k):
+    """Coupe a demander a la garniture fixe de `cabine` autour de l'issue, dans la carte k : +0,8 in sur les cotes et en bas, +2,35 in en haut. Le panneau bascule par le haut en glissant vers le toit de .87 in par pouce rentre : avec +0,8 partout son bord haut traverse la garniture."""
+    c = T.serre(F.contour("issue")[1], .6, 1.2); W = T._dehors(c); h, _ = _vers_le_haut(c, W); q = c + (F.BORD_GARNI + 1.55 * h)[:, None] * W; return k.de_theta(np.stack([T.tour(KI.theta(q[:, 0], q[:, 1])), q[:, 1]], 1))
+
+
+def _u_y(y, a, d):
+    """u du point de la paroi droite a la hauteur y, profondeur d"""
+    g = np.linspace(-9, 7, 161); Y = KI.point(np.stack([g, np.full(161, a)], 1), d)[:, 1]; return float(np.interp(-y, -Y, g))
+
+
+def _tablette():
+    """hauteur du dessus des tablettes de `cabine`, pour rester dans leur prolongement"""
+    try: return float(importlib.import_module("pieces_fus_cabine").YT)
+    except Exception: return 10.4
+
+
+def issue_peau():
+    c = _ci(.025, 3.6); n = np.array([(-23.20, 1.62), (-23.20, -1.62), (-20.42, -1.62), (-20.42, 1.62)]) + [0, A_P]; v = leger(KI, T.arrondi(n, [.15, .15, .25, .25], .1), .02, 1.7)
+    return T.tole("ISSUE_PEAU", KI, T.decale(c, -J), trous=[leger(KI, F.dans(KI, "R2", J), .020, 3.8), T.decale(v, .03)], d0=-.05, d1=0.0, maille=(3.0, 8.0), biseau=.012, bord=(3.4, 4.0)), v
+
+
+def issue_structure(v):
+    """cadre du panneau : tole pliee a large face [O] fig. 7.3.14, quatre raidisseurs, et la cuvette noire du volet exterieur"""
+    c = _ci(.045, 4.6); p = anneau(KI, c, [(-.14, -.07), (-.14, -.62), (.55, -.62), (.55, -.97), (-1.15, -.97), (-1.15, -.90)], "primaire_vert")
+    for a in (-175.9, -190.0): u = np.linspace(-23.2, 1.6, 6); p = p + anneau(KI, np.stack([u, np.full(6, a)], 1), [(-.45, -.08), (.45, -.08), (.45, -.80), (-.45, -.80)], "primaire_vert", ferme=False)
+    for u in (-18.7, -2.1): a = np.array([-177.0, -188.9]); p = p + anneau(KI, np.stack([np.full(2, u), a], 1), [(-.4, -.08), (.4, -.08), (.4, -.72), (-.4, -.72)], "primaire_vert", ferme=False)
+    return p + cuvette(KI, T.decale(v, .06), .07, -.06, -.40, "plastique_noir")
+
+
+def cuvette(K, C, ep, haut, fond, fin):
+    """bac ouvert vers le dehors : contour interieur C, parois et fond d'epaisseur ep"""
+    C = T.direct(C); n = len(C); E = T.decale(C, ep); V = np.concatenate([K.point(E, haut), K.point(E, fond - ep), K.point(C, haut), K.point(C, fond)]); L = T.longueur(C); Q = [tuple(range(n, 2 * n))[::-1], tuple(range(3 * n, 4 * n))]; U = [[(-x, y) for x, y in E[::-1]], [(x + 40, y) for x, y in C]]
+    for i in range(n):
+        j = (i + 1) % n
+        for z, (a, b) in enumerate(((n, 0), (0, 2 * n), (2 * n, 3 * n))): Q.append((a + i, a + j, b + j, b + i)); U.append([(200 + 50 * z + L[i], 0), (200 + 50 * z + L[i + 1], 0), (200 + 50 * z + L[i + 1], .4), (200 + 50 * z + L[i], .4)])
+    return Piece().ajoute(V, Q, U, fin)
+
+
+def issue_joint():
+    return anneau(KI, _ci(.035, 4.0), [(-.10, -.60), (-.10, -.30), (.06, -.155), (.29, -.17), (.40, -.60)], "joint_caoutchouc")
+
+
+def issue_cadre():
+    """encadrement fixe : levre d'appui derriere la peau, paroi evasee en haut (le panneau y glisse vers le toit), retour contre la garniture ; en bas, le retour descend jusqu'au mur de cuir"""
+    c = _ci(.033, 4.2); W = T._dehors(c); h, b = _vers_le_haut(c, W); wl = .64 + .42 * b ** 4; wf = .76 + 1.56 * h + .38 * b ** 4; P = KI.point(c); yt = _tablette(); f = wf + .36; q = c + f[:, None] * W
+    R = np.array([(_u_y(5.93, A_TABLE[0], -2.45), A_TABLE[0] + .62), (_u_y(5.93, A_TABLE[1], -2.45), A_TABLE[1] - .62)]); ce = c.mean(0); L = [np.array([(ce[0], R[0, 1]), (R[0, 0], R[0, 1]), (R[1, 0], R[1, 1]), (ce[0], R[1, 1])])]; z, ok = vers(ce, q, L); m = (P[:, 1] < yt + .4) & ok; q[m] = z[m]
+    e = lambda x: c + (np.broadcast_to(x, len(c)))[:, None] * W; X_ = [(e(.12), -.07), (e(.12), -.13), (e(wl), -.13), (e(wf), -2.45), (q, -2.45), (e(wl + .10), -.07)]
+    p = couronne(KI, np.stack([x for x, _ in X_], 1), np.broadcast_to([d for _, d in X_], (len(c), len(X_))), "cadre_porte_gris")
+    for a, s in ((A_TABLE[0] + .05, 1), (A_TABLE[1] - .05, -1)):       # joues noires derriere les bouts du cuir fixe : pas de vide a cote de l'ouverture
+        x0 = float(KI.point([(0.0, a)], -2.40)[0, 0]); p = p + boite((x0, -21.78), (5.99, yt - .80), (a, a + s * .55) if s > 0 else (a + s * .55, a), "garniture_noire")
+    return p
+
+
+def issue_garniture(yt):
+    """habillage clair du panneau, de la tablette a la ligne haute ; decoupes du hublot et du logement ; bord replie jusqu'au cadre"""
+    a0, a1 = A_GARNI; t0, t1 = A_TABLE; ub = lambda y, a: _u_y(y, a, -2.67); B = [(HAUT_GARNI, a0), (HAUT_GARNI, a1), (ub(yt + .13, a1), a1), (ub(yt + .13, t1), t1), (ub(yt + .025, t1 + .03), t1 + .03), (ub(yt + .025, t0 - .03), t0 - .03), (ub(yt + .13, t0), t0), (ub(yt + .13, a0), a0)]; C = T.arrondi(B, [.35, .35, .12, .02, .02, .02, .02, .12], .15)
+    lo = T.arrondi(np.array(LOGE) + [0, A_P], [.35, .35, .8, .8], .3); o = T.tole("ISSUE_GARNITURE", KI, leger(KI, C, .03, 4.4), trous=[leger(KI, F.dans(KI, "R2", F.BORD_GARNI), .07, 4.6), leger(KI, lo, .035, 3.0)], d0=-2.73, d1=-2.64, maille=(3.6, 9.0), biseau=.04, fin=CREME, fin_dos=CREME, bord=(4.0, 5.0))
+    c = _ci(.05, 5.0); m = (c[:, 0] < -23.0) & (np.abs(c[:, 1] - A_P) < 2.9); i = int(np.nonzero(m)[0][0]) if m.any() else 0; c = np.roll(c, -i, 0); m = np.roll(m, -i); k = c[~m]
+    if not m.any(): j = int(np.argmin(np.linalg.norm(c - [c[:, 0].min(), A_P], axis=1))); k = np.roll(c, -j - 1, 0)
+    s = 1 if k[0, 1] > k[-1, 1] else -1; ut = lambda a: float(np.interp(a, [-190, -176], [-24.46, -24.57])); k = np.r_[[(ut(A_P + s * 2.74), A_P + s * 2.74)], k, [(ut(A_P - s * 2.74), A_P - s * 2.74)]]; r = anneau(KI, k, [(.10, -.99), (.04, -2.65), (-.02, -2.65), (.04, -.99)], CREME, ferme=False); return [o, r]
+
+
+def issue_rebord(yt):
+    """troncon mobile de la tablette et panneau de cuir noir au-dessous, dans le prolongement de ceux de `cabine`"""
+    a = np.linspace(A_TABLE[0], A_TABLE[1], 6); X0 = [float(KI.point([(_u_y(yt, q, -2.67), q)], -2.67)[0, 0]) for q in a]; x = -np.interp(a, [-193.15, -172.35], [19.3, 21.3]); G = np.array([[(w, yt + .045, q), (w + .10, yt, q), (x_ - .30, yt, q), (x_ - .10, yt - .04, q), (x_, yt - .16, q), (x_, yt - .56, q), (x_ - .08, yt - .70, q), (x_ - .30, yt - .75, q), (w, yt - .75, q)] for q, w, x_ in zip(a, X0, x)]); p = _nappe(G, "bois_vernis")
+    mur = lambda q: float(np.interp(q, [-193.5, -189.5, -150], [20.75, 21.0, 21.6])); r = [0, .10, .45]; f = lambda s: float(np.interp(s, [0, .10, .45], [-.30, -.09, 0])); l = A_TABLE[0] - A_TABLE[1]; s = np.r_[r, l * .28, l * .5, l * .72, l - .45, l - .10, l]; y0, y1 = 6.33, yt - .73; h = y1 - y0; t = np.r_[r, h * .5, h - .45, h - .10, h]
+    V = np.array([[(-(mur(A_TABLE[0] - q) - max(f(min(q, l - q)) + f(min(y, h - y)) + .12 * math.sin(math.pi * q / l) * math.sin(math.pi * y / h), -.36)), y0 + y, A_TABLE[0] - q) for q in s] for y in t]); return p + _dalle(V, (-.45, 0, 0), "cuir_noir", NOIR)
+
+
+def _nappe(G, fin):
+    """solide : sections fermees G (m, n, 3) tendues l'une a l'autre, bouts plats"""
+    m, n, _ = G.shape; u = np.r_[0, np.cumsum(np.linalg.norm(np.roll(G[0], -1, 0) - G[0], axis=1))]; v = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G[:, 1], axis=0), axis=1))]; Q, U = [], []; c = G[0].mean(0); q0 = np.cross(G[0, 1] - G[0, 0], G[1, 0] - G[0, 0]) @ (G[0, 0] - c); sg = q0 > 0
+    for i in range(m - 1):
+        for j in range(n):
+            k = (j + 1) % n; f = (i * n + j, i * n + k, (i + 1) * n + k, (i + 1) * n + j); w = [(v[i], u[j]), (v[i], u[j + 1]), (v[i + 1], u[j + 1]), (v[i + 1], u[j])]; f, w = (f, w) if sg else (f[::-1], w[::-1]); Q.append(f); U.append(w)
+    for i, s in ((0, not sg), (m - 1, sg)):
+        f = [i * n + j for j in range(n)]; w = [(300 + 30 * i + float(G[i, j, 0]), float(G[i, j, 1])) for j in range(n)]; f, w = (f, w) if s else (f[::-1], w[::-1]); Q.append(tuple(f)); U.append(w)
+    return Piece().ajoute(G.reshape(-1, 3), Q, U, fin)
+
+
+def _dalle(G, dos, fin, fin_dos):
+    """solide : face vue sur une grille G (m, n, 3), dos plat decale du vecteur dos, chants"""
+    m, n, _ = G.shape; dos = np.asarray(dos, float); b = [(0, j) for j in range(n)] + [(i, n - 1) for i in range(1, m)] + [(m - 1, j) for j in range(n - 2, -1, -1)] + [(i, 0) for i in range(m - 2, 0, -1)]; B = np.array([G[i, j] for i, j in b]); x = np.median(G[..., 0]); Z = B.copy(); Z[:, 0] = x + dos[0]; V = np.concatenate([G.reshape(-1, 3), Z]); o = m * n; Q, U, M = [], [], []; g = np.cross(G[0, 1] - G[0, 0], G[1, 0] - G[0, 0]) @ dos < 0
+    def pose(f, u, z): Q.append(tuple(f) if g else tuple(f)[::-1]); U.append(u if g else u[::-1]); M.append(z)
+    for i in range(m - 1):
+        for j in range(n - 1): f = [i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j]; pose(f, [(float(V[q, 2]), float(V[q, 1])) for q in f], fin)
+    k = len(b); L = np.r_[0, np.cumsum(np.linalg.norm(np.roll(B, -1, 0) - B, axis=1))]
+    for i in range(k): j = (i + 1) % k; pose([b[i][0] * n + b[i][1], o + i, o + j, b[j][0] * n + b[j][1]], [(400 + L[i], 0), (400 + L[i], .5), (400 + L[i + 1], .5), (400 + L[i + 1], 0)], fin)
+    pose([o + i for i in range(k)][::-1], [(600 - float(Z[i, 2]), float(Z[i, 1])) for i in range(k)][::-1], fin_dos); return Piece().ajoute(V, Q, U, M)
+
+
+def _local():
+    return T.reperes(KI, [(-22.9, A_P)], 0.0)[0]
+
+
+def _rond(x, y, r, n): t = 2 * math.pi * np.arange(n) / n; return [(x + r * math.cos(q), y + r * math.sin(q)) for q in t]
+
+
+def issue_cache():
+    """cache clair de la poignee : coins bas tres arrondis, trou de doigt et trou de goupille [M] [O]"""
+    c = T.arrondi(np.array([(CACHE_U[0], CACHE_A), (CACHE_U[0], -CACHE_A), (CACHE_U[1], -CACHE_A), (CACHE_U[1], CACHE_A)]) + [0, A_P], [.45, .45, 1.0, 1.0], .25); r = lambda u, d, n: np.array(_rond(0, 0, d / 2, n)) + [u, A_P]
+    return T.tole("ISSUE_CACHE", KI, leger(KI, c, .02, 3.4), trous=[r(-23.25, .78, 14), r(-21.5, .50, 10)], d0=-2.87, d1=-2.75, maille=(3.4, 6.0), biseau=.05, fin=CREME, fin_dos=CREME, bord=(3.4, 3.4))
+
+
+def issue_poignee_int():
+    """poignee interieure : plaque a decoupe pendue a son axe, deux bras a griffe qui traversent les fentes du cadre [O] fig. 7.3.14, placard 24"""
+    M = _local(); d = AXE_Y; pl = X.adouci([(-1.50, d - .10), (1.50, d - .10), (1.66, -1.62), (-1.66, -1.62)], [.05, .05, .55, .55]); tr = [(-.86, .42), (.86, .42), (1.05, -.60), (.50, -.60), (.28, -.40), (0, -.34), (-.28, -.40), (-.50, -.60), (-1.05, -.60)]
+    p = X.bloc(pl, AXE_Z - .06, AXE_Z + .06, .025, "alu_brut", .025, [tr, _rond(0, -.98, .17, 10)]); b = tige(-1.52, 1.52, .17, 10, "alu_brut", .02); p = p + b.T(X.repere((0, d, AXE_Z), (1, 0, 0), (0, 1, 0)))
+    g = X.adouci([(-.24, -.17), (.20, -.24), (.27, .30), (.33, .74), (.14, .93), (.03, .70), (-.05, .40), (-.24, .20)], .06, 45)      # bras : (Y, Z) autour de l'axe ; le bec passe la fente du logement et s'arrete contre le cadre
+    for x in (-1.62, 1.62): p = p + extrusion(T.direct(g), -.08, .08, fin="acier_nu").T(X.repere((x, d, AXE_Z), (1, 0, 0), (0, 1, 0)))
+    return p.T(M)
+
+
+def issue_ferrures():
+    """logement de la poignee : fond gris a deux fentes, parois, deux ferrures a axe [O], et en bas les deux pieds qui portent sur le cadre"""
+    M = _local(); x, y0, y1 = 2.72, -3.02, 2.02; f = [[(s * 1.62 - .26, -.12), (s * 1.62 + .26, -.12), (s * 1.62 + .26, 1.44), (s * 1.62 - .26, 1.44)] for s in (-1, 1)]; p = extrusion([(-x, y0), (x, y0), (x, y1), (-x, y1)], -1.25, -1.20, trous=f, fin="cadre_porte_gris")
+    for s in (-1, 1):
+        q = s * 1.88; p = p + extrusion(T.direct(X.adouci([(AXE_Y - .24, AXE_Z - .10), (AXE_Y + .06, AXE_Z - .24), (AXE_Y + .27, AXE_Z), (AXE_Y + .62, -1.21), (AXE_Y - .52, -1.21), (AXE_Y - .24, AXE_Z + .15)], [.1, .1, .1, 0, 0, .05], 45)), -.06, .06, fin="alu_brut").T(X.repere((q, 0, 0), (1, 0, 0), (0, 1, 0)))
+        p = p + X.bloc(X.rect(.52, 1.10, .08, q + s * .24, AXE_Y + .05, 90), -1.31, -1.20, .02, "alu_brut", .02) + extrusion(_rond(0, 0, .175, 6), -.03, .12, fin="cadmium_jaune").T(X.repere((q + s * .06, AXE_Y, AXE_Z), (s, 0, 0), (0, 1, 0)))
+        p = p + somme([extrusion(_rond(0, 0, .12, 8), -.03, .045, fin="visserie").T(X.repere((q + s * .28, AXE_Y + .05 + t, -1.31), (0, 0, -1), (1, 0, 0))) for t in (-.32, .32)])
+    p = p.T(M); lo = leger(KI, T.arrondi(np.array(LOGE) + [0, A_P], [.35, .35, .8, .8], .3), .035, 3.0); W = T._dehors(lo); h = np.clip(-W[:, 0], 0, 1); fo = lo - (.52 * h)[:, None] * W; R = np.stack([lo, fo, fo + .05 * W, lo + .05 * W], 1); p = p + couronne(KI, R, np.array([-2.655, -1.0, -1.0, -2.655]), "cadre_porte_gris")
+    c = T.serre(F.contour("issue")[1], .3, .3)
+    for a in (-178.1, -186.7): u = float(c[np.abs(c[:, 1] - a) < .6][:, 0].max()) + .50; p = p + plaque(KI, X.rect(1.42, .90, .14, u - .29, a, 90), -1.10, -.95, .03, "alu_brut")
+    return p
+
+
+def issue_poignee_ext(v):
+    """volet affleurant de la poignee exterieure, avec son encoche de doigt en bas [M] F-HAHF, N961PG"""
+    c = T.decale(v, -.012); t = np.linspace(-1.62, 1.62, 11); e = np.stack([-20.42 - .012 - .60 * np.cos(t) + .02, A_P + .04 + .33 * np.sin(t)], 1); u1 = c[:, 0].max(); e[0, 0] = e[-1, 0] = u1; q = np.array([p for p in c if not (p[0] > u1 - .02 and abs(p[1] - A_P - .04) < .37)]); d = T.direct(q)
+    n = len(d); best = max(range(n), key=lambda j: np.linalg.norm(d[(j + 1) % n] - d[j]) * (min(d[j, 0], d[(j + 1) % n, 0]) > u1 - .3)); e = e if (d[(best + 1) % n, 1] - d[best, 1]) * (e[-1, 1] - e[0, 1]) > 0 else e[::-1]; C = np.r_[d[:best + 1], e, d[best + 1:]]
+    return T.tole("ISSUE_POIGNEE_EXT", KI, T.propre(C), d0=-.055, d1=0.0, maille=(2.2, 3.4), biseau=.012, fin="fuselage_ext", fin_dos="primaire_vert", bord=(3.0, 3.2))
+
+
+def issue(L):
+    yt = _tablette(); peau_, v = issue_peau(); aj = lambda p, nom, os_, lib, ref, ecl, atl, **k: L.append(dict(p=p, nom=nom, os_=os_, libelle=lib, ref=ref, eclate=ecl, atlas=atl, **k))
+    aj(peau_, "ISSUE_PEAU", "ISSUE", "Panneau de l'issue de secours : tôle affleurante, sans vis, découpée pour le hublot et la poignée", "[M] N961PG, F-HAHF", (-15, 4, 0), "D")
+    aj(issue_structure(v), "ISSUE_STRUCTURE", "ISSUE", "Cadre et raidisseurs du panneau, cuvette de la poignée extérieure", "[O] manuel, fig. 7.3.14 et 7.3.15", (-10, 3, 0), "D")
+    aj(issue_joint(), "ISSUE_JOINT", "ISSUE", "Joint d'étanchéité du panneau : écrasé contre la lèvre du cadre fixe", "[O] fig. 7.3.14, section [E]", (-13, 3.5, 0), "D")
+    aj(issue_cadre(), "ISSUE_CADRE", "FUSELAGE", "Cadre fixe de l'issue : lèvre d'appui et paroi évasée vers le toit, où glisse le panneau", "[E] déduit du mouvement", (-5, 1.5, 0), "C", densite=.7)
+    g, r = issue_garniture(yt); aj(g, "ISSUE_GARNITURE", "ISSUE", "Habillage intérieur du panneau, de la tablette à la ligne du plafond", "[M] F-HAHF, guide officiel", (9, 0, 0), "D", densite=.7); aj(r, "ISSUE_GARNITURE_BORD", "ISSUE", "Bord replié de l'habillage, contre le cadre du panneau", "[E]", (5, 0, 0), "D", densite=.6)
+    aj(issue_rebord(yt), "ISSUE_REBORD", "ISSUE", "Tronçon de tablette et panneau de cuir qui partent avec l'issue", "[M] joints relevés sur F-HAHF", (13, -3, 0), "D", densite=.7)
+    aj(issue_cache(), "ISSUE_CACHE", "ISSUE_CACHE", "Cache de la poignée intérieure, à retirer d'abord (PULL COVER)", "[M] [O] placard 24", (15, 2, 0), "D"); aj(issue_poignee_int(), "ISSUE_POIGNEE_INT", "ISSUE_POIGNEE_INT", "Poignée intérieure : la tirer fait rentrer les deux griffes", "[O] fig. 7.3.14, placard 24", (12, 2, 0), "D")
+    aj(issue_ferrures(), "ISSUE_FERRURES", "ISSUE", "Logement et ferrures de la poignée, pieds du panneau", "[O] fig. 7.3.14, cotes [E]", (7, 1, 0), "D"); aj(issue_poignee_ext(v), "ISSUE_POIGNEE_EXT", "ISSUE_POIGNEE_EXT", "Poignée extérieure affleurante : un doigt dans l'encoche la soulève", "[M] F-HAHF, N961PG", (-18, 6, 0), "D")
+    n = lambda u, a: tuple(-KI.normale([(u, a)])[0]); o = lambda u, a, d: tuple(KI.point([(u, a)], d)[0]); M = _local(); R = (0, 0, -1)
+    DECORS.append(dict(nom="issue_tirer_cache", sur="ISSUE_CACHE", o=o(-24.86, A_P, -2.87), n=n(-24.86, A_P), x=R, l=3.86, h=1.34, libelle="PULL COVER, TIRER LE CACHE : placard 24", ref="[O] [M]"))
+    q = M @ [0, .72, AXE_Z - .06, 1]; DECORS.append(dict(nom="issue_tirer_poignee", sur="ISSUE_POIGNEE_INT", o=tuple(q[:3]), n=tuple(-M[:3, 2]), x=R, l=2.5, h=.36, plat="mediane", libelle="PULL TO OPEN : placard 24", ref="[O]"))
+    DECORS.append(dict(nom="issue_sortie", sur="CABINE_GARNI_HAUT_D", o=o(-28.70, A_P + .75, -2.6), n=n(-28.70, A_P + .75), x=R, l=4.73, h=2.65, libelle="EXIT, SORTIE : placard 25", ref="[O] [M]"))
+    DECORS.append(dict(nom="issue_bande_rouge", sur="ISSUE_POIGNEE_EXT", o=o(-22.14, A_P, 0), n=tuple(KI.normale([(-22.14, A_P)])[0]), x=(0, 0, 1), l=3.0, h=1.96, libelle="Repère rouge et consigne de la poignée extérieure", ref="[M], texte [E]"))
+
+
+# ================================================================== module
+def pieces():
+    L = []; DECORS.clear(); _TOLES.clear(); pare_brise(L); laterales(L); hublots(L); issue(L)
+    return L

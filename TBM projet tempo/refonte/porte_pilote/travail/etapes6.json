@@ -1,0 +1,101 @@
+[
+ {
+  "nom": "construit",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/construire_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote",
+   "modules=porte_pilote,vitrage",
+   "nom=fus1.blend"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/journaux/construit.log",
+  "stop": 1
+ },
+ {
+  "nom": "compte",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/outils/compte.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/fus1.blend",
+   "porte_pilote"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/compte6.txt"
+ },
+ {
+  "nom": "controle",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/controle_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/fus1.blend",
+   "porte_pilote"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/controle6.log"
+ },
+ {
+  "nom": "collisions",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/collisions_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/fus1.blend",
+   "module=porte_pilote",
+   "min=.04",
+   "etats=pilote"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/collisions6.log"
+ },
+ {
+  "nom": "cuit",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/cuire_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote",
+   "PDACBT"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/journaux/cuit.log",
+  "stop": 1
+ },
+ {
+  "nom": "peint",
+  "commande": [
+   "C:/Program Files/Git/usr/bin/bash.exe",
+   "-l",
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/outils/essai_module.sh",
+   "porte_pilote",
+   "porte_pilote,vitrage",
+   "PDACBT",
+   "2048",
+   "p"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/peint6.log",
+  "stop": 0
+ },
+ {
+  "nom": "finit",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/finaliser_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote",
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/projet"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/journaux/finit.log",
+  "stop": 1
+ },
+ {
+  "nom": "vues",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/outils/vues.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/projet/TBM960_FUSELAGE.blend",
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/images/apres_",
+   "vues=joint_ar,p980,tranche_ar,a2",
+   "contexte=C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/projet/TBM960_FUSELAGE.blend",
+   "remplace=porte_pilote,vitrage",
+   "passes=32"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/vues6.log"
+ },
+ {
+  "nom": "jamais",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/outils/jamais_vues.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/fus1.blend",
+   "rayons=24",
+   "coques=1",
+   "detail=PP_FERRURES_PORTE"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/jamais6.log"
+ }
+]

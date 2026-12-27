@@ -1,0 +1,2701 @@
+[
+ {
+  "noeud": "SUP_025",
+  "zone": "plafond",
+  "visible": 0.65,
+  "jeu": 0.88,
+  "cache_par": [
+   [
+    "COQ_PLAFOND",
+    "coque",
+    0.33
+   ],
+   [
+    "SUP_025_FIXE",
+    "plafond",
+    0.02
+   ]
+  ],
+  "avis": "a corriger"
+ },
+ {
+  "noeud": "SUP_027",
+  "zone": "plafond",
+  "visible": 0.02,
+  "jeu": 0.21,
+  "cache_par": [
+   [
+    "COQ_PLAFOND",
+    "coque",
+    0.98
+   ]
+  ],
+  "avis": "a corriger"
+ },
+ {
+  "noeud": "SUP_033",
+  "zone": "plafond",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "COQ_PLAFOND",
+    "coque",
+    1.0
+   ]
+  ],
+  "avis": "a corriger"
+ },
+ {
+  "noeud": "SUP_034",
+  "zone": "plafond",
+  "visible": 0.12,
+  "jeu": 0.48,
+  "cache_par": [
+   [
+    "COQ_PLAFOND",
+    "coque",
+    0.62
+   ],
+   [
+    "SUP_033_FIXE",
+    "plafond",
+    0.25
+   ]
+  ],
+  "avis": "a corriger"
+ },
+ {
+  "noeud": "SIE_016_01",
+  "zone": "sieges",
+  "visible": 0.35,
+  "jeu": 0.38,
+  "cache_par": [
+   [
+    "COQ_ARRIERE_PROVISOIRE",
+    "coque",
+    0.65
+   ]
+  ],
+  "avis": "a corriger"
+ },
+ {
+  "noeud": "SIE_016_02",
+  "zone": "sieges",
+  "visible": 0.6,
+  "jeu": 0.44,
+  "cache_par": [
+   [
+    "COQ_ARRIERE_PROVISOIRE",
+    "coque",
+    0.38
+   ],
+   [
+    "SIE_023_01_MASQUE",
+    "sieges",
+    0.02
+   ]
+  ],
+  "avis": "a corriger"
+ },
+ {
+  "noeud": "SIE_016_03",
+  "zone": "sieges",
+  "visible": 0.15,
+  "jeu": 0.06,
+  "cache_par": [
+   [
+    "COQ_ARRIERE_PROVISOIRE",
+    "coque",
+    0.56
+   ],
+   [
+    "SIE_023_02_MASQUE",
+    "sieges",
+    0.21
+   ],
+   [
+    "SIE_017_02",
+    "sieges",
+    0.08
+   ]
+  ],
+  "avis": "a corriger"
+ },
+ {
+  "noeud": "PAL_009",
+  "zone": "volants",
+  "visible": 0.44,
+  "jeu": 0.92,
+  "cache_par": [
+   [
+    "CEN_036",
+    "planche_cotes",
+    0.23
+   ],
+   [
+    "PLC_BAS",
+    "planche_cotes",
+    0.23
+   ],
+   [
+    "PLC_NOIR_BAS",
+    "planche_cotes",
+    0.06
+   ]
+  ],
+  "avis": "a verifier"
+ },
+ {
+  "noeud": "VOL_001_COLONNE",
+  "zone": "volants",
+  "visible": 0.4,
+  "jeu": 0.25,
+  "cache_par": [
+   [
+    "GAU_009",
+    "planche_centre",
+    0.17
+   ],
+   [
+    "VOL_001_FIXE",
+    "volants",
+    0.15
+   ],
+   [
+    "PLQ_VOLANT_G",
+    "planche_cotes",
+    0.15
+   ]
+  ],
+  "avis": "a verifier"
+ },
+ {
+  "noeud": "PAL_006",
+  "zone": "volants",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "CONSOLE_DESSUS",
+    "console",
+    0.98
+   ],
+   [
+    "CON_008",
+    "console",
+    0.02
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (siege, console ou palonnier)"
+ },
+ {
+  "noeud": "PAL_007",
+  "zone": "volants",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "CONSOLE_DESSUS",
+    "console",
+    0.56
+   ],
+   [
+    "PLC_BAS",
+    "planche_cotes",
+    0.23
+   ],
+   [
+    "CEN_032",
+    "planche_cotes",
+    0.19
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (siege, console ou palonnier)"
+ },
+ {
+  "noeud": "DRO_011",
+  "zone": "coque",
+  "visible": 0.08,
+  "jeu": 0.6,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    0.79
+   ],
+   [
+    "COQ_PAROI_D",
+    "coque",
+    0.12
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "DRO_010",
+  "zone": "plafond",
+  "visible": 0.0,
+  "jeu": 0.9,
+  "cache_par": [
+   [
+    "VOL_022",
+    "volants",
+    1.0
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "DRO_002_06",
+  "zone": "planche_centre",
+  "visible": 0.02,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    0.88
+   ],
+   [
+    "DRO_001",
+    "planche_centre",
+    0.1
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "DRO_002_07",
+  "zone": "planche_centre",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    1.0
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "DRO_002_08",
+  "zone": "planche_centre",
+  "visible": 0.23,
+  "jeu": 0.04,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    0.75
+   ],
+   [
+    "DRO_001",
+    "planche_centre",
+    0.02
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "GAU_010_01",
+  "zone": "planche_centre",
+  "visible": 0.15,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.81
+   ],
+   [
+    "GAU_009",
+    "planche_centre",
+    0.04
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "GAU_010_12",
+  "zone": "planche_centre",
+  "visible": 0.15,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.83
+   ],
+   [
+    "GAU_009",
+    "planche_centre",
+    0.02
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "CEN_040",
+  "zone": "planche_cotes",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "CEN_041",
+  "zone": "planche_cotes",
+  "visible": 0.0,
+  "jeu": 0.04,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "CEN_042",
+  "zone": "planche_cotes",
+  "visible": 0.25,
+  "jeu": 0.62,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.75
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "CEN_043",
+  "zone": "planche_cotes",
+  "visible": 0.0,
+  "jeu": 0.25,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "CEN_044",
+  "zone": "planche_cotes",
+  "visible": 0.15,
+  "jeu": 0.06,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.85
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "CEN_045",
+  "zone": "planche_cotes",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "CEN_046",
+  "zone": "planche_cotes",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "DRO_006",
+  "zone": "planche_cotes",
+  "visible": 0.4,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    0.52
+   ],
+   [
+    "DRO_006_FIXE",
+    "planche_cotes",
+    0.08
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "GAU_014",
+  "zone": "planche_cotes",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "GAU_019",
+  "zone": "planche_cotes",
+  "visible": 0.0,
+  "jeu": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.96
+   ],
+   [
+    "VOL_004",
+    "volants",
+    0.04
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "GAU_020",
+  "zone": "planche_cotes",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.92
+   ],
+   [
+    "VOL_004",
+    "volants",
+    0.08
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "GAU_021",
+  "zone": "planche_cotes",
+  "visible": 0.52,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.48
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "GAU_033",
+  "zone": "planche_cotes",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.71
+   ],
+   [
+    "VOL_011",
+    "volants",
+    0.29
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "GAU_038",
+  "zone": "planche_cotes",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.5
+   ],
+   [
+    "GAU_039",
+    "planche_cotes",
+    0.5
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "GAU_039",
+  "zone": "planche_cotes",
+  "visible": 0.44,
+  "jeu": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.54
+   ],
+   [
+    "GAU_038_FIXE",
+    "planche_cotes",
+    0.02
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "PAL_002",
+  "zone": "volants",
+  "visible": 0.0,
+  "jeu": 0.96,
+  "cache_par": [
+   [
+    "VOL_011",
+    "volants",
+    0.6
+   ],
+   [
+    "VOL_001",
+    "volants",
+    0.4
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "PAL_003",
+  "zone": "volants",
+  "visible": 0.23,
+  "jeu": 1.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.75
+   ],
+   [
+    "PAL_001_FIXE",
+    "volants",
+    0.02
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "PAL_004",
+  "zone": "volants",
+  "visible": 0.02,
+  "jeu": 0.88,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.48
+   ],
+   [
+    "PLC_BAS",
+    "planche_cotes",
+    0.17
+   ],
+   [
+    "GAU_029",
+    "planche_cotes",
+    0.12
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "PAL_005",
+  "zone": "volants",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    0.54
+   ],
+   [
+    "COQ_PIEDS_G",
+    "coque",
+    0.23
+   ],
+   [
+    "PLQ_DEGIVRAGE",
+    "planche_cotes",
+    0.1
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "PAL_010",
+  "zone": "volants",
+  "visible": 0.35,
+  "jeu": 0.88,
+  "cache_par": [
+   [
+    "VOL_022",
+    "volants",
+    0.58
+   ],
+   [
+    "VOL_012",
+    "volants",
+    0.06
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "VOL_001",
+  "zone": "volants",
+  "visible": 0.75,
+  "jeu": 0.77,
+  "cache_par": [
+   [
+    "VOL_011",
+    "volants",
+    0.23
+   ],
+   [
+    "VOL_003",
+    "volants",
+    0.02
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "VOL_005",
+  "zone": "volants",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_002",
+    "volants",
+    1.0
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "VOL_006",
+  "zone": "volants",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_001",
+    "volants",
+    1.0
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "VOL_012_COLONNE",
+  "zone": "volants",
+  "visible": 0.02,
+  "jeu": 0.04,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    0.42
+   ],
+   [
+    "PLQ_VOLANT_D",
+    "planche_cotes",
+    0.23
+   ],
+   [
+    "DRO_001",
+    "planche_centre",
+    0.15
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "VOL_016",
+  "zone": "volants",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    1.0
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "VOL_017",
+  "zone": "volants",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "VOL_012",
+    "volants",
+    1.0
+   ]
+  ],
+  "avis": "cache aussi sur l'avion (volant ou colonne)"
+ },
+ {
+  "noeud": "CON_002",
+  "zone": "console",
+  "visible": 0.0,
+  "jeu": 0.04,
+  "cache_par": [
+   [
+    "CON_001",
+    "console",
+    0.96
+   ],
+   [
+    "CON_003",
+    "console",
+    0.04
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "CON_003",
+  "zone": "console",
+  "visible": 0.71,
+  "jeu": 0.58,
+  "cache_par": [
+   [
+    "CON_001",
+    "console",
+    0.29
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "CON_004",
+  "zone": "console",
+  "visible": 0.12,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "CON_001",
+    "console",
+    0.88
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "CON_005",
+  "zone": "console",
+  "visible": 0.06,
+  "jeu": 0.42,
+  "cache_par": [
+   [
+    "CON_001",
+    "console",
+    0.92
+   ],
+   [
+    "CONSOLE_DESSUS",
+    "console",
+    0.02
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "CON_006",
+  "zone": "console",
+  "visible": 0.31,
+  "jeu": 0.27,
+  "cache_par": [
+   [
+    "CONSOLE_CAISSE",
+    "console",
+    0.58
+   ],
+   [
+    "CONSOLE_DESSUS",
+    "console",
+    0.1
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "CON_007",
+  "zone": "console",
+  "visible": 0.6,
+  "jeu": 0.5,
+  "cache_par": [
+   [
+    "CONSOLE_DESSUS",
+    "console",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "CON_008",
+  "zone": "console",
+  "visible": 0.77,
+  "jeu": 0.94,
+  "cache_par": [
+   [
+    "CON_009",
+    "console",
+    0.23
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "CON_010",
+  "zone": "console",
+  "visible": 0.73,
+  "jeu": 0.92,
+  "cache_par": [
+   [
+    "CONSOLE_CAISSE",
+    "console",
+    0.27
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SOL_001",
+  "zone": "console",
+  "visible": 0.52,
+  "jeu": 0.67,
+  "cache_par": [
+   [
+    "CONSOLE_CAISSE",
+    "console",
+    0.48
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SOL_002",
+  "zone": "console",
+  "visible": 0.06,
+  "jeu": 0.65,
+  "cache_par": [
+   [
+    "CONSOLE_CAISSE",
+    "console",
+    0.94
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SOL_003",
+  "zone": "console",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "CONSOLE_CAISSE",
+    "console",
+    1.0
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SOL_004",
+  "zone": "console",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "SOL_001",
+    "console",
+    0.81
+   ],
+   [
+    "CONSOLE_CAISSE",
+    "console",
+    0.19
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "POR_013",
+  "zone": "coque",
+  "visible": 0.29,
+  "jeu": 0.17,
+  "cache_par": [
+   [
+    "GAU_034",
+    "coque",
+    0.71
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_001",
+  "zone": "plafond",
+  "visible": 0.25,
+  "jeu": 0.15,
+  "cache_par": [
+   [
+    "DIS_002",
+    "plafond",
+    0.75
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_003",
+  "zone": "plafond",
+  "visible": 0.67,
+  "jeu": 0.58,
+  "cache_par": [
+   [
+    "DIS_003_FIXE",
+    "plafond",
+    0.33
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_004",
+  "zone": "plafond",
+  "visible": 0.77,
+  "jeu": 0.75,
+  "cache_par": [
+   [
+    "DIS_004_FIXE",
+    "plafond",
+    0.23
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_005",
+  "zone": "plafond",
+  "visible": 0.79,
+  "jeu": 0.79,
+  "cache_par": [
+   [
+    "DIS_005_FIXE",
+    "plafond",
+    0.21
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_009",
+  "zone": "plafond",
+  "visible": 0.6,
+  "jeu": 0.71,
+  "cache_par": [
+   [
+    "DIS_009_FIXE",
+    "plafond",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_010",
+  "zone": "plafond",
+  "visible": 0.71,
+  "jeu": 0.6,
+  "cache_par": [
+   [
+    "DIS_010_FIXE",
+    "plafond",
+    0.29
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_011",
+  "zone": "plafond",
+  "visible": 0.73,
+  "jeu": 0.54,
+  "cache_par": [
+   [
+    "DIS_011_FIXE",
+    "plafond",
+    0.27
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_012",
+  "zone": "plafond",
+  "visible": 0.73,
+  "jeu": 0.67,
+  "cache_par": [
+   [
+    "DIS_012_FIXE",
+    "plafond",
+    0.27
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_013",
+  "zone": "plafond",
+  "visible": 0.75,
+  "jeu": 0.73,
+  "cache_par": [
+   [
+    "DIS_013_FIXE",
+    "plafond",
+    0.25
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_014",
+  "zone": "plafond",
+  "visible": 0.6,
+  "jeu": 0.62,
+  "cache_par": [
+   [
+    "DIS_014_FIXE",
+    "plafond",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_015",
+  "zone": "plafond",
+  "visible": 0.6,
+  "jeu": 0.69,
+  "cache_par": [
+   [
+    "DIS_015_FIXE",
+    "plafond",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_016",
+  "zone": "plafond",
+  "visible": 0.58,
+  "jeu": 0.54,
+  "cache_par": [
+   [
+    "DIS_016_FIXE",
+    "plafond",
+    0.42
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_017",
+  "zone": "plafond",
+  "visible": 0.77,
+  "jeu": 0.69,
+  "cache_par": [
+   [
+    "DIS_017_FIXE",
+    "plafond",
+    0.23
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_019",
+  "zone": "plafond",
+  "visible": 0.75,
+  "jeu": 0.67,
+  "cache_par": [
+   [
+    "DIS_019_FIXE",
+    "plafond",
+    0.25
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_020",
+  "zone": "plafond",
+  "visible": 0.6,
+  "jeu": 0.6,
+  "cache_par": [
+   [
+    "DIS_020_FIXE",
+    "plafond",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_021",
+  "zone": "plafond",
+  "visible": 0.65,
+  "jeu": 0.77,
+  "cache_par": [
+   [
+    "DIS_021_FIXE",
+    "plafond",
+    0.35
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_022",
+  "zone": "plafond",
+  "visible": 0.6,
+  "jeu": 0.69,
+  "cache_par": [
+   [
+    "DIS_022_FIXE",
+    "plafond",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_023",
+  "zone": "plafond",
+  "visible": 0.69,
+  "jeu": 0.67,
+  "cache_par": [
+   [
+    "DIS_023_FIXE",
+    "plafond",
+    0.31
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_024",
+  "zone": "plafond",
+  "visible": 0.6,
+  "jeu": 0.62,
+  "cache_par": [
+   [
+    "DIS_024_FIXE",
+    "plafond",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_025",
+  "zone": "plafond",
+  "visible": 0.69,
+  "jeu": 0.58,
+  "cache_par": [
+   [
+    "DIS_025_FIXE",
+    "plafond",
+    0.31
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_026",
+  "zone": "plafond",
+  "visible": 0.58,
+  "jeu": 0.67,
+  "cache_par": [
+   [
+    "DIS_026_FIXE",
+    "plafond",
+    0.42
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_027",
+  "zone": "plafond",
+  "visible": 0.71,
+  "jeu": 0.65,
+  "cache_par": [
+   [
+    "DIS_027_FIXE",
+    "plafond",
+    0.29
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_028",
+  "zone": "plafond",
+  "visible": 0.52,
+  "jeu": 0.73,
+  "cache_par": [
+   [
+    "DIS_028_FIXE",
+    "plafond",
+    0.48
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_029",
+  "zone": "plafond",
+  "visible": 0.67,
+  "jeu": 0.6,
+  "cache_par": [
+   [
+    "DIS_029_FIXE",
+    "plafond",
+    0.33
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_030",
+  "zone": "plafond",
+  "visible": 0.71,
+  "jeu": 0.71,
+  "cache_par": [
+   [
+    "DIS_030_FIXE",
+    "plafond",
+    0.29
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_031",
+  "zone": "plafond",
+  "visible": 0.6,
+  "jeu": 0.58,
+  "cache_par": [
+   [
+    "DIS_031_FIXE",
+    "plafond",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_032",
+  "zone": "plafond",
+  "visible": 0.69,
+  "jeu": 0.73,
+  "cache_par": [
+   [
+    "DIS_032_FIXE",
+    "plafond",
+    0.31
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_033",
+  "zone": "plafond",
+  "visible": 0.71,
+  "jeu": 0.73,
+  "cache_par": [
+   [
+    "DIS_033_FIXE",
+    "plafond",
+    0.29
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_034",
+  "zone": "plafond",
+  "visible": 0.56,
+  "jeu": 0.65,
+  "cache_par": [
+   [
+    "DIS_034_FIXE",
+    "plafond",
+    0.44
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_035",
+  "zone": "plafond",
+  "visible": 0.62,
+  "jeu": 0.65,
+  "cache_par": [
+   [
+    "DIS_035_FIXE",
+    "plafond",
+    0.38
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_038",
+  "zone": "plafond",
+  "visible": 0.62,
+  "jeu": 0.69,
+  "cache_par": [
+   [
+    "DIS_038_FIXE",
+    "plafond",
+    0.38
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_039",
+  "zone": "plafond",
+  "visible": 0.65,
+  "jeu": 0.73,
+  "cache_par": [
+   [
+    "DIS_039_FIXE",
+    "plafond",
+    0.35
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_040",
+  "zone": "plafond",
+  "visible": 0.79,
+  "jeu": 0.71,
+  "cache_par": [
+   [
+    "DIS_040_FIXE",
+    "plafond",
+    0.21
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_041",
+  "zone": "plafond",
+  "visible": 0.69,
+  "jeu": 0.58,
+  "cache_par": [
+   [
+    "DIS_041_FIXE",
+    "plafond",
+    0.31
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_042",
+  "zone": "plafond",
+  "visible": 0.75,
+  "jeu": 0.6,
+  "cache_par": [
+   [
+    "DIS_042_FIXE",
+    "plafond",
+    0.25
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_043",
+  "zone": "plafond",
+  "visible": 0.73,
+  "jeu": 0.71,
+  "cache_par": [
+   [
+    "DIS_043_FIXE",
+    "plafond",
+    0.27
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_045",
+  "zone": "plafond",
+  "visible": 0.65,
+  "jeu": 0.52,
+  "cache_par": [
+   [
+    "DIS_045_FIXE",
+    "plafond",
+    0.35
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_046",
+  "zone": "plafond",
+  "visible": 0.58,
+  "jeu": 0.58,
+  "cache_par": [
+   [
+    "DIS_046_FIXE",
+    "plafond",
+    0.42
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_047",
+  "zone": "plafond",
+  "visible": 0.54,
+  "jeu": 0.65,
+  "cache_par": [
+   [
+    "DIS_047_FIXE",
+    "plafond",
+    0.46
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_048",
+  "zone": "plafond",
+  "visible": 0.65,
+  "jeu": 0.56,
+  "cache_par": [
+   [
+    "DIS_048_FIXE",
+    "plafond",
+    0.35
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_049",
+  "zone": "plafond",
+  "visible": 0.71,
+  "jeu": 0.79,
+  "cache_par": [
+   [
+    "DIS_049_FIXE",
+    "plafond",
+    0.29
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_050",
+  "zone": "plafond",
+  "visible": 0.52,
+  "jeu": 0.65,
+  "cache_par": [
+   [
+    "DIS_050_FIXE",
+    "plafond",
+    0.48
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_051",
+  "zone": "plafond",
+  "visible": 0.62,
+  "jeu": 0.67,
+  "cache_par": [
+   [
+    "DIS_051_FIXE",
+    "plafond",
+    0.38
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_052",
+  "zone": "plafond",
+  "visible": 0.6,
+  "jeu": 0.65,
+  "cache_par": [
+   [
+    "DIS_052_FIXE",
+    "plafond",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_053",
+  "zone": "plafond",
+  "visible": 0.71,
+  "jeu": 0.52,
+  "cache_par": [
+   [
+    "DIS_053_FIXE",
+    "plafond",
+    0.29
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_054",
+  "zone": "plafond",
+  "visible": 0.62,
+  "jeu": 0.56,
+  "cache_par": [
+   [
+    "DIS_054_FIXE",
+    "plafond",
+    0.38
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_055",
+  "zone": "plafond",
+  "visible": 0.71,
+  "jeu": 0.65,
+  "cache_par": [
+   [
+    "DIS_055_FIXE",
+    "plafond",
+    0.29
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_056",
+  "zone": "plafond",
+  "visible": 0.6,
+  "jeu": 0.58,
+  "cache_par": [
+   [
+    "DIS_056_FIXE",
+    "plafond",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_057",
+  "zone": "plafond",
+  "visible": 0.69,
+  "jeu": 0.69,
+  "cache_par": [
+   [
+    "DIS_057_FIXE",
+    "plafond",
+    0.31
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_059",
+  "zone": "plafond",
+  "visible": 0.73,
+  "jeu": 0.65,
+  "cache_par": [
+   [
+    "DIS_059_FIXE",
+    "plafond",
+    0.27
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_060",
+  "zone": "plafond",
+  "visible": 0.65,
+  "jeu": 0.71,
+  "cache_par": [
+   [
+    "DIS_060_FIXE",
+    "plafond",
+    0.35
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_061",
+  "zone": "plafond",
+  "visible": 0.56,
+  "jeu": 0.58,
+  "cache_par": [
+   [
+    "DIS_061_FIXE",
+    "plafond",
+    0.44
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_062",
+  "zone": "plafond",
+  "visible": 0.62,
+  "jeu": 0.71,
+  "cache_par": [
+   [
+    "DIS_062_FIXE",
+    "plafond",
+    0.38
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_063",
+  "zone": "plafond",
+  "visible": 0.67,
+  "jeu": 0.6,
+  "cache_par": [
+   [
+    "DIS_063_FIXE",
+    "plafond",
+    0.33
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_064",
+  "zone": "plafond",
+  "visible": 0.6,
+  "jeu": 0.6,
+  "cache_par": [
+   [
+    "DIS_064_FIXE",
+    "plafond",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_065",
+  "zone": "plafond",
+  "visible": 0.62,
+  "jeu": 0.48,
+  "cache_par": [
+   [
+    "DIS_065_FIXE",
+    "plafond",
+    0.38
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_066",
+  "zone": "plafond",
+  "visible": 0.62,
+  "jeu": 0.62,
+  "cache_par": [
+   [
+    "DIS_066_FIXE",
+    "plafond",
+    0.38
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_067",
+  "zone": "plafond",
+  "visible": 0.67,
+  "jeu": 0.62,
+  "cache_par": [
+   [
+    "DIS_067_FIXE",
+    "plafond",
+    0.33
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_068",
+  "zone": "plafond",
+  "visible": 0.56,
+  "jeu": 0.6,
+  "cache_par": [
+   [
+    "DIS_068_FIXE",
+    "plafond",
+    0.44
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_069",
+  "zone": "plafond",
+  "visible": 0.62,
+  "jeu": 0.67,
+  "cache_par": [
+   [
+    "DIS_069_FIXE",
+    "plafond",
+    0.38
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_070",
+  "zone": "plafond",
+  "visible": 0.56,
+  "jeu": 0.65,
+  "cache_par": [
+   [
+    "DIS_070_FIXE",
+    "plafond",
+    0.44
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_071",
+  "zone": "plafond",
+  "visible": 0.54,
+  "jeu": 0.77,
+  "cache_par": [
+   [
+    "DIS_071_FIXE",
+    "plafond",
+    0.46
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_072",
+  "zone": "plafond",
+  "visible": 0.69,
+  "jeu": 0.71,
+  "cache_par": [
+   [
+    "DIS_072_FIXE",
+    "plafond",
+    0.31
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_073",
+  "zone": "plafond",
+  "visible": 0.6,
+  "jeu": 0.58,
+  "cache_par": [
+   [
+    "DIS_073_FIXE",
+    "plafond",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_074",
+  "zone": "plafond",
+  "visible": 0.65,
+  "jeu": 0.62,
+  "cache_par": [
+   [
+    "DIS_074_FIXE",
+    "plafond",
+    0.35
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_075",
+  "zone": "plafond",
+  "visible": 0.73,
+  "jeu": 0.6,
+  "cache_par": [
+   [
+    "DIS_075_FIXE",
+    "plafond",
+    0.27
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_077",
+  "zone": "plafond",
+  "visible": 0.6,
+  "jeu": 0.67,
+  "cache_par": [
+   [
+    "DIS_077_FIXE",
+    "plafond",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_078",
+  "zone": "plafond",
+  "visible": 0.73,
+  "jeu": 0.62,
+  "cache_par": [
+   [
+    "DIS_078_FIXE",
+    "plafond",
+    0.27
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_079",
+  "zone": "plafond",
+  "visible": 0.56,
+  "jeu": 0.65,
+  "cache_par": [
+   [
+    "DIS_079_FIXE",
+    "plafond",
+    0.44
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_080",
+  "zone": "plafond",
+  "visible": 0.62,
+  "jeu": 0.5,
+  "cache_par": [
+   [
+    "DIS_080_FIXE",
+    "plafond",
+    0.38
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_082",
+  "zone": "plafond",
+  "visible": 0.73,
+  "jeu": 0.62,
+  "cache_par": [
+   [
+    "DIS_082_FIXE",
+    "plafond",
+    0.27
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_083",
+  "zone": "plafond",
+  "visible": 0.73,
+  "jeu": 0.71,
+  "cache_par": [
+   [
+    "DIS_083_FIXE",
+    "plafond",
+    0.27
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_084",
+  "zone": "plafond",
+  "visible": 0.6,
+  "jeu": 0.6,
+  "cache_par": [
+   [
+    "DIS_084_FIXE",
+    "plafond",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DIS_085",
+  "zone": "plafond",
+  "visible": 0.73,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "DIS_085_FIXE",
+    "plafond",
+    0.27
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SUP_007",
+  "zone": "plafond",
+  "visible": 0.73,
+  "jeu": 0.96,
+  "cache_par": [
+   [
+    "SUP_006",
+    "plafond",
+    0.23
+   ],
+   [
+    "SUP_007_FIXE",
+    "plafond",
+    0.04
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SUP_008",
+  "zone": "plafond",
+  "visible": 0.77,
+  "jeu": 0.96,
+  "cache_par": [
+   [
+    "SUP_007",
+    "plafond",
+    0.17
+   ],
+   [
+    "SUP_007_FIXE",
+    "plafond",
+    0.04
+   ],
+   [
+    "SUP_008_FIXE",
+    "plafond",
+    0.02
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SUP_013",
+  "zone": "plafond",
+  "visible": 0.79,
+  "jeu": 1.0,
+  "cache_par": [
+   [
+    "SUP_012",
+    "plafond",
+    0.21
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SUP_014",
+  "zone": "plafond",
+  "visible": 0.02,
+  "jeu": 0.06,
+  "cache_par": [
+   [
+    "SUP_015",
+    "plafond",
+    0.92
+   ],
+   [
+    "SUP_014_FIXE",
+    "plafond",
+    0.06
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SUP_016",
+  "zone": "plafond",
+  "visible": 0.02,
+  "jeu": 0.08,
+  "cache_par": [
+   [
+    "SUP_015",
+    "plafond",
+    0.96
+   ],
+   [
+    "SUP_014_FIXE",
+    "plafond",
+    0.02
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SUP_018",
+  "zone": "plafond",
+  "visible": 0.67,
+  "jeu": 0.98,
+  "cache_par": [
+   [
+    "SUP_017",
+    "plafond",
+    0.31
+   ],
+   [
+    "SUP_018_FIXE",
+    "plafond",
+    0.02
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SUP_022",
+  "zone": "plafond",
+  "visible": 0.44,
+  "jeu": 0.67,
+  "cache_par": [
+   [
+    "SUP_ELT_JOUES",
+    "plafond",
+    0.56
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SUP_030_02",
+  "zone": "plafond",
+  "visible": 0.77,
+  "jeu": 0.81,
+  "cache_par": [
+   [
+    "SUP_030_02_FIXE",
+    "plafond",
+    0.21
+   ],
+   [
+    "COQ_PLAFOND",
+    "coque",
+    0.02
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "CEN_028",
+  "zone": "planche_centre",
+  "visible": 0.46,
+  "jeu": 0.52,
+  "cache_par": [
+   [
+    "CEN_GMC711",
+    "planche_centre",
+    0.52
+   ],
+   [
+    "CEN_015",
+    "planche_centre",
+    0.02
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "CEN_030_05",
+  "zone": "planche_centre",
+  "visible": 0.79,
+  "jeu": 0.96,
+  "cache_par": [
+   [
+    "CEN_029",
+    "planche_centre",
+    0.21
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "CEN_030_11",
+  "zone": "planche_centre",
+  "visible": 0.77,
+  "jeu": 0.83,
+  "cache_par": [
+   [
+    "CEN_029",
+    "planche_centre",
+    0.23
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "CEN_GMC711",
+  "zone": "planche_centre",
+  "visible": 0.77,
+  "jeu": 0.88,
+  "cache_par": [
+   [
+    "CEN_023",
+    "planche_centre",
+    0.06
+   ],
+   [
+    "CEN_022",
+    "planche_centre",
+    0.04
+   ],
+   [
+    "CEN_024",
+    "planche_centre",
+    0.04
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DRO_002_01",
+  "zone": "planche_centre",
+  "visible": 0.77,
+  "jeu": 0.9,
+  "cache_par": [
+   [
+    "DRO_001",
+    "planche_centre",
+    0.23
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DRO_002_02",
+  "zone": "planche_centre",
+  "visible": 0.79,
+  "jeu": 0.9,
+  "cache_par": [
+   [
+    "DRO_001",
+    "planche_centre",
+    0.21
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DRO_002_03",
+  "zone": "planche_centre",
+  "visible": 0.73,
+  "jeu": 0.9,
+  "cache_par": [
+   [
+    "DRO_001",
+    "planche_centre",
+    0.27
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DRO_002_05",
+  "zone": "planche_centre",
+  "visible": 0.67,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "DRO_001",
+    "planche_centre",
+    0.33
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DRO_002_09",
+  "zone": "planche_centre",
+  "visible": 0.67,
+  "jeu": 0.77,
+  "cache_par": [
+   [
+    "DRO_001",
+    "planche_centre",
+    0.27
+   ],
+   [
+    "VOL_012",
+    "volants",
+    0.06
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DRO_002_10",
+  "zone": "planche_centre",
+  "visible": 0.67,
+  "jeu": 0.92,
+  "cache_par": [
+   [
+    "DRO_001",
+    "planche_centre",
+    0.33
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DRO_002_11",
+  "zone": "planche_centre",
+  "visible": 0.71,
+  "jeu": 0.81,
+  "cache_par": [
+   [
+    "DRO_001",
+    "planche_centre",
+    0.29
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DRO_002_12",
+  "zone": "planche_centre",
+  "visible": 0.71,
+  "jeu": 0.79,
+  "cache_par": [
+   [
+    "DRO_001",
+    "planche_centre",
+    0.29
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "CEN_037",
+  "zone": "planche_cotes",
+  "visible": 0.79,
+  "jeu": 0.85,
+  "cache_par": [
+   [
+    "CEN_037_PETIT",
+    "planche_cotes",
+    0.21
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DRO_004",
+  "zone": "planche_cotes",
+  "visible": 0.79,
+  "jeu": 0.9,
+  "cache_par": [
+   [
+    "DRO_004_FIXE",
+    "planche_cotes",
+    0.21
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "DRO_007",
+  "zone": "planche_cotes",
+  "visible": 0.65,
+  "jeu": 0.54,
+  "cache_par": [
+   [
+    "PLC_BAS",
+    "planche_cotes",
+    0.15
+   ],
+   [
+    "DRO_008",
+    "planche_cotes",
+    0.12
+   ],
+   [
+    "CEN_036",
+    "planche_cotes",
+    0.08
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "GAU_016",
+  "zone": "planche_cotes",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "GAU_017",
+    "planche_cotes",
+    1.0
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_001_01",
+  "zone": "sieges",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "SIE_005_01_ASSISE",
+    "sieges",
+    1.0
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_001_02",
+  "zone": "sieges",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "SIE_005_02_ASSISE",
+    "sieges",
+    1.0
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_002_01",
+  "zone": "sieges",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "SIE_005_01_ASSISE",
+    "sieges",
+    1.0
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_002_02",
+  "zone": "sieges",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "SIE_005_02_ASSISE",
+    "sieges",
+    1.0
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_003_01",
+  "zone": "sieges",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "SIE_005_01_ASSISE",
+    "sieges",
+    1.0
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_005_01",
+  "zone": "sieges",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "SIE_005_01_ASSISE",
+    "sieges",
+    0.73
+   ],
+   [
+    "SIE_013_01_HARNAIS",
+    "sieges",
+    0.12
+   ],
+   [
+    "SIE_013_01",
+    "sieges",
+    0.1
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_005_01_ASSISE",
+  "zone": "sieges",
+  "visible": 0.62,
+  "jeu": 0.65,
+  "cache_par": [
+   [
+    "SIE_013_01",
+    "sieges",
+    0.19
+   ],
+   [
+    "SIE_005_01_DOSSIER",
+    "sieges",
+    0.1
+   ],
+   [
+    "SIE_013_01_HARNAIS",
+    "sieges",
+    0.04
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_005_02",
+  "zone": "sieges",
+  "visible": 0.25,
+  "jeu": 0.44,
+  "cache_par": [
+   [
+    "SIE_005_02_ASSISE",
+    "sieges",
+    0.6
+   ],
+   [
+    "SIE_005_02_DOSSIER",
+    "sieges",
+    0.06
+   ],
+   [
+    "SIE_013_02",
+    "sieges",
+    0.04
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_005_02_ASSISE",
+  "zone": "sieges",
+  "visible": 0.79,
+  "jeu": 0.6,
+  "cache_par": [
+   [
+    "SIE_013_02_HARNAIS",
+    "sieges",
+    0.08
+   ],
+   [
+    "SIE_005_02_DOSSIER",
+    "sieges",
+    0.06
+   ],
+   [
+    "SIE_013_02",
+    "sieges",
+    0.04
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_005_02_DOSSIER",
+  "zone": "sieges",
+  "visible": 0.77,
+  "jeu": 0.73,
+  "cache_par": [
+   [
+    "SIE_006_02",
+    "sieges",
+    0.12
+   ],
+   [
+    "SIE_013_02_HARNAIS",
+    "sieges",
+    0.1
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_018_01",
+  "zone": "sieges",
+  "visible": 0.75,
+  "jeu": 0.71,
+  "cache_par": [
+   [
+    "SIE_019_01",
+    "sieges",
+    0.25
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_018_02",
+  "zone": "sieges",
+  "visible": 0.77,
+  "jeu": 0.88,
+  "cache_par": [
+   [
+    "SIE_019_02",
+    "sieges",
+    0.23
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_019_01",
+  "zone": "sieges",
+  "visible": 0.65,
+  "jeu": 0.94,
+  "cache_par": [
+   [
+    "SIE_018_01",
+    "sieges",
+    0.35
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_019_02",
+  "zone": "sieges",
+  "visible": 0.6,
+  "jeu": 0.73,
+  "cache_par": [
+   [
+    "SIE_018_02",
+    "sieges",
+    0.4
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_021_01",
+  "zone": "sieges",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "SIE_023_01_MASQUE",
+    "sieges",
+    0.58
+   ],
+   [
+    "COQ_ARRIERE_PROVISOIRE",
+    "coque",
+    0.42
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ },
+ {
+  "noeud": "SIE_021_02",
+  "zone": "sieges",
+  "visible": 0.0,
+  "jeu": 0.0,
+  "cache_par": [
+   [
+    "SIE_023_02_MASQUE",
+    "sieges",
+    0.65
+   ],
+   [
+    "COQ_ARRIERE_PROVISOIRE",
+    "coque",
+    0.35
+   ]
+  ],
+  "avis": "cache par sa propre zone : a verifier"
+ }
+]

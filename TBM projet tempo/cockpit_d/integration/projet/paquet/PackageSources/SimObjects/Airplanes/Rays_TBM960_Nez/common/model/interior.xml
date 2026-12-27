@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Noeud vide : les commandes du poste sont dans le module TBM960_Poste, accroche a ce modele. Meme noeud que exterior.xml [D] page SimObject Model XML and CFG Setup -->
+<ModelInfo>
+	<LODS>
+		<LOD ModelFile="TBM960_ORIGINE.gltf"/>
+	</LODS>
+</ModelInfo>

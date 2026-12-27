@@ -1,0 +1,4 @@
+courant exterieur demande, lu aussitot | SET_EXTERNAL_POWER | 1 | 1 | EXTERNAL POWER ON:1;Bool | 1 | 0.1 | 0.03
+encore une fois | SET_EXTERNAL_POWER | 1 | 1 | EXTERNAL POWER ON:1;Bool | 1 | 0.1 | 0.02
+par bascule | TOGGLE_EXTERNAL_POWER | 1 | 0 | EXTERNAL POWER ON:1;Bool | 1 | 0.1 | 0.02
+disponible | - | 0 | 0 | EXTERNAL POWER AVAILABLE:1;Bool | 1 | 0.1 | 0.02

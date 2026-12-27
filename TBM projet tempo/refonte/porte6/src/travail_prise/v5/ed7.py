@@ -1,0 +1,10 @@
+f="src/pieces6_prise.py"; s=open(f,encoding="utf-8").read()
+def r(a,b,n=1):
+    global s; assert s.count(a)==n,(s.count(a),a); s=s.replace(a,b)
+r("np.array([-1.2, 1.2])","np.array([-1, 1]) * (COLLET + 1.2)")
+r("N_C = 48 ","COLLET = 1.2                                                                          # mm : anneau regulier autour du bord du creux, avant le maillage libre\nN_C = 48 ")
+r("c = R0 + (LONG - LARG) / 2 + 2; i0,","c = R0 + (LONG - LARG) / 2 + 2 + COLLET; i0,")
+r("B = _ab(Vt[bl])[:, :2]; X, T = K.remplit([B / IN, S0 / IN], (5.0, 5.0));","B = _ab(Vt[bl])[:, :2]; S1 = _stade(R0 + COLLET, N_C); X, T = K.remplit([B / IN, S1 / IN], (5.0, 5.0));")
+r("xs, vs = rim; Y = X[nb + len(S0):]","xs, vs = _pied(S1); Y = X[nb + len(S1):]")
+r("    Pp = surface(xs, vs); num = np.r_[bl, tot2 + np.arange(len(Pp))];","    k = len(S1); xs, vs = np.r_[xs, rim[0]], np.r_[vs, rim[1]]; Pp = surface(xs, vs); num = np.r_[bl, tot2 + np.arange(len(Pp))]; a = tot2 + np.arange(k); b = tot2 + len(Pp) - k + np.arange(k); F += [[int(a[q]), int(a[(q + 1) % k]), int(b[(q + 1) % k]), int(b[q])] for q in range(k)];")
+open(f,"w",encoding="utf-8",newline="\n").write(s)

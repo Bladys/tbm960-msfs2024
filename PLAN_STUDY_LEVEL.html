@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>TBM 960 : plan de l'avion « study level »</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:light;--fond:#f1efea;--encre:#17191b;--second:#565a5d;--trait:#cdc9bf;--creux:#e3e0d8;--rouge:#b81c2a;--lien:#174f9c;--plaque:#221e24;--grave:#cccbd1;--g:#338ced;--m:#e76624;--s:#00a888}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--fond:#17191b;--encre:#f1efea;--second:#a9adae;--trait:#3b3f43;--creux:#22262a;--rouge:#ff6a72;--lien:#8fbdf5;--plaque:#221e24}}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--fond);color:var(--encre);font:17px/1.55 Bahnschrift,"DIN Alternate","DIN Next","Roboto Condensed","Segoe UI",system-ui,sans-serif;padding:0 max(20px,env(safe-area-inset-left)) 72px}
+main,header.tete{max-width:1120px;margin:0 auto}
+header.tete{padding:clamp(28px,6vw,64px) 0 8px}
+h1{font-size:clamp(34px,5.6vw,60px);line-height:1.02;font-weight:700;font-stretch:80%;letter-spacing:-.01em;text-wrap:balance}
+.chapeau{max-width:66ch;margin-top:20px;font-size:19px;line-height:1.5}
+.chapeau+.chapeau{margin-top:12px}
+h2{font-size:clamp(25px,3vw,32px);line-height:1.15;font-weight:700;font-stretch:85%;margin:64px 0 14px;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;font-weight:600}
+p,li{max-width:68ch}
+p+p,p+ul,ul+p{margin-top:12px}
+ul{padding-left:1.15em}
+li+li{margin-top:6px}
+a{color:var(--lien);text-underline-offset:3px}
+:focus-visible{outline:3px solid #cba75f;outline-offset:2px}
+.defile{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:10px 18px 10px 0;border-bottom:1px solid var(--trait)}
+th{font-weight:600;color:var(--second);font-size:15px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td:last-child,th:last-child{padding-right:0}
+td.fort{font-weight:600}
+.livraison{margin-top:34px;border-top:2px solid var(--encre);padding-top:14px}
+.livraison>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;align-items:baseline}
+.livraison .duree{font-weight:600;white-space:nowrap}
+.livraison>p{color:var(--second);margin-top:4px}
+ol.etapes{list-style:none;padding:0;margin-top:14px}
+ol.etapes li{display:grid;grid-template-columns:34px minmax(0,1fr) 88px;gap:2px 14px;padding:12px 0;border-top:1px solid var(--trait);max-width:none;margin:0}
+ol.etapes b{font-weight:600}
+ol.etapes .num{font-weight:600;color:var(--second);font-variant-numeric:tabular-nums}
+ol.etapes .h{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ol.etapes p{grid-column:2;max-width:66ch;margin:0;color:var(--second)}
+details{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;padding:13px 0;font-weight:600;display:flex;justify-content:space-between;gap:20px}
+summary span{font-weight:400;color:var(--second);white-space:nowrap}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";width:1em;flex:none;color:var(--second)}
+details[open]>summary::before{content:"\2212"}
+summary b{flex:1;font-weight:600}
+details table{font-size:15px;margin-bottom:18px;min-width:760px}
+details .defile{margin-top:0}
+.sources{font-size:15px;line-height:1.5}
+.sources li{overflow-wrap:anywhere}
+@media (max-width:640px){body{font-size:16px}.chapeau{font-size:17px}h2{margin-top:48px}ol.etapes li{grid-template-columns:26px minmax(0,1fr)}ol.etapes .h{grid-column:2;grid-row:2;text-align:left;color:var(--second)}table.pile thead{display:none}table.pile tr{display:block;padding:12px 0;border-bottom:1px solid var(--trait)}table.pile td{display:block;border:0;padding:0;text-align:left}table.pile td+td{margin-top:3px}table.pile td[data-t]::before{content:attr(data-t) "\a0: ";color:var(--second)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.frise{display:flex;gap:3px;margin-top:30px;font-size:15px;line-height:1.3}
+.frise div{background:var(--creux);padding:12px 14px;border-radius:3px;min-width:0}
+.frise b{display:block;font-weight:600;font-size:17px}
+.frise .fait{background:var(--encre);color:var(--fond)}.frise .ici{background:var(--rouge);color:var(--fond)}
+.demo{margin:22px 0 20px;scroll-margin-top:12px}
+.pas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.pas li{margin:0;max-width:none}
+.pas button{width:100%;height:100%;min-height:64px;display:flex;flex-direction:column;gap:2px;padding:9px 11px;border:0;border-radius:3px;background:var(--creux);color:var(--encre);font:500 15px/1.25 inherit;font-family:inherit;text-align:left;cursor:pointer}
+.pas span{font-size:14px;color:var(--second)}
+.pas button:hover{background:var(--trait)}
+.pas button[aria-pressed=true],.pas button[aria-pressed=true] span{color:var(--fond)}.pas button[aria-pressed=true]{background:var(--rouge)}
+.corps{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:28px;margin-top:22px;align-items:start}
+.effet{position:sticky;top:16px}
+.effet h3{font-size:23px;line-height:1.2}
+.effet p{margin-top:10px}.effet ul{margin-top:12px;font-size:16px}
+.cas{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px!important}
+.cas:empty{display:none}
+.cas b{background:#17191b;color:#ffc247;font-weight:600;font-size:15px;padding:2px 9px;border:1px solid #6b6872;border-radius:2px}
+#d-manuel:empty,#d-liste:empty{display:none}
+#d-manuel{border-top:1px solid var(--trait);padding-top:10px}
+#d-tires{font-size:15px;color:var(--second)}
+#d-remet{font:inherit;font-weight:600;color:var(--lien);background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.panneau{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;background:var(--plaque);color:var(--grave);border-radius:6px;padding:18px 18px 0;align-items:start}
+.barre h4{font-size:16px;font-weight:600;line-height:1.25;padding-bottom:7px;margin-bottom:5px;border-bottom:1px solid #55525c}
+.barre h4 span{display:block;font-weight:400;font-size:14px;color:#5fd3b8}
+.barre.batterie h4 span{color:#ffc247}.barre.eteinte h4 span{color:#a5a2ac}
+.dj{display:flex;align-items:center;gap:9px;width:100%;min-height:28px;padding:3px 0;background:none;border:0;color:#f1efea;font:400 14px/1.15 inherit;font-family:inherit;text-align:left;cursor:pointer}
+.dj::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:#0b0c0f;border:2px solid #5fd3b8}
+.batterie .dj::before{border-color:#ffc247}
+.dj:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.eteinte .dj,.dj[aria-pressed=true]{color:#a09da7}
+.eteinte .dj::before{border-color:#66636d}
+.dj[aria-pressed=true]::before{background:#f1efea;border-color:#f1efea;box-shadow:0 0 0 2px var(--plaque),0 0 0 4px #d8646c}
+#d-fiche{grid-column:1/-1;position:sticky;bottom:0;margin:0 -18px;padding:12px 18px 14px;background:#0b0c0f;color:#f1efea;border-radius:0 0 6px 6px;max-width:none;font-size:16px}
+.aide{font-size:15px;color:var(--second);margin:2px 0 6px}
+details .defile{margin-bottom:6px}
+@media (max-width:900px){.corps{grid-template-columns:minmax(0,1fr)}.effet{position:static}.pas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.pas{grid-template-columns:repeat(2,minmax(0,1fr))}.panneau{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 14px 0;gap:20px 12px}#d-fiche{margin:0 -14px;padding:12px 14px 14px}.dj{min-height:36px}.frise{flex-direction:column}.frise div{flex:none!important;display:flex;justify-content:space-between;gap:12px;align-items:baseline}}
+</style>
+</head>
+<body>
+<header class="tete">
+<h1>Plan du TBM 960 « study level »</h1>
+<p class="chapeau">« Study level » veut dire qu'on peut suivre le manuel du vrai avion, pannes comprises, et qu'il répond comme lui. L'extérieur donne la forme, le cockpit donne les boutons. Ce plan donne ce qui se passe derrière.</p>
+<p class="chapeau">Je prévois 40 à 60 heures de travail après le cockpit, en huit livraisons. Tu peux t'arrêter à chacune : l'avion reste utilisable.</p>
+<div class="frise" role="img" aria-label="Durées de travail : extérieur 45 heures, fait ; cockpit 38 à 50 heures ; study level 40 à 60 heures"><div class="fait" style="flex:45"><b>Extérieur</b><span>45 h, fait</span></div><div style="flex:43"><b>Cockpit</b><span>38 à 50 h</span></div><div class="ici" style="flex:50"><b>Study level</b><span>40 à 60 h</span></div></div>
+</header>
+<main>
+
+<h2>Une panne, vue par tout l'avion</h2>
+<p>Voilà la différence. Quand une génératrice lâche, un avion simple éteint un voyant. Le vrai perd ses équipements dans un ordre précis, et chaque perte a une suite. Avance dans la panne, ou tire toi-même un disjoncteur.</p>
+<p>Une barre nourrit un groupe d'équipements, et chaque disjoncteur en protège un.</p>
+<div class="demo">
+<ol class="pas"><li><button data-e="0" aria-pressed="true"><span>1</span>Vol normal</button></li><li><button data-e="1" aria-pressed="false"><span>2</span>Génératrice principale perdue</button></li><li><button data-e="2" aria-pressed="false"><span>3</span>Génératrice de secours</button></li><li><button data-e="3" aria-pressed="false"><span>4</span>Les deux perdues</button></li><li><button data-e="4" aria-pressed="false"><span>5</span>L'essentiel seul</button></li><li><button data-e="5" aria-pressed="false"><span>6</span>Batterie vide</button></li></ol>
+<div class="corps">
+<div class="effet"><div aria-live="polite"><p class="cas" id="d-cas"></p><h3 id="d-titre">Tout est alimenté</h3><p id="d-texte">La génératrice principale nourrit les sept barres et recharge la batterie. Touche un disjoncteur pour le tirer.</p><ul id="d-liste"></ul><p id="d-manuel"></p></div><p id="d-tires" hidden><span></span> <button id="d-remet">Tout renfoncer</button></p></div>
+<div class="panneau"><div class="barre" data-b="BUS 1"><h4>BUS 1<span>génératrice</span></h4><button class="dj" aria-pressed="false">AP SERVOS</button><button class="dj" aria-pressed="false">FLAPS</button><button class="dj" aria-pressed="false">AIL TRIM</button><button class="dj" aria-pressed="false">RUD TRIM</button><button class="dj" aria-pressed="false">AP CTRL</button><button class="dj" aria-pressed="false">PFD 2</button><button class="dj" aria-pressed="false">COM 2</button><button class="dj" aria-pressed="false">GPS/NAV 2</button><button class="dj" aria-pressed="false">ADC 2</button><button class="dj" aria-pressed="false">XPDR 2</button><button class="dj" aria-pressed="false">AIRFRAME DE ICE</button><button class="dj" aria-pressed="false">INERT DE ICE</button><button class="dj" aria-pressed="false">R WS DE ICE</button><button class="dj" aria-pressed="false">PITOT L</button><button class="dj" aria-pressed="false">TOUCH CTRL 2</button><button class="dj" aria-pressed="false">AHRS 2</button><button class="dj" aria-pressed="false">STROBE LIGHT</button><button class="dj" aria-pressed="false">SHAKER</button><button class="dj" aria-pressed="false">HOME SAFE</button></div><div class="barre" data-b="BUS 2"><h4>BUS 2<span>génératrice</span></h4><button class="dj" aria-pressed="false">LDG GEAR</button><button class="dj" aria-pressed="false">ICE DETEC</button><button class="dj" aria-pressed="false">PROP DE ICE</button><button class="dj" aria-pressed="false">ICE LIGHT</button><button class="dj" aria-pressed="false">FLAPS SIG</button><button class="dj" aria-pressed="false">AIR COND</button><button class="dj" aria-pressed="false">CPCS PWR2</button><button class="dj" aria-pressed="false">A/C COMP</button><button class="dj" aria-pressed="false">NAV/RECOG LIGHT</button><button class="dj" aria-pressed="false">CABIN DOORS</button><button class="dj" aria-pressed="false">FADEC CH.B</button><button class="dj" aria-pressed="false">MFD</button><button class="dj" aria-pressed="false">CABIN</button><button class="dj" aria-pressed="false">PANEL LIGHT</button><button class="dj" aria-pressed="false">TAS</button><button class="dj" aria-pressed="false">WXR</button><button class="dj" aria-pressed="false">LDG CONT</button></div><div class="barre" data-b="BUS 3"><h4>BUS 3<span>génératrice</span></h4><button class="dj" aria-pressed="false">OXYGEN PRESS</button><button class="dj" aria-pressed="false">L WS DE ICE</button><button class="dj" aria-pressed="false">PITOT R &amp; STALL</button><button class="dj" aria-pressed="false">AOA</button><button class="dj" aria-pressed="false">RADIO ALTI</button><button class="dj" aria-pressed="false">FUEL SEL</button><button class="dj" aria-pressed="false">AUX BP</button><button class="dj" aria-pressed="false">TAXI LIGHT</button><button class="dj" aria-pressed="false">LH LDG LIGHT</button><button class="dj" aria-pressed="false">RH LDG LIGHT</button></div><div class="barre" data-b="BUS 4"><h4>BUS 4<span>génératrice</span></h4><button class="dj" aria-pressed="false">GND FAN</button><button class="dj" aria-pressed="false">CKPT FAN</button><button class="dj" aria-pressed="false">CAB FAN</button><button class="dj" aria-pressed="false">COND FAN</button><button class="dj" aria-pressed="false">CABINET</button><button class="dj" aria-pressed="false">115 VAC INVERTER</button><button class="dj" aria-pressed="false">USB</button><button class="dj" aria-pressed="false">SEATS HEATERS</button><button class="dj" aria-pressed="false">DATA HUB</button><button class="dj" aria-pressed="false">DIM WINDOWS</button><button class="dj" aria-pressed="false">115 VAC PLUG</button><button class="dj" aria-pressed="false">HEATERS CMD</button></div><div class="barre" data-b="ESS BUS 1"><h4>ESS BUS 1<span>génératrice</span></h4><button class="dj" aria-pressed="false">ESS BUS 1</button><button class="dj" aria-pressed="false">PFD 1</button><button class="dj" aria-pressed="false">COM 1</button><button class="dj" aria-pressed="false">GPS/NAV 1</button><button class="dj" aria-pressed="false">ADC 1</button><button class="dj" aria-pressed="false">ENGINE AIRFRAME 1</button><button class="dj" aria-pressed="false">ENGINE AIRFRAME 2</button><button class="dj" aria-pressed="false">FUEL GAGE 1</button><button class="dj" aria-pressed="false">FUEL GAGE 2</button><button class="dj" aria-pressed="false">FADEC CH.A</button></div><div class="barre" data-b="ESS BUS 2"><h4>ESS BUS 2<span>génératrice</span></h4><button class="dj" aria-pressed="false">ESS BUS 2</button><button class="dj" aria-pressed="false">PASS MASKS</button><button class="dj" aria-pressed="false">STBY INSTR</button><button class="dj" aria-pressed="false">AUDIO</button><button class="dj" aria-pressed="false">TOUCH CTRL 1</button><button class="dj" aria-pressed="false">XPDR 1</button><button class="dj" aria-pressed="false">AHRS 1</button><button class="dj" aria-pressed="false">LDG SIG</button><button class="dj" aria-pressed="false">CPCS PWR1</button><button class="dj" aria-pressed="false">CAB BLEED</button><button class="dj" aria-pressed="false">IGNITION</button></div><div class="barre" data-b="BATT BUS"><h4>BATT BUS<span>génératrice</span></h4><button class="dj" aria-pressed="false">EMER LIGHT</button><button class="dj" aria-pressed="false">GND CLR</button><button class="dj" aria-pressed="false">ACCESS</button><button class="dj" aria-pressed="false">EPS</button></div><p id="d-fiche" aria-live="polite">Touche un disjoncteur : tu verras ce que l'avion perd.</p></div>
+</div></div>
+<p>Ces barres, ces disjoncteurs et ces gestes viennent du manuel du TBM 960. Au poste, tu en auras 71 sous la main ; les 12 de BUS 4 sont ailleurs dans l'avion. Le simulateur sait éteindre 31 de ces 83 équipements, et le cockpit y ajoutera les 6 écrans. Le reste, et presque toutes les suites, sont à programmer.</p>
+
+<h2>Ce que tu pourras faire à la fin</h2>
+<ul>
+<li>Suivre les procédures du vrai manuel, de la mise en route à l'arrêt, pannes comprises.</li>
+<li>Préparer un vol avec ses tableaux. Je vise 2 % d'écart au plus sur la vitesse, 3 % sur la consommation, 10 % sur les longueurs de piste.</li>
+<li>Rater un démarrage : le calculateur l'arrête, et s'il a trop chauffé, l'avion s'en souvient.</li>
+<li>Traiter une panne qui en entraîne d'autres, choisie ou surprise, avec les vraies procédures.</li>
+<li>Retrouver l'avion comme tu l'as laissé : carburant, batterie, oxygène, usure, disjoncteurs.</li>
+<li>Couper ce qui te gêne : l'usure, les pannes, ou les dégâts après un dépassement.</li>
+</ul>
+
+<h2>Les étapes</h2>
+<p>Les durées sont mes heures de travail, contrôles compris. Repère mesuré : l'automatisme de l'hélice, calé sur les films et contrôlé par le calcul, m'a pris une heure. Ce que tes essais révéleront peut les allonger, car rien n'a encore volé dans le simulateur.</p>
+<p>Chaque étape finit par un essai qui passe ou ne passe pas.</p>
+<section class="livraison"><div><h3>Livraison 1 : l'électricité et le carburant</h3><span class="duree">4 à 7 h</span></div><p>Tout le reste en dépend.</p><ol class="etapes">
+<li><span class="num">1</span><b>Programme et enregistreur</b><span class="h">1 à 2 h</span><p>Le programme qui portera tous les systèmes, d'abord vide, pour prouver que le simulateur l'accepte. Et un enregistreur : une fois par seconde, il note les valeurs du vol dans un fichier. <b>Fini quand</b> un tour de piste est enregistré.</p></li>
+<li><span class="num">2</span><b>Électricité et feux</b><span class="h">2 à 3 h</span><p>Le schéma ci-dessus, dans l'avion : génératrices, batterie, coffret de protection, 83 disjoncteurs. <b>Fini quand</b> les six situations de la démonstration se reproduisent en vol.</p></li>
+<li><span class="num">3</span><b>Carburant</b><span class="h">1 à 2 h</span><p>Changement de réservoir toutes les 5 minutes, sélecteur qui tourne tout seul, pompe de secours. <b>Fini quand</b> une heure de vol se passe sans que les réservoirs s'écartent de plus de 15 gallons.</p></li>
+</ol></section>
+<section class="livraison"><div><h3>Livraison 2 : le moteur et le vol</h3><span class="duree">8 à 12 h</span></div><p>L'avion vole aux chiffres du manuel.</p><ol class="etapes">
+<li><span class="num">4</span><b>Moteur et hélice</b><span class="h">4 à 6 h</span><p>Démarrage surveillé et arrêté tout seul s'il se passe mal, rallumage en vol, protections. Couple, consommation et température selon l'altitude et la météo. <b>Fini quand</b> 21 chiffres du manuel sont tenus.</p></li>
+<li><span class="num">5</span><b>Vol, train, volets, freins</b><span class="h">4 à 6 h</span><p>Décrochage, montée, plané et longueurs de piste. Train hydraulique, avec sa sortie de secours à la pompe. <b>Fini quand</b> 19 autres chiffres sont tenus.</p></li>
+</ol></section>
+<section class="livraison"><div><h3>Livraison 3 : l'air et le givre</h3><span class="duree">5 à 8 h</span></div><p>Les vols en altitude et par mauvais temps.</p><ol class="etapes">
+<li><span class="num">6</span><b>Pressurisation, climatisation, oxygène</b><span class="h">3 à 4 h</span><p>Altitude de cabine, perte de pression, masques, autonomie. <b>Fini quand</b> la cabine est à 9 800 pieds pour un avion à 31 000, comme sur le vrai.</p></li>
+<li><span class="num">7</span><b>Givre, sondes, instrument de secours</b><span class="h">2 à 4 h</span><p>Détecteur, dégivrage automatique, pare-brise, séparateur, sondes bouchées. <b>Fini quand</b> l'avion traverse seul une couche givrante.</p></li>
+</ol></section>
+<section class="livraison"><div><h3>Livraison 4 : les alarmes et les écrans du TBM</h3><span class="duree">8 à 12 h</span></div><p>Ce que l'avion te dit.</p><ol class="etapes">
+<li><span class="num">8</span><b>Alarmes</b><span class="h">2 à 3 h</span><p>86 messages, les voix, les voyants, le bouton TEST. <b>Fini quand</b> chaque message a été provoqué une fois, pour sa vraie cause.</p></li>
+<li><span class="num">9</span><b>Pages propres au TBM</b><span class="h">6 à 9 h</span><p>Schémas de l'électricité, du carburant et de l'avion, menu des systèmes, listes de vérification, performances au décollage et en croisière, écran de secours. <b>Fini quand</b> un vol se prépare et se fait sans quitter les écrans.</p></li>
+</ol></section>
+<section class="livraison"><div><h3>Livraison 5 : l'automanette</h3><span class="duree">3 à 4 h</span></div><p>La manette bouge toute seule, comme sur l'avion.</p><ol class="etapes">
+<li><span class="num">10</span><b>Automanette et protections</b><span class="h">3 à 4 h</span><p>Vitesse ou puissance tenue du décollage à la finale, aide au pilote quand l'avion s'incline trop ou ralentit trop. <b>Fini quand</b> les trois exemples du manuel sont tenus, dont 98 % de couple et 210 nœuds à 28 000 pieds.</p></li>
+</ol></section>
+<section class="livraison"><div><h3>Livraison 6 : les pannes et la mémoire</h3><span class="duree">3 à 5 h</span></div><p>L'avion vieillit, et s'en souvient.</p><ol class="etapes">
+<li><span class="num">11</span><b>Pannes, usure, visite avant vol</b><span class="h">3 à 5 h</span><p>50 pannes au moins, au choix ou par surprise. Carburant, batterie, disjoncteurs et usure retrouvés au vol suivant. <b>Fini quand</b> cinq pannes tirées au sort se traitent avec le manuel seul.</p></li>
+</ol></section>
+<section class="livraison"><div><h3>Livraison 7 : HomeSafe</h3><span class="duree">4 à 5 h</span></div><p>Le pilote ne répond plus : l'avion se pose.</p><ol class="etapes">
+<li><span class="num">12</span><b>Descente d'urgence et atterrissage automatique</b><span class="h">4 à 5 h</span><p><b>Fini quand</b> une perte de pression à 31 000 pieds, sans réaction du pilote, donne un virage à gauche et une descente à 15 000 pieds, puis quand HomeSafe va jusqu'à l'arrêt complet sur la piste.</p></li>
+</ol></section>
+<section class="livraison"><div><h3>Livraison 8 : les sons et le guide</h3><span class="duree">5 à 7 h</span></div><p>Cette livraison peut passer avant les autres.</p><ol class="etapes">
+<li><span class="num">13</span><b>Sons</b><span class="h">3 à 4 h</span><p>Démarreur, turbine, hélice selon le pas, vent, train, volets et alarmes, au poste et dehors.</p></li>
+<li><span class="num">14</span><b>Guide et contrôle final</b><span class="h">2 à 3 h</span><p>Un guide en français, les 46 chiffres refaits en vol, et la liste de tout ce qui a été estimé.</p></li>
+</ol></section>
+
+<h2>Les 19 systèmes</h2>
+<p>Quatre demandent peu de travail, neuf un travail moyen, six beaucoup.</p>
+<div class="defile"><table class="pile"><thead><tr><th>Système</th><th>Déjà dans le simulateur</th><th>Ce que j'écris</th><th>Travail</th><th>Livraison</th></tr></thead><tbody>
+<tr><td class=fort>Électricité</td><td data-t="Déjà dans le simulateur">Circuits, batterie qui se vide, génératrices, disjoncteurs</td><td data-t="Ce que j'écris">Coffret de protection, RESET, délestage, message de panne</td><td data-t="Travail">Moyen</td><td data-t="Livraison">1</td></tr>
+<tr><td class=fort>Éclairage</td><td data-t="Déjà dans le simulateur">Feux et variateurs</td><td data-t="Ce que j'écris">Lampe d'accès coupée après 3 minutes, phares qui alternent</td><td data-t="Travail">Petit</td><td data-t="Livraison">1</td></tr>
+<tr><td class=fort>Carburant</td><td data-t="Déjà dans le simulateur">Réservoirs, pompes, jauges</td><td data-t="Ce que j'écris">Changement automatique de réservoir, filtre qui se bouche</td><td data-t="Travail">Moyen</td><td data-t="Livraison">1</td></tr>
+<tr><td class=fort>Moteur et calculateur</td><td data-t="Déjà dans le simulateur">Turbine, démarreur, tables de puissance</td><td data-t="Ce que j'écris">Démarrage surveillé, deux voies de calcul, protections, modes dégradés</td><td data-t="Travail">Gros</td><td data-t="Livraison">2</td></tr>
+<tr><td class=fort>Hélice</td><td data-t="Déjà dans le simulateur">Régime constant, drapeau, inversion</td><td data-t="Ce que j'écris">Départ, drapeau et arrêt sont déjà faits. Reste le ralenti de vol et le secours à 2 000 tr/min</td><td data-t="Travail">Moyen</td><td data-t="Livraison">2</td></tr>
+<tr><td class=fort>Train</td><td data-t="Déjà dans le simulateur">Vérins, verrous, positions</td><td data-t="Ce que j'écris">Voyants, pompe de secours, contrôle du verrouillage</td><td data-t="Travail">Moyen</td><td data-t="Livraison">2</td></tr>
+<tr><td class=fort>Freins et direction</td><td data-t="Déjà dans le simulateur">Freins, frein de parc, usure</td><td data-t="Ce que j'écris">Frein de parc qui demande les pédales</td><td data-t="Travail">Petit</td><td data-t="Livraison">2</td></tr>
+<tr><td class=fort>Volets</td><td data-t="Déjà dans le simulateur">Positions et moteur</td><td data-t="Ce que j'écris">Côté qui reste en arrière, blocage</td><td data-t="Travail">Petit</td><td data-t="Livraison">2</td></tr>
+<tr><td class=fort>Commandes de vol et décrochage</td><td data-t="Déjà dans le simulateur">Gouvernes, compensateurs, vibreur</td><td data-t="Ce que j'écris">Compensateur qui s'emballe, lien entre direction et ailerons</td><td data-t="Travail">Moyen</td><td data-t="Livraison">2</td></tr>
+<tr><td class=fort>Air et pressurisation</td><td data-t="Déjà dans le simulateur">Prélèvement, zones, fuites</td><td data-t="Ce que j'écris">Altitude de cabine du vrai avion, mode de secours, climatisation à deux zones</td><td data-t="Travail">Gros</td><td data-t="Livraison">3</td></tr>
+<tr><td class=fort>Oxygène</td><td data-t="Déjà dans le simulateur">Rien</td><td data-t="Ce que j'écris">Bouteille, masques, autonomie</td><td data-t="Travail">Moyen</td><td data-t="Livraison">3</td></tr>
+<tr><td class=fort>Dégivrage</td><td data-t="Déjà dans le simulateur">Givre, boudins, chauffages</td><td data-t="Ce que j'écris">Détecteur, mode automatique, cycles, pannes</td><td data-t="Travail">Moyen</td><td data-t="Livraison">3</td></tr>
+<tr><td class=fort>Sondes et instrument de secours</td><td data-t="Déjà dans le simulateur">Sondes et sondes bouchées</td><td data-t="Ce que j'écris">Deux circuits séparés, écarts signalés, batterie d'une heure</td><td data-t="Travail">Moyen</td><td data-t="Livraison">3</td></tr>
+<tr><td class=fort>Alarmes</td><td data-t="Déjà dans le simulateur">Alarme générale et sons simples</td><td data-t="Ce que j'écris">86 messages, voix, bouton TEST</td><td data-t="Travail">Gros</td><td data-t="Livraison">4</td></tr>
+<tr><td class=fort>Automanette et protections</td><td data-t="Déjà dans le simulateur">Automanette simple</td><td data-t="Ce que j'écris">Modes du TBM, limites, manette qui bouge toute seule</td><td data-t="Travail">Gros</td><td data-t="Livraison">5</td></tr>
+<tr><td class=fort>Pannes, usure et mémoire</td><td data-t="Déjà dans le simulateur">Usure en 19 catégories</td><td data-t="Ce que j'écris">Tableau de pannes, état gardé d'un vol à l'autre, page de maintenance</td><td data-t="Travail">Gros</td><td data-t="Livraison">6</td></tr>
+<tr><td class=fort>Listes et visite avant vol</td><td data-t="Déjà dans le simulateur">Listes, zones d'inspection</td><td data-t="Ce que j'écris">Textes du TBM, liens avec l'usure</td><td data-t="Travail">Moyen</td><td data-t="Livraison">6</td></tr>
+<tr><td class=fort>Sièges chauffants et vitres teintées</td><td data-t="Déjà dans le simulateur">Rien</td><td data-t="Ce que j'écris">Chauffage, teinte réglable</td><td data-t="Travail">Petit</td><td data-t="Livraison">6</td></tr>
+<tr><td class=fort>Descente d'urgence et HomeSafe</td><td data-t="Déjà dans le simulateur">Rien</td><td data-t="Ce que j'écris">Descente puis atterrissage sans pilote</td><td data-t="Travail">Gros</td><td data-t="Livraison">7</td></tr>
+</tbody></table></div>
+
+<h2>Les chiffres à tenir</h2>
+<p>46 valeurs du manuel servent de juge : décrochage, montée, croisière, plané, longueurs de piste, pressurisation, oxygène. J'essaie d'abord chaque système hors du simulateur, contre le manuel. Ensuite, en vol, l'enregistreur note les valeurs pour toi.</p>
+<details><summary><b>Voir les 46 valeurs</b></summary>
+<p class="aide">ISA : atmosphère standard. KIAS : vitesse lue, en nœuds. KTAS : vitesse vraie. FL280 : 28 000 pieds. TRQ : couple. En croisière, dans l'ordre : couple, consommation en gallons par heure, KIAS, KTAS.</p>
+<div class="defile"><table class=""><thead><tr><th>Vol</th><th>Conditions</th><th>Valeur du manuel</th><th>Marge admise</th><th class="n">Étape</th></tr></thead><tbody>
+<tr><td class=fort>Décrochage</td><td>6 579 lb, IDLE, ailes à plat</td><td>UP 75 ; TO 71 ; LDG 61 KIAS</td><td>± 2 kt</td><td class="n">5</td></tr>
+<tr><td class=fort>Décrochage</td><td>7 394 à 7 615 lb, IDLE, ailes à plat</td><td>UP 81 ; TO 77 ; LDG 65 KIAS</td><td>± 2 kt</td><td class="n">5</td></tr>
+<tr><td class=fort>Décrochage</td><td>5 512 lb, IDLE, ailes à plat</td><td>UP 70 ; TO 66 ; LDG 57 KIAS</td><td>± 2 kt</td><td class="n">5</td></tr>
+<tr><td class=fort>Décrochage</td><td>6 579 lb, IDLE, 45° d&#x27;inclinaison</td><td>UP 88 ; TO 84 ; LDG 73 KIAS</td><td>± 3 kt</td><td class="n">5</td></tr>
+<tr><td class=fort>Anémométrie</td><td>volets rentrés</td><td>125 / 200 / 266 KIAS = 128 / 205 / 271 KCAS</td><td>± 1 kt</td><td class="n">5</td></tr>
+<tr><td class=fort>Anémométrie</td><td>volets TO, train sorti</td><td>70 / 100 / 160 KIAS = 69 / 101 / 162 KCAS</td><td>± 1 kt</td><td class="n">5</td></tr>
+<tr><td class=fort>Anémométrie</td><td>volets LDG, train sorti</td><td>60 / 90 / 120 KIAS = 58 / 88 / 118 KCAS</td><td>± 1 kt</td><td class="n">5</td></tr>
+<tr><td class=fort>Décollage court</td><td>5 512 lb, ISA, niveau mer, VR 77</td><td>roulage 850 ft ; 50 ft à 1 380 ft (91 KIAS)</td><td>± 10 %</td><td class="n">5</td></tr>
+<tr><td class=fort>Décollage court</td><td>6 579 lb, ISA, niveau mer, VR 85</td><td>1 260 ; 1 820 ft (94 KIAS)</td><td>± 10 %</td><td class="n">5</td></tr>
+<tr><td class=fort>Décollage court</td><td>7 394 lb, ISA, niveau mer, VR 90</td><td>1 720 ; 2 440 ft (99 KIAS)</td><td>± 10 %</td><td class="n">5</td></tr>
+<tr><td class=fort>Décollage court</td><td>7 615 lb, ISA, niveau mer, VR 90</td><td>1 805 ; 2 535 ft (99 KIAS)</td><td>± 10 %</td><td class="n">5</td></tr>
+<tr><td class=fort>Décollage court</td><td>7 615 lb, ISA + 20, 8 000 ft</td><td>3 225 ; 4 260 ft, TRQ 100 %</td><td>± 10 %</td><td class="n">5</td></tr>
+<tr><td class=fort>Décollage court</td><td>7 615 lb, ISA + 30, niveau mer, INERT SEP ON</td><td>TRQ 89 % ; 2 320 ; 3 210 ft</td><td>TRQ ± 2 pts ; ± 10 %</td><td class="n">7</td></tr>
+<tr><td class=fort>Montée 124 KIAS</td><td>7 394 lb, ISA, TRQ 100 %</td><td>2 050 ft/min au niveau mer ; 1 935 à 8 000 ft</td><td>± 5 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Montée 170 KIAS / M 0,40</td><td>7 394 lb, ISA, TRQ 100 %</td><td>1 755 ft/min au niveau mer ; 1 605 à 8 000 ft</td><td>± 5 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Montée 124 KIAS</td><td>7 394 lb, ISA, mer vers FL280</td><td>16 min 00 ; 19,4 USG ; 41 NM</td><td>± 5 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Montée 124 KIAS</td><td>7 394 lb, ISA, mer vers FL310</td><td>18 min 45 ; 21,9 USG ; 51 NM</td><td>± 5 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Montée 170 KIAS / M 0,40</td><td>7 394 lb, ISA, mer vers FL280</td><td>18 min 45 ; 22,9 USG ; 66 NM</td><td>± 5 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Montée 170 KIAS / M 0,40</td><td>7 394 lb, ISA, mer vers FL310</td><td>21 min 30 ; 25,5 USG ; 77 NM</td><td>± 5 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Remise de gaz</td><td>7 394 lb, 95 KIAS, train sorti, volets LDG, ISA, niveau mer</td><td>1 275 ft/min</td><td>± 5 %</td><td class="n">5</td></tr>
+<tr><td class=fort>Montée volets TO</td><td>7 394 lb, 115 KIAS, train rentré, ISA, niveau mer</td><td>1 940 ft/min</td><td>± 5 %</td><td class="n">5</td></tr>
+<tr><td class=fort>Croisière MXCR</td><td>7 100 lb, ISA, FL100</td><td>TRQ 100 % ; 75,6 USG/h ; 226 KIAS ; 267 KTAS</td><td>TAS ± 2 % ; débit ± 3 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Croisière MXCR</td><td>7 100 lb, ISA, FL200</td><td>100 % ; 68,9 ; 215 ; 297</td><td>TAS ± 2 % ; débit ± 3 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Croisière MXCR</td><td>7 100 lb, ISA, FL260</td><td>100 % ; 66,6 ; 209 ; 319</td><td>TAS ± 2 % ; débit ± 3 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Croisière MXCR</td><td>7 100 lb, ISA, FL280</td><td>98 % ; 64,9 ; 207 ; 326</td><td>TRQ ± 1 pt ; TAS ± 2 % ; débit ± 3 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Croisière MXCR</td><td>7 100 lb, ISA, FL310</td><td>87 % ; 58,3 ; 194 ; 323</td><td>TRQ ± 1 pt ; TAS ± 2 % ; débit ± 3 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Croisière RCR</td><td>7 100 lb, ISA, FL280</td><td>84 % ; 57,0 ; 195 ; 308</td><td>TAS ± 2 % ; débit ± 3 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Croisière LRCR</td><td>7 100 lb, ISA, FL280</td><td>46 % ; 36,8 ; 152 ; 243</td><td>TAS ± 2 % ; débit ± 3 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Croisière MXCR</td><td>7 100 lb, ISA + 20, FL280</td><td>82 % ; 56,9 ; 189 ; 312</td><td>TRQ ± 2 pts ; TAS ± 2 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Croisière MXCR</td><td>7 100 lb, ISA - 20, FL280</td><td>100 % ; 65,1 ; 211 ; 317</td><td>TAS ± 2 % ; débit ± 3 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Croisière INERT SEP ON</td><td>7 100 lb, ISA, FL200 puis FL280</td><td>85 % ; 65,1 ; 204 ; 283 puis 64 % ; 49,3 ; 174 ; 276</td><td>TRQ ± 2 pts ; TAS ± 2 %</td><td class="n">7</td></tr>
+<tr><td class=fort>Croisière P2.5 HI ou P3</td><td>7 100 lb, ISA, FL280 puis FL310</td><td>93 % ; 62,9 ; 202 ; 319 puis 82 % ; 56,0 ; 189 ; 315</td><td>TRQ ± 2 pts ; TAS ± 2 %</td><td class="n">6</td></tr>
+<tr><td class=fort>Couple maximal</td><td>FL260, OAT -22 °C</td><td>82 % en montée à 124 KIAS ; 94 % en croisière</td><td>± 2 pts</td><td class="n">4</td></tr>
+<tr><td class=fort>Descente 230 KCAS lisse</td><td>FL310 vers la mer, 2 000 ft/min</td><td>15 min 30 ; 12,4 USG ; 75 NM</td><td>± 5 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Descente 230 KCAS lisse</td><td>FL200 vers la mer, 2 000 ft/min</td><td>10 min 00 ; 8,4 USG ; 44 NM</td><td>± 5 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Plané</td><td>120 KIAS, moteur arrêté, hélice en drapeau, lisse, depuis 31 000 ft</td><td>70 NM, finesse 13,7</td><td>± 5 %</td><td class="n">5</td></tr>
+<tr><td class=fort>Descente à VMO</td><td>IDLE, lisse, 266 KIAS, de 31 000 à 12 000 ft</td><td>11,8 NM</td><td>± 10 %</td><td class="n">5</td></tr>
+<tr><td class=fort>Attente 120 KIAS</td><td>6 300 lb, 10 min, TRQ environ 25 %</td><td>8,0 USG au niveau mer ; 6,5 à 10 000 ft ; 5,6 à 20 000 ft</td><td>± 5 %</td><td class="n">4</td></tr>
+<tr><td class=fort>Atterrissage</td><td>7 110 lb, 85 KIAS, ISA, niveau mer, freinage maximal sans reverse</td><td>roulage 1 840 ft ; 50 ft à 2 430 ft</td><td>± 10 %</td><td class="n">5</td></tr>
+<tr><td class=fort>Atterrissage</td><td>6 250 lb, 80 KIAS, ISA, niveau mer</td><td>1 215 ; 2 135 ft</td><td>± 10 %</td><td class="n">5</td></tr>
+<tr><td class=fort>Atterrissage</td><td>7 110 lb, 85 KIAS, ISA, 8 000 ft</td><td>2 495 ; 3 180 ft</td><td>± 10 %</td><td class="n">5</td></tr>
+<tr><td class=fort>Démarrage</td><td>ISA, niveau mer</td><td>allumage après Ng 8 % ; démarreur coupé à Ng 45 % ; bougies coupées à 55 % ; ralenti Ng 58,5 % (55 à 63)</td><td>Ng ± 1 pt</td><td class="n">4</td></tr>
+<tr><td class=fort>Démarrage</td><td>toute condition</td><td>démarreur au plus 80 s ; ITT &lt; 850 °C si le démarrage est normal</td><td>strict</td><td class="n">4</td></tr>
+<tr><td class=fort>Pressurisation</td><td>courbe basse : plus faible altitude cabine</td><td>FL65 : 1 200 ft ; FL145 : 3 800 ; FL270 : 7 930 ; FL310 : 9 800</td><td>± 300 ft</td><td class="n">6</td></tr>
+<tr><td class=fort>Pressurisation</td><td>FL310, croisière stable</td><td>pression différentielle au plus 6,2 psi</td><td>strict</td><td class="n">6</td></tr>
+<tr><td class=fort>Oxygène</td><td>bouteille pleine, masques en N</td><td>1 pilote 226 min ; 1 pilote + 4 passagers 88 ; 2 pilotes 113 ; 2 pilotes + 4 passagers 65</td><td>± 5 %</td><td class="n">6</td></tr>
+</tbody></table></div></details>
+
+<h2>Ce que j'ai choisi, et que tu peux changer</h2>
+<div class="defile"><table class="pile"><thead><tr><th>Sujet</th><th>Mon choix</th><th>Autre possibilité</th></tr></thead><tbody>
+<tr><td class=fort>Ordre</td><td data-t="Mon choix">L'électricité d'abord, puis le moteur et le vol : les autres systèmes s'en servent</td><td data-t="Autre possibilité">Les sons juste après le cockpit. C'est ce qu'on remarque en premier</td></tr>
+<tr><td class=fort>Pannes</td><td data-t="Mon choix">50 pour commencer, coupées au départ. Repère : le TBM 850 de Black Square en annonce plus de 95</td><td data-t="Autre possibilité">Des pannes surprises dès le premier vol</td></tr>
+<tr><td class=fort>HomeSafe</td><td data-t="Mon choix">Une version simplifiée : la piste proche la plus simple, avec une approche GPS</td><td data-t="Autre possibilité">Ne pas la faire : 4 à 5 heures de moins</td></tr>
+<tr><td class=fort>Usure du moteur</td><td data-t="Mon choix">La nôtre. Celle du simulateur a déjà cassé la turbine d'un autre TBM à 102 % de couple, alors que le manuel permet 118 % pendant 20 secondes</td><td data-t="Autre possibilité">Celle du simulateur, avec un seuil relevé</td></tr>
+</tbody></table></div>
+
+<h2>Ce qu'il me faudra de toi</h2>
+<ul>
+<li>Des vols d'essai : une dizaine d'heures en tout, réparties sur les huit livraisons. Je ne peux pas les remplacer par du calcul, et ce sont eux qui fixeront la date de fin.</li>
+<li>Ton accord pour installer trois outils gratuits : le complément du simulateur pour Visual Studio, les bibliothèques des écrans, et Wwise pour les sons.</li>
+<li>Un compte Audiokinetic, à créer toi-même, pour Wwise. La licence est gratuite pour un projet de moins de 250 000 dollars.</li>
+<li>Des enregistrements de sons libres de droits. Je les chercherai avec toi : ceux des films ne peuvent pas être repris.</li>
+<li>Si tu connais un pilote de TBM, son avis. Il vaudra plus que mes calculs.</li>
+</ul>
+<p>Il n'y a rien d'obligatoire à acheter.</p>
+
+<h2>Ce qui restera imparfait</h2>
+<ul>
+<li>« Study level » n'a pas de définition officielle. Je pourrai dire quels chiffres du manuel l'avion tient, pas qu'il est validé par des pilotes.</li>
+<li>Certaines valeurs ne sont pas publiques : la capacité de la batterie, ce que consomme chaque équipement, les seuils des protections. Je les estimerai, et le guide les listera.</li>
+<li>Le logiciel de Garmin est fermé. Les pages du TBM seront redessinées d'après le manuel et les photos.</li>
+<li>Les cartes Jeppesen, la météo par satellite et le téléphone resteront hors de portée.</li>
+<li>L'avion servira à apprendre, pas à remplacer un entraînement agréé.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul class="sources">
+<li>Manuel du TBM 960 (Daher) : <a href="https://www.tbm.aero/medias_front/documents/153549PIM-TBM-960.pdf">tbm.aero</a></li>
+<li>Certificat du moteur (EASA) : <a href="https://www.easa.europa.eu/en/downloads/7787/en">easa.europa.eu</a></li>
+<li>Essai en vol du TBM 960 : <a href="https://www.aopa.org/news-and-media/all-news/2022/june/pilot/tbm-960-takes-off">AOPA</a></li>
+<li>Sens de « study level » : <a href="https://msfsaddons.com/msfs-2024-faq/study-level/">msfsaddons.com</a></li>
+<li>Avions de référence : <a href="https://www.justflight.com/product/black-square-tbm-850">TBM 850 de Black Square</a>, <a href="https://msfsaddons.com/fenix-a320/">Fenix A320</a></li>
+<li>Turbine cassée par l'usure du simulateur : <a href="https://community.justflight.com/topic/10241/fs-2024-vanilla-turbine-failure-with-no-blacksquare-failure/28">forum Just Flight</a></li>
+<li>Documentation du simulateur : <a href="https://docs.flightsimulator.com/msfs2024/">docs.flightsimulator.com</a></li>
+<li>Licence de Wwise : <a href="https://www.audiokinetic.com/en/blog/free-wwise-indie-license">audiokinetic.com</a></li>
+</ul>
+
+</main>
+<script>
+
+const E = [["Vol normal", ["génératrice", "génératrice", "génératrice"], [], "Tout est alimenté", "La génératrice principale nourrit les sept barres et recharge la batterie. Touche un disjoncteur pour le tirer.", ""], ["Génératrice principale perdue", ["batterie", "batterie", "batterie"], ["MAIN GEN"], "Rien ne s'éteint, mais la batterie se vide", "Elle nourrit tout l'avion à la place de la génératrice. Sans le message, on ne remarquerait rien.", "Le manuel demande de vérifier l'interrupteur GENERATOR, puis d'appuyer sur RESET. Si rien ne revient, on passe sur la génératrice de secours."], ["Génératrice de secours", ["secours", "secours", "secours"], ["MAIN GEN"], "Tout marche, sous 100 ampères", "Au-delà, la génératrice de secours est surchargée. Le programme additionnera ce que chaque équipement consomme.", "Le manuel demande de garder le pilote automatique, le dégivrage, les feux, la radio 1, la navigation 1 et l'air de cabine. Le reste peut être coupé."], ["Les deux perdues", ["batterie", "batterie", "batterie"], ["MAIN GEN", "LOW VOLTAGE"], "L'avion ne vit plus que sur sa batterie", "Plus rien ne la recharge. Chaque équipement coupé fait gagner du temps.", "Si tu vois dehors et qu'il n'y a pas de givre, le manuel fait passer l'interrupteur ESS BUS TIE sur EMER. Sinon, il fait couper à la main 5 disjoncteurs et 15 commandes."], ["L'essentiel seul", ["", "batterie", "batterie"], ["MAIN GEN", "LOW VOLTAGE"], "Trois barres sur sept", "Il reste l'écran du pilote, l'écran tactile gauche, la radio 1, la navigation 1 et l'instrument de secours.", "Le manuel permet de remettre ESS BUS TIE sur NORM un moment, par exemple pour sortir le train."], ["Batterie vide", ["", "", ""], [], "Écrans noirs, mais le moteur tourne", "Son calculateur a son propre alternateur. L'instrument de secours tient une heure sur sa batterie.", ""]], Q = {"AP SERVOS": "Plus de pilote automatique, ni de compensateur électrique de profondeur.", "FLAPS": "Les volets restent où ils sont.", "AIL TRIM": "Le compensateur d'ailerons ne bouge plus.", "RUD TRIM": "Le compensateur de direction ne bouge plus.", "AP CTRL": "Plus de pilote automatique.", "PFD 2": "L'écran du copilote s'éteint.", "COM 2": "La radio 2 se tait.", "GPS/NAV 2": "La navigation 2 est perdue.", "ADC 2": "Vitesse et altitude du côté droit perdues.", "XPDR 2": "Le transpondeur 2 s'éteint.", "AIRFRAME DE ICE": "Les boudins de dégivrage s'arrêtent.", "INERT DE ICE": "Le séparateur inertiel reste où il est.", "R WS DE ICE": "Le pare-brise droit n'est plus chauffé.", "PITOT L": "La sonde de vitesse gauche n'est plus chauffée.", "TOUCH CTRL 2": "L'écran tactile droit s'éteint.", "AHRS 2": "L'horizon du côté droit est perdu, et le pilote automatique avec lui.", "STROBE LIGHT": "Les feux à éclats s'éteignent.", "SHAKER": "Le manche ne vibre plus avant le décrochage.", "HOME SAFE": "L'atterrissage automatique n'est plus disponible.", "LDG GEAR": "Le train n'a plus d'énergie : il reste la pompe de secours, jusqu'à 110 coups.", "ICE DETEC": "Le givre n'est plus détecté.", "PROP DE ICE": "L'hélice n'est plus dégivrée.", "ICE LIGHT": "Le phare de givre s'éteint.", "FLAPS SIG": "Le régulateur des volets et des compensateurs s'arrête.", "AIR COND": "Plus de ventilation ni de climatisation.", "CPCS PWR2": "La pressurisation continue sur son autre alimentation, CPCS PWR1.", "A/C COMP": "Le compresseur de climatisation s'arrête.", "NAV/RECOG LIGHT": "Les feux de position et de reconnaissance s'éteignent.", "CABIN DOORS": "La porte de cabine n'a plus de moteur.", "FADEC CH.B": "Moteur en marche, aucun effet : le calculateur a son propre alternateur.", "MFD": "L'écran central s'éteint ; celui du copilote prend sa place au bout de quelques secondes.", "CABIN": "Les liseuses s'éteignent.", "PANEL LIGHT": "Les instruments ne sont plus éclairés.", "TAS": "Le trafic n'est plus affiché.", "WXR": "Le radar météo s'éteint.", "LDG CONT": "Le levier de train n'a plus d'effet.", "OXYGEN PRESS": "La pression d'oxygène n'est plus affichée.", "L WS DE ICE": "Le pare-brise gauche n'est plus chauffé.", "PITOT R & STALL": "La sonde droite et la palette de décrochage ne sont plus chauffées.", "AOA": "L'incidence n'est plus affichée.", "RADIO ALTI": "La hauteur radio est perdue.", "FUEL SEL": "Le réservoir ne change plus tout seul : à toi de tourner le sélecteur.", "AUX BP": "Plus de pompe électrique pour aider celle du moteur.", "TAXI LIGHT": "Les phares de roulage s'éteignent.", "LH LDG LIGHT": "Le phare gauche s'éteint.", "RH LDG LIGHT": "Le phare droit s'éteint.", "GND FAN": "Le ventilateur de sol s'arrête.", "CKPT FAN": "Le ventilateur du poste s'arrête.", "CAB FAN": "Le ventilateur de la cabine s'arrête.", "COND FAN": "Le ventilateur du condenseur s'arrête.", "CABINET": "Le meuble de cabine n'est plus alimenté.", "115 VAC INVERTER": "Plus de courant 115 volts.", "USB": "Les prises USB s'arrêtent.", "SEATS HEATERS": "Les sièges ne chauffent plus.", "DATA HUB": "Le concentrateur de données s'arrête.", "DIM WINDOWS": "Les vitres restent à moitié sombres.", "115 VAC PLUG": "La prise 115 volts s'arrête.", "HEATERS CMD": "La commande du chauffage s'arrête.", "ESS BUS 1": "Toute la barre essentielle 1 s'éteint.", "PFD 1": "L'écran du pilote s'éteint.", "COM 1": "La radio 1 se tait.", "GPS/NAV 1": "La navigation 1 est perdue.", "ADC 1": "Vitesse et altitude du côté gauche perdues.", "ENGINE AIRFRAME 1": "Huile, couple et régime d'hélice ne sont plus affichés.", "ENGINE AIRFRAME 2": "Ng, débit et ITT ne sont plus affichés.", "FUEL GAGE 1": "La jauge gauche est perdue.", "FUEL GAGE 2": "La jauge droite est perdue.", "FADEC CH.A": "Moteur en marche, aucun effet : le calculateur a son propre alternateur.", "ESS BUS 2": "Toute la barre essentielle 2 s'éteint.", "PASS MASKS": "Les masques des passagers ne tombent plus tout seuls.", "STBY INSTR": "L'instrument de secours passe sur sa batterie : une heure.", "AUDIO": "La boîte audio s'arrête.", "TOUCH CTRL 1": "L'écran tactile gauche s'éteint.", "XPDR 1": "Le transpondeur 1 s'éteint.", "AHRS 1": "L'horizon du côté gauche est perdu, et le pilote automatique avec lui.", "LDG SIG": "Les voyants du train s'éteignent.", "CPCS PWR1": "La pressurisation continue sur son autre alimentation, CPCS PWR2.", "CAB BLEED": "L'air du moteur n'arrive plus en cabine.", "IGNITION": "Les bougies ne s'allument plus.", "EMER LIGHT": "L'éclairage de secours s'éteint.", "GND CLR": "La radio au sol, avant démarrage, ne marche plus.", "ACCESS": "L'éclairage d'accès et le moteur de porte s'arrêtent.", "EPS": "Le coffret électrique n'a plus son alimentation."}, SUITES = [[["AP SERVOS", "AP CTRL", "AHRS 1", "AHRS 2"], false, "Plus de pilote automatique : tu voles à la main."], [["LDG GEAR", "LDG CONT"], false, "Le train ne sort plus avec son levier. Il reste la pompe de secours, jusqu'à 110 coups."], [["FLAPS"], false, "Les volets restent où ils sont."], [["PITOT L", "PITOT R & STALL"], false, "Une sonde de vitesse au moins n'est plus chauffée : dans le givre, elle peut mentir."], [["AIRFRAME DE ICE", "PROP DE ICE", "L WS DE ICE"], false, "Le dégivrage est incomplet : il faut sortir du givre."], [["FUEL SEL"], false, "Le réservoir ne change plus tout seul : à toi de tourner le sélecteur."], [["AUX BP"], false, "Si la pompe du moteur faiblit, plus rien ne l'aide."], [["CPCS PWR1", "CPCS PWR2"], true, "La pression de la cabine n'est plus réglée."], [["PFD 1", "PFD 2", "MFD"], true, "Les trois grands écrans sont noirs."]], G = {"BUS 1":0,"BUS 2":0,"BUS 3":0,"BUS 4":0,"ESS BUS 1":1,"ESS BUS 2":1,"BATT BUS":2};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], tires = new Set(); let pas = 0;
+function montre() {
+  const x = E[pas], perdu = new Set();
+  $$(".barre").forEach(b => {
+    const s = x[1][G[b.dataset.b]], barre = b.dataset.b.startsWith("ESS") && tires.has(b.dataset.b), mort = !s || barre;
+    b.className = "barre" + (mort ? " eteinte" : s === "batterie" ? " batterie" : ""); b.querySelector("span").textContent = mort ? "hors tension" : s;
+    b.querySelectorAll(".dj").forEach(d => { const n = d.textContent; d.setAttribute("aria-pressed", tires.has(n)); if (mort || tires.has(n)) perdu.add(n) });
+  });
+  $$(".pas button").forEach((b, i) => b.setAttribute("aria-pressed", i === pas));
+  $("#d-cas").innerHTML = x[2].map(m => "<b>" + m + "</b>").join(""); $("#d-titre").textContent = x[3]; $("#d-texte").textContent = x[4]; $("#d-manuel").textContent = x[5];
+  $("#d-liste").innerHTML = pas === 5 ? "" : SUITES.filter(([l, tous]) => tous ? l.every(n => perdu.has(n)) : l.some(n => perdu.has(n))).map(s => "<li>" + s[2] + "</li>").join("");
+  $("#d-tires").hidden = !tires.size; $("#d-tires span").textContent = tires.size > 1 ? "Disjoncteurs tirés : " + [...tires].join(", ") + "." : "Disjoncteur tiré : " + [...tires].join("") + ".";
+}
+$$(".pas button").forEach((b, i) => b.addEventListener("click", () => { pas = i; montre() }));
+$$(".dj").forEach(d => d.addEventListener("click", () => { const n = d.textContent, eteint = d.parentNode.classList.contains("eteinte") && !tires.has(n); if (tires.has(n)) tires.delete(n); else tires.add(n); $("#d-fiche").textContent = n + (tires.has(n) ? (eteint ? " tiré. Sa barre est déjà hors tension." : " tiré. " + Q[n]) : " renfoncé."); montre() }));
+$("#d-remet").addEventListener("click", () => { tires.clear(); $("#d-fiche").textContent = "Tous les disjoncteurs sont renfoncés."; montre() });
+montre();
+
+</script>
+</body>
+</html>

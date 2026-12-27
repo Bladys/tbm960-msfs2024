@@ -1,0 +1,13 @@
+# helice, cone, prise d'air, echappements : premiere serie, de pres
+vue("n01_cone_gauche", (0, 0, 4), (.92, .10, .38), 46, ratio=.7, ROTATION_HELICE=0)
+vue("n02_face", (0, -8, 0), (.10, .04, 1), 60, ratio=.8, soleil=(.5, .7, .8), ROTATION_HELICE=0)
+vue("n03_bouche_face", (0, -19, -8), (.05, -.05, 1), 34, ratio=.6, soleil=(.4, .5, .9), ROTATION_HELICE=36)
+vue("n04_bouche_34g", (4, -19, -14), (.60, .05, .80), 40, ratio=.65, soleil=(.6, .5, .7), ROTATION_HELICE=36)
+vue("n05_bouche_34d", (-4, -19, -14), (-.60, .05, .80), 40, ratio=.65, soleil=(-.6, .5, .7), ROTATION_HELICE=36)
+vue("n06_echap_gauche", (16, -2, -26), (.95, .12, .20), 44, ratio=.65, ROTATION_HELICE=18)
+vue("n07_echap_droit", (-16, -2, -26), (-.95, .12, .20), 44, ratio=.65, soleil=(-.75, .60, .45), ROTATION_HELICE=18)
+vue("n08_echap_g_arriere", (17, -2, -34), (.70, .10, -.70), 34, ratio=.65, soleil=(.75, .60, -.45), ROTATION_HELICE=18)
+vue("n09_echap_d_arriere", (-17, -2, -34), (-.70, .10, -.70), 34, ratio=.65, soleil=(-.75, .60, -.45), ROTATION_HELICE=18)
+vue("n10_capot_g", (14, -4, -52), (1, .10, .05), 60, ratio=.65)
+vue("n11_capot_d", (-14, -4, -52), (-1, .10, .05), 60, ratio=.65, soleil=(-.75, .60, .45))
+vue("n12_capot_dessus", (0, 14, -46), (.06, 1, .05), 80, ratio=.6, soleil=(.4, .9, .2))

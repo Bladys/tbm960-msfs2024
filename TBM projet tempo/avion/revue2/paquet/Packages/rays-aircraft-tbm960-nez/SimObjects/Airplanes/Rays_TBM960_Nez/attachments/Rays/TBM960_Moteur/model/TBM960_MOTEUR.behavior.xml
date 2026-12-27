@@ -1,0 +1,133 @@
+<ModelBehaviors Compiled="True" Version="2" Revision="1">
+	<Components Count="6">
+		<Component ID="CONFIG">
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="VISIBILITE_MOTEUR">
+			<Components Count="2"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="VISIBILITE_COMPARTIMENT" Node="COMPARTIMENT_MOTEUR" OwnerID="1">
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="VISIBILITE_PUITS" Node="MOTEUR_PUITS" OwnerID="1">
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="HUILE_MOTEUR">
+			<Components Count="1"/>
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="BOUCHON_HUILE_MESH" Node="BOUCHON_HUILE_MESH" OwnerID="4">
+			<UpdateCodes Count="1"/>
+			<InputEvents Count="1"/>
+			<PartIDs Count="1">
+				<BOUCHON_HUILE_MESH/>
+			</PartIDs>
+		</Component>
+	</Components>
+	<Mouserects Count="1">
+		<MouseRect OwnerID="5" Lock="False" HighlightNodeId="BOUCHON_HUILE_MESH" LockFlagsTemporary="LeftSingle">
+			<Callback Type="CallbackCode">
+				<IMCodeInstances>
+					<IMDefault StringID="17034439894976199252"/>
+					<IMDrag StringID="396043116890002487"/>
+				</IMCodeInstances>
+				<DragData/>
+			</Callback>
+			<IMCursorsInstances>
+				<IMDefault>
+					<Cursor>Hand</Cursor>
+				</IMDefault>
+				<IMDrag>
+					<Cursor>Hand</Cursor>
+				</IMDrag>
+			</IMCursorsInstances>
+			<IMMouseFlagsInstances>
+				<IMDefault>WheelUp+Unlock+Lock+WheelDown</IMDefault>
+				<IMDrag>WheelUp+Unlock+Lock+WheelDown</IMDrag>
+			</IMMouseFlagsInstances>
+			<IMTooltipsInstances>
+				<IMDefault>
+					<Animated>
+						<AnimCursor Max="0.000000">1.000000</AnimCursor>
+					</Animated>
+				</IMDefault>
+				<IMDrag>
+					<TTTitle>COCKPIT.TOOLTIPSV3.TITLE.OIL_COVER</TTTitle>
+					<TooltipEntries>
+						<TooltipEntry>UNKNOWN_OIL_COVER</TooltipEntry>
+					</TooltipEntries>
+				</IMDrag>
+			</IMTooltipsInstances>
+		</MouseRect>
+	</Mouserects>
+	<Animations Count="1">
+		<Animation OwnerID="4" Name="MOTEUR_BOUCHON_HUILE" Guid="{75EFF380-4B38-0793-0014-C9714005BA33}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="5848364697690265587"/>
+			</Parameter>
+		</Animation>
+	</Animations>
+	<VisibilityCodes Count="2">
+		<Visibility OwnerID="2">
+			<Parameter>
+				<Code StringID="13521159393114546843"/>
+			</Parameter>
+		</Visibility>
+		<Visibility OwnerID="3">
+			<Parameter>
+				<Code StringID="16317202311737240930"/>
+			</Parameter>
+		</Visibility>
+	</VisibilityCodes>
+	<UpdateCodes Count="1">
+		<Update OwnerID="5" StringID="4248901289043586490" Frequency="30.000000"/>
+	</UpdateCodes>
+	<InputEvents>
+		<Instances Count="1">
+			<InputEvent OwnerID="5" ID="UNKNOWN_OIL_COVER">
+				<Tooltip Inop="False">
+					<TTDescription>COCKPIT.TOOLTIPSV3.ACTION.OPEN_CLOSE</TTDescription>
+					<TTValue/>
+					<Interaction>PRIMARY_DOWN</Interaction>
+					<Icon>PUSH</Icon>
+					<TTInteraction>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteraction>
+					<InteractionLockable>LOCK</InteractionLockable>
+					<IconLockable>PUSH</IconLockable>
+					<TTInteractionLockable>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteractionLockable>
+				</Tooltip>
+				<Value/>
+				<Inc>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Inc>
+				<Dec>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Dec>
+				<Set>
+					<Code StringID="281118990940906972"/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Set>
+			</InputEvent>
+		</Instances>
+		<Bindings/>
+	</InputEvents>
+	<Strings Count="8">
+		<10992749366997106479>p0</10992749366997106479>
+		<396043116890002487>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_OIL_COVER_Set) g0 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_OIL_COVER_Set) g0 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_OIL_COVER_Inc) g0 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_OIL_COVER_Dec) g0 } :0</396043116890002487>
+		<17034439894976199252>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_OIL_COVER_Set) g1 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_OIL_COVER_Set) g1 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_OIL_COVER_Inc) g1 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_OIL_COVER_Dec) g1 } :1</17034439894976199252>
+		<16317202311737240930>(A:GEAR CENTER POSITION, percent) 0 &gt; (L:1:TBM960_CAPOT_GAUCHE_POSITION) 0 &gt; (L:1:TBM960_CAPOT_DROIT_POSITION) 0 &gt; or (L:1:TBM960_MOTEUR_TOUJOURS_VISIBLE) or ! and</16317202311737240930>
+		<13521159393114546843>(L:1:TBM960_CAPOT_GAUCHE_POSITION) 0 &gt; (L:1:TBM960_CAPOT_DROIT_POSITION) 0 &gt; or (L:1:TBM960_MOTEUR_TOUJOURS_VISIBLE) or</13521159393114546843>
+		<4248901289043586490>(L:1:Anim_Oil_Cap_Position_Progression) (L:1:Anim_Oil_Cap_Position) (L:1:Anim_Oil_Cap_Position_Progression) - 0.3 (A:ANIMATION DELTA TIME, seconds) * min -0.3 (A:ANIMATION DELTA TIME, seconds) * max + (&gt;L:1:Anim_Oil_Cap_Position_Progression)</4248901289043586490>
+		<281118990940906972>p0 if{ (L:1:Anim_Oil_Cap_Position) ! s0 if{ (L:1:TBM960_CAPOT_GAUCHE_POSITION) 0.999 &gt; if{ l0 (&gt;L:1:Anim_Oil_Cap_Position) } } els{ 1 if{ l0 (&gt;L:1:Anim_Oil_Cap_Position) } } }</281118990940906972>
+		<5848364697690265587>(L:1:Anim_Oil_Cap_Position_Progression) 100 *</5848364697690265587>
+	</Strings>
+</ModelBehaviors>

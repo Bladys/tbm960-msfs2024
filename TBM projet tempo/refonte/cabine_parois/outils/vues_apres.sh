@@ -1,0 +1,6 @@
+# vues obligatoires, memes cadrages que les vues de depart : bash vues_apres.sh <prefixe> <fichier.blend, chemin Windows> [passes]
+. "/c/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/env.sh"
+N=$1; B=$2; P=${3:-32}; I="$R/cabine_parois/images/$N.png"; J="$RP/cabine_parois/travail/vues_$N.log"; L="lampes=0,31,-185,14;0,31,-215,14;0,31,-245,14"; C="contexte=$R/essais/base/projet/TBM960_FUSELAGE.blend"; M="remplace=${MODS:-cabine_parois,vitrage}"; V="$R/cabine_parois/outils/vues_cabine.py"
+LIMITE=1900 bl "$V" "$B" "$I" etat=cabine:0 passes=$P expo=.5 "$L" "$C" "$M" cams=04,05,07 "oeil1=plafond;9,22,-238;0,32,-192;20" "oeil2=assis_droite;6,29.7,-222;-24,19,-206;24" "oeil3=hublot;-12.5,18.5,-203;-24,15.5,-208;35" "oeil4=bouche;2,22,-193;7.2,32,-184.6;35" "oeil5=assis_devant;11,29.7,-236;4,24,-170;18" "oeil6=assis_gauche;-6,29.7,-222;24,19,-190;20" "oeil7=arche;2,27,-215;4,30,-246;24" "oeil8=table;6,29.7,-222;-16,8,-206;24" 2>&1 | grep -E "^image|Error|Traceback" > "$J"
+LIMITE=1900 bl "$V" "$B" "$I" etat=cabine:1 passes=$P expo=.5 "$L" "$C" "$M" cams=02 "oeil1=debout_porte;58,8,-214;-10,15,-203;24" 2>&1 | grep -E "^image|Error|Traceback" >> "$J"
+echo "VUES FINIES $(date +%H:%M:%S)" >> "$J"

@@ -1,0 +1,177 @@
+{
+ "j_ferme_poste": {
+  "cam": {
+   "oeil": [
+    7,
+    27,
+    -140
+   ],
+   "vise": [
+    3,
+    21,
+    -100
+   ],
+   "focale": 14
+  },
+  "mode": "jour",
+  "taille": "1500x1000"
+ },
+ "j_ferme_gauche": {
+  "cam": {
+   "oeil": [
+    -14,
+    14,
+    -190
+   ],
+   "vise": [
+    24,
+    6,
+    -185
+   ],
+   "focale": 12
+  },
+  "mode": "jour",
+  "taille": "1700x1000"
+ },
+ "j_ferme_droite": {
+  "cam": {
+   "oeil": [
+    14,
+    14,
+    -190
+   ],
+   "vise": [
+    -24,
+    6,
+    -185
+   ],
+   "focale": 12
+  },
+  "mode": "jour",
+  "taille": "1700x1000"
+ },
+ "j_ferme_soute": {
+  "cam": {
+   "oeil": [
+    -14,
+    2,
+    -84
+   ],
+   "vise": [
+    24,
+    0,
+    -84
+   ],
+   "focale": 12
+  },
+  "mode": "jour",
+  "taille": "1500x1000"
+ },
+ "j_ferme_arriere": {
+  "cam": {
+   "oeil": [
+    0,
+    14,
+    -215
+   ],
+   "vise": [
+    0,
+    8,
+    -300
+   ],
+   "focale": 12
+  },
+  "mode": "jour",
+  "taille": "1500x1000"
+ },
+ "j_ouvert_poste": {
+  "cam": {
+   "oeil": [
+    7,
+    27,
+    -140
+   ],
+   "vise": [
+    3,
+    21,
+    -100
+   ],
+   "focale": 14
+  },
+  "mode": "jour",
+  "taille": "1500x1000",
+  "etat": "cabine:1,pilote:1,soute:1,issue:1,gpu:1,oxygene:1"
+ },
+ "j_ouvert_gauche": {
+  "cam": {
+   "oeil": [
+    -14,
+    14,
+    -190
+   ],
+   "vise": [
+    24,
+    6,
+    -185
+   ],
+   "focale": 12
+  },
+  "mode": "jour",
+  "taille": "1700x1000",
+  "etat": "cabine:1,pilote:1,soute:1,issue:1,gpu:1,oxygene:1"
+ },
+ "j_ouvert_droite": {
+  "cam": {
+   "oeil": [
+    14,
+    14,
+    -190
+   ],
+   "vise": [
+    -24,
+    6,
+    -185
+   ],
+   "focale": 12
+  },
+  "mode": "jour",
+  "taille": "1700x1000",
+  "etat": "cabine:1,pilote:1,soute:1,issue:1,gpu:1,oxygene:1"
+ },
+ "j_ouvert_soute": {
+  "cam": {
+   "oeil": [
+    -14,
+    2,
+    -84
+   ],
+   "vise": [
+    24,
+    0,
+    -84
+   ],
+   "focale": 12
+  },
+  "mode": "jour",
+  "taille": "1500x1000",
+  "etat": "cabine:1,pilote:1,soute:1,issue:1,gpu:1,oxygene:1"
+ },
+ "j_ouvert_arriere": {
+  "cam": {
+   "oeil": [
+    0,
+    14,
+    -215
+   ],
+   "vise": [
+    0,
+    8,
+    -300
+   ],
+   "focale": 12
+  },
+  "mode": "jour",
+  "taille": "1500x1000",
+  "etat": "cabine:1,pilote:1,soute:1,issue:1,gpu:1,oxygene:1"
+ }
+}

@@ -1,0 +1,2 @@
+exec(open("travail/pose_grains.py",encoding="utf-8").read().split('R("jeu.py"')[0])
+R("passe.py",[("    if \"export\" in a: essaie(\"export\"", "    if \"jeu\" in opt: J.JEU = os.path.abspath(os.path.join(ICI, opt[\"jeu\"]))      # export d'essai ailleurs que dans socle/jeu\n    for x in filter(None, opt.get(\"grains_essai\", \"\").split(\";\")): z, g, n = x.split(\":\"); import grains as GR; essaie(\"grains d'essai \" + z, lambda: GR.pose(z, {g: n.split(\",\")}, Z[z]))      # sieges:CUIR:cuir,cuir_jupe\n    if \"export\" in a: essaie(\"export\"")])

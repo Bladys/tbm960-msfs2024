@@ -1,0 +1,9 @@
+[
+{"n":"w01_gauche","c":[0,8,-215],"dir":[1,0,0],"l":330,"livree":"texture.BLANC_NEUTRE","ratio":0.36,"px":2400},
+{"n":"w02_dessus","c":[0,8,-215],"dir":[0.55,0.8,0.25],"l":330,"livree":"texture.BLANC_NEUTRE","ratio":0.42,"px":2400},
+{"n":"w03_ventre","c":[0,-10,-215],"dir":[0.6,-0.8,0.1],"l":330,"livree":"texture.BLANC_NEUTRE","ratio":0.42,"px":2400},
+{"n":"w04_porte","c":[0,6,-228],"dir":[1,0,0],"l":60,"livree":"texture.BLANC_NEUTRE"},
+{"n":"w05_pilote","c":[0,2,-110],"dir":[1,0,0],"l":84,"livree":"texture.BLANC_NEUTRE"},
+{"n":"w06_queue","c":[0,30,-340],"dir":[1,0.1,0],"l":100,"livree":"texture.BLANC_NEUTRE"},
+{"n":"w07_bouton","c":[0,3,-251.7],"dir":[1,0,0],"l":14,"livree":"texture.BLANC_NEUTRE"}
+]

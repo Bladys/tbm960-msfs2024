@@ -1,0 +1,726 @@
+[
+ {
+  "noeud": "SIE_005_01",
+  "genre": "translation",
+  "axe": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "pivot": [
+   12.3,
+   -15.47244,
+   -136.25984
+  ],
+  "positions": {
+   "recule": -125,
+   "repos": 0,
+   "avance": 75
+  },
+  "rappel": false
+ },
+ {
+  "noeud": "SIE_005_02",
+  "genre": "translation",
+  "axe": [
+   -0.0,
+   0.0,
+   1.0
+  ],
+  "pivot": [
+   -12.3,
+   -15.47244,
+   -136.25984
+  ],
+  "positions": {
+   "recule": -125,
+   "repos": 0,
+   "avance": 75
+  },
+  "rappel": false
+ },
+ {
+  "noeud": "SIE_005_01_ASSISE",
+  "genre": "translation",
+  "axe": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "pivot": [
+   12.3,
+   -7.99213,
+   -134.48819
+  ],
+  "positions": {
+   "descend": -15,
+   "repos": 0,
+   "monte": 25
+  },
+  "rappel": false,
+  "attache": "SIE_005_01"
+ },
+ {
+  "noeud": "SIE_005_02_ASSISE",
+  "genre": "translation",
+  "axe": [
+   -0.0,
+   1.0,
+   0.0
+  ],
+  "pivot": [
+   -12.3,
+   -7.99213,
+   -134.48819
+  ],
+  "positions": {
+   "descend": -15,
+   "repos": 0,
+   "monte": 25
+  },
+  "rappel": false,
+  "attache": "SIE_005_02"
+ },
+ {
+  "noeud": "SIE_005_01_DOSSIER",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   12.3,
+   -5.3937,
+   -142.95276
+  ],
+  "positions": {
+   "repos": 0,
+   "dossier incline": 15
+  },
+  "rappel": false,
+  "attache": "SIE_005_01_ASSISE"
+ },
+ {
+  "noeud": "SIE_005_02_DOSSIER",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "pivot": [
+   -12.3,
+   -5.3937,
+   -142.95276
+  ],
+  "positions": {
+   "repos": 0,
+   "dossier incline": 15
+  },
+  "rappel": false,
+  "attache": "SIE_005_02_ASSISE"
+ },
+ {
+  "noeud": "SIE_013_01_HARNAIS",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   12.45748,
+   -4.58207,
+   -138.24647
+  ],
+  "positions": {
+   "repos": 0,
+   "dossier incline": 13.5
+  },
+  "rappel": false,
+  "attache": "SIE_005_01_ASSISE"
+ },
+ {
+  "noeud": "SIE_013_02_HARNAIS",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "pivot": [
+   -12.45748,
+   -4.58207,
+   -138.24647
+  ],
+  "positions": {
+   "repos": 0,
+   "dossier incline": 13.5
+  },
+  "rappel": false,
+  "attache": "SIE_005_02_ASSISE"
+ },
+ {
+  "noeud": "SIE_006_01",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   2.39843,
+   4.29832,
+   -144.68356
+  ],
+  "positions": {
+   "releve": 0,
+   "baisse": 98
+  },
+  "rappel": false,
+  "attache": "SIE_005_01_DOSSIER"
+ },
+ {
+  "noeud": "SIE_006_02",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "pivot": [
+   -2.39843,
+   4.29832,
+   -144.68356
+  ],
+  "positions": {
+   "releve": 0,
+   "baisse": 98
+  },
+  "rappel": false,
+  "attache": "SIE_005_02_DOSSIER"
+ },
+ {
+  "noeud": "SIE_001_01",
+  "genre": "rotation",
+  "axe": [
+   -0.0,
+   0.99904,
+   0.043813
+  ],
+  "pivot": [
+   7.46992,
+   -8.07585,
+   -124.33469
+  ],
+  "positions": {
+   "LOW": 7,
+   "OFF": 0,
+   "HI": -7
+  },
+  "rappel": false,
+  "attache": "SIE_005_01_ASSISE"
+ },
+ {
+  "noeud": "SIE_001_02",
+  "genre": "rotation",
+  "axe": [
+   0.0,
+   0.99904,
+   0.043813
+  ],
+  "pivot": [
+   -7.46992,
+   -8.07585,
+   -124.33469
+  ],
+  "positions": {
+   "LOW": 7,
+   "OFF": 0,
+   "HI": -7
+  },
+  "rappel": false,
+  "attache": "SIE_005_02_ASSISE"
+ },
+ {
+  "noeud": "SIE_002_01",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   12.3,
+   -13.4252,
+   -128.72047
+  ],
+  "positions": {
+   "bloquee": 0,
+   "tiree": 7
+  },
+  "rappel": true,
+  "attache": "SIE_005_01_ASSISE"
+ },
+ {
+  "noeud": "SIE_002_02",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "pivot": [
+   -12.3,
+   -13.4252,
+   -128.72047
+  ],
+  "positions": {
+   "bloquee": 0,
+   "tiree": 7
+  },
+  "rappel": true,
+  "attache": "SIE_005_02_ASSISE"
+ },
+ {
+  "noeud": "SIE_003_01",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   3.82756,
+   -10.31496,
+   -133.30709
+  ],
+  "positions": {
+   "bloquee": 0,
+   "tiree": 20
+  },
+  "rappel": true,
+  "attache": "SIE_005_01_ASSISE"
+ },
+ {
+  "noeud": "SIE_003_02",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "pivot": [
+   -3.82756,
+   -10.31496,
+   -133.30709
+  ],
+  "positions": {
+   "bloquee": 0,
+   "tiree": 20
+  },
+  "rappel": true,
+  "attache": "SIE_005_02_ASSISE"
+ },
+ {
+  "noeud": "SIE_004_01",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   3.43386,
+   -7.16535,
+   -138.97638
+  ],
+  "positions": {
+   "bloquee": 0,
+   "tiree": 20
+  },
+  "rappel": true,
+  "attache": "SIE_005_01_ASSISE"
+ },
+ {
+  "noeud": "SIE_004_02",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "pivot": [
+   -3.43386,
+   -7.16535,
+   -138.97638
+  ],
+  "positions": {
+   "bloquee": 0,
+   "tiree": 20
+  },
+  "rappel": true,
+  "attache": "SIE_005_02_ASSISE"
+ },
+ {
+  "noeud": "SIE_012_01",
+  "genre": "rotation",
+  "axe": [
+   -0.009399,
+   0.999933,
+   0.006817
+  ],
+  "pivot": [
+   12.45748,
+   -4.45892,
+   -136.14173
+  ],
+  "positions": {
+   "fermee": 0,
+   "tournee": 45
+  },
+  "rappel": false,
+  "attache": "SIE_013_01"
+ },
+ {
+  "noeud": "SIE_012_02",
+  "genre": "rotation",
+  "axe": [
+   0.009399,
+   0.999933,
+   0.006817
+  ],
+  "pivot": [
+   -12.45748,
+   -4.45892,
+   -136.14173
+  ],
+  "positions": {
+   "fermee": 0,
+   "tournee": 45
+  },
+  "rappel": false,
+  "attache": "SIE_013_02"
+ },
+ {
+  "noeud": "SIE_016_03",
+  "genre": "rotation",
+  "axe": [
+   -0.810452,
+   -0.585717,
+   0.010178
+  ],
+  "pivot": [
+   18.76194,
+   26.27919,
+   -154.1149
+  ],
+  "positions": {
+   "relachees": 0,
+   "pincees": 3.4
+  },
+  "rappel": true,
+  "attache": "SIE_023_02_MASQUE"
+ },
+ {
+  "noeud": "SIE_016_01",
+  "genre": "rotation",
+  "axe": [
+   -0.810452,
+   0.585717,
+   -0.010178
+  ],
+  "pivot": [
+   -18.76194,
+   26.27919,
+   -154.1149
+  ],
+  "positions": {
+   "relachees": 0,
+   "pincees": 3.4
+  },
+  "rappel": true,
+  "attache": "SIE_023_01_MASQUE"
+ },
+ {
+  "noeud": "SIE_016_04",
+  "genre": "rotation",
+  "axe": [
+   -0.810452,
+   -0.585717,
+   0.010178
+  ],
+  "pivot": [
+   20.13259,
+   24.40637,
+   -152.74901
+  ],
+  "positions": {
+   "relachees": 0,
+   "pincees": -3.4
+  },
+  "rappel": true,
+  "attache": "SIE_023_02_MASQUE"
+ },
+ {
+  "noeud": "SIE_016_02",
+  "genre": "rotation",
+  "axe": [
+   -0.810452,
+   0.585717,
+   -0.010178
+  ],
+  "pivot": [
+   -20.13259,
+   24.40637,
+   -152.74901
+  ],
+  "positions": {
+   "relachees": 0,
+   "pincees": -3.4
+  },
+  "rappel": true,
+  "attache": "SIE_023_01_MASQUE"
+ },
+ {
+  "noeud": "SIE_017_02",
+  "genre": "translation",
+  "axe": [
+   -0.267389,
+   0.432356,
+   0.861145
+  ],
+  "pivot": [
+   18.53356,
+   25.47173,
+   -153.61898
+  ],
+  "positions": {
+   "N": 0,
+   "100 %": 5
+  },
+  "rappel": false,
+  "attache": "SIE_023_02_MASQUE"
+ },
+ {
+  "noeud": "SIE_017_01",
+  "genre": "translation",
+  "axe": [
+   0.267389,
+   0.432356,
+   0.861145
+  ],
+  "pivot": [
+   -18.53356,
+   25.47173,
+   -153.61898
+  ],
+  "positions": {
+   "N": 0,
+   "100 %": 5
+  },
+  "rappel": false,
+  "attache": "SIE_023_01_MASQUE"
+ },
+ {
+  "noeud": "SIE_018_02",
+  "genre": "rotation",
+  "axe": [
+   -0.818192,
+   -0.573933,
+   0.034103
+  ],
+  "pivot": [
+   18.77162,
+   25.20949,
+   -152.31575
+  ],
+  "positions": {
+   "normal": 0,
+   "EMERGENCY": -60
+  },
+  "rappel": false,
+  "attache": "SIE_023_02_MASQUE"
+ },
+ {
+  "noeud": "SIE_018_01",
+  "genre": "rotation",
+  "axe": [
+   0.818192,
+   -0.573933,
+   0.034103
+  ],
+  "pivot": [
+   -18.77162,
+   25.20949,
+   -152.31575
+  ],
+  "positions": {
+   "normal": 0,
+   "EMERGENCY": -60
+  },
+  "rappel": false,
+  "attache": "SIE_023_01_MASQUE"
+ },
+ {
+  "noeud": "SIE_019_02",
+  "genre": "translation",
+  "axe": [
+   0.818192,
+   0.573933,
+   -0.034103
+  ],
+  "pivot": [
+   18.72472,
+   25.17559,
+   -152.31516
+  ],
+  "positions": {
+   "relache": 0,
+   "presse": 1.2
+  },
+  "rappel": true,
+  "attache": "SIE_023_02_MASQUE"
+ },
+ {
+  "noeud": "SIE_019_01",
+  "genre": "translation",
+  "axe": [
+   -0.818192,
+   0.573933,
+   -0.034103
+  ],
+  "pivot": [
+   -18.72472,
+   25.17559,
+   -152.31516
+  ],
+  "positions": {
+   "relache": 0,
+   "presse": 1.2
+  },
+  "rappel": true,
+  "attache": "SIE_023_01_MASQUE"
+ },
+ {
+  "noeud": "SIE_020_02",
+  "genre": "translation",
+  "axe": [
+   0.290005,
+   -0.416253,
+   -0.86176
+  ],
+  "pivot": [
+   18.25139,
+   26.30183,
+   -150.91691
+  ],
+  "positions": {
+   "ferme": 0,
+   "ouvert": 6
+  },
+  "rappel": false,
+  "attache": "SIE_023_02_MASQUE"
+ },
+ {
+  "noeud": "SIE_020_01",
+  "genre": "translation",
+  "axe": [
+   -0.290005,
+   -0.416253,
+   -0.86176
+  ],
+  "pivot": [
+   -18.25139,
+   26.30183,
+   -150.91691
+  ],
+  "positions": {
+   "ferme": 0,
+   "ouvert": 6
+  },
+  "rappel": false,
+  "attache": "SIE_023_01_MASQUE"
+ },
+ {
+  "noeud": "SIE_021_02",
+  "genre": "translation",
+  "axe": [
+   0.095741,
+   -0.126245,
+   -0.987368
+  ],
+  "pivot": [
+   19.82328,
+   24.37841,
+   -157.84115
+  ],
+  "positions": {
+   "transparent": 0,
+   "rouge": 9.2
+  },
+  "rappel": false,
+  "attache": "SIE_023_02_MASQUE"
+ },
+ {
+  "noeud": "SIE_021_01",
+  "genre": "translation",
+  "axe": [
+   -0.095741,
+   -0.126245,
+   -0.987368
+  ],
+  "pivot": [
+   -19.82328,
+   24.37841,
+   -157.84115
+  ],
+  "positions": {
+   "transparent": 0,
+   "rouge": 9.2
+  },
+  "rappel": false,
+  "attache": "SIE_023_01_MASQUE"
+ },
+ {
+  "noeud": "SIE_022_02",
+  "genre": "translation",
+  "axe": [
+   -0.610512,
+   0.682267,
+   -0.402226
+  ],
+  "pivot": [
+   18.70601,
+   27.75157,
+   -158.80887
+  ],
+  "positions": {
+   "OFF": 0,
+   "ON": 6
+  },
+  "rappel": false,
+  "attache": "SIE_023_02_MASQUE"
+ },
+ {
+  "noeud": "SIE_022_01",
+  "genre": "translation",
+  "axe": [
+   0.610512,
+   0.682267,
+   -0.402226
+  ],
+  "pivot": [
+   -18.70601,
+   27.75157,
+   -158.80887
+  ],
+  "positions": {
+   "OFF": 0,
+   "ON": 6
+  },
+  "rappel": false,
+  "attache": "SIE_023_01_MASQUE"
+ }
+]

@@ -1,0 +1,303 @@
+[
+{
+"nom": "AILE_BA_PALETTE",
+"atlas": "W",
+"tri": 66,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "AILE_BA_RADAR",
+"atlas": "W",
+"tri": 198,
+"avant": 210,
+"vus_avant": 88
+},
+{
+"nom": "AILE_BORD_E",
+"atlas": "X",
+"tri": 336,
+"avant": 336,
+"vus_avant": 125
+},
+{
+"nom": "AILE_BORD_I",
+"atlas": "X",
+"tri": 336,
+"avant": 336,
+"vus_avant": 180
+},
+{
+"nom": "AILE_BORD_TRAIN",
+"atlas": "W",
+"tri": 1072,
+"avant": 1224,
+"vus_avant": 858
+},
+{
+"nom": "AILE_BOUDIN_1",
+"atlas": "W",
+"tri": 1708,
+"avant": 1180,
+"vus_avant": 1180
+},
+{
+"nom": "AILE_BOUDIN_2D",
+"atlas": "W",
+"tri": 1162,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "AILE_BOUDIN_2G",
+"atlas": "W",
+"tri": 1162,
+"avant": 856,
+"vus_avant": 850
+},
+{
+"nom": "AILE_BOUDIN_3D",
+"atlas": "W",
+"tri": 1288,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "AILE_BOUDIN_3G",
+"atlas": "W",
+"tri": 1006,
+"avant": 802,
+"vus_avant": 791
+},
+{
+"nom": "AILE_BOUDIN_FOND",
+"atlas": "W",
+"tri": 74,
+"avant": 50,
+"vus_avant": 50
+},
+{
+"nom": "AILE_BOUDIN_FOND_D",
+"atlas": "W",
+"tri": 74,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "AILE_CLOISON",
+"atlas": "W",
+"tri": 580,
+"avant": 580,
+"vus_avant": 534
+},
+{
+"nom": "AILE_CLOISON_PIED",
+"atlas": "W",
+"tri": 588,
+"avant": 588,
+"vus_avant": 535
+},
+{
+"nom": "AILE_DOUBLURE_BASSE",
+"atlas": "X",
+"tri": 194,
+"avant": 194,
+"vus_avant": 109
+},
+{
+"nom": "AILE_DOUBLURE_HAUTE",
+"atlas": "X",
+"tri": 168,
+"avant": 168,
+"vus_avant": 161
+},
+{
+"nom": "AILE_EQUERRE",
+"atlas": "X",
+"tri": 76,
+"avant": 76,
+"vus_avant": 52
+},
+{
+"nom": "AILE_EQUERRE_VIS",
+"atlas": "X",
+"tri": 264,
+"avant": 264,
+"vus_avant": 197
+},
+{
+"nom": "AILE_EXTRADOS",
+"atlas": "W",
+"tri": 2765,
+"avant": 2881,
+"vus_avant": 2640
+},
+{
+"nom": "AILE_FOND_SPOILER",
+"atlas": "X",
+"tri": 504,
+"avant": 616,
+"vus_avant": 213
+},
+{
+"nom": "AILE_INTRADOS",
+"atlas": "W",
+"tri": 2766,
+"avant": 5120,
+"vus_avant": 3781
+},
+{
+"nom": "AILE_JOINT_KARMAN",
+"atlas": "W",
+"tri": 142,
+"avant": 118,
+"vus_avant": 118
+},
+{
+"nom": "AILE_JOINT_LOGEMENT",
+"atlas": "X",
+"tri": 260,
+"avant": 260,
+"vus_avant": 161
+},
+{
+"nom": "AILE_JOUE_SPOILER_E",
+"atlas": "X",
+"tri": 124,
+"avant": 124,
+"vus_avant": 31
+},
+{
+"nom": "AILE_JOUE_SPOILER_I",
+"atlas": "X",
+"tri": 124,
+"avant": 124,
+"vus_avant": 15
+},
+{
+"nom": "AILE_LEVRE_SPOILER",
+"atlas": "W",
+"tri": 220,
+"avant": 220,
+"vus_avant": 201
+},
+{
+"nom": "AILE_LOGEMENT",
+"atlas": "X",
+"tri": 960,
+"avant": 1320,
+"vus_avant": 1320
+},
+{
+"nom": "AILE_LONGERON_AR",
+"atlas": "X",
+"tri": 596,
+"avant": 596,
+"vus_avant": 104
+},
+{
+"nom": "AILE_LONGERON_SEMELLES",
+"atlas": "X",
+"tri": 756,
+"avant": 756,
+"vus_avant": 366
+},
+{
+"nom": "AILE_MARCHE",
+"atlas": "W",
+"tri": 463,
+"avant": 354,
+"vus_avant": 354
+},
+{
+"nom": "AILE_NERVURE_E",
+"atlas": "X",
+"tri": 552,
+"avant": 552,
+"vus_avant": 272
+},
+{
+"nom": "AILE_NERVURE_I",
+"atlas": "X",
+"tri": 392,
+"avant": 392,
+"vus_avant": 198
+},
+{
+"nom": "AILE_PANNEAU_FIXE",
+"atlas": "W",
+"tri": 36,
+"avant": 36,
+"vus_avant": 34
+},
+{
+"nom": "AILE_PAROI_E",
+"atlas": "X",
+"tri": 304,
+"avant": 304,
+"vus_avant": 285
+},
+{
+"nom": "AILE_PAROI_RACINE",
+"atlas": "X",
+"tri": 376,
+"avant": 376,
+"vus_avant": 208
+},
+{
+"nom": "AILE_PAROI_RACINE_BORD",
+"atlas": "X",
+"tri": 392,
+"avant": 392,
+"vus_avant": 299
+},
+{
+"nom": "AILE_VIS_BOUDIN_1",
+"atlas": "W",
+"tri": 2632,
+"avant": 2632,
+"vus_avant": 2632
+},
+{
+"nom": "AILE_VIS_BOUDIN_D",
+"atlas": "W",
+"tri": 3696,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "AILE_VIS_BOUDIN_G",
+"atlas": "W",
+"tri": 3304,
+"avant": 3304,
+"vus_avant": 3304
+},
+{
+"nom": "TOLE_EXTRADOS",
+"atlas": "H",
+"tri": 154,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "TOLE_INTRADOS",
+"atlas": "H",
+"tri": 2102,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "TOLE_INTRADOS_D",
+"atlas": "H",
+"tri": 198,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "TOLE_INTRADOS_G",
+"atlas": "H",
+"tri": 18,
+"avant": 0,
+"vus_avant": 0
+}
+]

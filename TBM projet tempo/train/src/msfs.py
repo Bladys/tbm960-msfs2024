@@ -1,0 +1,95 @@
+# -*- coding: utf-8 -*-
+"""Liaison avec l'exporteur officiel « Asobo Studio MSFS2024 Blender I/O » du SDK."""
+import sys, os
+import bpy
+
+SDK = os.environ.get("MSFS_SDK_BLENDER", r"C:\MSFS 2024 SDK\Tools\Blender")
+
+
+def active():
+    """Active l'exporteur depuis le dossier du SDK. A appeler avant d'ouvrir un fichier."""
+    os.environ.setdefault("MSFS_HANDLERS_DISABLED", "1")
+    for d in ("modules", "addons"):
+        p = os.path.join(SDK, d)
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    bpy.ops.preferences.addon_enable(module="io_scene_gltf2_msfs_2024")
+    try:                                              # l'exporteur 8.4.1 plante si Perforce est absent du PC
+        from _addons_common import p4
+        p4.get_client_workspaces = lambda: []
+    except Exception as e:
+        print("  Perforce : correctif non applique", e)
+
+
+def image(chemin, srgb):
+    im = bpy.data.images.load(chemin, check_existing=True); im.colorspace_settings.name = "sRGB" if srgb else "Non-Color"
+    return im
+
+
+def materiau(nom, genre, tex, alb, comp, norm, ombre=True):
+    """genre : msfs_propeller (pieces tournantes) ou msfs_standard."""
+    m = bpy.data.materials.get(nom) or bpy.data.materials.new(nom)
+    if not m.node_tree:
+        m.use_nodes = True
+    m.msfs_material_type = genre
+    m.msfs_base_color_texture = image(os.path.join(tex, alb), True)
+    m.msfs_occlusion_metallic_roughness_texture = image(os.path.join(tex, comp), False)
+    m.msfs_normal_texture = image(os.path.join(tex, norm), False)
+    for n, s in ((alb, "sRGB"), (comp, "Non-Color"), (norm, "Non-Color")):
+        bpy.data.images[n].colorspace_settings.name = s
+    if hasattr(m, "msfs_no_cast_shadow"):
+        m.msfs_no_cast_shadow = not ombre
+    return m
+
+
+def couleur_blanche(me):
+    """Couleur de sommet blanche et opaque : le materiau MSFS la multiplie par l'albedo."""
+    for a in list(me.color_attributes):
+        me.color_attributes.remove(a)
+    a = me.color_attributes.new("Color", "BYTE_COLOR", "CORNER"); a.data.foreach_set("color", [1.0] * (4 * len(me.loops)))
+    me.color_attributes.active_color = me.color_attributes["Color"]; me.color_attributes.render_color_index = 0
+
+
+def materiaux(tex):
+    H = ("TBM960_HELICE_ALBD.png", "TBM960_HELICE_COMP.png", "TBM960_HELICE_NORM.png")
+    K = ("TBM960_CONE_ALBD.png", "TBM960_CONE_COMP.png", "TBM960_CONE_NORM.png")
+    return dict(helice=materiau("TBM960_HELICE", "msfs_propeller", tex, *H),                              # a l'arret : ombre normale
+                cone=materiau("TBM960_CONE", "msfs_propeller", tex, *K),
+                rotation=materiau("TBM960_HELICE_ROTATION", "msfs_propeller", tex, *H, ombre=False),      # en rotation : pas d'ombre qui clignote
+                ombre=materiau("TBM960_CONE_OMBRE", "msfs_standard", tex, *K),                            # cone d'ombre de la version en rotation
+                interne=materiau("TBM960_HELICE_INTERNE", "msfs_standard", tex, *H))
+
+
+def materiaux_moteur(tex):
+    """Un materiau par famille du moteur et du capot (lettres des atlas) ; le tamis est decoupe par transparence."""
+    J = lambda n: ("%s_ALBD.png" % n, "%s_COMP.png" % n, "%s_NORM.png" % n)
+    M = {l: materiau(n, "msfs_standard", tex, *J(n)) for l, n in dict(M="TBM960_MOTEUR", N="TBM960_ALENTOUR", K="TBM960_CAPOT", I="TBM960_CAPOT_INT", G="TBM960_TAMIS").items()}
+    g = M["G"]; g.msfs_alpha_mode = "MASK"; g.msfs_alpha_cutoff = .33; g.msfs_double_sided = True; return M
+
+
+def uni(nom, couleur, rugosite, metal, alpha=1.0, emission=None, force=0.0):
+    """Materiau standard sans image : glace transparente, diodes allumees."""
+    m = bpy.data.materials.get(nom) or bpy.data.materials.new(nom)
+    if not m.node_tree:
+        m.use_nodes = True
+    m.msfs_material_type = "msfs_standard"; m.msfs_base_color_factor = (*couleur, alpha); m.msfs_metallic_factor = metal; m.msfs_roughness_factor = rugosite
+    if alpha < 1:
+        m.msfs_alpha_mode = "BLEND"; m.msfs_no_cast_shadow = True
+    if emission:
+        m.msfs_emissive_factor = emission; m.msfs_emissive_scale = force
+    return m
+
+
+def materiaux_train(tex):
+    """Lettres des atlas du train, plus V (glace du phare) et L (diodes : materiau LIGHTS, que le simulateur allume)."""
+    J = lambda n: ("%s_ALBD.png" % n, "%s_COMP.png" % n, "%s_NORM.png" % n)
+    M = {l: materiau(n, "msfs_standard", tex, *J(n)) for l, n in dict(T="TBM960_TRAIN", S="TBM960_SOUTE", R="TBM960_ROUE").items()}
+    M["V"] = uni("TBM960_GLACE_PHARE", (.60, .64, .66), .05, 0.0, .16); M["L"] = uni("LIGHTS", (.95, .93, .86), .30, 0.0, 1.0, (1.0, .97, .90), 60.0); return M
+
+
+def invisible(nom):
+    """Materiau invisible, reconnu comme volume de contact."""
+    m = bpy.data.materials.get(nom) or bpy.data.materials.new(nom)
+    if not m.node_tree:
+        m.use_nodes = True
+    m.msfs_material_type = "msfs_invisible"; m.msfs_collision_material = True; return m

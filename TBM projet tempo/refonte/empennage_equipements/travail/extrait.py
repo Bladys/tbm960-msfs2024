@@ -1,0 +1,8 @@
+"""bl extrait.py <fichier.blend> <sortie.npz> [modules] : triangles et normales de coin (repere H, pouces) de chaque piece, pour rayures.py"""
+import bpy, sys, numpy as np
+A = sys.argv[sys.argv.index("--") + 1:]; bpy.ops.wm.open_mainfile(filepath=A[0]); M = A[2].split(",") if len(A) > 2 else None; P_, N_, K_, F_, noms = [], [], [], [], []
+for o in bpy.data.objects:
+    if o.type != "MESH" or not len(o.data.polygons) or (M and o.get("module", "") not in M): continue
+    me = o.data; me.calc_loop_triangles(); W = np.array(o.matrix_world); co = np.empty(3 * len(me.vertices)); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3) @ W[:3, :3].T + W[:3, 3]; t = np.empty(3 * len(me.loop_triangles), int); me.loop_triangles.foreach_get("loops", t); v = np.empty(len(me.loops), int); me.loops.foreach_get("vertex_index", v); n = np.empty(3 * len(me.loops)); me.corner_normals.foreach_get("vector", n); n = n.reshape(-1, 3) @ W[:3, :3].T; po = np.empty(len(me.loop_triangles), int); me.loop_triangles.foreach_get("polygon_index", po); mi = np.empty(len(me.polygons), int); me.polygons.foreach_get("material_index", mi)
+    h = lambda q: np.stack([q[..., 0], q[..., 2], -q[..., 1]], -1); t = t.reshape(-1, 3); P_.append(h(co[v[t]]) / .0254); N_.append(h(n[t])); K_.append(np.full(len(t), len(noms))); F_.append(po); noms.append(o.name + "|" + str(o.get("atlas", "")) + "|" + str(o.get("os", "")))
+np.savez(A[1], P=np.concatenate(P_).astype(np.float32), N=np.concatenate(N_).astype(np.float32), K=np.concatenate(K_).astype(np.int32), F=np.concatenate(F_).astype(np.int32), noms=np.array(noms)); print("extrait", len(noms), sum(len(x) for x in P_))

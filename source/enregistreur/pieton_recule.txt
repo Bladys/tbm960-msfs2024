@@ -1,0 +1,6 @@
+capot moteur droit | -3.0 | -2.6
+flanc droit, cabine | -3.2 | -9.5
+flanc droit, avant de l'aile | -3.4 | -4.4
+aile droite, bord de fuite | -5.5 | -7.5
+aile droite, vers le bout | -7.4 | -7.0
+empennage droit | -3.4 | -12.6

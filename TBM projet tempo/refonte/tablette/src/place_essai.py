@@ -1,0 +1,2 @@
+import pickle, json, sys, os, numpy as np, geo as G
+R = pickle.load(open(os.path.join(G.TRAV, sys.argv[1]), "rb")); L = pickle.load(open(os.path.join(G.TRAV, "socles.pkl"), "rb")); r = min(R, key=lambda x: np.linalg.norm(np.array(x[3:6]) - np.array([float(v) for v in sys.argv[2].split(",")]))); b = L[int(r[17])]; json.dump(dict(centre=[float(v) for v in r[3:6]], cap=float(r[1]), tangage=float(r[2]), contact=b[0].tolist(), normale=b[1].tolist(), ligne=b[2].tolist()), open(sys.argv[3], "w"), indent=1); print(r[:9], b[4:])

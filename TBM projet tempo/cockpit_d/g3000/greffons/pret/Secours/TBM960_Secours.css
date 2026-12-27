@@ -1,0 +1,3 @@
+/* TBM 960 : instrument de secours et compteur d'heures. Le dessin est pose par le JavaScript. */
+tbm960-secours { display: block; position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; background: #000000; }
+tbm960-secours #Mainframe, tbm960-secours #Electricity, tbm960-secours #Secours { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }

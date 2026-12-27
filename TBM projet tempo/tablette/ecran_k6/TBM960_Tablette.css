@@ -1,0 +1,259 @@
+/* TBM 960 : ecran de la tablette Raystudio. Mise en page posee par le JavaScript ; ici, les couleurs et les textes.
+   Rien de recent : ni grid, ni gap, ni inset, ni clamp(), pour le moteur Coherent GT.
+   Fonds graphite et noir, traits fins, rouge Raystudio reserve a la marque, au menu et aux confirmations.
+   Teintes plus sombres et plus franches que ce que l'on voit : le jeu eclaircit tout ce qui brille (reglage des ecrans du poste, 24/12/2026). */
+
+tbm960-tablette {
+	display: block;
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: #000000;
+}
+
+tbm960-tablette #Mainframe,
+tbm960-tablette #Electricity {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+/* la tablette a sa propre batterie : elle ne suit pas le courant de l'avion */
+tbm960-tablette #Electricity { display: block !important; }
+
+/* Police des ecrans du poste, deja dans le paquet : Source Sans Pro, Adobe, licence libre SIL OFL 1.1 */
+@font-face { font-family: "TBM960-Texte"; font-style: normal; font-weight: normal; src: url("/Pages/VCockpit/Instruments/Rays/TBM960/Ecran/SourceSansPro-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "TBM960-Gras"; font-style: normal; font-weight: normal; src: url("/Pages/VCockpit/Instruments/Rays/TBM960/Ecran/SourceSansPro-Bold.ttf") format("truetype"); }
+
+/* ecran eteint ou tablette rangee : noir, un appui rallume */
+#Noir { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #000000; }
+
+#Tablette {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 1464px;
+	height: 984px;
+	overflow: hidden;
+	background: #030507;
+	color: #ffffff;
+	font-family: "TBM960-Texte", "Roboto", "Segoe UI", Arial, sans-serif;
+	transform-origin: 0 0;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+#Tablette div { position: absolute; box-sizing: border-box; }
+#Tablette svg { position: absolute; overflow: visible; pointer-events: none; }
+
+/* ---- textes : 24 px au moins, soit 4,4 milliradians de haut a 60 cm pour les capitales ---- */
+#Tablette .txt { white-space: pre; overflow: visible; font-weight: normal; pointer-events: none; }
+#Tablette .t24 { font-size: 24px; }
+#Tablette .t26 { font-size: 26px; }
+#Tablette .t28 { font-size: 28px; }
+#Tablette .t30 { font-size: 30px; }
+#Tablette .t32 { font-size: 32px; }
+#Tablette .t36 { font-size: 36px; }
+#Tablette .t40 { font-size: 40px; }
+#Tablette .t48 { font-size: 48px; }
+#Tablette .t72 { font-size: 72px; }
+#Tablette .t96 { font-size: 96px; }
+#Tablette .gras { font-family: "TBM960-Gras", "Roboto", "Segoe UI", Arial, sans-serif; font-weight: normal; }
+#Tablette .g { text-align: left; }
+#Tablette .c { text-align: center; }
+#Tablette .d { text-align: right; }
+#Tablette .leg { color: #a9b6c3; }
+#Tablette .multi { white-space: pre-line; line-height: 38px !important; }
+/* texte long, coupe entre les mots */
+#Tablette .libre { white-space: pre-wrap; word-wrap: break-word; line-height: 36px !important; }
+#Tablette .ombre { text-shadow: 0 0 4px #000000, 1px 1px 2px #000000; }
+
+#Tablette .txt[etat="blanc"] { color: #ffffff; }
+#Tablette .txt[etat="leg"] { color: #a9b6c3; }
+#Tablette .txt[etat="gris"] { color: #8795a3; }
+#Tablette .txt[etat="vert"] { color: #1cd858; }
+#Tablette .txt[etat="cyan"] { color: #30c6f6; }
+#Tablette .txt[etat="ambre"] { color: #ff970a; }
+#Tablette .txt[etat="rouge"] { color: #ff5a4d; }
+
+/* ---- bandeau et menu ---- */
+#Tablette .bandeau { background: #0b0f14; border-bottom: 2px solid #2b323e; }
+#Tablette .marque { font-size: 38px; color: #ffffff; transform: skewX(-12deg); }
+#Tablette .rougeSvg { fill: #e30922; }
+#Tablette .menu { background: #0b0f14; border-right: 2px solid #2b323e; }
+#Tablette .entree { border-bottom: 1px solid #1d242e; color: #b9c5d0; }
+#Tablette .entree[etat="choisi"] { background: #202833; color: #ffffff; }
+#Tablette .marqueur { background: #e30922; visibility: hidden; }
+#Tablette .entree[etat="choisi"] .marqueur { visibility: inherit; }
+#Tablette .icone { fill: none; stroke: #b9c5d0; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+#Tablette .entree[etat="choisi"] .icone { stroke: #ffffff; }
+
+/* ---- cadres ---- */
+#Tablette .carte { background: #0b0f14; border: 2px solid #2b323e; border-radius: 10px; }
+#Tablette .tuile { background: #141a22; border-radius: 8px; }
+#Tablette .filet { background: #262e39; }
+#Tablette .rail { background: #28313d; overflow: hidden; }
+#Tablette rect.rail { fill: #28313d; }
+#Tablette .plein { background: #dfe7ee; transform-origin: 0 0; }
+#Tablette .plein[etat="gris"] { background: #5d6a78; }
+#Tablette .plein[etat="vert"] { background: #14b548; }
+#Tablette .plein[etat="cyan"] { background: #30c6f6; }
+#Tablette .plein[etat="ambre"] { background: #ff970a; }
+#Tablette .plein[etat="rouge"] { background: #f03325; }
+#Tablette .plein[etat="bleu"] { background: #1f6aa5; }
+#Tablette .rougeRay { background: #e30922; }
+#Tablette .cuve { background: #05080b; border: 2px solid #5d6a78; border-radius: 6px; overflow: hidden; }
+
+/* ---- boutons ---- */
+#Tablette .btn { background: #202833; border: 2px solid #4a5768; border-radius: 10px; color: #ffffff; cursor: pointer; }
+#Tablette .signe { background: #ffffff; border-radius: 2px; pointer-events: none; }
+#Tablette .btn[etat="gris"] { background: #10151b; border-color: #2b323e; color: #8795a3; }
+#Tablette .btn[etat="choisi"] { background: #e8eef4; border-color: #e8eef4; color: #0b0f14; }
+#Tablette .btn[etat="appel"] { border-color: #ff970a; }
+#Tablette .btn.danger { background: #b80a1c; border-color: #ff5a4d; }
+#Tablette .btn.danger[etat="gris"] { background: #10151b; border-color: #2b323e; color: #8795a3; }
+#Tablette .btn.ranger { border-color: #e30922; }
+#Tablette .btn[appui="oui"] { background: #4a5768; color: #ffffff; }
+#Tablette .entree[appui="oui"], #Tablette .place[appui="oui"] { background: #35404e; }
+#Tablette .puceAlarme[etat="0"] { background: #0b0f14; border-color: #2b323e; color: #1cd858; }
+#Tablette .puceAlarme[etat="1"] { background: #0b0f14; border-color: #a9b6c3; color: #ffffff; }
+#Tablette .puceAlarme[etat="2"] { background: #ff970a; border-color: #ff970a; color: #0b0f14; }
+#Tablette .puceAlarme[etat="3"] { background: #d2140a; border-color: #ff5a4d; color: #ffffff; }
+
+/* ---- alarmes ---- */
+#Tablette .alarme { background: #141a22; border-left: 10px solid #a9b6c3; border-radius: 6px; }
+#Tablette .alarme[etat="2"] { border-left-color: #ff970a; color: #ff970a; }
+#Tablette .alarme[etat="3"] { background: #c4120a; border-left-color: #ffffff; color: #ffffff; }
+#Tablette .alarme[etat="2"] .t24 { color: #ffffff; }
+
+/* ---- message et question ---- */
+#Tablette .message { background: #e8edf4; border-radius: 10px; pointer-events: none; }
+#Tablette .messageTexte { top: 50% !important; height: auto !important; line-height: 28px !important; white-space: pre-line; color: #0b0e12; -webkit-transform: translateY(-50%); transform: translateY(-50%); }
+#Tablette .message[etat="bon"] { background: #1cd858; }
+#Tablette .message[etat="refus"] { background: #ff970a; }
+#Tablette .voile { background: rgba(0, 0, 0, 0.78); }
+#Tablette .question { background: #141a22; border: 2px solid #e30922; border-radius: 14px; }
+
+/* ---- jauges ---- */
+#Tablette .f-vert { fill: #14b548; }
+#Tablette .f-ambre { fill: #ff970a; }
+#Tablette .f-rouge { fill: #e21c10; }
+#Tablette .curseur { fill: #ffffff; stroke: #0b0f14; stroke-width: 2; }
+#Tablette .repere { background: #a9b6c3; }
+#Tablette .puce { background: #141a22; border: 2px solid #2b323e; border-radius: 8px; color: #8795a3; line-height: 38px !important; }
+#Tablette .puce[etat="actif"] { background: #ff970a; border-color: #ff970a; color: #0b0f14; }
+
+/* ---- chronologie du demarrage ---- */
+#Tablette .etape { background: #0b0f14; border: 4px solid #5d6a78; border-radius: 15px; }
+#Tablette .etape[etat="encours"] { border-color: #30c6f6; }
+#Tablette .etape[etat="fait"] { background: #e30922; border-color: #ffffff; }
+
+/* ---- avion vu de dessus ---- */
+#Tablette .corps { fill: #1b222c; stroke: #c9d4de; stroke-width: 2.5; stroke-linejoin: round; }
+#Tablette .aile { fill: #151b23; stroke: #c9d4de; stroke-width: 2.5; stroke-linejoin: round; }
+#Tablette .gouverne { fill: none; stroke: #5d6a78; stroke-width: 1.5; }
+#Tablette .volet { fill: #151b23; stroke: #5d6a78; stroke-width: 1.5; }
+#Tablette .volet[etat="to"] { fill: #0f5a73; stroke: #30c6f6; }
+#Tablette .volet[etat="ldg"] { fill: #1f8fb3; stroke: #30c6f6; }
+#Tablette .glace { fill: #0a2c40; stroke: #5d6a78; stroke-width: 1.5; }
+#Tablette .cone { fill: #2b323e; stroke: #c9d4de; stroke-width: 2; }
+#Tablette .disque { fill: #8795a3; }
+#Tablette .disque[etat="tourne"] { fill: #30c6f6; }
+#Tablette .carburant { fill: #1f6aa5; }
+#Tablette .roue { fill: #05080b; stroke: #1cd858; stroke-width: 3; }
+#Tablette .roue[etat="transit"] { stroke: #ff970a; }
+#Tablette .cale { fill: #ff970a; }
+#Tablette .ouverture { fill: #8795a3; }
+#Tablette .ouverture[etat="ouvert"] { fill: #ff970a; }
+#Tablette .renvoi { fill: none; stroke: #5d6a78; stroke-width: 2; }
+#Tablette .chariot-corps { fill: #2b323e; stroke: #30c6f6; stroke-width: 2.5; }
+#Tablette .s-fin { stroke: #8795a3; }
+#Tablette .cable { fill: none; stroke: #30c6f6; stroke-width: 4; }
+
+/* ---- masse et centrage ---- */
+#Tablette .place { background: #141a22; border: 2px solid #2b323e; border-radius: 8px; cursor: pointer; }
+#Tablette .place[etat="charge"] { background: #202833; border-color: #4a5768; }
+#Tablette .place[etat="choisi"] { background: #202833; border: 3px solid #e30922; }
+#Tablette .s-grille { stroke: #222a35; }
+#Tablette .s-limite { stroke: #5d6a78; stroke-dasharray: 8 8; }
+#Tablette .enveloppe { fill: rgba(28, 216, 88, 0.10); stroke: #1cd858; stroke-width: 3; stroke-linejoin: round; }
+#Tablette .trajet { fill: none; stroke: #ffffff; stroke-width: 3; stroke-dasharray: 10 7; }
+#Tablette .point { fill: #1cd858; stroke: #ffffff; stroke-width: 3; }
+#Tablette .point[etat="hors"] { fill: #e21c10; }
+#Tablette .point-att { fill: #30c6f6; stroke: #ffffff; stroke-width: 3; }
+#Tablette .point-vide { fill: #0b0f14; stroke: #ffffff; stroke-width: 3; }
+#Tablette .verdict[etat="vert"] { background: #0c2415; border-radius: 8px; }
+#Tablette .verdict[etat="rouge"] { background: #c4120a; color: #ffffff; border-radius: 8px; }
+#Tablette .verdict[etat="ambre"] { background: #ff970a; color: #0b0f14; border-radius: 8px; }
+#Tablette .verdict[etat="leg"] { background: #141a22; border-radius: 8px; }
+
+/* ---- courbe ---- */
+#Tablette .courbe { fill: none; stroke: #ffffff; stroke-width: 3; stroke-linejoin: round; }
+#Tablette .aire { fill: rgba(227, 9, 34, 0.28); }
+
+/* ---- saisie ---- */
+#Tablette .champ { background: #10161d; }
+#Tablette .afficheur { background: #05080b; border: 2px solid #5d6a78; border-radius: 8px; }
+
+/* ---- legendes : un point de couleur ---- */
+#Tablette .pastille { border-radius: 8px; }
+#Tablette .p-decollage { background: #1cd858; }
+#Tablette .p-atterrissage, #Tablette .p-roulage { background: #30c6f6; }
+#Tablette .p-sans { background: #0b0f14; border: 3px solid #ffffff; }
+#Tablette .p-air { background: #dfe7ee; }
+#Tablette .p-piste { background: #5d6a78; }
+
+/* ---- piste ---- */
+#Tablette .piste { fill: #3a4452; }
+#Tablette .piste-axe { fill: none; stroke: #dfe7ee; stroke-width: 3; stroke-dasharray: 22 16; }
+#Tablette .b-roulage { fill: #30c6f6; }
+#Tablette .b-air { fill: #dfe7ee; }
+#Tablette .b-hors { fill: #f03325; }
+
+/* ---- reglages ---- */
+#Tablette .cran { background: #141a22; border: 2px solid #2b323e; border-radius: 6px; cursor: pointer; }
+#Tablette .cran[etat="plein"] { background: #dfe7ee; border-color: #dfe7ee; }
+
+/* ---- moteur anime ---- */
+#Tablette .borne { background: #5d6a78; border-radius: 0 4px 4px 0; }
+#Tablette .carte[etat="choisi"] { border-color: #e8eef4; }
+#Tablette .v-carter { fill: #141a22; stroke: #a9b6c3; stroke-width: 2.5; stroke-linejoin: round; }
+#Tablette .v-boite { fill: #141a22; stroke: #a9b6c3; stroke-width: 2.5; stroke-linejoin: round; }
+#Tablette .v-air { fill: #0a1c28; stroke: #5d6a78; stroke-width: 2; stroke-linejoin: round; }
+#Tablette .v-gaz { stroke: #a9b6c3; stroke-width: 2; stroke-linejoin: round; }
+#Tablette .v-chambre { fill: #05080b; stroke: #dfe7ee; stroke-width: 2.5; stroke-linejoin: round; }
+#Tablette .v-arbre { fill: #35404e; stroke: #8795a3; stroke-width: 1.5; }
+#Tablette .v-rotor { fill: #202833; stroke: #dfe7ee; stroke-width: 2; stroke-linejoin: round; }
+#Tablette .v-stator { fill: none; stroke: #5d6a78; stroke-width: 3; }
+#Tablette .v-aube { fill: none; stroke: #dfe7ee; stroke-width: 3; stroke-linecap: round; }
+#Tablette .v-pale { fill: #c9d4de; }
+#Tablette .v-cone { fill: #2b323e; stroke: #dfe7ee; stroke-width: 2.5; }
+#Tablette .v-profil { fill: #c9d4de; }
+#Tablette .v-fuel { fill: none; stroke: #1f6aa5; stroke-width: 5; stroke-linejoin: round; }
+#Tablette .v-huile { fill: none; stroke: #7d5fb5; stroke-width: 5; stroke-linejoin: round; }
+#Tablette .v-flux { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#Tablette .v-flux.froid { stroke: #30c6f6; }
+#Tablette .v-flux.comprime { stroke: #b4ecff; }
+#Tablette .v-flux.fuel { stroke: #8fcbff; }
+#Tablette .v-flux.huile { stroke: #d3c0f5; }
+#Tablette .v-flux[etat="arret"] { visibility: hidden; }
+#Tablette .v-bougie { fill: #a9b6c3; }
+#Tablette .v-flamme { fill: #ffd27a; }
+#Tablette .v-arc { fill: none; stroke: #ffffff; stroke-width: 4; stroke-linejoin: round; }
+#Tablette .trait-fuel { background: #1f6aa5; }
+#Tablette .trait-huile { background: #7d5fb5; }
+#Tablette .lampe[etat="bon"] { background: #0c2415; border-color: #1cd858; color: #1cd858; }
+#Tablette .lampe[etat="travaille"] { background: #0a2c40; border-color: #30c6f6; color: #30c6f6; }
+#Tablette .vif-zone { border: 2px solid transparent; border-radius: 8px; cursor: pointer; }
+#Tablette .vif-zone[etat="choisi"] { border-color: #e8eef4; }
+#Tablette .vif-zone[appui="oui"] { background: rgba(223, 231, 238, 0.12); }
+#Tablette .vif-point { border-radius: 7px; background: #14b548; pointer-events: none; }
+#Tablette .vif-point[etat="ambre"] { background: #ff970a; }
+#Tablette .vif-point[etat="rouge"] { background: #f03325; }
+#Tablette .vif-point[etat="gris"] { background: #5d6a78; }

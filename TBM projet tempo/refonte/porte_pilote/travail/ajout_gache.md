@@ -1,0 +1,2 @@
+
+**Gâche, 13 h 55** : `cockpit_d/references_930/photos_utilisateur_2512/930_gache_gros_plan.png`. Plaque posée AU FOND de l'échancrure, bords de garniture épais et nets, quatre écrous, chape qui avance avec son axe et son creux. Garder les couleurs du vrai (`refonte/porte_pilote/images/ref_gache.jpg` : plaque dorée, vis claires). Vérifier que `PP_GACHES` a cette profondeur, et que rien n'en dépasse porte fermée.

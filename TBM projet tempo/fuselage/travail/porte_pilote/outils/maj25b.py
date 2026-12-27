@@ -1,0 +1,23 @@
+B = "blocs/60_champs.py"; t = open(B, encoding="utf-8").read()
+def rem(a, b, n=1):
+    global t
+    assert t.count(a) == n, (t.count(a), a[:90]); t = t.replace(a, b)
+rem("Q_HP = (-.25, .40, .32)", "Q_HP = (-.25, .30, .34)")
+rem("return -1.80 + .40 * np.interp(t, [0, .08, .20, .45, .70, .90, 1.0], [0, .55, .85, 1.0, 1.0, .88, .66])", "return -1.80 + .48 * np.interp(t, [0, .08, .20, .45, .70, .90, 1.0], [0, .50, .80, 1.0, 1.0, .92, .75])")
+rem("    g = np.maximum(i2(i2(p - k, d + D_HP, .07), bas, .03), np.maximum(-p - .15, (.004 - k) * 3)); o =", "    g = np.minimum(p, i2(i2(p - k, d + D_HP, .07), bas, .03)); o =")
+rem("p : distance a la paroi. Rend le bourrelet et l'ouverture", "p : distance a la paroi. Rend la paroi avec son bourrelet, et l'ouverture")
+rem("f = i2(f, q, np.clip((-2.72 - D) * .8", "g, h = f_poignee(P, r, q); f = i2(f, g, np.clip((-2.72 - D) * .8")
+rem("g, h = f_poignee(P, r, q); f = np.minimum(f, g); f = i2(f, np.minimum(d - r[12]", "f = i2(f, np.minimum(d - r[12]")
+rem("cache_haut, vives(f_haut, 1)), 34.0, redresse)", "cache_haut, vives(f_haut, 1)), 50.0, redresse)")
+rem("f = np.abs(pg - (kg if po else 0)) < .06; f &= (kg > .004) == po", "f = np.abs(pg - (kg if po else 0)) < .06; f &= (kg > .01) == po")
+rem("((np.abs(pv - kv) < .02) & (kv > .004), True)", "((np.abs(pv - kv) < .02) & (kv > .0), True)")
+open(B, "w", encoding="utf-8", newline="\n").write(t)
+B = "blocs/50_relief.py"; t = open(B, encoding="utf-8").read()
+i0 = t.index("(70.0, -1.18), (70.7, -1.08)"); i1 = t.index("(94.5, .03), (96.0, .06)"); t = t[:i0] + "(70.0, -1.15), (70.7, -1.03), (71.7, -.80), (72.4, -.69), (73.0, -.59), (74.9, -.36), (76.0, -.28), (78.0, -.22), (80.0, -.19), (85.0, -.13), (91.0, -.07), " + t[i1:]
+rem("R_CRETE = .80 ", "R_CRETE = .20 ")
+rem("[(46.0, .585, 2.12), (47.0, .59, 2.05), (48.0, .59, 1.93), (49.0, .59, 1.79), (50.4, .58, 1.58), (51.8, .57, 1.38), (53.2, .533, 1.20)", "[(46.0, .55, 2.12), (47.0, .55, 2.05), (48.0, .55, 1.93), (49.0, .55, 1.79), (50.4, .55, 1.58), (51.8, .545, 1.38), (53.2, .52, 1.20)")
+rem("(-.375, [(38.0, .51, 1.50), (40.4, .51, 1.60)])", "(-.375, [(38.0, .50, 1.50), (40.4, .50, 1.60)])")
+open(B, "w", encoding="utf-8", newline="\n").write(t)
+B = "blocs/70_details.py"; t = open(B, encoding="utf-8").read()
+rem("((.02, -.9), (.25, .2), (.7, .8), (1.2, 1.0), (1.8, 1.0), (2.4, 1.0), (3.0, 1.0), (3.6, .8), (4.1, .2), (4.36, -.9))", "((-.05, -.9), (.10, 0.0), (.30, .5), (.55, .9), (.82, 1.0), (1.0, 1.0), (1.3, 1.0), (2.2, 1.0), (3.2, 1.0), (4.0, .8), (4.25, .3), (4.42, -.9))")
+open(B, "w", encoding="utf-8", newline="\n").write(t); print("ok")

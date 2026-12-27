@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{71a71496-db31-4036-9596-f4305ba609f4}" version="1.1">
+	<LODS>
+		<LOD minSize="60" ModelFile="TBM960_GROUPE_PARC_LOD0.gltf"/>
+		<LOD minSize="26" ModelFile="TBM960_GROUPE_PARC_LOD1.gltf"/>
+		<LOD minSize="10" ModelFile="TBM960_GROUPE_PARC_LOD2.gltf"/>
+		<LOD minSize="3.2" ModelFile="TBM960_GROUPE_PARC_LOD3.gltf"/>
+		<LOD minSize="0" ModelFile="TBM960_GROUPE_PARC_LOD4.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Réglages communs des interactions, à charger avant les gabarits de clic -->
+		<Component ID="CONFIG">
+			<Parameters Type="Override">
+				<UseParametersFn Name="ASOBO_Configure_Global_Parameters"/>
+			</Parameters>
+		</Component>
+		<!-- Suite complète : arrivée, trappe, câble, mise sous tension, et retour. Voir l'en-tête de comportements_gpu.py -->
+		<Component ID="GPU_SUITE">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>30</UPDATE_FREQUENCY>
+				<UPDATE_CODE>
+					(E:SIMULATION TIME, second) sp0 l0 (L:1:TBM960_GPU_HEURE, number) - 0 max 0.25 min sp1 l0 (&gt;L:1:TBM960_GPU_HEURE, number)
+					(A:SIM ON GROUND, Bool) (A:GROUND VELOCITY, knots) 0.5 &lt; and (A:INTERACTIVE POINT OPEN:'PriseParc'_n, Percent) 1 &lt; and sp2
+					l2 ! if{ 0 (&gt;L:1:TBM960_GPU_DEMANDE, number) 0 (&gt;L:1:TBM960_GPU_BRANCHER, number) 0 (&gt;L:1:TBM960_GPU_CABLE, number) 0 (&gt;L:1:TBM960_GPU_APPROCHE, number) 0 (&gt;L:1:TBM960_GPU_SOL_H, number) 0 (&gt;L:1:TBM960_GPU_SOL_R, number) 0 (&gt;L:1:TBM960_GPU_SOL_T, number) }
+					(L:1:TBM960_GPU_DEMANDE, number) (L:1:TBM960_GPU_CABLE, number) 0 &gt; or l2 and if{ (L:1:TBM960_GPU_APPROCHE, number) l1 5 / + 1 min (&gt;L:1:TBM960_GPU_APPROCHE, number) } els{ (L:1:TBM960_GPU_APPROCHE, number) l1 5 / - 0 max (&gt;L:1:TBM960_GPU_APPROCHE, number) }
+					(L:1:TBM960_GPU_DEMANDE, number) (L:1:TBM960_GPU_BRANCHER, number) and (L:1:TBM960_GPU_APPROCHE, number) 1 &gt;= and (L:1:TBM960_TRAPPE_GPU_OUVERTE, Bool) ! and if{ 1 (&gt;L:1:TBM960_TRAPPE_GPU_OUVERTE, Bool) }
+					(L:1:TBM960_TRAPPE_GPU_OUVERTE, Bool) if{ (L:1:TBM960_GPU_TRAPPE_T, number) l1 + 9 min (&gt;L:1:TBM960_GPU_TRAPPE_T, number) } els{ 0 (&gt;L:1:TBM960_GPU_TRAPPE_T, number) }
+					(L:1:TBM960_GPU_DEMANDE, number) (L:1:TBM960_GPU_BRANCHER, number) and (L:1:TBM960_GPU_APPROCHE, number) 1 &gt;= and (L:1:TBM960_GPU_TRAPPE_T, number) 1.8 &gt;= and if{ (L:1:TBM960_GPU_CABLE, number) l1 4.3 / + 1 min (&gt;L:1:TBM960_GPU_CABLE, number) } els{ (L:1:TBM960_GPU_CABLE, number) l1 4.3 / - 0 max (&gt;L:1:TBM960_GPU_CABLE, number) }
+					(L:1:TBM960_GPU_CABLE, number) 1 &gt;= if{ (L:1:TBM960_GPU_BRANCHE_T, number) l1 + 9 min (&gt;L:1:TBM960_GPU_BRANCHE_T, number) } els{ 0 (&gt;L:1:TBM960_GPU_BRANCHE_T, number) 0 (&gt;L:1:TBM960_GPU_AUTO, number) 0 (&gt;L:1:TBM960_GPU_SORTIE, number) }
+					(L:1:TBM960_GPU_BRANCHE_T, number) 0.4 &gt; (L:1:TBM960_GPU_AUTO, number) 0 == and if{ 1 (&gt;L:1:TBM960_GPU_AUTO, number) 1 (&gt;L:1:TBM960_GPU_SELECTEUR, number) }
+					(L:1:TBM960_GPU_BRANCHE_T, number) 1.2 &gt; (L:1:TBM960_GPU_AUTO, number) 1 == and if{ 2 (&gt;L:1:TBM960_GPU_AUTO, number) l0 (&gt;L:1:TBM960_GPU_MARCHE_T, number) 1 (&gt;L:1:TBM960_GPU_SORTIE, number) }
+					(L:1:TBM960_GPU_ARRET, number) (L:1:TBM960_GPU_SECTIONNEUR, number) or (L:1:TBM960_GPU_SELECTEUR, number) ! or if{ 0 (&gt;L:1:TBM960_GPU_SORTIE, number) }
+					(L:1:TBM960_GPU_SORTIE, number) (L:1:TBM960_GPU_ORDRE, number) != if{ (L:1:TBM960_GPU_SORTIE, number) (&gt;L:1:TBM960_GPU_ORDRE, number) (L:1:TBM960_GPU_SORTIE, number) 'GroupeParc'_n (&gt;K:2:SET_EXTERNAL_POWER) }
+				</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Rien n'est affiché tant que le chariot n'est pas demandé ; câble rangé ou déroulé ; page de l'écran -->
+		<Component ID="GPU_VISIBILITE">
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CHARIOT</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CHARIOT</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>ARRET_URGENCE_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_ARRET_URGENCE_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>BOUTON_ARRET_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_BOUTON_ARRET_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>BOUTON_MARCHE_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_BOUTON_MARCHE_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CABLE_FIXE_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CABLE_FIXE_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_CABLE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CABLE_RANGE_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CABLE_RANGE_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt; (L:1:TBM960_GPU_CABLE, number) 0 &lt;= and</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CAISSE_DOMES_DIODES</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CAISSE_DOMES_DIODES</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CAISSE_FEU_COTE_DIODE</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CAISSE_FEU_COTE_DIODE</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CHAINE_CABLE_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CHAINE_CABLE_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_CABLE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CHARIOT_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CHARIOT_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CHARIOT_VITRES</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CHARIOT_VITRES</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CHASSIS_DIODES_AR_D</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CHASSIS_DIODES_AR_D</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CHASSIS_DIODES_AR_G</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CHASSIS_DIODES_AR_G</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CHASSIS_DIODES_AV_D</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CHASSIS_DIODES_AV_D</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CHASSIS_DIODES_AV_G</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CHASSIS_DIODES_AV_G</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CROCHET_D_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CROCHET_D_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CROCHET_G_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CROCHET_G_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>ECRAN_ATTENTE_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_ECRAN_ATTENTE_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt; (L:1:TBM960_GPU_SECTIONNEUR, number) ! (L:1:TBM960_GPU_CABLE, number) 1 &lt; and and</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>ECRAN_BRANCHE_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_ECRAN_BRANCHE_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt; (L:1:TBM960_GPU_SECTIONNEUR, number) ! (L:1:TBM960_GPU_CABLE, number) 1 &gt;= and (L:1:TBM960_GPU_SORTIE, number) ! and and</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>ECRAN_SERVICE_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_ECRAN_SERVICE_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt; (L:1:TBM960_GPU_SECTIONNEUR, number) ! (L:1:TBM960_GPU_SORTIE, number) and and</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>FICHE_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_FICHE_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_CABLE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>INT_CARTE_VOYANTS</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_INT_CARTE_VOYANTS</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>INT_CARTE_VOYANTS_AMBRE</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_INT_CARTE_VOYANTS_AMBRE</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>INT_REGLETTE_DIODES</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_INT_REGLETTE_DIODES</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>LOQUET_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_LOQUET_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>PORTE_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_PORTE_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>PUPITRE_ECRAN</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_PUPITRE_ECRAN</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>PUPITRE_MARCHE_LENTILLE</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_PUPITRE_MARCHE_LENTILLE</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>PUPITRE_VOYANT_AR</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_PUPITRE_VOYANT_AR</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>ROUE_AR_D_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_ROUE_AR_D_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>ROUE_AR_G_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_ROUE_AR_G_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>ROUE_AV_D_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_ROUE_AV_D_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>ROUE_AV_G_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_ROUE_AV_G_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>SECTIONNEUR_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_SECTIONNEUR_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>SELECTEUR_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_SELECTEUR_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>VENTILO_D_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_VENTILO_D_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>VENTILO_G_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_VENTILO_G_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>VERIN_CORPS_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_VERIN_CORPS_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>VERIN_TIGE_MESH</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_VERIN_TIGE_MESH</COMPONENT_ID>
+				<VISIBILITY_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Mouvements : une animation par commande -->
+		<Component ID="GPU_MOUVEMENTS">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>GPU_APPROCHE</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_GPU_APPROCHE, number) sp0 1 3 l0 2 * - l0 * l0 * - 100 *</ANIM_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>GPU_CABLE</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_GPU_CABLE, number) 100 *</ANIM_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>GPU_SELECTEUR</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_GPU_SELECTEUR, number) 100 *</ANIM_CODE>
+				<ANIM_LAG>60</ANIM_LAG>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>GPU_SECTIONNEUR</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_GPU_SECTIONNEUR, number) 100 *</ANIM_CODE>
+				<ANIM_LAG>90</ANIM_LAG>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>GPU_ARRET_URGENCE</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_GPU_ARRET, number) 100 *</ANIM_CODE>
+				<ANIM_LAG>60</ANIM_LAG>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>GPU_BOUTON_MARCHE</ANIM_NAME>
+				<ANIM_CODE>(E:SIMULATION TIME, second) (L:1:TBM960_GPU_MARCHE_T, number) - sp0 l0 0 &gt;= l0 0.35 &lt; and 100 *</ANIM_CODE>
+				<ANIM_LAG>60</ANIM_LAG>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>GPU_VENTILATEUR</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_GPU_SORTIE, number) if{ (E:SIMULATION TIME, second) 400 * 100 % } els{ 0 }</ANIM_CODE>
+				<ANIM_WRAP>True</ANIM_WRAP>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>GPU_SOL_HAUTEUR</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_GPU_SOL_H, number) 0.24 - 5.25 + 10.5 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_LAG>60</ANIM_LAG>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>GPU_SOL_ROULIS</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_GPU_SOL_R, number) 3.15679 * 6 + 12 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_LAG>60</ANIM_LAG>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>GPU_SOL_TANGAGE</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_GPU_SOL_T, number) 2.0797 * 5 + 10 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_LAG>60</ANIM_LAG>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>GPU_SOL_CABLE</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_GPU_SOL_H, number) 0.24 - (L:1:TBM960_GPU_SOL_T, number) 1.48058 * + 0.943141 * 8 + 16 / 100 * 0 max 100 min</ANIM_CODE>
+				<ANIM_LAG>60</ANIM_LAG>
+			</UseTemplate>
+		</Component>
+		<!-- Porte du flanc gauche : clic, le verrou puis la porte -->
+		<Component ID="GPU_PORTE_FLANC">
+			<UseTemplate Name="ASOBO_CT_Toggle_Interaction_Template">
+				<IN_BASE_NAME>PORTE_MESH</IN_BASE_NAME>
+				<IE_NAME>GPU_PORTE</IE_NAME>
+				<ANIM_NAME>GPU_PORTE</ANIM_NAME>
+				<VAR_NAME>TBM960_GPU_PORTE</VAR_NAME>
+				<VAR_SCOPE>L:1</VAR_SCOPE>
+				<LERP_MANUALLY>True</LERP_MANUALLY>
+				<PROGRESS_VAR_NAME>TBM960_GPU_PORTE_POSITION</PROGRESS_VAR_NAME>
+				<PROGRESS_PER_SECOND>0.65</PROGRESS_PER_SECOND>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Groupe de parc : porte'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Groupe de parc : brancher le câble -->
+		<Component ID="GPU_CLIC_CABLE">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>CABLE_RANGE_MESH</IN_BASE_NAME>
+				<IE_NAME>GPU_CLIC_CABLE</IE_NAME>
+				<ON_EVENT>1 (&gt;L:1:TBM960_GPU_BRANCHER, number)</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Groupe de parc : brancher le câble'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Groupe de parc : débrancher et renvoyer -->
+		<Component ID="GPU_CLIC_FICHE">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>FICHE_MESH</IN_BASE_NAME>
+				<IE_NAME>GPU_CLIC_FICHE</IE_NAME>
+				<ON_EVENT>0 (&gt;L:1:TBM960_GPU_BRANCHER, number) 0 (&gt;L:1:TBM960_GPU_DEMANDE, number)</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Groupe de parc : débrancher et renvoyer'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Groupe de parc : marche -->
+		<Component ID="GPU_CLIC_MARCHE">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>PUPITRE_MARCHE_LENTILLE</IN_BASE_NAME>
+				<IE_NAME>GPU_CLIC_MARCHE</IE_NAME>
+				<ON_EVENT>(E:SIMULATION TIME, second) (&gt;L:1:TBM960_GPU_MARCHE_T, number) (L:1:TBM960_GPU_CABLE, number) 1 &gt;= (L:1:TBM960_GPU_SELECTEUR, number) and (L:1:TBM960_GPU_ARRET, number) ! and (L:1:TBM960_GPU_SECTIONNEUR, number) ! and if{ 1 (&gt;L:1:TBM960_GPU_SORTIE, number) }</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Groupe de parc : marche'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Groupe de parc : arrêt -->
+		<Component ID="GPU_CLIC_ARRET">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>BOUTON_ARRET_MESH</IN_BASE_NAME>
+				<IE_NAME>GPU_CLIC_ARRET</IE_NAME>
+				<ON_EVENT>0 (&gt;L:1:TBM960_GPU_SORTIE, number)</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Groupe de parc : arrêt'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Groupe de parc : arrêt d'urgence -->
+		<Component ID="GPU_CLIC_URGENCE">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>ARRET_URGENCE_MESH</IN_BASE_NAME>
+				<IE_NAME>GPU_CLIC_URGENCE</IE_NAME>
+				<ON_EVENT>(L:1:TBM960_GPU_ARRET, number) ! (&gt;L:1:TBM960_GPU_ARRET, number)</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Groupe de parc : arrêt d’urgence'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Groupe de parc : tension de sortie -->
+		<Component ID="GPU_CLIC_SELECTEUR">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>SELECTEUR_MESH</IN_BASE_NAME>
+				<IE_NAME>GPU_CLIC_SELECTEUR</IE_NAME>
+				<ON_EVENT>(L:1:TBM960_GPU_SELECTEUR, number) ! (&gt;L:1:TBM960_GPU_SELECTEUR, number)</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Groupe de parc : tension de sortie'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Groupe de parc : sectionneur général -->
+		<Component ID="GPU_CLIC_SECTIONNEUR">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>SECTIONNEUR_MESH</IN_BASE_NAME>
+				<IE_NAME>GPU_CLIC_SECTIONNEUR</IE_NAME>
+				<ON_EVENT>(L:1:TBM960_GPU_SECTIONNEUR, number) ! (&gt;L:1:TBM960_GPU_SECTIONNEUR, number)</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Groupe de parc : sectionneur général'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Sol en pente : molette sur la roue -->
+		<Component ID="GPU_SOL_AVG">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>ROUE_AV_G_MESH</IN_BASE_NAME>
+				<IE_NAME>GPU_SOL_AVG</IE_NAME>
+				<ON_EVENT_INC>(L:1:TBM960_GPU_SOL_H, number) 0.25 + -5 max 5 min (&gt;L:1:TBM960_GPU_SOL_H, number) (L:1:TBM960_GPU_SOL_R, number) 0.125 + -1.9 max 1.9 min (&gt;L:1:TBM960_GPU_SOL_R, number) (L:1:TBM960_GPU_SOL_T, number) 0.125 + -2.4 max 2.4 min (&gt;L:1:TBM960_GPU_SOL_T, number)</ON_EVENT_INC>
+				<ON_EVENT_DEC>(L:1:TBM960_GPU_SOL_H, number) -0.25 + -5 max 5 min (&gt;L:1:TBM960_GPU_SOL_H, number) (L:1:TBM960_GPU_SOL_R, number) -0.125 + -1.9 max 1.9 min (&gt;L:1:TBM960_GPU_SOL_R, number) (L:1:TBM960_GPU_SOL_T, number) -0.125 + -2.4 max 2.4 min (&gt;L:1:TBM960_GPU_SOL_T, number)</ON_EVENT_DEC>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Groupe de parc : hauteur de la roue (molette)'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Sol en pente : molette sur la roue -->
+		<Component ID="GPU_SOL_AVD">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>ROUE_AV_D_MESH</IN_BASE_NAME>
+				<IE_NAME>GPU_SOL_AVD</IE_NAME>
+				<ON_EVENT_INC>(L:1:TBM960_GPU_SOL_H, number) 0.25 + -5 max 5 min (&gt;L:1:TBM960_GPU_SOL_H, number) (L:1:TBM960_GPU_SOL_R, number) -0.125 + -1.9 max 1.9 min (&gt;L:1:TBM960_GPU_SOL_R, number) (L:1:TBM960_GPU_SOL_T, number) 0.125 + -2.4 max 2.4 min (&gt;L:1:TBM960_GPU_SOL_T, number)</ON_EVENT_INC>
+				<ON_EVENT_DEC>(L:1:TBM960_GPU_SOL_H, number) -0.25 + -5 max 5 min (&gt;L:1:TBM960_GPU_SOL_H, number) (L:1:TBM960_GPU_SOL_R, number) 0.125 + -1.9 max 1.9 min (&gt;L:1:TBM960_GPU_SOL_R, number) (L:1:TBM960_GPU_SOL_T, number) -0.125 + -2.4 max 2.4 min (&gt;L:1:TBM960_GPU_SOL_T, number)</ON_EVENT_DEC>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Groupe de parc : hauteur de la roue (molette)'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Sol en pente : molette sur la roue -->
+		<Component ID="GPU_SOL_ARG">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>ROUE_AR_G_MESH</IN_BASE_NAME>
+				<IE_NAME>GPU_SOL_ARG</IE_NAME>
+				<ON_EVENT_INC>(L:1:TBM960_GPU_SOL_H, number) 0.25 + -5 max 5 min (&gt;L:1:TBM960_GPU_SOL_H, number) (L:1:TBM960_GPU_SOL_R, number) 0.125 + -1.9 max 1.9 min (&gt;L:1:TBM960_GPU_SOL_R, number) (L:1:TBM960_GPU_SOL_T, number) -0.125 + -2.4 max 2.4 min (&gt;L:1:TBM960_GPU_SOL_T, number)</ON_EVENT_INC>
+				<ON_EVENT_DEC>(L:1:TBM960_GPU_SOL_H, number) -0.25 + -5 max 5 min (&gt;L:1:TBM960_GPU_SOL_H, number) (L:1:TBM960_GPU_SOL_R, number) -0.125 + -1.9 max 1.9 min (&gt;L:1:TBM960_GPU_SOL_R, number) (L:1:TBM960_GPU_SOL_T, number) 0.125 + -2.4 max 2.4 min (&gt;L:1:TBM960_GPU_SOL_T, number)</ON_EVENT_DEC>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Groupe de parc : hauteur de la roue (molette)'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Sol en pente : molette sur la roue -->
+		<Component ID="GPU_SOL_ARD">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>ROUE_AR_D_MESH</IN_BASE_NAME>
+				<IE_NAME>GPU_SOL_ARD</IE_NAME>
+				<ON_EVENT_INC>(L:1:TBM960_GPU_SOL_H, number) 0.25 + -5 max 5 min (&gt;L:1:TBM960_GPU_SOL_H, number) (L:1:TBM960_GPU_SOL_R, number) -0.125 + -1.9 max 1.9 min (&gt;L:1:TBM960_GPU_SOL_R, number) (L:1:TBM960_GPU_SOL_T, number) -0.125 + -2.4 max 2.4 min (&gt;L:1:TBM960_GPU_SOL_T, number)</ON_EVENT_INC>
+				<ON_EVENT_DEC>(L:1:TBM960_GPU_SOL_H, number) -0.25 + -5 max 5 min (&gt;L:1:TBM960_GPU_SOL_H, number) (L:1:TBM960_GPU_SOL_R, number) 0.125 + -1.9 max 1.9 min (&gt;L:1:TBM960_GPU_SOL_R, number) (L:1:TBM960_GPU_SOL_T, number) 0.125 + -2.4 max 2.4 min (&gt;L:1:TBM960_GPU_SOL_T, number)</ON_EVENT_DEC>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Groupe de parc : hauteur de la roue (molette)'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Feux la nuit et pendant le roulage, gyrophares pendant le roulage, écran et voyants sous tension, éclairage intérieur porte ouverte -->
+		<Component ID="GPU_LUMIERES">
+			<UseTemplate Name="ASOBO_GT_Component_Emissive_Template">
+				<NODE_ID>CHASSIS_DIODES_AV_G</NODE_ID>
+				<EMISSIVE_CODE>(E:TIME OF DAY, enum) 1 != (L:1:TBM960_GPU_APPROCHE, number) 0 &gt; (L:1:TBM960_GPU_APPROCHE, number) 1 &lt; and or</EMISSIVE_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Emissive_Template">
+				<NODE_ID>CHASSIS_DIODES_AV_D</NODE_ID>
+				<EMISSIVE_CODE>(E:TIME OF DAY, enum) 1 != (L:1:TBM960_GPU_APPROCHE, number) 0 &gt; (L:1:TBM960_GPU_APPROCHE, number) 1 &lt; and or</EMISSIVE_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Emissive_Template">
+				<NODE_ID>CHASSIS_DIODES_AR_G</NODE_ID>
+				<EMISSIVE_CODE>(E:TIME OF DAY, enum) 1 != (L:1:TBM960_GPU_APPROCHE, number) 0 &gt; (L:1:TBM960_GPU_APPROCHE, number) 1 &lt; and or</EMISSIVE_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Emissive_Template">
+				<NODE_ID>CHASSIS_DIODES_AR_D</NODE_ID>
+				<EMISSIVE_CODE>(E:TIME OF DAY, enum) 1 != (L:1:TBM960_GPU_APPROCHE, number) 0 &gt; (L:1:TBM960_GPU_APPROCHE, number) 1 &lt; and or</EMISSIVE_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Emissive_Template">
+				<NODE_ID>CAISSE_FEU_COTE_DIODE</NODE_ID>
+				<EMISSIVE_CODE>(E:TIME OF DAY, enum) 1 != (L:1:TBM960_GPU_APPROCHE, number) 0 &gt; (L:1:TBM960_GPU_APPROCHE, number) 1 &lt; and or</EMISSIVE_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Emissive_Template">
+				<NODE_ID>CAISSE_DOMES_DIODES</NODE_ID>
+				<EMISSIVE_CODE>(L:1:TBM960_GPU_APPROCHE, number) 0 &gt; (L:1:TBM960_GPU_APPROCHE, number) 1 &lt; and (E:SIMULATION TIME, second) 1.1 % 0.55 &lt; and</EMISSIVE_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Emissive_Template">
+				<NODE_ID>PUPITRE_ECRAN</NODE_ID>
+				<EMISSIVE_CODE>(L:1:TBM960_GPU_SECTIONNEUR, number) !</EMISSIVE_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Emissive_Template">
+				<NODE_ID>PUPITRE_MARCHE_LENTILLE</NODE_ID>
+				<EMISSIVE_CODE>(L:1:TBM960_GPU_SORTIE, number)</EMISSIVE_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Emissive_Template">
+				<NODE_ID>PUPITRE_VOYANT_AR</NODE_ID>
+				<EMISSIVE_CODE>(L:1:TBM960_GPU_SECTIONNEUR, number) !</EMISSIVE_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Emissive_Template">
+				<NODE_ID>INT_CARTE_VOYANTS</NODE_ID>
+				<EMISSIVE_CODE>(L:1:TBM960_GPU_SECTIONNEUR, number) !</EMISSIVE_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Emissive_Template">
+				<NODE_ID>INT_CARTE_VOYANTS_AMBRE</NODE_ID>
+				<EMISSIVE_CODE>(L:1:TBM960_GPU_SECTIONNEUR, number) ! (L:1:TBM960_GPU_SORTIE, number) ! and</EMISSIVE_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Emissive_Template">
+				<NODE_ID>INT_REGLETTE_DIODES</NODE_ID>
+				<EMISSIVE_CODE>(L:1:TBM960_GPU_PORTE_POSITION, number) 0.05 &gt;</EMISSIVE_CODE>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

@@ -1,0 +1,324 @@
+{
+ "PC-12 NGX VIP": {
+  "au repos": {
+   "masse lb": 7866.803,
+   "centrage %": 5.514163,
+   "tangage deg (+ = nez haut)": -0.07012808000000001,
+   "roulis deg": -0.26447265,
+   "enfoncement avant %": 78.10751499999999,
+   "enfoncement gauche %": 48.053025,
+   "enfoncement droit %": 48.623419999999996,
+   "MOI tangage slug.ft2": 32983.86,
+   "MOI roulis": 21829.12,
+   "MOI lacet": 38131.33,
+   "traction ralenti lb": 704.16845,
+   "tremblement tangage deg": 0.003688271875334397,
+   "tremblement cap deg": 4.985631327873034e-05
+  },
+  "ralenti, freins laches": {
+   "se met a rouler": "oui apres 0.5 s",
+   "vitesse apres 20 s kt": 20.96223,
+   "acceleration debut g": 0.06356005601770011,
+   "derive laterale ft": 0.03156814
+  },
+  "palonnier a fond, kt : 5 droite": {
+   "vitesse kt": 2.447432,
+   "taux de virage deg/s": 27.61316,
+   "rayon au centre de gravite m": 2.612496248667717,
+   "angle roue avant deg": 59.99634,
+   "acceleration laterale g": 0.06187605392238491,
+   "roulis deg (+ = vers l'exterieur)": 0.395132,
+   "glisse laterale ft/s (+ = vers l'interieur)": 1.683505,
+   "roue avant braquee en s": 0.47829437255859375,
+   "retard du virage s (63 %)": 0.8440017700195312,
+   "depassement %": 6.061964657431451
+  },
+  "sortie de virage 5 droite": {
+   "retour au droit s": 0.746795654296875,
+   "balancement roulis Hz": 4.006357745445653,
+   "amortissement": NaN
+  },
+  "palonnier a fond, kt : 10 droite": {
+   "vitesse kt": 3.2488349999999997,
+   "taux de virage deg/s": 36.267695,
+   "rayon au centre de gravite m": 2.6403946929196564,
+   "angle roue avant deg": 59.99634,
+   "acceleration laterale g": 0.10788063044933857,
+   "roulis deg (+ = vers l'exterieur)": 0.60717515,
+   "glisse laterale ft/s (+ = vers l'interieur)": 2.2360819999999997,
+   "roue avant braquee en s": 1.42779541015625,
+   "retard du virage s (63 %)": 1.1078948974609375,
+   "depassement %": 5.875738725606894
+  },
+  "sortie de virage 10 droite": {
+   "retour au droit s": 0.7966995239257812,
+   "balancement roulis Hz": 4.480481301702332,
+   "amortissement": NaN
+  },
+  "palonnier a fond, kt : 10 gauche": {
+   "vitesse kt": 3.108239,
+   "taux de virage deg/s": 35.09476,
+   "rayon au centre de gravite m": 2.610557595828645,
+   "angle roue avant deg": 59.99633,
+   "acceleration laterale g": 0.0998740239201371,
+   "roulis deg (+ = vers l'exterieur)": 0.3792443,
+   "glisse laterale ft/s (+ = vers l'interieur)": 2.128422,
+   "roue avant braquee en s": 1.5067977905273438,
+   "retard du virage s (63 %)": 1.13189697265625,
+   "depassement %": 5.503727622015364
+  },
+  "sortie de virage 10 gauche": {
+   "retour au droit s": 0.82659912109375,
+   "balancement roulis Hz": 4.921228504918525,
+   "amortissement": NaN
+  },
+  "palonnier a fond, kt : 15 droite": {
+   "vitesse kt": 14.21681,
+   "taux de virage deg/s": 28.59712,
+   "rayon au centre de gravite m": 14.653487977049307,
+   "angle roue avant deg": 26.39517,
+   "acceleration laterale g": 0.3722376715605653,
+   "roulis deg (+ = vers l'exterieur)": 0.6701062,
+   "glisse laterale ft/s (+ = vers l'interieur)": 1.057867,
+   "roue avant braquee en s": 0.7596969604492188,
+   "retard du virage s (63 %)": 0.777801513671875,
+   "depassement %": 10.075699930622385
+  },
+  "contre virage 15": {
+   "taux de virage maxi deg/s": 32.09745,
+   "roulis maxi deg": 0.9218044,
+   "glisse laterale maxi ft/s": 1.176402,
+   "acceleration laterale maxi g": 0.4136438058639308
+  },
+  "sortie de virage 15 droite": {
+   "retour au droit s": 0.9929962158203125,
+   "balancement roulis Hz": 1.454739178690344,
+   "amortissement": 0.36162313999540563
+  },
+  "palonnier a fond, kt : 20 droite": {
+   "vitesse kt": 20.54077,
+   "taux de virage deg/s": 13.14576,
+   "rayon au centre de gravite m": 46.05663150347547,
+   "angle roue avant deg": 11.99927,
+   "acceleration laterale g": 0.24722835813219338,
+   "roulis deg (+ = vers l'exterieur)": 0.3950907,
+   "glisse laterale ft/s (+ = vers l'interieur)": 0.1466379,
+   "roue avant braquee en s": 0.14049530029296875,
+   "retard du virage s (63 %)": 0.5672988891601562,
+   "depassement %": 4.274077725441527
+  },
+  "contre virage 20": {
+   "taux de virage maxi deg/s": 14.983,
+   "roulis maxi deg": 0.7603891,
+   "glisse laterale maxi ft/s": 0.7524079,
+   "acceleration laterale maxi g": 0.2628135552149163
+  },
+  "sortie de virage 20 droite": {
+   "retour au droit s": 0.8548049926757812,
+   "balancement roulis Hz": 10.18272218769422,
+   "amortissement": NaN
+  },
+  "palonnier a fond, kt : 30 droite": {
+   "vitesse kt": 30.47347,
+   "taux de virage deg/s": 15.43419,
+   "rayon au centre de gravite m": 58.19681516829603,
+   "angle roue avant deg": 11.99927,
+   "acceleration laterale g": 0.43062735865410834,
+   "roulis deg (+ = vers l'exterieur)": 0.760778,
+   "glisse laterale ft/s (+ = vers l'interieur)": -0.3905621,
+   "roue avant braquee en s": 0.2032012939453125,
+   "retard du virage s (63 %)": 0.5049972534179688,
+   "depassement %": 6.134886249294591
+  },
+  "contre virage 30": {
+   "taux de virage maxi deg/s": 20.41839,
+   "roulis maxi deg": 1.177345,
+   "glisse laterale maxi ft/s": 1.516381,
+   "acceleration laterale maxi g": 0.5532336094515332
+  },
+  "sortie de virage 30 droite": {
+   "retour au droit s": 0.6988983154296875,
+   "balancement roulis Hz": 0.7429458911020168,
+   "amortissement": NaN
+  },
+  "palonnier et frein, 5 kt, droite": {
+   "vitesse kt": 2.76099,
+   "taux de virage deg/s": 32.09513,
+   "rayon au centre de gravite m": 2.535635627648236,
+   "angle roue avant deg": 59.99633,
+   "acceleration laterale g": 0.08113343036729237,
+   "roulis deg (+ = vers l'exterieur)": -0.002473303,
+   "glisse laterale ft/s (+ = vers l'interieur)": 1.958915,
+   "roue avant braquee en s": 0.47179412841796875,
+   "retard du virage s (63 %)": 0.65789794921875,
+   "depassement %": 24.910103183878697
+  },
+  "ailerons a droite 30": {
+   "vitesse kt": 39.183775,
+   "cap change de deg (+ = droite)": 2.0899,
+   "glisse laterale maxi ft/s": 0.262698,
+   "roulis deg (+ = gauche)": -0.2745137
+  }
+ },
+ "Asobo TBM 930 Passengers": {
+  "au repos": {
+   "masse lb": 5570.049,
+   "centrage %": 20.83456,
+   "tangage deg (+ = nez haut)": -0.5444459,
+   "roulis deg": -0.2770493,
+   "enfoncement avant %": 44.49631,
+   "enfoncement gauche %": 37.86528,
+   "enfoncement droit %": 38.05986,
+   "MOI tangage slug.ft2": 11506.56,
+   "MOI roulis": 7051.866,
+   "MOI lacet": 17225.87,
+   "traction ralenti lb": 180.3947,
+   "tremblement tangage deg": 0.004983635418189785,
+   "tremblement cap deg": 0.0
+  },
+  "ralenti, freins laches": {
+   "se met a rouler": "non",
+   "vitesse apres 20 s kt": 0.000508875,
+   "acceleration debut g": 1.6653364199788176e-06,
+   "derive laterale ft": 0.002367336
+  },
+  "palonnier a fond, kt : 5 droite": {
+   "vitesse kt": 4.7086405,
+   "taux de virage deg/s": 26.07599,
+   "rayon au centre de gravite m": 5.322502556339464,
+   "angle roue avant deg": 27.99829,
+   "acceleration laterale g": 0.11241705539209255,
+   "roulis deg (+ = vers l'exterieur)": 0.39361,
+   "glisse laterale ft/s (+ = vers l'interieur)": 0.26089185000000004,
+   "roue avant braquee en s": 0.233795166015625,
+   "retard du virage s (63 %)": 0.8350982666015625,
+   "depassement %": 3.4535218030072867
+  },
+  "sortie de virage 5 droite": {
+   "retour au droit s": 0.7163009643554688,
+   "balancement roulis Hz": 10.265664160401002,
+   "amortissement": NaN
+  },
+  "palonnier a fond, kt : 10 droite": {
+   "vitesse kt": 7.312604,
+   "taux de virage deg/s": 38.29265,
+   "rayon au centre de gravite m": 5.628825486255711,
+   "angle roue avant deg": 27.99829,
+   "acceleration laterale g": 0.2563795280382201,
+   "roulis deg (+ = vers l'exterieur)": 0.5638135,
+   "glisse laterale ft/s (+ = vers l'interieur)": 0.1602628,
+   "roue avant braquee en s": 0.22449493408203125,
+   "retard du virage s (63 %)": 1.8485946655273438,
+   "depassement %": 2.7075169778012276
+  },
+  "sortie de virage 10 droite": {
+   "retour au droit s": 0.9044952392578125,
+   "balancement roulis Hz": 7.342146538203003,
+   "amortissement": NaN
+  },
+  "palonnier a fond, kt : 10 gauche": {
+   "vitesse kt": 7.603386,
+   "taux de virage deg/s": 32.951840000000004,
+   "rayon au centre de gravite m": 6.801246561738597,
+   "angle roue avant deg": 27.99829,
+   "acceleration laterale g": 0.2293942748989272,
+   "roulis deg (+ = vers l'exterieur)": 0.45614715,
+   "glisse laterale ft/s (+ = vers l'interieur)": 0.09790016500000001,
+   "roue avant braquee en s": 0.2201995849609375,
+   "retard du virage s (63 %)": 1.6328048706054688,
+   "depassement %": 7.13422983359957
+  },
+  "sortie de virage 10 gauche": {
+   "retour au droit s": 0.99420166015625,
+   "balancement roulis Hz": 2.130351396157722,
+   "amortissement": NaN
+  },
+  "palonnier a fond, kt : 15 droite": {
+   "vitesse kt": 14.579865,
+   "taux de virage deg/s": 20.31947,
+   "rayon au centre de gravite m": 21.149605821840485,
+   "angle roue avant deg": 22.828229999999998,
+   "acceleration laterale g": 0.27124500190855927,
+   "roulis deg (+ = vers l'exterieur)": 0.093856745,
+   "glisse laterale ft/s (+ = vers l'interieur)": -0.3851091,
+   "roue avant braquee en s": 0.18019866943359375,
+   "retard du virage s (63 %)": 0.7795028686523438,
+   "depassement %": 15.179332925514299
+  },
+  "contre virage 15": {
+   "taux de virage maxi deg/s": 24.16858,
+   "roulis maxi deg": 0.2843318,
+   "glisse laterale maxi ft/s": 1.023678,
+   "acceleration laterale maxi g": 0.31688711126388114
+  },
+  "sortie de virage 15 droite": {
+   "retour au droit s": 0.9307022094726562,
+   "balancement roulis Hz": 1.885385500575374,
+   "amortissement": 0.2895047932363744
+  },
+  "palonnier a fond, kt : 20 droite": {
+   "vitesse kt": 19.364040000000003,
+   "taux de virage deg/s": 24.796685,
+   "rayon au centre de gravite m": 23.0177832820462,
+   "angle roue avant deg": 13.780885,
+   "acceleration laterale g": 0.4396281184565451,
+   "roulis deg (+ = vers l'exterieur)": 0.25337984999999996,
+   "glisse laterale ft/s (+ = vers l'interieur)": -1.1923845,
+   "roue avant braquee en s": 0.8828964233398438,
+   "retard du virage s (63 %)": 0.6962966918945312,
+   "depassement %": 11.571244301405613
+  },
+  "contre virage 20": {
+   "taux de virage maxi deg/s": 27.95424,
+   "roulis maxi deg": 0.3551573,
+   "glisse laterale maxi ft/s": 2.000423,
+   "acceleration laterale maxi g": 0.4892860581780021
+  },
+  "sortie de virage 20 droite": {
+   "retour au droit s": 1.1554031372070312,
+   "balancement roulis Hz": 2.290427428092126,
+   "amortissement": 0.23539833959419565
+  },
+  "palonnier a fond, kt : 30 droite": {
+   "vitesse kt": 29.55054,
+   "taux de virage deg/s": 19.74571,
+   "rayon au centre de gravite m": 44.111702307674754,
+   "angle roue avant deg": 5.599658,
+   "acceleration laterale g": 0.5342370968056701,
+   "roulis deg (+ = vers l'exterieur)": 0.2182796,
+   "glisse laterale ft/s (+ = vers l'interieur)": -1.979596,
+   "roue avant braquee en s": 0.1912994384765625,
+   "retard du virage s (63 %)": 0.6147003173828125,
+   "depassement %": 13.365789328416145
+  },
+  "contre virage 30": {
+   "taux de virage maxi deg/s": 22.79394,
+   "roulis maxi deg": 0.4421891,
+   "glisse laterale maxi ft/s": 3.216488,
+   "acceleration laterale maxi g": 0.6122121597307653
+  },
+  "sortie de virage 30 droite": {
+   "retour au droit s": 1.07330322265625,
+   "balancement roulis Hz": 8.635656871788115,
+   "amortissement": NaN
+  },
+  "palonnier et frein, 5 kt, droite": {
+   "vitesse kt": 0.010376065,
+   "taux de virage deg/s": 0.12974875,
+   "rayon au centre de gravite m": NaN,
+   "angle roue avant deg": 27.99829,
+   "acceleration laterale g": 1.2326271576585692e-06,
+   "roulis deg (+ = vers l'exterieur)": 0.1703514,
+   "glisse laterale ft/s (+ = vers l'interieur)": 0.0031084715,
+   "roue avant braquee en s": 0.21689605712890625,
+   "retard du virage s (63 %)": 0.01659393310546875,
+   "depassement %": 17820.766096012485
+  },
+  "ailerons a droite 30": {
+   "vitesse kt": 34.40344,
+   "cap change de deg (+ = droite)": -0.7776000000000067,
+   "glisse laterale maxi ft/s": 0.2278459,
+   "roulis deg (+ = gauche)": -0.06353219999999998
+  }
+ }
+}

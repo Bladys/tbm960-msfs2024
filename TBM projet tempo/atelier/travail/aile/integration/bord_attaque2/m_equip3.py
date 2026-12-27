@@ -1,0 +1,6 @@
+M = [
+ ('V = np.concatenate([PEAU.point(C + .11 * k * N, -.006 * o), PEAU.point(C + .070 * k * N, np.minimum(.042 * k[:, 0], .45 * H)), PEAU.point(.45 * C + .55 * C1 + .042 * k * N, .58 * H), PEAU.point(C1 - .11 * N, 1.06 * H)])',
+  'Q = C1 - .08 * N; z = np.linspace(0, .4, 81); z = z[np.argmin(np.stack([nacelle(PEAU.point(Q, q * o)) for q in z]) < 0, 0)]      # hauteur du corps au droit du dernier rang : le cordon y rentre et n\'en ressort nulle part, meme au coin de la queue\n    V = np.concatenate([PEAU.point(C + .11 * k * N, -.006 * o), PEAU.point(C + .070 * k * N, np.minimum(.042 * k[:, 0], .45 * H)), PEAU.point(.45 * C + .55 * C1 + .042 * k * N, .58 * H), PEAU.point(Q, np.minimum(1.06 * H, z - .02))])'),
+ ('    for s in (1, -1):\n        x = X0 + .62 * s; y = np.linspace(-6.0, -9.0, 300)',
+  '    X = PEAU.point(C); av2 = A_QUEUE + .80; j = int(np.argmin(np.where(C[:, 1] > 2, X[:, 2], 0))); bx = [float(X[l][np.argmin(np.abs(X[l, 2] - av2)), 0]) for l in (np.arange(max(0, j - 25), j + 1), np.arange(j, min(len(X), j + 26)))]      # les deux bords de la queue a cette station : la peau montante la coupe de biais\n    for s in (.24, .76):\n        x = bx[0] + (bx[1] - bx[0]) * s; y = np.linspace(-6.0, -9.0, 300)'),
+]

@@ -1,0 +1,359 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TBM 960 : sons fabriqués par synthèse. Fichier écrit par sons\src\faire_sons.py, ne pas le modifier à la main. -->
+<SoundInfo Version="1.0">
+	<EngineSoundPresets>
+		<!-- Hélice, moteur en marche : hauteur selon le régime, volume selon le couple -->
+		<Sound WwiseData="false" WwiseEvent="Propeller" FileName="helice_int" ViewPoint="Inside" EngineIndex="1" FadeOutType="2" FadeOutTime="2.0" MuteOnVPChange="true">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="500" Output="0.5"/>
+				<Point SimValue="2000" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="ENG TORQUE" Units="FOOT POUNDS" Index="1">
+				<Point SimValue="0" Output="2.8832"/>
+				<Point SimValue="73.26" Output="5.1271"/>
+				<Point SimValue="366.3" Output="10.7152"/>
+				<Point SimValue="732.6" Output="16.9824"/>
+				<Point SimValue="1343.1" Output="30.1995"/>
+				<Point SimValue="1953.6" Output="50.1187"/>
+				<Point SimValue="2442" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Propeller" FileName="helice_ext" ViewPoint="Outside" EngineIndex="1" FadeOutType="2" FadeOutTime="2.0" MuteOnVPChange="true" FullScaleDistance="30">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="500" Output="0.5"/>
+				<Point SimValue="2000" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="ENG TORQUE" Units="FOOT POUNDS" Index="1">
+				<Point SimValue="0" Output="5.5025"/>
+				<Point SimValue="73.26" Output="9.785"/>
+				<Point SimValue="366.3" Output="21.3796"/>
+				<Point SimValue="732.6" Output="30.1995"/>
+				<Point SimValue="1343.1" Output="47.863"/>
+				<Point SimValue="1953.6" Output="66.0693"/>
+				<Point SimValue="2442" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<!-- Grondement de la combustion et de l'échappement, selon Ng -->
+		<Sound WwiseData="false" WwiseEvent="Combustion" FileName="combustion_int" ViewPoint="Inside" EngineIndex="1" FadeOutType="2" FadeOutTime="1.2" MuteOnVPChange="true">
+			<PitchCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="40" Output="0.85"/>
+				<Point SimValue="100" Output="1.15"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="12" Output="0"/>
+				<Point SimValue="25" Output="0.7229"/>
+				<Point SimValue="46.5" Output="2.8227"/>
+				<Point SimValue="58.5" Output="6.1188"/>
+				<Point SimValue="72" Output="11.83"/>
+				<Point SimValue="85" Output="22.989"/>
+				<Point SimValue="95" Output="56.7097"/>
+				<Point SimValue="102" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Combustion" FileName="combustion_ext" ViewPoint="Outside" EngineIndex="1" FadeOutType="2" FadeOutTime="1.2" MuteOnVPChange="true" FullScaleDistance="30">
+			<PitchCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="40" Output="0.85"/>
+				<Point SimValue="100" Output="1.15"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="12" Output="0"/>
+				<Point SimValue="25" Output="2.737"/>
+				<Point SimValue="46.5" Output="10.7796"/>
+				<Point SimValue="58.5" Output="27.8268"/>
+				<Point SimValue="72" Output="36.8095"/>
+				<Point SimValue="85" Output="48.787"/>
+				<Point SimValue="95" Output="71.2379"/>
+				<Point SimValue="102" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<!-- Turbine : jouée tout le temps, elle porte la montée et la descente en régime -->
+		<Sound WwiseData="false" WwiseEvent="JetWhine" FileName="turbine_int" ViewPoint="Inside" EngineIndex="1" MuteOnVPChange="true">
+			<PitchCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="22.5" Output="0.5"/>
+				<Point SimValue="90" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="18" Output="0"/>
+				<Point SimValue="24" Output="10.6929"/>
+				<Point SimValue="32" Output="25.633"/>
+				<Point SimValue="46.5" Output="59.8855"/>
+				<Point SimValue="58.5" Output="100"/>
+				<Point SimValue="80" Output="79.3499"/>
+				<Point SimValue="104" Output="94.8167"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="JetWhine" FileName="turbine_ext" ViewPoint="Outside" EngineIndex="1" MuteOnVPChange="true" FullScaleDistance="30">
+			<PitchCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="22.5" Output="0.5"/>
+				<Point SimValue="90" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="18" Output="0"/>
+				<Point SimValue="24" Output="6.2712"/>
+				<Point SimValue="32" Output="14.2583"/>
+				<Point SimValue="46.5" Output="40.4391"/>
+				<Point SimValue="58.5" Output="95.7008"/>
+				<Point SimValue="80" Output="100"/>
+				<Point SimValue="104" Output="97.7549"/>
+			</VolumeCurve>
+		</Sound>
+		<!-- Moteur éteint : souffle des pales qui ralentissent -->
+		<Sound WwiseData="false" WwiseEvent="NonCombustion" FileName="helice_libre" ViewPoint="Inside" EngineIndex="1" FadeOutType="2" FadeOutTime="1.0" MuteOnVPChange="true">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="100" Output="0.5"/>
+				<Point SimValue="400" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="15" Output="0"/>
+				<Point SimValue="60" Output="0.873"/>
+				<Point SimValue="200" Output="3.6505"/>
+				<Point SimValue="400" Output="6.3096"/>
+				<Point SimValue="1100" Output="15.8489"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="NonCombustion" FileName="helice_libre" ViewPoint="Outside" EngineIndex="1" FadeOutType="2" FadeOutTime="1.0" MuteOnVPChange="true" FullScaleDistance="30">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="100" Output="0.5"/>
+				<Point SimValue="400" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="15" Output="0"/>
+				<Point SimValue="60" Output="4.3755"/>
+				<Point SimValue="200" Output="18.2956"/>
+				<Point SimValue="400" Output="35.4813"/>
+				<Point SimValue="1100" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<!-- Démarreur-génératrice, pendant l'état « démarrage » -->
+		<Sound WwiseData="false" WwiseEvent="Starter" FileName="demarreur_int" ViewPoint="Inside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.8" MuteOnVPChange="true">
+			<PitchCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="11" Output="0.5"/>
+				<Point SimValue="44" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="0" Output="2.993"/>
+				<Point SimValue="2" Output="23.774"/>
+				<Point SimValue="7" Output="75.1801"/>
+				<Point SimValue="15" Output="100"/>
+				<Point SimValue="30" Output="64.6611"/>
+				<Point SimValue="46.5" Output="30.4049"/>
+				<Point SimValue="52" Output="3.0405"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Starter" FileName="demarreur_ext" ViewPoint="Outside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.8" MuteOnVPChange="true" FullScaleDistance="30">
+			<PitchCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="11" Output="0.5"/>
+				<Point SimValue="44" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="0" Output="2.8813"/>
+				<Point SimValue="2" Output="22.8866"/>
+				<Point SimValue="7" Output="72.3739"/>
+				<Point SimValue="15" Output="100"/>
+				<Point SimValue="30" Output="65.1847"/>
+				<Point SimValue="46.5" Output="29.9592"/>
+				<Point SimValue="52" Output="2.9959"/>
+			</VolumeCurve>
+		</Sound>
+		<!-- Allumage -->
+		<Sound WwiseData="false" WwiseEvent="CombustionStart" FileName="allumage_int" ViewPoint="Inside" EngineIndex="1">
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="5" Output="0"/>
+				<Point SimValue="10" Output="100"/>
+				<Point SimValue="28" Output="100"/>
+				<Point SimValue="42" Output="0"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="CombustionStart" FileName="allumage_ext" ViewPoint="Outside" EngineIndex="1" FullScaleDistance="30">
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="5" Output="0"/>
+				<Point SimValue="10" Output="100"/>
+				<Point SimValue="28" Output="100"/>
+				<Point SimValue="42" Output="0"/>
+			</VolumeCurve>
+		</Sound>
+		<!-- Extinction -->
+		<Sound WwiseData="false" WwiseEvent="Shutdown" FileName="extinction_int" ViewPoint="Inside" EngineIndex="1">
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="18" Output="0"/>
+				<Point SimValue="42" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Shutdown" FileName="extinction_ext" ViewPoint="Outside" EngineIndex="1" FullScaleDistance="30">
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="18" Output="0"/>
+				<Point SimValue="42" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+	</EngineSoundPresets>
+	<MiscellaneousSounds>
+		<!-- Décrochage : deux coups et vibreur de manche, sans voix -->
+		<Sound WwiseData="false" WwiseEvent="STALL_WARNING" FileName="alarme_decrochage" ViewPoint="Inside" Continuous="true" FadeOutType="2" FadeOutTime="0.1"/>
+		<!-- Survitesse : trois notes, sans voix -->
+		<Sound WwiseData="false" WwiseEvent="OVERSPEED_WARNING_SOUND" FileName="alarme_survitesse" ViewPoint="Inside" Continuous="true" FadeOutType="2" FadeOutTime="0.1"/>
+	</MiscellaneousSounds>
+	<GroundSounds>
+		<!-- Roulement -->
+		<Sound WwiseData="false" WwiseEvent="GROUND_ROLL" FileName="roulement_int" ViewPoint="Inside" FadeOutType="2" FadeOutTime="0.3" MuteOnVPChange="true">
+			<PitchCurve SimVar="GROUND VELOCITY" Units="KNOTS" Index="0">
+				<Point SimValue="0" Output="0.6"/>
+				<Point SimValue="120" Output="1.4"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="GROUND VELOCITY" Units="KNOTS" Index="0">
+				<Point SimValue="0.5" Output="0"/>
+				<Point SimValue="4" Output="1.7363"/>
+				<Point SimValue="12" Output="6.4416"/>
+				<Point SimValue="30" Output="22.5017"/>
+				<Point SimValue="60" Output="48.2488"/>
+				<Point SimValue="90" Output="76.7902"/>
+				<Point SimValue="130" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="GROUND_ROLL" FileName="roulement_ext" ViewPoint="Outside" FadeOutType="2" FadeOutTime="0.3" MuteOnVPChange="true" FullScaleDistance="15">
+			<PitchCurve SimVar="GROUND VELOCITY" Units="KNOTS" Index="0">
+				<Point SimValue="0" Output="0.6"/>
+				<Point SimValue="120" Output="1.4"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="GROUND VELOCITY" Units="KNOTS" Index="0">
+				<Point SimValue="0.5" Output="0"/>
+				<Point SimValue="4" Output="1.8376"/>
+				<Point SimValue="12" Output="5.662"/>
+				<Point SimValue="30" Output="21.4194"/>
+				<Point SimValue="60" Output="50.1185"/>
+				<Point SimValue="90" Output="74.7468"/>
+				<Point SimValue="130" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<!-- Toucher, roue gauche -->
+		<Sound WwiseData="false" WwiseEvent="LEFT_TOUCHDOWN" FileName="toucher_gauche" ViewPoint="All" FullScaleDistance="15">
+			<VolumeCurve SimVar="GROUND VELOCITY" Units="KNOTS" Index="0">
+				<Point SimValue="5" Output="0"/>
+				<Point SimValue="30" Output="22.3872"/>
+				<Point SimValue="65" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<!-- Toucher, roue droite -->
+		<Sound WwiseData="false" WwiseEvent="RIGHT_TOUCHDOWN" FileName="toucher_droit" ViewPoint="All" FullScaleDistance="15">
+			<VolumeCurve SimVar="GROUND VELOCITY" Units="KNOTS" Index="0">
+				<Point SimValue="5" Output="0"/>
+				<Point SimValue="30" Output="22.3872"/>
+				<Point SimValue="65" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<!-- Toucher, roue avant -->
+		<Sound WwiseData="false" WwiseEvent="CENTER_TOUCHDOWN" FileName="toucher_avant" ViewPoint="All" FullScaleDistance="15">
+			<VolumeCurve SimVar="GROUND VELOCITY" Units="KNOTS" Index="0">
+				<Point SimValue="5" Output="0"/>
+				<Point SimValue="30" Output="25.1189"/>
+				<Point SimValue="65" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+	</GroundSounds>
+	<SimVarSounds>
+		<!-- Vent relatif, dedans -->
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_01" FileName="vent_int" ViewPoint="Inside" SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0" Continuous="true" FadeOutType="2" FadeOutTime="0.5" MuteOnVPChange="true">
+			<Range LowerBound="25"/>
+			<PitchCurve SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0">
+				<Point SimValue="50" Output="0.8"/>
+				<Point SimValue="266" Output="1.2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0">
+				<Point SimValue="30" Output="0"/>
+				<Point SimValue="60" Output="1.0835"/>
+				<Point SimValue="90" Output="4.2593"/>
+				<Point SimValue="130" Output="13.2542"/>
+				<Point SimValue="170" Output="29.2169"/>
+				<Point SimValue="210" Output="51.1759"/>
+				<Point SimValue="266" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<!-- Vent relatif, dehors -->
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_02" FileName="vent_ext" ViewPoint="Outside" SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0" Continuous="true" FadeOutType="2" FadeOutTime="0.5" MuteOnVPChange="true" FullScaleDistance="30">
+			<Range LowerBound="25"/>
+			<PitchCurve SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0">
+				<Point SimValue="50" Output="0.8"/>
+				<Point SimValue="266" Output="1.2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0">
+				<Point SimValue="30" Output="0"/>
+				<Point SimValue="60" Output="1.5824"/>
+				<Point SimValue="90" Output="6.1885"/>
+				<Point SimValue="130" Output="17.0466"/>
+				<Point SimValue="170" Output="37.3258"/>
+				<Point SimValue="210" Output="57.8977"/>
+				<Point SimValue="266" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<!-- Inversion, dedans : manette derrière le ralenti -->
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_03" FileName="inversion_int" ViewPoint="Inside" SimVar="GENERAL ENG THROTTLE LEVER POSITION" Units="PERCENT" Index="1" Continuous="true" FadeOutType="2" FadeOutTime="0.6">
+			<Range UpperBound="-3"/>
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="500" Output="0.5"/>
+				<Point SimValue="2000" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="900" Output="0"/>
+				<Point SimValue="1200" Output="10.2792"/>
+				<Point SimValue="1600" Output="46.8786"/>
+				<Point SimValue="1925" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<!-- Inversion, dehors -->
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_04" FileName="inversion_ext" ViewPoint="Outside" SimVar="GENERAL ENG THROTTLE LEVER POSITION" Units="PERCENT" Index="1" Continuous="true" FadeOutType="2" FadeOutTime="0.6" FullScaleDistance="30">
+			<Range UpperBound="-3"/>
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="500" Output="0.5"/>
+				<Point SimValue="2000" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="900" Output="0"/>
+				<Point SimValue="1200" Output="10.3089"/>
+				<Point SimValue="1600" Output="47.3857"/>
+				<Point SimValue="1925" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<!-- Pompe électrique auxiliaire (Pump.1) -->
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_05" FileName="pompe_carburant" ViewPoint="All" SimVar="FUELSYSTEM PUMP ACTIVE" Units="BOOL" Index="1" Continuous="true" FadeOutType="2" FadeOutTime="0.3" FullScaleDistance="8">
+			<Range LowerBound="0.5"/>
+		</Sound>
+		<!-- Volets : sans plage, le son joue tant que la valeur change -->
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_06" FileName="volets_moteur" ViewPoint="All" SimVar="TRAILING EDGE FLAPS LEFT PERCENT" Units="PERCENT" Index="0" Continuous="true" ContinuousStopDelay="0.25" FadeOutType="2" FadeOutTime="0.3" FullScaleDistance="8"/>
+		<!-- Train en mouvement -->
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_07" FileName="train_mouvement" ViewPoint="All" SimVar="GEAR TOTAL PCT EXTENDED" Units="PERCENT" Index="0" Continuous="true" FadeOutType="2" FadeOutTime="0.3" FullScaleDistance="8">
+			<Range LowerBound="0.2" UpperBound="99.8"/>
+		</Sound>
+		<!-- Verrous du train, à chaque bout de la course -->
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_08" FileName="train_verrou" ViewPoint="All" SimVar="GEAR TOTAL PCT EXTENDED" Units="PERCENT" Index="0" Continuous="false" BreakOnStop="true" FullScaleDistance="8">
+			<Range LowerBound="0.05" UpperBound="2.5"/>
+			<Range LowerBound="97.5" UpperBound="99.95"/>
+		</Sound>
+		<!-- Porte cabine : ouverture -->
+		<Sound WwiseData="false" WwiseEvent="custom_sound_01" FileName="porte_ouverture" ViewPoint="All" SimVar="INTERACTIVE POINT OPEN" Units="PERCENT OVER 100" Index="0" Continuous="false" BreakOnStop="true" FullScaleDistance="8">
+			<Range LowerBound="0.003"/>
+			<Requires SimVar="INTERACTIVE POINT GOAL" Units="PERCENT OVER 100" Index="0">
+				<Range LowerBound="0.5"/>
+			</Requires>
+		</Sound>
+		<!-- Porte cabine : fermeture -->
+		<Sound WwiseData="false" WwiseEvent="custom_sound_02" FileName="porte_fermeture" ViewPoint="All" SimVar="INTERACTIVE POINT OPEN" Units="PERCENT OVER 100" Index="0" Continuous="false" BreakOnStop="true" FullScaleDistance="8">
+			<Range LowerBound="0.003" UpperBound="0.05"/>
+			<Requires SimVar="INTERACTIVE POINT GOAL" Units="PERCENT OVER 100" Index="0">
+				<Range UpperBound="0.5"/>
+			</Requires>
+		</Sound>
+		<!-- Porte pilote : ouverture -->
+		<Sound WwiseData="false" WwiseEvent="custom_sound_03" FileName="porte_ouverture" ViewPoint="All" SimVar="INTERACTIVE POINT OPEN" Units="PERCENT OVER 100" Index="1" Continuous="false" BreakOnStop="true" FullScaleDistance="8">
+			<Range LowerBound="0.003"/>
+			<Requires SimVar="INTERACTIVE POINT GOAL" Units="PERCENT OVER 100" Index="1">
+				<Range LowerBound="0.5"/>
+			</Requires>
+		</Sound>
+		<!-- Porte pilote : fermeture -->
+		<Sound WwiseData="false" WwiseEvent="custom_sound_04" FileName="porte_fermeture" ViewPoint="All" SimVar="INTERACTIVE POINT OPEN" Units="PERCENT OVER 100" Index="1" Continuous="false" BreakOnStop="true" FullScaleDistance="8">
+			<Range LowerBound="0.003" UpperBound="0.05"/>
+			<Requires SimVar="INTERACTIVE POINT GOAL" Units="PERCENT OVER 100" Index="1">
+				<Range UpperBound="0.5"/>
+			</Requires>
+		</Sound>
+	</SimVarSounds>
+</SoundInfo>

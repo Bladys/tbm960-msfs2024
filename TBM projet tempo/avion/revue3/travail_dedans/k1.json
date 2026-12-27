@@ -1,0 +1,2 @@
+[{"nom":"w01_porte_cabine","rot":{"PORTE_CABINE":1.0},"oeil":[50,14,-222],"vers":[-1,-0.33,-0.02],"champ":72,"W":1300,"H":1050},
+ {"nom":"w02_seuil_ar_cabine","rot":{"PORTE_CABINE":1.0},"oeil":[36,2,-228],"vers":[-20,-17,-11.5],"champ":36,"W":1100,"H":850}]

@@ -1,0 +1,6 @@
+# tour complet aux vues obligatoires : TAILLE=1024 bash tour_complet.sh <nom>
+cd "/h/TBM 980/TBM 960/TBM projet tempo/refonte"; Q=("oeil1=plafond;9,22,-238;0,32,-192;20" "oeil2=assis_droite;6,29.7,-222;-24,19,-206;24" "oeil3=hublot;-12.5,18.5,-203;-24,15.5,-208;35" "oeil4=bouche;2,22,-193;7.2,32,-184.6;35" "oeil5=assis_devant;11,29.7,-236;4,24,-170;18" "oeil6=assis_gauche;-6,29.7,-222;24,19,-190;20" "oeil7=arche;2,27,-215;4,30,-246;24" "oeil8=table;6,29.7,-222;-16,8,-206;24")
+export JOURS=${JOURS-1} VUE_FORME=1 ETAPES=${ETAPES:-dcupf} LETTRES=${LETTRES:-CDPTG} LIMITE=7200 REMPLACE=${REMPLACE:-cabine_parois,vitrage,cabine_meubles,porte_cabine}
+bash cabine_parois/outils/tour2.sh $1 ${MODS:-cabine_parois,vitrage,cabine_meubles,porte_cabine} \
+ -- etat=cabine:0 terre=.30 "oeil1=t_arche;2,27,-215;4,30,-246;24" "oeil2=t_casque;1,24,-222;6.35,30,-233;40" "oeil3=t_assis_gauche;-6,29.7,-222;24,19,-190;20" "oeil4=t_coupelle;5,23,-229;13.4,26.5,-241;50" "oeil5=t_hublot;-12.5,18.5,-203;-24,15.5,-208;35" "oeil6=t_bouche;2,22,-193;7.2,32,-184.6;35" "oeil7=t_plafond;9,22,-238;0,32,-192;20" "oeil8=t_assis_droite;6,29.7,-222;-24,19,-206;24" \
+ -- etat=cabine:0 cams=04,05,07 "${Q[@]}" -- etat=cabine:1 cams=02 "oeil1=debout_porte;58,8,-214;-10,15,-203;24"

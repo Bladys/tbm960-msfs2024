@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SoundInfo Version="1.0">
+	<WwisePackages>
+		<MainPackage Name="Rays_TBM960_930"/>
+	</WwisePackages>
+	<AlwaysPlaySounds>
+		<Sound WwiseData="false" WwiseEvent="custom_engine_sound_09" FileName="tur_ext" ViewPoint="Outside" MuteOnVPChange="true" FullScaleDistance="18" ConeHeading="0" InsideConeAngle="150" OutsideConeAngle="280" OutsideConeVolume="9600">
+			<PitchCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="15.6" Output="0.3"/>
+				<Point SimValue="104" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="4" Output="0"/>
+				<Point SimValue="8" Output="0.3782"/>
+				<Point SimValue="13" Output="3.0041"/>
+				<Point SimValue="17" Output="9.1032"/>
+				<Point SimValue="25" Output="25.48"/>
+				<Point SimValue="35" Output="54.7051"/>
+				<Point SimValue="47" Output="75.9995"/>
+				<Point SimValue="58.6" Output="47.8075"/>
+				<Point SimValue="82" Output="66.2282"/>
+				<Point SimValue="97" Output="88.2814"/>
+				<Point SimValue="104" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_engine_sound_10" FileName="tur_int" ViewPoint="Inside" MuteOnVPChange="true">
+			<PitchCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="15.6" Output="0.3"/>
+				<Point SimValue="104" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="4" Output="0"/>
+				<Point SimValue="8" Output="2.107"/>
+				<Point SimValue="17" Output="16.4229"/>
+				<Point SimValue="25" Output="37.7081"/>
+				<Point SimValue="35" Output="68.1422"/>
+				<Point SimValue="47" Output="96.345"/>
+				<Point SimValue="58.6" Output="68.8498"/>
+				<Point SimValue="82" Output="71.7462"/>
+				<Point SimValue="104" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_engine_sound_07" FileName="hel_lib_ext" ViewPoint="Outside" MuteOnVPChange="true" FullScaleDistance="25">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="90" Output="0.3"/>
+				<Point SimValue="600" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="12" Output="0"/>
+				<Point SimValue="40" Output="1.4031"/>
+				<Point SimValue="110" Output="12.5826"/>
+				<Point SimValue="200" Output="32.135"/>
+				<Point SimValue="400" Output="69.7003"/>
+				<Point SimValue="700" Output="100"/>
+				<Point SimValue="950" Output="50.1187"/>
+				<Point SimValue="1200" Output="0"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_engine_sound_08" FileName="hel_lib_int" ViewPoint="Inside" MuteOnVPChange="true">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="90" Output="0.3"/>
+				<Point SimValue="600" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="12" Output="0"/>
+				<Point SimValue="40" Output="2.5424"/>
+				<Point SimValue="110" Output="16.4407"/>
+				<Point SimValue="200" Output="34.0131"/>
+				<Point SimValue="400" Output="67.8059"/>
+				<Point SimValue="700" Output="100"/>
+				<Point SimValue="950" Output="50.1187"/>
+				<Point SimValue="1200" Output="0"/>
+			</VolumeCurve>
+		</Sound>
+	</AlwaysPlaySounds>
+	<EngineSoundPresets>
+		<Sound WwiseData="false" WwiseEvent="Propeller" FileName="p_ext_ral" ViewPoint="Outside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.8" MuteOnVPChange="true" FullScaleDistance="40">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="324" Output="0.3"/>
+				<Point SimValue="2160" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="300" Output="0"/>
+				<Point SimValue="500" Output="6.5934"/>
+				<Point SimValue="700" Output="23.3217"/>
+				<Point SimValue="900" Output="54.8026"/>
+				<Point SimValue="1075" Output="83.4858"/>
+				<Point SimValue="1200" Output="91.582"/>
+				<Point SimValue="1400" Output="100"/>
+				<Point SimValue="1650" Output="48.9271"/>
+				<Point SimValue="1850" Output="0"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Propeller" FileName="p_ext_mid" ViewPoint="Outside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.8" MuteOnVPChange="true" FullScaleDistance="40">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="522" Output="0.3"/>
+				<Point SimValue="3480" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="1250" Output="0"/>
+				<Point SimValue="1450" Output="19.1659"/>
+				<Point SimValue="1650" Output="58.8943"/>
+				<Point SimValue="1900" Output="92.6789"/>
+				<Point SimValue="2050" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Propeller" FileName="p_ext_pui" ViewPoint="Outside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.8" MuteOnVPChange="true" FullScaleDistance="40">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="577.5" Output="0.3"/>
+				<Point SimValue="3850" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="ENG TORQUE" Units="FOOT POUNDS" Index="1">
+				<Point SimValue="97.68" Output="0"/>
+				<Point SimValue="244.2" Output="5.4954"/>
+				<Point SimValue="488.4" Output="15.4882"/>
+				<Point SimValue="854.7" Output="30.903"/>
+				<Point SimValue="1221" Output="45.7088"/>
+				<Point SimValue="1831.5" Output="66.0693"/>
+				<Point SimValue="2442" Output="87.0964"/>
+				<Point SimValue="2954.82" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Propeller" FileName="p_int_ral_g" ViewPoint="Inside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.8" MuteOnVPChange="true" Panning="-10000">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="324" Output="0.3"/>
+				<Point SimValue="2160" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="300" Output="0"/>
+				<Point SimValue="500" Output="6.1997"/>
+				<Point SimValue="700" Output="19.3019"/>
+				<Point SimValue="900" Output="44.8349"/>
+				<Point SimValue="1075" Output="75.9147"/>
+				<Point SimValue="1200" Output="82.7342"/>
+				<Point SimValue="1400" Output="100"/>
+				<Point SimValue="1650" Output="53.7437"/>
+				<Point SimValue="1850" Output="0"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Propeller" FileName="p_int_ral_d" ViewPoint="Inside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.8" MuteOnVPChange="true" Panning="10000">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="324" Output="0.3"/>
+				<Point SimValue="2160" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="300" Output="0"/>
+				<Point SimValue="500" Output="6.6418"/>
+				<Point SimValue="700" Output="19.9758"/>
+				<Point SimValue="900" Output="45.5428"/>
+				<Point SimValue="1075" Output="76.4183"/>
+				<Point SimValue="1200" Output="82.9683"/>
+				<Point SimValue="1400" Output="100"/>
+				<Point SimValue="1650" Output="53.7675"/>
+				<Point SimValue="1850" Output="0"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Propeller" FileName="p_int_mid_g" ViewPoint="Inside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.8" MuteOnVPChange="true" Panning="-10000">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="522" Output="0.3"/>
+				<Point SimValue="3480" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="1250" Output="0"/>
+				<Point SimValue="1450" Output="15.3339"/>
+				<Point SimValue="1650" Output="46.9858"/>
+				<Point SimValue="1900" Output="90.7067"/>
+				<Point SimValue="2050" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Propeller" FileName="p_int_mid_d" ViewPoint="Inside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.8" MuteOnVPChange="true" Panning="10000">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="522" Output="0.3"/>
+				<Point SimValue="3480" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="1250" Output="0"/>
+				<Point SimValue="1450" Output="15.3411"/>
+				<Point SimValue="1650" Output="46.9851"/>
+				<Point SimValue="1900" Output="90.6974"/>
+				<Point SimValue="2050" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Propeller" FileName="p_int_pui_g" ViewPoint="Inside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.8" MuteOnVPChange="true" Panning="-10000">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="577.5" Output="0.3"/>
+				<Point SimValue="3850" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="ENG TORQUE" Units="FOOT POUNDS" Index="1">
+				<Point SimValue="97.68" Output="0"/>
+				<Point SimValue="244.2" Output="3.6308"/>
+				<Point SimValue="488.4" Output="10.2329"/>
+				<Point SimValue="854.7" Output="20.4174"/>
+				<Point SimValue="1221" Output="33.1131"/>
+				<Point SimValue="1831.5" Output="54.9541"/>
+				<Point SimValue="2442" Output="83.1764"/>
+				<Point SimValue="2954.82" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Propeller" FileName="p_int_pui_d" ViewPoint="Inside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.8" MuteOnVPChange="true" Panning="10000">
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="577.5" Output="0.3"/>
+				<Point SimValue="3850" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="ENG TORQUE" Units="FOOT POUNDS" Index="1">
+				<Point SimValue="97.68" Output="0"/>
+				<Point SimValue="244.2" Output="3.6308"/>
+				<Point SimValue="488.4" Output="10.2329"/>
+				<Point SimValue="854.7" Output="20.4174"/>
+				<Point SimValue="1221" Output="33.1131"/>
+				<Point SimValue="1831.5" Output="54.9541"/>
+				<Point SimValue="2442" Output="83.1764"/>
+				<Point SimValue="2954.82" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Combustion" FileName="ech_ext" ViewPoint="Outside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.6" MuteOnVPChange="true" FullScaleDistance="35" ConeHeading="180" InsideConeAngle="150" OutsideConeAngle="280" OutsideConeVolume="9600">
+			<PitchCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="17" Output="0.8"/>
+				<Point SimValue="60" Output="1"/>
+				<Point SimValue="100" Output="1.12"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="9" Output="0"/>
+				<Point SimValue="13" Output="23.145"/>
+				<Point SimValue="16" Output="58.1376"/>
+				<Point SimValue="20" Output="72.9157"/>
+				<Point SimValue="30" Output="90.6857"/>
+				<Point SimValue="45" Output="100"/>
+				<Point SimValue="52" Output="70.2427"/>
+				<Point SimValue="58.6" Output="27.7621"/>
+				<Point SimValue="70" Output="6.9153"/>
+				<Point SimValue="80" Output="0"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Combustion" FileName="gron_int_g" ViewPoint="Inside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.6" MuteOnVPChange="true" Panning="-10000">
+			<PitchCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="17" Output="0.8"/>
+				<Point SimValue="60" Output="1"/>
+				<Point SimValue="100" Output="1.12"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="9" Output="0"/>
+				<Point SimValue="13" Output="20.7076"/>
+				<Point SimValue="16" Output="46.3586"/>
+				<Point SimValue="25" Output="81.0355"/>
+				<Point SimValue="35" Output="100"/>
+				<Point SimValue="45" Output="98.1635"/>
+				<Point SimValue="52" Output="68.6505"/>
+				<Point SimValue="58.6" Output="24.0915"/>
+				<Point SimValue="70" Output="5.9763"/>
+				<Point SimValue="80" Output="0"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Combustion" FileName="gron_int_d" ViewPoint="Inside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.6" MuteOnVPChange="true" Panning="10000">
+			<PitchCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="17" Output="0.8"/>
+				<Point SimValue="60" Output="1"/>
+				<Point SimValue="100" Output="1.12"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="9" Output="0"/>
+				<Point SimValue="13" Output="20.7149"/>
+				<Point SimValue="16" Output="46.375"/>
+				<Point SimValue="25" Output="81.0498"/>
+				<Point SimValue="35" Output="100"/>
+				<Point SimValue="45" Output="98.1503"/>
+				<Point SimValue="52" Output="68.6363"/>
+				<Point SimValue="58.6" Output="24.0852"/>
+				<Point SimValue="70" Output="5.9745"/>
+				<Point SimValue="80" Output="0"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="Combustion" FileName="flam_ext" ViewPoint="Outside" EngineIndex="1" FadeOutType="2" FadeOutTime="0.4" MuteOnVPChange="true" FullScaleDistance="20">
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="9" Output="0"/>
+				<Point SimValue="13" Output="22.3872"/>
+				<Point SimValue="16" Output="70.7946"/>
+				<Point SimValue="20" Output="89.1251"/>
+				<Point SimValue="30" Output="100"/>
+				<Point SimValue="45" Output="100"/>
+				<Point SimValue="52" Output="56.2341"/>
+				<Point SimValue="58.6" Output="22.3872"/>
+				<Point SimValue="75" Output="5.6234"/>
+				<Point SimValue="85" Output="0"/>
+			</VolumeCurve>
+		</Sound>
+	</EngineSoundPresets>
+	<MiscellaneousSounds>
+	</MiscellaneousSounds>
+	<GroundSounds>
+		<Sound WwiseData="false" WwiseEvent="GROUND_ROLL" FileName="roulement_int" ViewPoint="Inside" FadeOutType="2" FadeOutTime="0.3" MuteOnVPChange="true">
+			<PitchCurve SimVar="GROUND VELOCITY" Units="KNOTS" Index="0">
+				<Point SimValue="0" Output="0.6"/>
+				<Point SimValue="120" Output="1.4"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="GROUND VELOCITY" Units="KNOTS" Index="0">
+				<Point SimValue="0.5" Output="0"/>
+				<Point SimValue="4" Output="1.7363"/>
+				<Point SimValue="12" Output="6.4416"/>
+				<Point SimValue="30" Output="22.5017"/>
+				<Point SimValue="60" Output="48.2488"/>
+				<Point SimValue="90" Output="76.7902"/>
+				<Point SimValue="130" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="GROUND_ROLL" FileName="roulement_ext" ViewPoint="Outside" FadeOutType="2" FadeOutTime="0.3" MuteOnVPChange="true" FullScaleDistance="15">
+			<PitchCurve SimVar="GROUND VELOCITY" Units="KNOTS" Index="0">
+				<Point SimValue="0" Output="0.6"/>
+				<Point SimValue="120" Output="1.4"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="GROUND VELOCITY" Units="KNOTS" Index="0">
+				<Point SimValue="0.5" Output="0"/>
+				<Point SimValue="4" Output="1.8376"/>
+				<Point SimValue="12" Output="5.662"/>
+				<Point SimValue="30" Output="21.4194"/>
+				<Point SimValue="60" Output="50.1185"/>
+				<Point SimValue="90" Output="74.7468"/>
+				<Point SimValue="130" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="LEFT_TOUCHDOWN" FileName="toucher_gauche" ViewPoint="All" FullScaleDistance="15">
+			<VolumeCurve SimVar="GROUND VELOCITY" Units="KNOTS" Index="0">
+				<Point SimValue="5" Output="0"/>
+				<Point SimValue="30" Output="22.3872"/>
+				<Point SimValue="65" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="RIGHT_TOUCHDOWN" FileName="toucher_droit" ViewPoint="All" FullScaleDistance="15">
+			<VolumeCurve SimVar="GROUND VELOCITY" Units="KNOTS" Index="0">
+				<Point SimValue="5" Output="0"/>
+				<Point SimValue="30" Output="22.3872"/>
+				<Point SimValue="65" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="CENTER_TOUCHDOWN" FileName="toucher_avant" ViewPoint="All" FullScaleDistance="15">
+			<VolumeCurve SimVar="GROUND VELOCITY" Units="KNOTS" Index="0">
+				<Point SimValue="5" Output="0"/>
+				<Point SimValue="30" Output="25.1189"/>
+				<Point SimValue="65" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+	</GroundSounds>
+	<SimVarSounds>
+		<Sound WwiseData="false" WwiseEvent="custom_engine_sound_12" FileName="p_int_inv_g" ViewPoint="Inside" SimVar="GENERAL ENG THROTTLE LEVER POSITION" Units="PERCENT" Index="1" Continuous="true" FadeOutType="2" FadeOutTime="0.6" MuteOnVPChange="true" Panning="-10000">
+			<Range LowerBound="-100" UpperBound="-3"/>
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="570" Output="0.3"/>
+				<Point SimValue="3800" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="1150" Output="0"/>
+				<Point SimValue="1350" Output="5.9895"/>
+				<Point SimValue="1600" Output="29.1951"/>
+				<Point SimValue="1850" Output="90.0151"/>
+				<Point SimValue="1950" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_engine_sound_01" FileName="p_int_inv_d" ViewPoint="Inside" SimVar="GENERAL ENG THROTTLE LEVER POSITION" Units="PERCENT" Index="1" Continuous="true" FadeOutType="2" FadeOutTime="0.6" MuteOnVPChange="true" Panning="10000">
+			<Range LowerBound="-100" UpperBound="-3"/>
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="570" Output="0.3"/>
+				<Point SimValue="3800" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="1150" Output="0"/>
+				<Point SimValue="1350" Output="6.0732"/>
+				<Point SimValue="1600" Output="29.4217"/>
+				<Point SimValue="1850" Output="90.2086"/>
+				<Point SimValue="1950" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_09" FileName="etin_ext" ViewPoint="Outside" SimVar="TURB ENG IS IGNITING" Units="BOOL" Index="1" Continuous="true" FadeOutType="2" FadeOutTime="0.1" MuteOnVPChange="true" FullScaleDistance="10">
+			<Range LowerBound="0.5"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_10" FileName="etin_int" ViewPoint="Inside" SimVar="TURB ENG IS IGNITING" Units="BOOL" Index="1" Continuous="true" FadeOutType="2" FadeOutTime="0.1" MuteOnVPChange="true">
+			<Range LowerBound="0.5"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_engine_sound_03" FileName="dem_ext" ViewPoint="Outside" SimVar="GENERAL ENG STARTER ACTIVE" Units="BOOL" Index="1" Continuous="true" FadeOutType="2" FadeOutTime="1.0" MuteOnVPChange="true" FullScaleDistance="20">
+			<Range LowerBound="0.5"/>
+			<PitchCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="4.5" Output="0.3"/>
+				<Point SimValue="30" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="0" Output="0"/>
+				<Point SimValue="1.5" Output="4.6641"/>
+				<Point SimValue="4" Output="29.4288"/>
+				<Point SimValue="7" Output="62.8015"/>
+				<Point SimValue="12" Output="96.5812"/>
+				<Point SimValue="17" Output="100"/>
+				<Point SimValue="30" Output="84.5103"/>
+				<Point SimValue="47" Output="37.7494"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_engine_sound_06" FileName="dem_int" ViewPoint="Inside" SimVar="GENERAL ENG STARTER ACTIVE" Units="BOOL" Index="1" Continuous="true" FadeOutType="2" FadeOutTime="1.0" MuteOnVPChange="true">
+			<Range LowerBound="0.5"/>
+			<PitchCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="4.5" Output="0.3"/>
+				<Point SimValue="30" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="0" Output="0"/>
+				<Point SimValue="1.5" Output="10.2296"/>
+				<Point SimValue="4" Output="36.2959"/>
+				<Point SimValue="7" Output="73.9664"/>
+				<Point SimValue="12" Output="100"/>
+				<Point SimValue="17" Output="94.9772"/>
+				<Point SimValue="30" Output="54.4455"/>
+				<Point SimValue="47" Output="27.2874"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_11" FileName="allum_ext" ViewPoint="Outside" SimVar="GENERAL ENG COMBUSTION" Units="BOOL" Index="1" Continuous="false" FullScaleDistance="35">
+			<Range LowerBound="0.5"/>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="5" Output="0"/>
+				<Point SimValue="10" Output="100"/>
+				<Point SimValue="28" Output="100"/>
+				<Point SimValue="42" Output="0"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_12" FileName="allum_int" ViewPoint="Inside" SimVar="GENERAL ENG COMBUSTION" Units="BOOL" Index="1" Continuous="false">
+			<Range LowerBound="0.5"/>
+			<VolumeCurve SimVar="TURB ENG N1" Units="PERCENT" Index="1">
+				<Point SimValue="5" Output="0"/>
+				<Point SimValue="10" Output="100"/>
+				<Point SimValue="28" Output="100"/>
+				<Point SimValue="42" Output="0"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_engine_sound_11" FileName="inv_ext" ViewPoint="Outside" SimVar="GENERAL ENG THROTTLE LEVER POSITION" Units="PERCENT" Index="1" Continuous="true" FadeOutType="2" FadeOutTime="0.6" MuteOnVPChange="true" FullScaleDistance="45">
+			<Range LowerBound="-100" UpperBound="-3"/>
+			<PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="577.8" Output="0.3"/>
+				<Point SimValue="3852" Output="2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+				<Point SimValue="1150" Output="0"/>
+				<Point SimValue="1350" Output="6.5617"/>
+				<Point SimValue="1600" Output="30.7451"/>
+				<Point SimValue="1850" Output="91.2745"/>
+				<Point SimValue="1950" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_01" FileName="ventilo_int" ViewPoint="Inside" SimVar="CIRCUIT ON" Units="BOOL" Index="4" Continuous="true" FadeOutType="2" FadeOutTime="1.5" MuteOnVPChange="true">
+			<Range LowerBound="0.5"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_sound_05" FileName="alarme_decrochage" ViewPoint="Inside" SimVar="STALL WARNING" Units="BOOL" Index="0" Continuous="true" FadeOutType="2" FadeOutTime="0.1">
+			<Range LowerBound="0.5"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_sound_06" FileName="alarme_survitesse" ViewPoint="Inside" SimVar="OVERSPEED WARNING" Units="BOOL" Index="0" Continuous="true" FadeOutType="2" FadeOutTime="0.1">
+			<Range LowerBound="0.5"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_02" FileName="vent_int_g" ViewPoint="Inside" SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0" Continuous="true" FadeOutType="2" FadeOutTime="0.5" MuteOnVPChange="true" Panning="-10000">
+			<Range LowerBound="25"/>
+			<PitchCurve SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0">
+				<Point SimValue="50" Output="0.8"/>
+				<Point SimValue="266" Output="1.2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0">
+				<Point SimValue="30" Output="0"/>
+				<Point SimValue="60" Output="0.6099"/>
+				<Point SimValue="90" Output="2.3973"/>
+				<Point SimValue="130" Output="9.3904"/>
+				<Point SimValue="170" Output="26.0548"/>
+				<Point SimValue="210" Output="51.1946"/>
+				<Point SimValue="266" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_08" FileName="vent_int_d" ViewPoint="Inside" SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0" Continuous="true" FadeOutType="2" FadeOutTime="0.5" MuteOnVPChange="true" Panning="10000">
+			<Range LowerBound="25"/>
+			<PitchCurve SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0">
+				<Point SimValue="50" Output="0.8"/>
+				<Point SimValue="266" Output="1.2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0">
+				<Point SimValue="30" Output="0"/>
+				<Point SimValue="60" Output="0.6102"/>
+				<Point SimValue="90" Output="2.3983"/>
+				<Point SimValue="130" Output="9.3938"/>
+				<Point SimValue="170" Output="26.0617"/>
+				<Point SimValue="210" Output="51.2028"/>
+				<Point SimValue="266" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_03" FileName="vent_ext" ViewPoint="Outside" SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0" Continuous="true" FadeOutType="2" FadeOutTime="0.5" MuteOnVPChange="true" FullScaleDistance="30">
+			<Range LowerBound="25"/>
+			<PitchCurve SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0">
+				<Point SimValue="50" Output="0.8"/>
+				<Point SimValue="266" Output="1.2"/>
+			</PitchCurve>
+			<VolumeCurve SimVar="AIRSPEED INDICATED" Units="KNOTS" Index="0">
+				<Point SimValue="30" Output="0"/>
+				<Point SimValue="60" Output="1.1202"/>
+				<Point SimValue="90" Output="4.3811"/>
+				<Point SimValue="130" Output="13.5406"/>
+				<Point SimValue="170" Output="33.2667"/>
+				<Point SimValue="210" Output="57.8977"/>
+				<Point SimValue="266" Output="100"/>
+			</VolumeCurve>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_04" FileName="pompe_carburant" ViewPoint="All" SimVar="FUELSYSTEM PUMP ACTIVE" Units="BOOL" Index="1" Continuous="true" FadeOutType="2" FadeOutTime="0.3" FullScaleDistance="8">
+			<Range LowerBound="0.5"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_05" FileName="volets_moteur" ViewPoint="All" SimVar="TRAILING EDGE FLAPS LEFT PERCENT" Units="PERCENT" Index="0" Continuous="true" ContinuousStopDelay="0.25" FadeOutType="2" FadeOutTime="0.3" FullScaleDistance="8"/>
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_06" FileName="train_mouvement" ViewPoint="All" SimVar="GEAR TOTAL PCT EXTENDED" Units="PERCENT" Index="0" Continuous="true" FadeOutType="2" FadeOutTime="0.3" FullScaleDistance="8">
+			<Range LowerBound="0.002" UpperBound="0.998"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_misc_sound_07" FileName="train_verrou" ViewPoint="All" SimVar="GEAR TOTAL PCT EXTENDED" Units="PERCENT" Index="0" Continuous="false" BreakOnStop="true" FullScaleDistance="8">
+			<Range LowerBound="0.0005" UpperBound="0.025"/>
+			<Range LowerBound="0.975" UpperBound="0.9995"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_sound_01" FileName="porte_ouverture" ViewPoint="All" SimVar="INTERACTIVE POINT OPEN" Units="PERCENT OVER 100" Index="0" Continuous="false" BreakOnStop="true" FullScaleDistance="8">
+			<Range LowerBound="0.003"/>
+			<Requires SimVar="INTERACTIVE POINT GOAL" Units="PERCENT OVER 100" Index="0">
+				<Range LowerBound="0.5"/>
+			</Requires>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_sound_02" FileName="porte_fermeture" ViewPoint="All" SimVar="INTERACTIVE POINT OPEN" Units="PERCENT OVER 100" Index="0" Continuous="false" BreakOnStop="true" FullScaleDistance="8">
+			<Range LowerBound="0.003" UpperBound="0.05"/>
+			<Requires SimVar="INTERACTIVE POINT GOAL" Units="PERCENT OVER 100" Index="0">
+				<Range LowerBound="-1" UpperBound="0.5"/>
+			</Requires>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_sound_03" FileName="porte_ouverture" ViewPoint="All" SimVar="INTERACTIVE POINT OPEN" Units="PERCENT OVER 100" Index="1" Continuous="false" BreakOnStop="true" FullScaleDistance="8">
+			<Range LowerBound="0.003"/>
+			<Requires SimVar="INTERACTIVE POINT GOAL" Units="PERCENT OVER 100" Index="1">
+				<Range LowerBound="0.5"/>
+			</Requires>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_sound_04" FileName="porte_fermeture" ViewPoint="All" SimVar="INTERACTIVE POINT OPEN" Units="PERCENT OVER 100" Index="1" Continuous="false" BreakOnStop="true" FullScaleDistance="8">
+			<Range LowerBound="0.003" UpperBound="0.05"/>
+			<Requires SimVar="INTERACTIVE POINT GOAL" Units="PERCENT OVER 100" Index="1">
+				<Range LowerBound="-1" UpperBound="0.5"/>
+			</Requires>
+		</Sound>
+	</SimVarSounds>
+</SoundInfo>

@@ -1,0 +1,4 @@
+{"q_naca": {"cam": {"photo": "n330kt", "centre": [23.5, -19, -123], "large": 12}},
+ "q_nez_kar": {"cam": {"photo": "n330kt", "centre": [24.3, -14, -126], "large": 12}},
+ "q_naca_dh": {"cam": {"photo": "n960dh", "centre": [23.5, -19, -123], "large": 16}},
+ "q_naca_hf": {"cam": {"photo": "fhahf554", "centre": [23.5, -19, -123], "large": 16}}}

@@ -1,0 +1,146 @@
+{
+ "couture_claire": {
+  "v0": 0.966796875,
+  "v1": 0.998046875,
+  "haut_mm": 8,
+  "tuile_mm": 256.0,
+  "px_mm": 16,
+  "decal": 1
+ },
+ "lisere": {
+  "v0": 0.884765625,
+  "v1": 0.962890625,
+  "haut_mm": 20,
+  "tuile_mm": 256.0,
+  "px_mm": 16,
+  "decal": 1
+ },
+ "couture_lisere": {
+  "v0": 0.849609375,
+  "v1": 0.880859375,
+  "haut_mm": 8,
+  "tuile_mm": 256.0,
+  "px_mm": 16,
+  "decal": 1
+ },
+ "couture_sombre": {
+  "v0": 0.814453125,
+  "v1": 0.845703125,
+  "haut_mm": 8,
+  "tuile_mm": 256.0,
+  "px_mm": 16,
+  "decal": 1
+ },
+ "rivets": {
+  "v0": 0.779296875,
+  "v1": 0.810546875,
+  "haut_mm": 8,
+  "tuile_mm": 256.0,
+  "px_mm": 16,
+  "decal": 1
+ },
+ "vis_doree": {
+  "v0": 0.736328125,
+  "v1": 0.775390625,
+  "haut_mm": 10,
+  "tuile_mm": 256.0,
+  "px_mm": 16,
+  "decal": 1
+ },
+ "vis_inox": {
+  "v0": 0.693359375,
+  "v1": 0.732421875,
+  "haut_mm": 10,
+  "tuile_mm": 256.0,
+  "px_mm": 16,
+  "decal": 1
+ },
+ "sangle_sombre": {
+  "v0": 0.619140625,
+  "v1": 0.689453125,
+  "haut_mm": 48,
+  "tuile_mm": 682.6666666666666,
+  "px_mm": 6,
+  "decal": 0
+ },
+ "sangle_claire": {
+  "v0": 0.544921875,
+  "v1": 0.615234375,
+  "haut_mm": 48,
+  "tuile_mm": 682.6666666666666,
+  "px_mm": 6,
+  "decal": 0
+ },
+ "joint_perfore": {
+  "v0": 0.46923828125,
+  "v1": 0.541015625,
+  "haut_mm": 42,
+  "tuile_mm": 585.1428571428571,
+  "px_mm": 7,
+  "decal": 0
+ },
+ "joint_lisse": {
+  "v0": 0.41845703125,
+  "v1": 0.46533203125,
+  "haut_mm": 24,
+  "tuile_mm": 512.0,
+  "px_mm": 8,
+  "decal": 0
+ },
+ "charniere": {
+  "v0": 0.34423828125,
+  "v1": 0.41455078125,
+  "haut_mm": 32,
+  "tuile_mm": 455.1111111111111,
+  "px_mm": 9,
+  "decal": 0
+ },
+ "passepoil_sombre": {
+  "v0": 0.30126953125,
+  "v1": 0.34033203125,
+  "haut_mm": 10,
+  "tuile_mm": 256.0,
+  "px_mm": 16,
+  "decal": 0
+ },
+ "passepoil_clair": {
+  "v0": 0.25830078125,
+  "v1": 0.29736328125,
+  "haut_mm": 10,
+  "tuile_mm": 256.0,
+  "px_mm": 16,
+  "decal": 0
+ },
+ "metal_brosse": {
+  "v0": 0.21044921875,
+  "v1": 0.25439453125,
+  "haut_mm": 30,
+  "tuile_mm": 682.6666666666666,
+  "px_mm": 6,
+  "decal": 0
+ },
+ "antiderapant": {
+  "v0": 0.1455078125,
+  "v1": 0.20654296875,
+  "haut_mm": 50,
+  "tuile_mm": 819.2,
+  "px_mm": 5,
+  "decal": 0
+ },
+ "bord_moquette": {
+  "v0": 0.1025390625,
+  "v1": 0.1416015625,
+  "haut_mm": 10,
+  "tuile_mm": 256.0,
+  "px_mm": 16,
+  "decal": 0
+ },
+ "tresse": {
+  "v0": 0.0498046875,
+  "v1": 0.0986328125,
+  "haut_mm": 20,
+  "tuile_mm": 409.6,
+  "px_mm": 10,
+  "decal": 0
+ }
+}

@@ -1,0 +1,417 @@
+# -*- coding: utf-8 -*-
+"""Ailes du TBM 960, module « equipement » : nacelle du radar météo (aile gauche), pitots, palette de décrochage (aile droite), sonde de température (gauche), remplissage de carburant,
+plaque de mise à la terre, mise à l'air libre, purges, ferrure d'amarrage, marquages. Tout est décrit à la place de l'aile GAUCHE (x > 0) ; groupe AILE (fixe).
+
+Radar : repère local MR = X vers le bout d'aile, Y = normale de l'aile (motif des vis tourné de 7,5 deg), Z = axe du radome vers le nez ; z = 0 au plan des vis, z = -.5 au joint.
+L'axe est CABRE de 2,3 deg (nez vers le haut, parallèle à la corde) : mesuré par calage sur F-HEGM (-2,3), sur F-HAHF EBACE vu de côté (-2,2) et par la vue de dessus officielle ; la fiche disait « piqué »."""
+import math
+import numpy as np
+import cotes_aile as G, tolerie as T, formes as F, fonte as c
+from cotes_aile import PEAU, uv, mm, pchip
+from geo import tessellate_polygon, Vector, Piece, somme, revolution, extrusion, tige, tube, cercle, six_pans, rot, tra, lisse, garde_sens
+
+PI, RAD = math.pi, math.pi / 180
+
+
+# ================================================================== outils
+def norme(v): v = np.asarray(v, float); return v / max(np.linalg.norm(v), 1e-12)
+def norme_(v): return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-12)
+
+
+def pose(x, a, face, d=0.0):
+    """repère posé sur la peau : Z = normale sortante, X = vers l'avant (Y = vers le bout d'aile sur l'extrados, vers l'emplanture sur l'intrados)"""
+    return T.reperes(PEAU, uv(x, a, face).reshape(-1, 2), d, (0, 1.0) if face == "h" else (0, -1.0))[0]
+
+
+class Decale:
+    """carte locale posée sur la peau : (X, Y) du repère pose(x, a, face) -> point de la peau, à plat ; sert aux petites embases qui épousent la courbure"""
+    def __init__(s, x, a, face): s.o = uv(x, a, face).reshape(2); s.k = np.array([-1.0, 1.0]) if face == "h" else np.array([1.0, -1.0])
+    def __call__(s, P): P = np.asarray(P, float).reshape(-1, 2); return s.o + np.stack([P[:, 1] * s.k[0], P[:, 0] * s.k[1]], 1)
+    def reperes(s, P, d=0.0): return T.reperes(PEAU, s(P), d, (0, s.k[1]))
+
+
+def semelle(nom, D, contour, trous=(), d0=-.05, d1=.06, fin="fuselage_ext", biseau=.02, maille=(.9, .9), **k):
+    """plaque mince qui épouse la peau : contour et trous en (X, Y) locaux"""
+    return T.tole(nom, PEAU, D(contour), [D(t) for t in trous], d0=d0, d1=d1, maille=maille, bord=(.8, .8), biseau=biseau, fin=fin, fin_dos=fin, fin_chant=fin, **k)
+
+
+def petite_vis(d, n=8, fin="visserie", h=.5):
+    """vis à tête ronde, empreinte en creux ; d : diamètre de la tête"""
+    r = d / 2; return revolution([(-.015, r), (.30 * d * h, .95 * r), (.42 * d * h, .46 * r), (.16 * d * h, 0)], n, fin, seuil=55)
+
+
+def croix(l, w, deg=0.0):
+    """contour d'une empreinte cruciforme : demi-longueur l, demi-largeur w"""
+    k, t = math.cos(deg * RAD), math.sin(deg * RAD); return [(x * k - y * t, x * t + y * k) for x, y in ((l, -w), (l, w), (w, w), (w, l), (-w, l), (-w, w), (-l, w), (-l, -w), (-w, -w), (-w, -l), (w, -l), (w, -w))]
+
+
+def tete(contour, creux_, h, prof, fin="visserie", fond="fond_vis", flancs=()):
+    """dessus d'une tête de vis ou d'un poussoir : contour direct à la hauteur h, empreinte en creux, et flancs [(contour, z), ...] du bord vers le bas ; dessous ouvert"""
+    C, E = [tuple(q) for q in contour], [tuple(q) for q in creux_]; n, m = len(C), len(E); V = [(x, y, h) for x, y in C] + [(x, y, h) for x, y in E] + [(.82 * x, .82 * y, h - prof) for x, y in E]; FA, U, fi = [], [], []; p = C + E
+    def tri(B, dec, fi_, k0):
+        q = [z for b in B for z in b]
+        for t in tessellate_polygon([[Vector((x, y, 0)) for x, y in b] for b in B]):
+            a, b, d = (q[i] for i in t); g = (b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0])
+            if abs(g) > 1e-12: t = tuple(t) if g > 0 else tuple(t[::-1]); FA.append(tuple(k0 + i for i in t)); U.append([(q[i][0] + dec, q[i][1]) for i in t]); fi.append(fi_)
+    tri([C, E[::-1]], 0, fin, 0); k = {i: n + m - 1 - (i - n) for i in range(n, n + m)}; FA[:] = [tuple(k.get(i, i) for i in t) for t in FA]
+    for i in range(m): j = (i + 1) % m; FA.append((n + j, n + i, n + m + i, n + m + j)); U.append([(8 + .05 * j, 0), (8 + .05 * i, 0), (8 + .05 * i, prof), (8 + .05 * j, prof)]); fi.append(fond)
+    tri([[(.82 * x, .82 * y) for x, y in E]], 12, fond, n + m); haut = list(range(n)); hz = 0.0; prec = [(x, y, h) for x, y in C]
+    for Q, z in flancs:
+        o = len(V); q3 = [(x, y, z) for x, y in Q]; V += q3; dz = math.dist(prec[0], q3[0]); arc = 0.0
+        for i in range(n): j = (i + 1) % n; l = math.dist(q3[i], q3[j]); FA.append((haut[i], o + i, o + j, haut[j])); U.append([(20 + arc, hz), (20 + arc, hz + dz), (20 + arc + l, hz + dz), (20 + arc + l, hz)]); fi.append(fin); arc += l
+        haut = list(range(o, o + n)); hz += dz; prec = q3
+    return Piece().ajoute(V, FA, U, fi)
+
+
+def vis_ronde_croix(d=.44, n=12, fin="visserie"):
+    """vis à tête ronde et empreinte cruciforme"""
+    r = d / 2; h = .30 * d; R = lambda k: cercle(0, 0, k * r, n); return tete(R(.62), croix(.42 * r, .115 * r), h, .07, fin, flancs=[(R(.90), .60 * h), (R(.985), -.03)])
+
+
+def vis_plate(d=.31, n=12, h=.006, prof=.06, fin="visserie", deg=0.0):
+    """vis fraisée affleurante, empreinte cruciforme"""
+    r = d / 2; return tete(cercle(0, 0, .90 * r, n), croix(.60 * r, .15 * r, deg), h, prof, fin, flancs=[(cercle(0, 0, r, n), h - .010)])
+
+
+def _i(a, b, r): return np.maximum(a, b) if r <= 0 else np.minimum(-r, np.maximum(a, b)) + np.hypot(np.maximum(r + a, 0), np.maximum(r + b, 0))
+def _u(a, b, r): return np.maximum(r, np.minimum(a, b)) - np.hypot(np.maximum(r - a, 0), np.maximum(r - b, 0))      # r : tableau permis
+
+
+# ================================================================== RADAR
+RD = G.RADAR; X0, RR = RD["x"], RD["r"]; RC = RR + .05; AX_Y = -4.24; RECUL = .45; CABRE = 2.3 * RAD; ROULIS = 7.5 * RAD; Z_JOINT = -.5      # RECUL [M] EBACE 554, N694PB : le bord d'attaque est à 2,2 in derrière les vis, 2,8 avec G.RADAR["vis"] ; AX_Y [M] F-HEGM -4,26
+UR = np.array([0.0, math.sin(CABRE), math.cos(CABRE)]); NR = np.array([0.0, math.cos(CABRE), -math.sin(CABRE)]); OR = np.array([X0, AX_Y, RD["vis"] - RECUL])
+_e = np.array([-math.sin(ROULIS), math.cos(ROULIS), 0.0]); EY = norme(_e - (_e @ UR) * UR); EX = np.cross(EY, UR); MR = np.eye(4); MR[:3, 0], MR[:3, 1], MR[:3, 2], MR[:3, 3] = EX, EY, UR, OR
+A_FENTE = -143.7                                                               # fente entre le corps et la queue [M] EBACE 554, F-HEGM ; vis .48 in derrière
+A_QUEUE = -153.6                                                               # bout de queue [M] -152,9 (D-FBNV) à -155,5 (N850BN)
+def y_ba(x): return -3.42 + .1135 * (np.asarray(x, float) - 178.0)               # ligne la plus en avant du bord d'attaque
+def local(P): return (np.asarray(P, float) - OR) @ MR[:3, :3]                    # H -> repère du radar
+def monde(L): return OR + np.asarray(L, float) @ MR[:3, :3].T
+
+
+class ChampAile:
+    """distance signée à la peau (négative dedans) autour du radar : sections exactes tous les 4 in, rangées dans des tables"""
+    def __init__(s, x0=168.0, x1=188.0, n=6, pas=.07):
+        s.X = np.linspace(x0, x1, n); s.pas = pas; s.a = np.arange(-30.0, 4.0 + pas, pas); s.y = np.arange(-11.0, 8.0 + pas, pas); A, Y = np.meshgrid(s.a, s.y, indexing="ij"); Q = np.stack([A.ravel(), Y.ravel()], 1); v = np.r_[-np.geomspace(35, .06, 80), 0.0, np.geomspace(.06, 35, 80)]; t = []
+        for x in s.X: P = PEAU.point(np.stack([np.full(len(v), -x), v], 1)); t.append(c._polygone(np.stack([P[:, 2] - float(G.a_ba(x)), P[:, 1] - float(y_ba(x))], 1))(Q).reshape(A.shape))
+        s.T = np.stack(t).astype(np.float32)
+
+    def __call__(s, P):
+        x = P[:, 0]; g = [(x - s.X[0]) / (s.X[1] - s.X[0]), (P[:, 2] - G.a_ba(x) - s.a[0]) / s.pas, (P[:, 1] - y_ba(x) - s.y[0]) / s.pas]; i, u = [], []
+        for q, n in zip(g, s.T.shape): j = np.clip(q.astype(int), 0, n - 2); i.append(j); u.append(np.clip(q - j, 0, 1))
+        r = 0
+        for a in (0, 1):
+            for b in (0, 1):
+                for d in (0, 1): r = r + s.T[i[0] + a, i[1] + b, i[2] + d] * (u[0] if a else 1 - u[0]) * (u[1] if b else 1 - u[1]) * (u[2] if d else 1 - u[2])
+        return r * .9935
+
+
+_AILE = []
+def aile(P):
+    if not _AILE: _AILE.append(ChampAile())
+    return _AILE[0](P)
+
+
+def table(L):
+    """points (a, valeur) -> fonction rapide de a"""
+    L = sorted(L); A, V = np.array(L, float).T; f = pchip(A, V); g = np.arange(A[0], A[-1] + .02, .02); v = f(g); return lambda a: np.interp(a, g, v)
+
+
+# corps du dessous : ellipse de demi-axes B (travers) et D - E (vers le bas), centrée E sous l'axe [M] F-HEGM, EBACE 554 (silhouette du dessous), N850BN et D-FBNV (empreinte)
+_D = table([(-157, 2.06), (-153.7, 2.08), (-153.2, 2.13), (-152.05, 2.34), (-150.25, 2.77), (-147.65, 3.53), (-144.35, 4.41), (-140.85, 5.14), (-137.4, 5.63), (-135.7, 5.77), (-132.6, 5.95), (-130.5, RC), (-124, RC)])
+_E = table([(-157, 1.85), (-153.7, 1.85), (-152, 1.80), (-148, 1.52), (-144, 1.15), (-140, .70), (-136, .18), (-133, 0), (-129.4, 0), (-124, 0)])
+_B = table([(-157, .05), (-153.62, .05), (-153.5, .62), (-153.2, 1.05), (-152.6, 1.50), (-151, 2.20), (-149, 2.93), (-146.5, 3.74), (-144, 4.42), (-141.5, 4.90), (-139, 5.27), (-136.5, 5.56), (-134, 5.80), (-131.8, 5.94), (-130.5, RC), (-124, RC)])
+
+
+def nacelle(P):
+    """champ du corps du dessous (sans l'aile)"""
+    w = P - OR; z = w @ UR; h = w @ NR; s = P[:, 0] - X0; a = OR[2] + z; B, D, E = _B(a), _D(a), _E(a); y = h + E; r = np.where(y < 0, D - E, RC + E); k0 = np.hypot(s / B, y / r); k1 = np.hypot(s / B ** 2, y / r ** 2)
+    return np.maximum(np.where(k1 < 1e-6, -1.0, k0 * (k0 - 1) / np.maximum(k1, 1e-6)), A_QUEUE - a)
+
+
+# capot du dessus : le cylindre du radome prolongé, qui sort de l'extrados en langue ; empreinte vue de dessus [O] rendu officiel, [M] N694PB, TBM 980 AOPA
+_BAISSE = table([(-16.5, .42), (-14.2, .205), (-12, .115), (-9, .045), (-6.5, .005), (-5, 0), (9, 0)])      # la crête quitte le cylindre et meurt à .1 in de la peau, en fonction de z
+_EP = table([(-146, .040), (-136.4, .040), (-135.9, .02), (-135.2, -.5), (-124, -.5)])                    # semelle au-dessus de la peau : la langue seulement
+_CONGE = table([(-146, .45), (-140, .75), (-137, 1.15), (-124, 1.3)])
+_DEMI = [(7.0, -126.0), (7.0, -134.7), (4.95, -135.25), (4.30, -135.82), (3.72, -136.5), (3.14, -137.6), (2.55, -139.0), (2.00, -140.5), (1.55, -141.8), (1.27, -142.75), (1.10, -143.22), (.80, -143.42)]
+EMPREINTE = np.array(_DEMI + [(0.0, -143.46)] + [(-s, a) for s, a in _DEMI[::-1]])
+_couture = lambda z: np.interp(z, [-1.05, -.55], [1.27, 1.52])                  # hauteur locale Y du bas du capot : coin rabattu contre l'anneau [M] F-HEGM
+
+
+def _seam(L): return _couture(L[:, 2]) - L[:, 1]                                 # > 0 sous la couture
+def _joint(L): return L[:, 2] - Z_JOINT                                          # > 0 devant le joint
+
+
+def coque_haute(P):
+    a = P[:, 2]; L = local(P); w = aile(P); cy = np.hypot(L[:, 0], L[:, 1] + _BAISSE(L[:, 2])) - RC; d = _u(cy, w - _EP(a), _CONGE(a)); e = c._polygone(EMPREINTE)(np.stack([P[:, 0] - X0, a], 1)); d = _i(d, _i(e, _seam(L) * .97, .06), .018); d = _i(d, _joint(L), .02)
+    return np.maximum(d, -.10 - w)
+
+
+def corps_bas(P): L = local(P); return np.maximum(_i(_i(np.maximum(nacelle(P), -.03 - _seam(L)), _joint(L), .02), A_FENTE + .020 - P[:, 2], .015), -.08 - aile(P))
+def queue_bas(P): return np.maximum(_i(nacelle(P), P[:, 2] - (A_FENTE - .020), .015), -.08 - aile(P))
+
+
+# --- oreilles : deux facettes minces qui partent d'un pli sur le cylindre et passent au-dessus du bord d'attaque sans le toucher
+# bord libre [M] courbe ajustée sur quatre photos calées (F-HEGM, EBACE 554, N694PB, TBM 980 AOPA), écart 0,01 à 0,3 in ; repère du radar
+_BORD = np.array([(6.80, 1.28, -.98), (6.66, 1.83, -1.44), (6.52, 2.36, -1.91), (6.37, 2.87, -2.42), (6.22, 3.34, -2.95), (6.07, 3.76, -3.53), (5.91, 4.15, -4.13), (5.72, 4.48, -4.75), (5.50, 4.78, -5.39), (5.27, 5.05, -6.04)])
+_PLI = np.array([(78, -1.36), (74, -1.58), (68, -1.95), (61, -2.42), (53.5, -3.02), (46.5, -3.70), (39.5, -4.38), (33, -5.05), (27.5, -5.62), (22.5, -6.12)])                # pli : angle depuis Y (degrés) et z [M] N694PB et TBM 980
+_LIGNE = np.array([(59, -1.15), (52, -1.85), (45.5, -2.52), (39.5, -3.18), (33, -3.90), (27, -4.62), (21, -5.25), (15, -5.80)])                                            # filet en relief, devant le pli [M] mêmes photos ; [E] nature et relief
+EP_OREILLE, DEDANS = .105, .16
+
+
+def _fin(L, t):      # courbe régulière par des points, t de 0 à 1
+    q = np.linspace(0, 1, len(L)); return np.stack([pchip(q, L[:, i])(np.asarray(t, float)) for i in range(L.shape[1])], -1)
+
+
+def _sur_cyl(phi, z, r=RC): f = np.radians(phi); return np.stack([r * np.sin(f), r * np.cos(f) - _BAISSE(z), z], -1)
+
+
+def oreilles():
+    """les deux oreilles (coques fermées de .105 in, coins et bord arrondis) et leurs filets ; normales exactes"""
+    V, FA, NO, UV = [], [], [], []; lb = float(np.linalg.norm(np.diff(_BORD, axis=0), axis=1).sum()); rb, ra, bi = .24, .17, .034
+    T_ = np.r_[rb * (1 - np.cos(np.linspace(0, PI / 2, 5))) / lb, np.linspace(.11, .90, 8), 1 - ra * (1 - np.cos(np.linspace(PI / 2, 0, 4))) / lb]; m = 3
+    pli = lambda t: _sur_cyl(*np.moveaxis(_fin(_PLI, t), -1, 0)); bord = lambda t: _fin(_BORD, t)
+    def S(t, w): t, w = np.broadcast_arrays(np.asarray(t, float), np.asarray(w, float)); p, b = pli(t), bord(t); return p + w[..., None] * (b - p)
+    def N(t, w): h = 2e-3; t, w = np.broadcast_arrays(np.asarray(t, float), np.asarray(w, float)); a = S(np.clip(t + h, 0, 1), w) - S(np.clip(t - h, 0, 1), w); b = S(t, w + h) - S(t, w - h); n = np.cross(a, b); n /= np.linalg.norm(n, axis=-1, keepdims=True); return n * np.sign((n @ np.array([0, .8, .6])))[..., None]
+    larg = np.linalg.norm(bord(T_) - pli(T_), axis=1)
+    def wmax(r0):      # recul du bord dans les deux coins, plus r0 tout autour
+        u, v = T_ * lb, (1 - T_) * lb; k = np.where(u < rb, rb - np.sqrt(np.maximum(rb ** 2 - (rb - u) ** 2, 0)), 0) + np.where(v < ra, ra - np.sqrt(np.maximum(ra ** 2 - (ra - v) ** 2, 0)), 0); return 1 - (k + r0) / larg
+    def nappe(r0, d):      # sommets d'une face : rangées t, colonnes w ; r0 = retrait du bord, d = enfoncement sous la face
+        t = T_.copy(); t[0], t[-1] = r0 / lb, 1 - r0 / lb; W = wmax(r0); w = -DEDANS / larg; g = np.concatenate([w[:, None], (W[:, None] * np.arange(1, m + 1)[None] / m)], 1); tt = np.repeat(t[:, None], m + 1, 1); return S(tt, g) - d * N(tt, np.maximum(g, 0)), N(tt, np.maximum(g, 0)), np.stack([tt * lb, g * larg[:, None]], -1)
+    A, NA, UA = nappe(bi, 0.0); B, NB, UB = nappe(0.0, bi); C, NC, UC = nappe(0.0, EP_OREILLE - bi); D, ND, UD = nappe(bi, EP_OREILLE); n = len(T_); tour = [(0, j) for j in range(m + 1)] + [(i, m) for i in range(1, n)] + [(n - 1, j) for j in range(m - 1, -1, -1)]
+    I = tuple(np.array(tour).T); Bt = B[I]; tg = np.gradient(Bt, axis=0); tg[m] = Bt[m + 1] - Bt[m - 1]; O = np.cross(tg, NB[I]); O /= np.linalg.norm(O, axis=1, keepdims=True); O *= np.sign(((Bt - S(.5, .45)) * O).sum(1).mean())
+    for sg in (1, -1):
+        mi = np.array([sg, 1, 1.0])
+        def met(P, F_, Nc, U):      # P (k, 3) local, F_ faces, Nc normales par coin, U uv par coin
+            o = sum(len(x) for x in V); V.append(monde(P * mi)); R = MR[:3, :3].T
+            for f, q, u in zip(F_, Nc, U):
+                f, q, u = list(f), [np.asarray(x) * mi @ R for x in q], list(u)
+                a, b, d = (V[-1][i] for i in f[:3]); g = np.cross(b - a, d - a)
+                if g @ sum(q) < 0: f, q, u = f[::-1], q[::-1], u[::-1]
+                FA.append(tuple(o + i for i in f)); NO.extend(q); UV.extend(u)
+        dec = 40 * (sg > 0); ix = lambda i, j: i * (m + 1) + j; Q = [(ix(i, j), ix(i, j + 1), ix(i + 1, j + 1), ix(i + 1, j)) for i in range(n - 1) for j in range(m)]
+        for P, Nn, U, s_, du in ((A, NA, UA, 1, 0), (D, ND, UD, -1, 14)): p, nn, uu = P.reshape(-1, 3), s_ * Nn.reshape(-1, 3), U.reshape(-1, 2) + [dec + du, 0]; met(p, Q, [[nn[i] for i in q] for q in Q], [[uu[i] for i in q] for q in Q])
+        k = len(tour); L_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Bt, axis=0), axis=1))]; H_ = [(A[I], NA[I], 0), (B[I], O, .05), (C[I], O, .05 + EP_OREILLE - 2 * bi), (D[I], -ND[I], .1 + EP_OREILLE - 2 * bi)]; P = np.concatenate([h[0] for h in H_]); q, nn, uu = [], [], []
+        for r in range(3):
+            for i in range(k - 1): q.append((r * k + i, r * k + i + 1, (r + 1) * k + i + 1, (r + 1) * k + i)); nn.append([H_[r][1][i], H_[r][1][i + 1], H_[r + 1][1][i + 1], H_[r + 1][1][i]]); uu.append([(dec + 28 + L_[i], H_[r][2]), (dec + 28 + L_[i + 1], H_[r][2]), (dec + 28 + L_[i + 1], H_[r + 1][2]), (dec + 28 + L_[i], H_[r + 1][2])])
+        met(P, q, nn, uu); J = [(i * 1, i + 1, n + i + 1, n + i) for i in range(n - 1)]; P = np.concatenate([A[:, 0], D[:, 0]]); g = np.array([-.8, -.6, 0]); met(P, J, [[g] * 4 for _ in J], [[(dec + 28 + i, 2), (dec + 29 + i, 2), (dec + 29 + i, 2.2), (dec + 28 + i, 2.2)] for i in range(n - 1)]); e0 = [A[0, 0], B[0, 0], C[0, 0], D[0, 0]]; e1 = [A[-1, 0], B[-1, 0], C[-1, 0], D[-1, 0]]
+        for e_, g in ((e0, (0, -.6, .8)), (e1, (0, .6, -.8))): met(np.array(e_), [(0, 1, 2, 3)], [[np.array(g, float)] * 4], [[(dec + 30, 3), (dec + 30, 3.05), (dec + 30.1, 3.05), (dec + 30.1, 3)]])
+        # filet en relief
+        t = np.linspace(0, 1, 15); q = _fin(_LIGNE, t); p = _sur_cyl(q[:, 0], q[:, 1]); nr = np.stack([np.sin(np.radians(q[:, 0])), np.cos(np.radians(q[:, 0])), 0 * t], 1); tg = np.gradient(p, axis=0); tr = np.cross(nr, tg); tr /= np.linalg.norm(tr, axis=1, keepdims=True); k = np.minimum(1, np.minimum(t, 1 - t) / .10); ha = .024 * np.sqrt(k) - .004 * (k <= 0)
+        prof = [(-.055, -.035 * np.ones(15)), (-.028, ha), (.028, ha), (.055, -.035 * np.ones(15))]; P = np.concatenate([p + e_ * tr + h_[:, None] * nr for e_, h_ in prof]); lg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]; q, nn, uu = [], [], []; nv = [-tr, norme_(nr - .55 * tr), norme_(nr + .55 * tr), tr]
+        for r in range(4):
+            r2 = (r + 1) % 4
+            for i in range(14): q.append((r * 15 + i, r * 15 + i + 1, r2 * 15 + i + 1, r2 * 15 + i)); nn.append([nv[r][i], nv[r][i + 1], nv[r2][i + 1], nv[r2][i]] if r < 3 else [-nr[i], -nr[i + 1], -nr[i + 1], -nr[i]]); uu.append([(dec + 28 + lg[i], 5 + .1 * r), (dec + 28 + lg[i + 1], 5 + .1 * r), (dec + 28 + lg[i + 1], 5.1 + .1 * r), (dec + 28 + lg[i], 5.1 + .1 * r)])
+        for i, s_ in ((0, -1), (14, 1)): q.append(tuple(r * 15 + i for r in range(4))); nn.append([s_ * norme(tg[i])] * 4); uu.append([(dec + 45, 5), (dec + 45.05, 5), (dec + 45.05, 5.1), (dec + 45, 5.1)])
+        met(P, q, nn, uu)
+    return T._objet("EQ_RADAR_OREILLES", np.concatenate(V), FA, np.array(NO), np.array(UV, float), ["fuselage_ext"] * len(FA))
+
+
+def contour_mastic(n=361):
+    """ligne (u, v) où le corps rencontre la peau : de l'extrados côté emplanture (sous l'oreille), autour de la queue, à l'extrados côté bout d'aile"""
+    ce = np.array([-X0, 8.0]); v0 = -1.7; A = np.linspace(math.atan2(v0 - 8.0, 5.9), PI + math.atan2(8.0 - v0, 5.9), n); d = np.stack([np.cos(A), np.sin(A)], 1); t = np.linspace(.5, 24, 471); L = []
+    for q in d: X = PEAU.point(ce + t[:, None] * q); f = nacelle(X); i = np.nonzero((f[:-1] < 0) & (f[1:] >= 0))[0][-1]; k = f[i] / (f[i] - f[i + 1]); L.append(ce + (t[i] + k * (t[i + 1] - t[i])) * q)
+    L = np.array(L); s = T.longueur(L, False); g = [0.0]
+    while g[-1] < s[-1]: q = T.au_long(L, [g[-1]], False)[0]; g.append(g[-1] + (.45 if q[1] < 1.3 else 1.7 if q[1] < 15 else .95 if q[1] < 20 else .32))
+    g = np.array(g) * s[-1] / g[-1]; return T.au_long(L, g, False)
+
+
+def sur_corps(y, a, cote):
+    """point du flanc du corps à la hauteur y, à la station a (cote = +1 bout d'aile, -1 emplanture), et sa normale"""
+    x = X0 + cote * np.linspace(.2, 7, 400); P = np.stack([x, np.full(400, y), np.full(400, a)], 1); f = nacelle(P); i = np.nonzero((f[:-1] < 0) & (f[1:] >= 0))[0][-1]; k = f[i] / (f[i] - f[i + 1]); p = P[i] + k * (P[i + 1] - P[i]); return p, c.gradient(nacelle, p[None])[0]
+
+
+# --- radome : génératrice (abscisse curviligne depuis le plan des vis)
+_b = np.r_[np.linspace(0, .80, 7), np.linspace(.80, 1, 5)[1:]] * PI / 2; _bf = np.linspace(0, PI / 2, 2001); _ell = lambda b: np.stack([RD["cylindre"] + 11.1 * np.sin(b), RR * np.cos(b)], -1); _gf = np.vstack([[[Z_JOINT, RR]], _ell(_bf)]); _gs = np.r_[0, np.cumsum(np.linalg.norm(np.diff(_gf, axis=0), axis=1))] + Z_JOINT
+def generatrice(v): return np.stack([np.interp(v, _gs, _gf[:, 0]), np.interp(v, _gs, _gf[:, 1])], -1)
+
+
+def carte_radome(phi):
+    """carte d'une bande : u = travers (vers phi croissant), v = le long de la génératrice depuis le plan des vis ; phi compté de Y local vers X local"""
+    def point(u, v): q = generatrice(v); f = phi - u / np.maximum(q[:, 1], .5); P = np.stack([q[:, 1] * np.sin(f), q[:, 1] * np.cos(f), q[:, 0]], 1); return P @ MR[:3, :3].T + MR[:3, 3]
+    def normale(u, v): e = .02; q0, q1 = generatrice(v - e), generatrice(v + e); t = (q1 - q0) / np.linalg.norm(q1 - q0, axis=1, keepdims=True); q = generatrice(v); f = phi - u / np.maximum(q[:, 1], .5); N = np.stack([t[:, 0] * np.sin(f), t[:, 0] * np.cos(f), -t[:, 1]], 1); return N @ MR[:3, :3].T
+    return T.CarteFonction(point, normale)
+
+
+V_BANDE = (-.02, 13.35)                                                        # les bandes finissent 8 cm avant le nez (axe)
+_LAT = np.array([-.185, -.172, -.148, .148, .172, .185]); _HAUT = np.array([-.02, .017, .004, .004, .017, -.02])
+
+
+def bandes():
+    """quatre parafoudres : ruban noir à bords relevés, points métalliques au fond"""
+    p, pts = Piece(), Piece(); rang = [q for q in np.interp(_b, _bf, _gs[1:]) if q < V_BANDE[1] - .5]; rang = np.array(sorted(rang + [(a + b) / 2 for a, b in zip(rang[:-1], rang[1:])] + [2.5])); V = np.r_[V_BANDE[0], rang, V_BANDE[1] - np.array([.20, .10, .03, 0])]; W = np.r_[np.ones(len(V) - 3), .86, .55, .20]; n, m = len(V), len(_LAT)
+    for k in (1, 3, 5, 7):
+        C = carte_radome(k * PI / 4); P = np.stack([(_LAT[None] * W[:, None]).ravel(), np.repeat(V, m)], 1); X = C.point(P, np.tile(_HAUT, n)); FA, U = [], []
+        for i in range(n - 1):
+            for j in range(m - 1): q = (i * m + j, i * m + j + 1, (i + 1) * m + j + 1, (i + 1) * m + j); FA.append(q); U.append([(40 * k + _LAT[r % m], V[r // m]) for r in q])
+        p.ajoute(X, FA, U, "antenne_noire"); v = np.arange(.36, V_BANDE[1] - .12, .1385); r = .054; A = 2 * PI * np.arange(6) / 6; B = np.concatenate([np.stack([r * np.sin(A), q + r * np.cos(A)], 1) for q in v]); X = C.point(B, .017); FA, U = [], []      # pastilles hexagonales, à .013 in du fond
+        for i in range(len(v)): q = tuple(6 * i + j for j in range(5, -1, -1)); FA.append(q); U.append([(40 * k + B[r_][0], B[r_][1]) for r_ in q])
+        pts.ajoute(X, FA, U, "inox_poli")
+    return garde_sens(p), garde_sens(lisse(pts, 60))
+
+
+def radar():
+    prof = [(Z_JOINT + .03, 0), (Z_JOINT + .03, 5.86), (Z_JOINT + .05, 5.925), (Z_JOINT + .115, 5.925), (Z_JOINT + .12, RR)] + [tuple(q) for q in _ell(_b)[:-1]] + [(RD["cylindre"] + 11.1, 0.0)]; fins = ["antenne_noire", "alu_brosse", "alu_brosse"] + ["antenne_noire"] * (len(prof) - 4)
+    R = revolution(prof, 48, "antenne_noire", fins=fins, ang0=0.0).T(MR); rub, pts = bandes(); L = []
+    for k in range(8): f = k * PI / 4; n = EX * math.sin(f) + EY * math.cos(f); L.append(F.repere(OR + n * (RR - .004), n, UR) @ rot("Z", 23.0 * k + 11))
+    vis = garde_sens(T.seme(vis_ronde_croix(.44, 12), L)); vis.angle = 50.0
+    haut = c.coule(coque_haute, (170.9, -5.4, -144.0), (185.1, 2.2, -129.4), "EQ_RADAR_COLLIER", triangles=1150, fin="fuselage_ext", pas=.05); ore = oreilles()
+    bas = c.coule(corps_bas, (171.6, -10.8, -144.0), (184.5, -1.0, -129.3), "EQ_RADAR_CORPS", triangles=850, fin="fuselage_ext", pas=.07)
+    que = c.coule(queue_bas, (172.6, -9.8, -154.2), (183.6, -5.0, -143.4), "EQ_RADAR_QUEUE", triangles=360, fin="fuselage_ext", pas=.06)
+    C = contour_mastic(); mas = T.moulure(PEAU, C, [(-.10, -.03), (.075, -.03), (.055, .016), (-.10, .11)], "mastic_noir", ferme=False)
+    E = EMPREINTE[3:-3]; X = np.stack([X0 + E[:, 0], E[:, 1]], 1); lis = T.moulure(PEAU, uv(X[:, 0], X[:, 1], "h"), [(-.02, -.02), (.040, -.02), (.040, .006), (-.02, .034)], "mastic_noir", ferme=False)
+    # vis fraisées : deux derrière la fente, deux au bout de la queue, deux sur la peau du bord d'attaque à côté des oreilles
+    Mv = []; av = A_FENTE - .48
+    for s in (1, -1):
+        q = C[np.argmin(np.where(((C[:, 0] + X0) * -s > 0) & (C[:, 1] > 2), np.abs(PEAU.point(C)[:, 2] - av), 99))]; y = PEAU.point(q[None])[0, 1] - .64; p, n = sur_corps(y, av, s); Mv.append(F.repere(p, n, (0, 0, 1)) @ rot("Z", 30 + 20 * s))
+    gros = T.seme(vis_plate(.46, 14, .012, .08), Mv); Mb = []
+    for s in (1, -1):
+        x = X0 + .85 * s; y = np.linspace(-6.0, -9.0, 300); P = np.stack([np.full(300, x), y, np.full(300, A_QUEUE + .62)], 1); f = nacelle(P); i = np.nonzero((f[:-1] < 0) & (f[1:] >= 0))[0][-1]; p = P[i]; Mb.append(F.repere(p, c.gradient(nacelle, p[None])[0], (0, 0, 1)))
+    gros = gros + T.seme(vis_plate(.25, 10, .008), Mb) + T.seme(vis_plate(.30, 12), [pose(x, float(G.BOUDIN_H(x)) + G.RETRAIT_VIS_BOUDIN, "h") for x in (183.45, 172.55)])
+    k = dict(cote="g")
+    return [dict(p=R, nom="EQ_RADOME", libelle="Radome du radar météo Garmin, noir brillant, sur l'aile gauche", ref="[M] F-HEGM, EBACE 2023 ; [O] GWX 8000", eclate=(0, 0, 22), atlas="Y", densite=1.2, niv=5, **k),
+            dict(p=rub, nom="EQ_RADOME_RUBANS", libelle="Quatre rainures des parafoudres du radome, à bords fins", ref="[M] F-HEGM", eclate=(0, 0, 24), atlas="Y", densite=1.1, ouvert=1, **k),
+            dict(p=pts, nom="EQ_RADOME_POINTS", libelle="Parafoudres segmentés : pastilles de métal qui guident la foudre le long du radome", ref="[M] F-HEGM : pas .14 in", eclate=(0, 0, 25), atlas="X", densite=1.0, niv=1, ouvert=1, **k),
+            dict(p=vis, nom="EQ_RADOME_VIS", libelle="Huit vis à tête ronde cruciforme qui tiennent le radome", ref="[M] F-HEGM", eclate=(0, 0, 27), atlas="X", densite=1.4, niv=1, ouvert=1, **k),
+            dict(p=haut, nom="EQ_RADAR_COLLIER", libelle="Capot du dessus : prolonge le radome et meurt en langue sur l'extrados", ref="[M] F-HEGM, EBACE 554, TBM 980, vue de dessus officielle ; [E] congés", eclate=(0, 9, 6), atlas="Y", densite=1.2, niv=5, **k),
+            dict(p=ore, nom="EQ_RADAR_OREILLES", libelle="Oreilles du capot : deux lèvres minces qui passent au-dessus du bord d'attaque sans le toucher", ref="[M] bord et pli mesurés sur quatre photos calées ; [E] épaisseur, filet en relief", eclate=(0, 9, 6), atlas="Y", densite=1.3, niv=5, **k),
+            dict(p=bas, nom="EQ_RADAR_CORPS", libelle="Corps de la nacelle du radar, fondu dans le bord d'attaque", ref="[M] F-HEGM, EBACE 554, N850BN", eclate=(0, -7, 6), atlas="Y", densite=1.2, niv=5, **k),
+            dict(p=que, nom="EQ_RADAR_QUEUE", libelle="Queue de la nacelle, démontable, sous l'intrados", ref="[M] EBACE 554, N850BN", eclate=(0, -10, -4), atlas="Y", densite=1.1, niv=5, **k),
+            dict(p=mas, nom="EQ_RADAR_MASTIC", libelle="Cordon de mastic entre la nacelle et l'aile", ref="[P] F-HEGM, N850BN", eclate=(0, -3, 2), atlas="X", densite=.7, **k),
+            dict(p=lis, nom="EQ_RADAR_LISERE", libelle="Filet de mastic au bord du carénage du dessus", ref="[P] vue officielle, TBM 980", eclate=(0, 5, 0), atlas="X", densite=.7, **k),
+            dict(p=garde_sens(gros), nom="EQ_RADAR_VIS", libelle="Vis fraisées de la queue de nacelle et du bord d'attaque", ref="[P] F-HEGM, N850BN", eclate=(0, -14, 0), atlas="X", densite=1.2, niv=1, ouvert=1, **k)]
+
+
+# ================================================================== PITOT (AN5812, un par aile)
+PI_ = G.PITOT; PROFIL_AN = np.array([(.0, .0), (.053, .285), (.160, .485), (.321, .640), (.482, .711), (.696, .749), (.910, .732), (1.125, .671), (1.339, .572), (1.660, .367), (1.875, .157), (1.915, .0)])
+NA = norme((.1135, -1.0, 0.0))                                                 # perpendiculaire à l'aile, vers le bas
+
+
+def profil_mat(k=1.0, av=.9575):
+    """contour du mât (X vers l'avant, Y) : profil de la norme agrandi k fois, corde centrée sur X = 0"""
+    s, e = PROFIL_AN[:, 0] * k, PROFIL_AN[:, 1] * k / 2; x = av * k - s; return [(x[0], 0.0)] + list(zip(x[1:-1], e[1:-1])) + [(x[-1], 0.0)] + list(zip(x[1:-1][::-1], -e[1:-1][::-1]))
+
+
+def pitot():
+    x, av = PI_["x"], PI_["a"]; a = av - .99; o = PEAU.point(uv(x, a, "b"))[0]; M = F.repere(o, NA, (0, 0, 1)); prof = float(PI_["sous_peau"]); D = Decale(x, a, "b"); z1 = 1.05      # le mât peint descend à 1,05 in, le tube coudé continue
+    ovale = F.adouci([(1.36, -.40), (1.36, .40), (.55, .68), (-.75, .60), (-1.45, .16), (-1.45, -.16), (-.75, -.60), (.55, -.68)], [.35, .35, .8, .9, .12, .12, .9, .8], 24)
+    emb = semelle("EQ_PITOT_EMBASE", D, ovale, d0=-.06, d1=.055, maille=(1.2, 1.2)); mat = F.bloc(profil_mat(1.075), -.30, z1, .035, "fuselage_ext").T(M); L = []
+    for sx in (.9575 * 1.075 - .336, .9575 * 1.075 - .336 - 1.10):
+        for sy in (1, -1): st = (.9575 * 1.075 - sx) / 1.075; e = float(np.interp(st, PROFIL_AN[:, 0], PROFIL_AN[:, 1])) * 1.075 / 2; de = float(np.interp(st + .05, PROFIL_AN[:, 0], PROFIL_AN[:, 1]) - np.interp(st - .05, PROFIL_AN[:, 0], PROFIL_AN[:, 1])) / .2; L.append(F.repere((sx, sy * (e - .004), .74), (de, sy, 0), (0, 0, 1)))
+    vis = T.seme(petite_vis(.21, 8), [M @ q for q in L]); vis = vis + T.seme(petite_vis(.20, 7), [q for q in D.reperes([(1.10, .0), (-.98, .28), (-.98, -.28)], .05)])
+    # tube coudé chromé : mât profilé à coin arrière-bas arrondi, tube horizontal, nez conique percé
+    Mxz = np.eye(4); Mxz[:3, 0], Mxz[:3, 1], Mxz[:3, 2] = (1, 0, 0), (0, 0, 1), (0, -1, 0); r = PI_["d"] / 2; tip = .9575 + 3.5; cote_ = F.adouci([(-.95, .6), (.96, .6), (.96, prof + r), (-.95, prof + r)], [.02, .02, .02, 1.15], 12)
+    mt = c.inter(c.prisme(profil_mat(1.0), np.eye(4), .6, prof + r + .2, r=.02), c.prisme(cote_, Mxz, -1, 1, r=.02), r=.10); tu = c.cylindre((-.15, 0, prof), (tip - .625, 0, prof), r, ch=.01); ne = c.cylindre((tip - .64, 0, prof), (tip, 0, prof), r, ch=.02, rb=.150)
+    f = c.moins(c.union(mt, c.union(tu, ne, r=.12), r=.28), c.cylindre((tip - .55, 0, prof), (tip + .3, 0, prof), .118, ch=.004), r=.012); chaud = c.plan((2.55, 0, 0), (-1, 0, 0))
+    tb = c.coule(f, (-1.05, -.45, .55), (tip + .05, .45, prof + r + .08), "EQ_PITOT_TUBE", triangles=560, fin="chrome", M=M, pas=.035, zones=[(chaud, "acier_chaud")], directions=np.vstack([np.eye(3)[1:], -np.eye(3)[1:], [[1, 0, 0]]]))
+    trous = somme([revolution([(0, .055), (.004, 0)], 8, "fond_vis").T(M @ F.repere(p, n, (0, 1, 0))) for p, n in (((1.9, 0, prof + r - .001), (0, 0, 1)), ((-.40, 0, prof + r - 1.15 + 1.15 * math.cos(math.asin(.60 / 1.15)) - .002), (-.60, 0, .98)))]); fond = extrusion(cercle(0, 0, .112, 10), 0, .02, fin="interieur_noir").T(M @ F.repere((tip - .40, 0, prof), (1, 0, 0), (0, 1, 0)))
+    return [dict(p=emb, nom="EQ_PITOT_EMBASE", libelle="Embase du pitot, qui épouse l'intrados", ref="[P] F-HAHF, N961PG ; [E] contour", eclate=(0, -4, 0), atlas="Y"), dict(p=mat, nom="EQ_PITOT_MAT", libelle="Mât caréné du pitot, peint", ref="[P] ; [E] hauteur", eclate=(0, -7, 0), atlas="Y", densite=1.2),
+            dict(p=tb, nom="EQ_PITOT_TUBE", libelle="Tube de Pitot AN5812 chauffant, chromé, bout bruni par la chaleur", ref="[O] AN5812", eclate=(0, -11, 0), atlas="X", densite=1.4), dict(p=trous + fond, nom="EQ_PITOT_TROUS", libelle="Prise de pression totale et trous de drainage du pitot", ref="[O] AN5812", eclate=(0, -11, 0), atlas="X", niv=1, ouvert=1),
+            dict(p=vis, nom="EQ_PITOT_VIS", libelle="Vis du mât et de l'embase du pitot", ref="[O] quatre vis du mât ; [E] trois vis d'embase", eclate=(0, -14, 0), atlas="X", niv=1, densite=1.2, ouvert=1)]
+
+
+# ================================================================== PALETTE DE DECROCHAGE (aile droite)
+def palette():
+    x, l = G.PALETTE_D["x"], G.PALETTE_D["l"]; h = l / 2; v0, v1 = -1.35, 3.05; C = np.array(F.rect(l, v1 - v0, .34, -x, (v0 + v1) / 2)); vf = (.20, 1.35); fente = np.array(F.rect(.34, vf[1] - vf[0], .12, -x, sum(vf) / 2))
+    pl = T.tole("EQ_PALETTE_PLATINE", PEAU, C, [fente], d0=-.03, d1=.066, maille=(1.5, .30), bord=(1.0, .32), biseau=.018, fin="alu_brosse", fin_dos="alu_brosse", fin_chant="alu_brosse"); fo = T.tole("EQ_PALETTE_FENTE", PEAU, np.array(F.rect(.42, vf[1] - vf[0] + .08, .1, -x, sum(vf) / 2)), d0=-.02, d1=.046, maille=(.5, .30), bord=(.5, .3), biseau=.004, fin="interieur_noir", fin_dos="interieur_noir")
+    M = T.reperes(PEAU, [(-x, 1.02)], .03, (0, 1.0))[0]      # X local vers l'arrière (sous l'aile), Z sortant
+    pal = extrusion(F.adouci([(-.10, 0), (.10, 0), (.10, .30), (.34, .34), (.34, .74), (-.34, .74), (-.34, .34), (-.10, .30)], [0, 0, .04, .05, .10, .10, .05, .04], 45), -.022, .022, fin="inox").T(M @ rot("Y", 12) @ F.repere((0, 0, 0), (1, 0, 0), (0, 1, 0)))
+    vis = T.seme(vis_plate(.30, 12, .004), T.reperes(PEAU, [(-x + s * (h - .34), v) for s in (1, -1) for v in (v0 + .32, v1 - .32)], .066)); k = dict(cote="d")
+    return [dict(p=pl, nom="EQ_PALETTE_PLATINE", libelle="Platine de métal nu du détecteur de décrochage, au bord d'attaque de l'aile droite", ref="[M] N961PG, F-HAHF", eclate=(0, 0, 10), atlas="X", densite=1.2, **k), dict(p=fo, nom="EQ_PALETTE_FENTE", libelle="Fond de la fente de la palette", ref="[P]", eclate=(0, 0, 8), atlas="X", densite=.6, **k),
+            dict(p=pal, nom="EQ_PALETTE", libelle="Palette du détecteur de décrochage, dégivrée électriquement", ref="[P] N961PG ; [E] forme", eclate=(0, 0, 14), atlas="X", densite=1.4, **k), dict(p=garde_sens(vis), nom="EQ_PALETTE_VIS", libelle="Quatre vis de la platine", ref="[P]", eclate=(0, 0, 16), atlas="X", niv=1, ouvert=1, **k)]
+
+
+# ================================================================== SONDE DE TEMPERATURE (aile gauche)
+def sonde():
+    o = G.OAT; x, a, r, h = o["x"], o["a"], o["d"] / 2, float(o["h"]); D = Decale(x, a, "b"); M = pose(x, a, "b"); pl = semelle("EQ_SONDE_EMBASE", D, F.enveloppe([(0, 0, .40), (.52, 0, .20), (-.52, 0, .20)], 16), d0=-.04, d1=.05, fin="alu_brosse", maille=(.6, .6))
+    p = six_pans(.55, .20, 0, "acier_nu", .045) + revolution([(.20, 0), (.20, .215), (.30, .215), (.34, r), (h - .06, r), (h - .015, r * .72), (h, 0)], 14, "acier_chaud"); vis = T.seme(petite_vis(.20, 8), D.reperes([(.52, 0), (-.52, 0)], .046)); k = dict(cote="g")
+    return [dict(p=pl, nom="EQ_SONDE_EMBASE", libelle="Embase de la sonde de température extérieure", ref="[P] F-HAHF EBACE ; [E] contour", eclate=(0, -4, 0), atlas="X", **k), dict(p=p.T(M), nom="EQ_SONDE", libelle="Sonde de température extérieure, sous l'aile gauche", ref="[M] tige de 7,5 mm, haute de 42 mm", eclate=(0, -8, 0), atlas="X", densite=1.4, **k),
+            dict(p=vis, nom="EQ_SONDE_VIS", libelle="Vis de l'embase de la sonde", ref="[P]", eclate=(0, -11, 0), atlas="X", niv=1, ouvert=1, **k)]
+
+
+# ================================================================== CARBURANT
+BO = G.BOUCHON
+
+
+def bouchon():
+    x, a, rb, rt, rw = BO["x"], BO["a"], BO["d"] / 2, BO["trou"], BO["d_blanc"] / 2; D = Decale(x, a, "h"); M = pose(x, a, "h"); n = 40; ri = rt - .10
+    blanc = T.moulure(PEAU, D(cercle(0, 0, (ri + rw) / 2, n)), [(-(rw - ri) / 2, -.05), ((rw - ri) / 2, -.05), ((rw - ri) / 2 - .008, .014), (-(rw - ri) / 2 + .02, .018)], "autocollant_blanc")
+    emb = revolution([(-.16, rb - .45), (-.16, rt + .32), (-.24, rt + .32), (-.24, rb + .02), (-1.05, rb - .02), (-1.05, rb - .20)], 28, "alu_noir_fond", ferme=True).T(M); joint = revolution([(-.18, rt - .24), (-.065, rt - .24), (-.065, rt - .015), (-.18, rt - .015)], 36, "gris_boitier", ferme=True).T(M)
+    # bouchon rouge : couronne à vingt crans carrés, calotte, poignée en T repliée dans son logement
+    N, pr = 20, .17; q = 2 * PI / N; dents = []
+    for i in range(N): t = i * q; dents += [(rb * math.cos(t - .27 * q), rb * math.sin(t - .27 * q)), (rb * math.cos(t + .27 * q), rb * math.sin(t + .27 * q)), ((rb - pr) * math.cos(t + .31 * q), (rb - pr) * math.sin(t + .31 * q)), ((rb - pr) * math.cos(t + .69 * q), (rb - pr) * math.sin(t + .69 * q))]
+    cap = F.bloc(dents, -.12, .058, .02, "rouge_peint") + revolution([(.04, 0), (.04, rb - pr - .03), (.085, rb - pr - .06), (.115, rb - .36), (.120, 0)], 32, "rouge_peint", seuil=50)
+    # poignée : barre arquée côté arrière, tige vers l'axe [O] dessin du manuel, pivotée pour que « FWD » soit vers le nez
+    R0, R1 = 1.02, 1.80; an = np.radians(np.linspace(180 - 52, 180 + 52, 9)); arc = [(R1 * math.cos(t), R1 * math.sin(t)) for t in an] + [(R0 * math.cos(t), R0 * math.sin(t)) for t in an[::-1] if abs(math.degrees(t) - 180) > 28];
+    haut_ = [p for p in arc[9:] if p[1] < 0]; bas_ = [p for p in arc[9:] if p[1] >= 0]; T_ = arc[:9] + haut_ + [(-.83, -.56), (.18, -.56), (.46, -.26), (.46, .26), (.18, .56), (-.83, .56)] + bas_; poi = F.bloc(T_, .10, .205, .035, "rouge_vif")
+    creux = extrusion([(1.93 * math.cos(t), 1.93 * math.sin(t)) for t in np.radians(np.linspace(180 - 57, 180 + 57, 12))] + [(.80 * math.cos(t), .80 * math.sin(t)) for t in np.radians(np.linspace(180 + 62, 180 - 62, 8))], .10, .134, fin="joint_brun"); axe = revolution([(.19, 0), (.19, .24), (.225, .24), (.245, .20), (.245, .07), (.215, .05), (.215, 0)], 14, "inox", seuil=30)
+    L = [dict(p=blanc, nom="EQ_BOUCHON_ANNEAU", libelle="Anneau blanc du remplissage de carburant", ref="[M] DGA, F-HAHF ; [P]", eclate=(0, 5, 0), atlas="Y", densite=1.2), dict(p=emb + joint, nom="EQ_BOUCHON_EMBASE", libelle="Embase usinée du remplissage, serrée sous la peau, et son joint", ref="[E] coupe de l'embase", eclate=(0, 2, 0), atlas="X", densite=.6),
+         dict(p=cap.T(M), nom="EQ_BOUCHON", libelle="Bouchon de carburant rouge à vingt crans", ref="[O] dessin du manuel ; [M] diamètre", eclate=(0, 9, 0), atlas="X", densite=1.3), dict(p=creux.T(M), nom="EQ_BOUCHON_LOGEMENT", libelle="Logement de la poignée dans le bouchon", ref="[O] dessin du manuel", eclate=(0, 10, 0), atlas="X"),
+         dict(p=poi.T(M) + axe.T(M), nom="EQ_BOUCHON_POIGNEE", libelle="Poignée en T repliée : soulever et tourner", ref="[O] dessin du manuel", eclate=(0, 13, 0), atlas="X", densite=1.3)]
+    return L
+
+
+def plaque_terre():
+    """plaque dressée dans le sens de la corde, dessus descendant vers l'arrière [P] DGA1372, guide 960 p. 6"""
+    t = G.TERRE; af, ar = t["a"]; a = (af + ar) / 2; l = af - ar; D = Decale(t["x"], a, "h"); o = PEAU.point(uv(t["x"], a, "h"))[0]; q = PEAU.point(D([(l / 2, 0), (-l / 2, 0)])); X = norme(q[0] - q[1]); N = norme(np.cross(np.cross(X, (-.1135, 1, 0)), X)); M = F.repere(o, np.cross(X, N), X); h = float(t["h"])
+    lame = F.bloc(F.adouci([(l / 2, -.12), (l / 2 - .10, h), (-l / 2 + .12, h * .62), (-l / 2, -.12)], [0, .30, .30, 0], 18), -.05, .05, .02, "alu_brosse", bas=.02, trous=[cercle(l / 2 - .62, h * .55, .14, 14)]).T(M); pied = semelle("EQ_TERRE_PIED", D, F.rect(l + .30, .74, .22), d0=-.04, d1=.055, fin="alu_brosse", maille=(1.2, .8))
+    prise = tube(-.075, .075, .10, .185, 14, "inox", .015).T(M @ tra(l / 2 - .62, h * .55, 0)); vis = T.seme(petite_vis(.21, 8), D.reperes([(sx, sy) for sx in (1.45, -1.45) for sy in (.22, -.22)], .05))
+    return [dict(p=lame + prise, nom="EQ_TERRE", libelle="Plaque de mise à la terre pour l'avitaillement, en métal nu, avec sa prise", ref="[M] DGA1372, 960 ; [E] prise", eclate=(0, 6, 0), atlas="X", densite=1.2), dict(p=pied, nom="EQ_TERRE_PIED", libelle="Pied de la plaque de mise à la terre", ref="[E]", eclate=(0, 3, 0), atlas="X"), dict(p=vis, nom="EQ_TERRE_VIS", libelle="Vis du pied de la plaque de terre", ref="[E]", eclate=(0, 9, 0), atlas="X", niv=1, ouvert=1)]
+
+
+def mise_a_l_air():
+    """demi-ogive creuse, pointe vers l'avant, ouverte vers l'arrière [P] D-FBNV, F-HAHF EBACE"""
+    m_ = G.MISE_A_L_AIR; af, ar = m_["a"]; L = af - ar; w, h = float(m_["l"]) / 2, float(m_["h"]); D = Decale(m_["x"], af, "b"); st = np.r_[.004, .02, .06, .13, .24, .38, .55, .76, 1.0]; f = (1 - (1 - st) ** 2.15) ** .60; th = np.linspace(0, PI, 13); e = .055
+    def rang(s, k, de=0.0, fd=-.07):      # une section : demi-ellipse posée, plus un bord enfoui sous la peau
+        y = np.r_[(w * k - de) * np.cos(th[0]), (w * k - de) * np.cos(th), (w * k - de) * np.cos(th[-1])]; z = np.r_[fd, (h * k - de) * np.sin(th), fd]; return PEAU.point(D(np.stack([np.full(len(y), -s * L), y], 1)), z)
+    X = np.stack([rang(s, k) for s, k in zip(st, f)] + [rang(1.0, 1.0, .018), rang(1.0, 1.0, e), rang(.80, .97, e + .03)]); n, m = X.shape[:2]; V = np.vstack([X.reshape(-1, 3), X[0].mean(0)[None], X[-1].mean(0)[None]]); FA, U, fi = [], [], []; dec = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X, axis=0), axis=2).max(1))]; ab = np.r_[0, np.cumsum(np.linalg.norm(np.diff(X[len(st) - 1], axis=0), axis=1))]
+    for i in range(n - 1):
+        for j in range(m): l = (j + 1) % m; FA.append((i * m + j, (i + 1) * m + j, (i + 1) * m + l, i * m + l)); a1 = ab[l] if l else ab[-1] + 2 * w; U.append([(ab[j], dec[i]), (ab[j], dec[i + 1]), (a1, dec[i + 1]), (a1, dec[i])]); fi.append("fuselage_ext" if i < n - 2 else "interieur_noir")
+    for j in range(m): l = (j + 1) % m; FA.append((n * m, j, l)); U.append([(0, -.1), (ab[j], 0), (ab[l] if l else ab[-1] + .1, 0)]); fi.append("fuselage_ext"); FA.append((n * m + 1, (n - 1) * m + l, (n - 1) * m + j)); U.append([(50, 0), (50 + np.cos(6.28 * l / m), np.sin(6.28 * l / m)), (50 + np.cos(6.28 * j / m), np.sin(6.28 * j / m))]); fi.append("interieur_noir")
+    og = lisse(Piece().ajoute(V, FA, U, fi), 40); Mv = []
+    for s in (.34, .84): k = float(np.interp(s, st, f)); t = .24; y, z = w * k * math.cos(t), h * k * math.sin(t); p = PEAU.point(D([(-s * L, -y)]), z)[0]; M = D.reperes([(-s * L, 0)])[0]; n_ = M[:3, :3] @ norme((.10, -math.cos(t) / w, math.sin(t) / h)); Mv.append(F.repere(p - n_ * .005, n_, M[:3, 0]))
+    return [dict(p=og, nom="EQ_MISE_A_L_AIR", libelle="Mise à l'air libre du réservoir : demi-ogive ouverte vers l'arrière, sous l'aile", ref="[M] D-FBNV, F-HAHF", eclate=(0, -6, 0), atlas="Y", densite=1.3), dict(p=T.seme(petite_vis(.20, 8, "vis_peinte"), Mv), nom="EQ_MISE_A_L_AIR_VIS", libelle="Deux vis de la mise à l'air libre", ref="[P] F-HAHF EBACE", eclate=(3, -8, 0), atlas="X", niv=1, ouvert=1)]
+
+
+def purges():
+    """robinets de purge : cuvette sombre, bride à huit vis, joint torique, poussoir à deux plats et fente en croix [O] dessin du manuel, pièce TB1052050001"""
+    L = []
+    for i, (x, a) in enumerate(G.PURGES):
+        M = pose(x, a, "b"); D = Decale(x, a, "b"); cuv = T.moulure(PEAU, D(cercle(0, 0, 1.16, 24)), [(-.14, -.04), (.12, -.04), (.10, .012), (-.14, .016)], "anodise_noir"); br = revolution([(-.05, 1.06), (.012, 1.06), (.030, 1.03), (.030, .64), (.018, .40)], 24, "alu_noir_fond"); jo = revolution([(.02, .580), (.066, .560), (.066, .525), (.02, .49)], 20, "joint_noir")
+        t = [(.52 * math.cos(q), max(-.40, min(.40, .52 * math.sin(q)))) for q in np.linspace(0, 2 * PI, 20, endpoint=False)]; po = tete([(.95 * x_, .95 * y_) for x_, y_ in t], croix(.27, .045, 45), .105, .07, "bronze", "interieur_noir", flancs=[(t, .080), (t, -.01)]); vis = T.seme(revolution([(.02, .088), (.046, .070), (.036, 0)], 7, "visserie", seuil=60), [tra(.835 * math.cos(q), .835 * math.sin(q), 0) for q in np.radians(np.arange(8) * 45 + 22.5)])
+        n = "EXT" if i == 0 else "INT"; mot = "extérieure, derrière le puits" if i == 0 else "d'emplanture"
+        L += [dict(p=garde_sens(cuv + (br + jo + po).T(M)), nom="EQ_PURGE_" + n, ouvert=1, libelle="Purge de carburant " + mot + " : bride, joint torique et poussoir de laiton", ref="[O] manuel ; [M] place ; [E] épaisseurs", eclate=(0, -5, 0), atlas="X", densite=1.2), dict(p=vis.T(M), nom="EQ_PURGE_VIS_" + n, libelle="Huit vis de la purge " + mot, ref="[O] manuel", eclate=(0, -8, 0), atlas="X", niv=1, ouvert=1)]
+    return L
+
+
+def amarrage():
+    """ferrure plate dans le sens de la corde, bas arrondi, trou allongé vertical [M] F-HAHF, N961PG"""
+    m_ = G.AMARRAGE; x, a, l, h = m_["x"], m_["a"], float(m_["l"]), float(m_["h"]); D = Decale(x, a, "b"); o = PEAU.point(uv(x, a, "b"))[0]; M = F.repere(o, NA, (0, 0, 1)); Mp = M @ F.repere((0, 0, 0), (0, -1, 0), (1, 0, 0))      # plan (a, profondeur)
+    C = F.adouci([(-l / 2, -.25), (l / 2, -.25), (l / 2, h), (-l / 2, h)], [0, 0, l * .485, l * .485], 15); T0 = F.rect(mm(20.0), mm(30.0), mm(9.8), 0, h - .80, 24); lug = F.bloc(C, -.155, .155, .035, "acier_nu", bas=.035, trous=[T0]).T(Mp)
+    emb = semelle("EQ_AMARRAGE_EMBASE", D, F.rect(2.55, 1.30, .28), d0=-.05, d1=.085, fin="acier_nu", biseau=.03, maille=(1.4, 1.4)); vis = T.seme(petite_vis(.30, 9), D.reperes([(sx, sy) for sx in (.98, -.98) for sy in (.38, -.38)], .08))
+    return [dict(p=lug, nom="EQ_AMARRAGE", libelle="Ferrure d'amarrage et de mise sur vérin, percée d'un trou allongé", ref="[M] AOPA 960, F-HAHF ; [E] épaisseur", eclate=(0, -7, 0), atlas="X", densite=1.2), dict(p=emb, nom="EQ_AMARRAGE_EMBASE", libelle="Embase de la ferrure d'amarrage", ref="[E] contour", eclate=(0, -4, 0), atlas="X"), dict(p=vis, nom="EQ_AMARRAGE_VIS", libelle="Quatre vis de la ferrure d'amarrage", ref="[E]", eclate=(0, -10, 0), atlas="X", niv=1, ouvert=1)]
+
+
+def pieces():
+    L = radar() + pitot() + palette() + sonde() + bouchon() + plaque_terre() + mise_a_l_air() + purges() + amarrage()
+    for d in L: d.setdefault("os_", "AILE")
+    return L
+
+
+# ================================================================== MARQUAGES (dessins redessinés : dessins_aile_equipement.py)
+def _sur(x, a, face): P = uv(x, a, face); return tuple(map(float, PEAU.point(P)[0])), tuple(map(float, PEAU.normale(P)[0]))
+
+
+def _decors():
+    L = []; bx, ba = BO["x"], BO["a"]
+    def e(nom, x, a, face, sens, l, h, libelle, ref, sur=None, **k): o, n = _sur(x, a, face); L.append(dict(nom=nom, sur=sur or ("AILE_EXTRADOS" if face == "h" else "AILE_INTRADOS"), o=o, n=n, x=sens, l=l, h=h, libelle=libelle, ref=ref, **k))
+    # lecture par quelqu'un debout devant l'aile : sens de lecture vers le bout de l'aile gauche, haut des lettres vers l'arrière
+    e("eq_jet_arriere", bx, ba - 3.42, "h", (1, 0, 0), 5.6, 1.50, "Marquage « JET FUEL ONLY » autour du bouchon", "[O] dessin du manuel, redessiné"); e("eq_jet_avant", bx, ba + 3.42, "h", (1, 0, 0), 5.6, 1.50, "Marquage « JET A1 - JP4 » autour du bouchon", "[O] dessin du manuel, redessiné")
+    e("eq_placard_carburant", 208.65, -149.1, "h", (1, 0, 0), 5.5, 2.10, "Plaquette du carburant : type, capacité, additif", "[O] manuel, redessinée")
+    o, n = _sur(bx, ba, "h"); o = tuple(np.array(o) + .12 * np.array(n)); L.append(dict(nom="eq_bouchon_textes", sur="EQ_BOUCHON", o=o, n=n, x=(1, 0, 0), l=3.70, h=3.70, forme="disque", plat="haut", libelle="Textes du bouchon : OPEN, CLOSE, U.S. GALLONS, FWD", ref="[O] dessin du manuel, redessiné"))
+    p = PEAU.point(Decale(bx, ba, "h")([(-1.36, 0)]), .205)[0]; L.append(dict(nom="eq_bouchon_poignee", sur="EQ_BOUCHON_POIGNEE", o=tuple(map(float, p)), n=n, x=(1, 0, 0), l=1.50, h=.36, plat="haut", libelle="« LIFT & TURN » sur la poignée du bouchon", ref="[O] dessin du manuel, redessiné"))
+    e("eq_amarrage", G.AMARRAGE["x"] + 1.75, G.AMARRAGE["a"], "b", (0, 0, 1), 2.3, .85, "Repère du point d'amarrage et de levage", "[R] marquage au catalogue ; [E] dessin"); e("eq_purge_ext", G.PURGES[0][0], G.PURGES[0][1] + 1.95, "b", (-1, 0, 0), 1.9, .55, "Repère de la purge de carburant extérieure", "[E] texte", image="eq_purge"); e("eq_purge_int", G.PURGES[1][0], G.PURGES[1][1] + 1.95, "b", (-1, 0, 0), 1.9, .55, "Repère de la purge de carburant d'emplanture", "[E] texte", image="eq_purge")
+    e("eq_pitot", G.PITOT["x"] - 1.9, G.PITOT["a"] - 1.0, "b", (0, 0, 1), 2.2, .60, "Avertissement près du pitot chauffant", "[E] texte")
+    return L
+
+
+DECORS = _decors()

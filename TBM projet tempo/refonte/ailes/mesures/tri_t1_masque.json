@@ -1,0 +1,3260 @@
+[
+{
+"nom": "AILE_BA_RADAR_G",
+"atlas": "W",
+"module": "peau",
+"niv": 0,
+"tri": 198,
+"jamais": 68,
+"peine": 68
+},
+{
+"nom": "AILE_BORD_E_G",
+"atlas": "X",
+"module": "peau",
+"niv": 2,
+"tri": 336,
+"jamais": 216,
+"peine": 216
+},
+{
+"nom": "AILE_BORD_I_G",
+"atlas": "X",
+"module": "peau",
+"niv": 2,
+"tri": 336,
+"jamais": 168,
+"peine": 168
+},
+{
+"nom": "AILE_BORD_TRAIN_G",
+"atlas": "W",
+"module": "peau",
+"niv": 0,
+"tri": 1072,
+"jamais": 466,
+"peine": 466
+},
+{
+"nom": "AILE_BOUDIN_1_G",
+"atlas": "W",
+"module": "peau",
+"niv": 5,
+"tri": 1708,
+"jamais": 21,
+"peine": 21
+},
+{
+"nom": "AILE_BOUDIN_2G_G",
+"atlas": "W",
+"module": "peau",
+"niv": 5,
+"tri": 1162,
+"jamais": 10,
+"peine": 10
+},
+{
+"nom": "AILE_BOUDIN_3G_G",
+"atlas": "W",
+"module": "peau",
+"niv": 5,
+"tri": 1006,
+"jamais": 15,
+"peine": 15
+},
+{
+"nom": "AILE_BOUDIN_FOND_G",
+"atlas": "W",
+"module": "peau",
+"niv": 1,
+"tri": 74,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "AILE_CLOISON_G",
+"atlas": "W",
+"module": "peau",
+"niv": 0,
+"tri": 580,
+"jamais": 47,
+"peine": 47
+},
+{
+"nom": "AILE_CLOISON_PIED_G",
+"atlas": "W",
+"module": "peau",
+"niv": 0,
+"tri": 588,
+"jamais": 57,
+"peine": 57
+},
+{
+"nom": "AILE_DOUBLURE_BASSE_G",
+"atlas": "X",
+"module": "peau",
+"niv": 0,
+"tri": 194,
+"jamais": 96,
+"peine": 96
+},
+{
+"nom": "AILE_DOUBLURE_HAUTE_G",
+"atlas": "X",
+"module": "peau",
+"niv": 0,
+"tri": 168,
+"jamais": 14,
+"peine": 14
+},
+{
+"nom": "AILE_EQUERRE_G",
+"atlas": "X",
+"module": "peau",
+"niv": 2,
+"tri": 76,
+"jamais": 26,
+"peine": 26
+},
+{
+"nom": "AILE_EQUERRE_VIS_G",
+"atlas": "X",
+"module": "peau",
+"niv": 1,
+"tri": 264,
+"jamais": 69,
+"peine": 69
+},
+{
+"nom": "AILE_EXTRADOS_G",
+"atlas": "W",
+"module": "peau",
+"niv": 5,
+"tri": 2765,
+"jamais": 342,
+"peine": 342
+},
+{
+"nom": "AILE_FOND_SPOILER_G",
+"atlas": "X",
+"module": "peau",
+"niv": 0,
+"tri": 616,
+"jamais": 422,
+"peine": 422
+},
+{
+"nom": "AILE_INTRADOS_G",
+"atlas": "W",
+"module": "peau",
+"niv": 5,
+"tri": 2766,
+"jamais": 511,
+"peine": 511
+},
+{
+"nom": "AILE_JOINT_KARMAN_G",
+"atlas": "W",
+"module": "peau",
+"niv": 0,
+"tri": 142,
+"jamais": 4,
+"peine": 4
+},
+{
+"nom": "AILE_JOINT_LOGEMENT_G",
+"atlas": "X",
+"module": "peau",
+"niv": 2,
+"tri": 260,
+"jamais": 129,
+"peine": 129
+},
+{
+"nom": "AILE_JOUE_SPOILER_E_G",
+"atlas": "X",
+"module": "peau",
+"niv": 2,
+"tri": 124,
+"jamais": 93,
+"peine": 93
+},
+{
+"nom": "AILE_JOUE_SPOILER_I_G",
+"atlas": "X",
+"module": "peau",
+"niv": 2,
+"tri": 124,
+"jamais": 110,
+"peine": 110
+},
+{
+"nom": "AILE_LEVRE_SPOILER_G",
+"atlas": "W",
+"module": "peau",
+"niv": 1,
+"tri": 220,
+"jamais": 18,
+"peine": 18
+},
+{
+"nom": "AILE_LOGEMENT_G",
+"atlas": "X",
+"module": "peau",
+"niv": 0,
+"tri": 1320,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "AILE_LONGERON_AR_G",
+"atlas": "X",
+"module": "peau",
+"niv": 0,
+"tri": 596,
+"jamais": 516,
+"peine": 516
+},
+{
+"nom": "AILE_LONGERON_SEMELLES_G",
+"atlas": "X",
+"module": "peau",
+"niv": 3,
+"tri": 756,
+"jamais": 431,
+"peine": 431
+},
+{
+"nom": "AILE_MARCHE_G",
+"atlas": "W",
+"module": "peau",
+"niv": 3,
+"tri": 463,
+"jamais": 2,
+"peine": 2
+},
+{
+"nom": "AILE_NERVURE_E_G",
+"atlas": "X",
+"module": "peau",
+"niv": 0,
+"tri": 552,
+"jamais": 288,
+"peine": 288
+},
+{
+"nom": "AILE_NERVURE_I_G",
+"atlas": "X",
+"module": "peau",
+"niv": 0,
+"tri": 392,
+"jamais": 208,
+"peine": 208
+},
+{
+"nom": "AILE_PANNEAU_FIXE_G",
+"atlas": "W",
+"module": "peau",
+"niv": 2,
+"tri": 36,
+"jamais": 1,
+"peine": 1
+},
+{
+"nom": "AILE_PAROI_E_G",
+"atlas": "X",
+"module": "peau",
+"niv": 0,
+"tri": 304,
+"jamais": 29,
+"peine": 29
+},
+{
+"nom": "AILE_PAROI_RACINE_BORD_G",
+"atlas": "X",
+"module": "peau",
+"niv": 2,
+"tri": 392,
+"jamais": 232,
+"peine": 232
+},
+{
+"nom": "AILE_PAROI_RACINE_G",
+"atlas": "X",
+"module": "peau",
+"niv": 0,
+"tri": 376,
+"jamais": 287,
+"peine": 287
+},
+{
+"nom": "AILE_VIS_BOUDIN_1_G",
+"atlas": "W",
+"module": "peau",
+"niv": 1,
+"tri": 2632,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "AILE_VIS_BOUDIN_G_G",
+"atlas": "W",
+"module": "peau",
+"niv": 1,
+"tri": 3304,
+"jamais": 1,
+"peine": 1
+},
+{
+"nom": "AILERON_BRAS_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 908,
+"jamais": 627,
+"peine": 627
+},
+{
+"nom": "AILERON_BRAS_VIS_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 432,
+"jamais": 429,
+"peine": 429
+},
+{
+"nom": "AILERON_CARTER_G",
+"atlas": "Y",
+"module": "gauchissement",
+"niv": 3,
+"tri": 284,
+"jamais": 41,
+"peine": 41
+},
+{
+"nom": "AILERON_CARTER_SEMELLE_G",
+"atlas": "Y",
+"module": "gauchissement",
+"niv": 2,
+"tri": 103,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "AILERON_CARTER_VIS_G",
+"atlas": "Y",
+"module": "gauchissement",
+"niv": 1,
+"tri": 372,
+"jamais": 38,
+"peine": 38
+},
+{
+"nom": "AILERON_CORPS_G_G",
+"atlas": "Y",
+"module": "gauchissement",
+"niv": 5,
+"tri": 932,
+"jamais": 53,
+"peine": 53
+},
+{
+"nom": "AILERON_FIXATIONS_G",
+"atlas": "Y",
+"module": "gauchissement",
+"niv": 2,
+"tri": 720,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "AILERON_GUIGNOL_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 336,
+"jamais": 197,
+"peine": 197
+},
+{
+"nom": "AILERON_GUIGNOL_VIS_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 248,
+"jamais": 193,
+"peine": 193
+},
+{
+"nom": "AILERON_JOINT_NOIR_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 188,
+"jamais": 32,
+"peine": 32
+},
+{
+"nom": "AILERON_PASSAGE_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 1,
+"tri": 73,
+"jamais": 27,
+"peine": 27
+},
+{
+"nom": "AILERON_TOURILLON_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 140,
+"jamais": 25,
+"peine": 25
+},
+{
+"nom": "AILERON_TRAPPE_G",
+"atlas": "Y",
+"module": "gauchissement",
+"niv": 2,
+"tri": 172,
+"jamais": 1,
+"peine": 1
+},
+{
+"nom": "AILERON_TRAPPE_JOINT_G",
+"atlas": "Y",
+"module": "gauchissement",
+"niv": 1,
+"tri": 76,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "AILERON_TRAPPE_VIS_G",
+"atlas": "Y",
+"module": "gauchissement",
+"niv": 1,
+"tri": 992,
+"jamais": 81,
+"peine": 81
+},
+{
+"nom": "AILERON_TRESSE_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 236,
+"jamais": 26,
+"peine": 26
+},
+{
+"nom": "COMMANDE_ATTACHES_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 1,
+"tri": 248,
+"jamais": 91,
+"peine": 91
+},
+{
+"nom": "COMMANDE_AXE_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 120,
+"jamais": 79,
+"peine": 79
+},
+{
+"nom": "COMMANDE_BAIE_VIS_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 1,
+"tri": 384,
+"jamais": 178,
+"peine": 178
+},
+{
+"nom": "COMMANDE_BIELLE_EN_I_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 436,
+"jamais": 434,
+"peine": 434
+},
+{
+"nom": "COMMANDE_BIELLE_POUSSANTE_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 864,
+"jamais": 830,
+"peine": 830
+},
+{
+"nom": "COMMANDE_BIELLETTE_S_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 632,
+"jamais": 155,
+"peine": 155
+},
+{
+"nom": "COMMANDE_CABLES_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 1,
+"tri": 602,
+"jamais": 445,
+"peine": 445
+},
+{
+"nom": "COMMANDE_CHAPES_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 600,
+"jamais": 267,
+"peine": 267
+},
+{
+"nom": "COMMANDE_CHAPES_VIS_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 1,
+"tri": 384,
+"jamais": 133,
+"peine": 133
+},
+{
+"nom": "COMMANDE_CLOISON_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 216,
+"jamais": 87,
+"peine": 87
+},
+{
+"nom": "COMMANDE_EQUERRES_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 220,
+"jamais": 217,
+"peine": 217
+},
+{
+"nom": "COMMANDE_FAISCEAU_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 1,
+"tri": 438,
+"jamais": 209,
+"peine": 209
+},
+{
+"nom": "COMMANDE_FOND_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 512,
+"jamais": 241,
+"peine": 241
+},
+{
+"nom": "COMMANDE_FOND_RIVETS_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 1,
+"tri": 1116,
+"jamais": 160,
+"peine": 160
+},
+{
+"nom": "COMMANDE_JOUE_AR_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 1532,
+"jamais": 1027,
+"peine": 1027
+},
+{
+"nom": "COMMANDE_JOUE_AV_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 1568,
+"jamais": 1315,
+"peine": 1315
+},
+{
+"nom": "COMMANDE_MAILLON_S_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 396,
+"jamais": 278,
+"peine": 278
+},
+{
+"nom": "COMMANDE_NOIX_S_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 632,
+"jamais": 235,
+"peine": 235
+},
+{
+"nom": "COMMANDE_PASSE_CABLES_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 1,
+"tri": 256,
+"jamais": 204,
+"peine": 204
+},
+{
+"nom": "COMMANDE_PATTES_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 104,
+"jamais": 32,
+"peine": 32
+},
+{
+"nom": "COMMANDE_POULIES_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 1,
+"tri": 592,
+"jamais": 394,
+"peine": 394
+},
+{
+"nom": "COMMANDE_RAIDISSEUR_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 80,
+"jamais": 37,
+"peine": 37
+},
+{
+"nom": "COMMANDE_RAIDISSEUR_RIVETS_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 1,
+"tri": 468,
+"jamais": 26,
+"peine": 26
+},
+{
+"nom": "COMMANDE_RENVOI_EXT_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 640,
+"jamais": 639,
+"peine": 639
+},
+{
+"nom": "COMMANDE_RENVOI_S_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 1636,
+"jamais": 1224,
+"peine": 1224
+},
+{
+"nom": "COMMANDE_SUPPORT_E_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 560,
+"jamais": 349,
+"peine": 349
+},
+{
+"nom": "COMMANDE_TAMBOUR_AR_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 1412,
+"jamais": 1073,
+"peine": 1073
+},
+{
+"nom": "COMMANDE_TAMBOUR_AV_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 2164,
+"jamais": 1899,
+"peine": 1899
+},
+{
+"nom": "COMMANDE_TAMBOUR_EXT_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 884,
+"jamais": 563,
+"peine": 563
+},
+{
+"nom": "COMMANDE_U_BOUT_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 84,
+"jamais": 25,
+"peine": 25
+},
+{
+"nom": "COMMANDE_VISSERIE_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 1,
+"tri": 608,
+"jamais": 348,
+"peine": 348
+},
+{
+"nom": "EQ_AMARRAGE_EMBASE_G",
+"atlas": "Y",
+"module": "equipement",
+"niv": 0,
+"tri": 188,
+"jamais": 70,
+"peine": 70
+},
+{
+"nom": "EQ_AMARRAGE_G",
+"atlas": "Y",
+"module": "equipement",
+"niv": 0,
+"tri": 200,
+"jamais": 6,
+"peine": 6
+},
+{
+"nom": "EQ_AMARRAGE_VIS_G",
+"atlas": "Y",
+"module": "equipement",
+"niv": 1,
+"tri": 44,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "EQ_BOUCHON_EMBASE_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 0,
+"tri": 348,
+"jamais": 191,
+"peine": 191
+},
+{
+"nom": "EQ_BOUCHON_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 0,
+"tri": 668,
+"jamais": 116,
+"peine": 116
+},
+{
+"nom": "EQ_BOUCHON_LOGEMENT_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 0,
+"tri": 76,
+"jamais": 28,
+"peine": 28
+},
+{
+"nom": "EQ_BOUCHON_POIGNEE_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 0,
+"tri": 250,
+"jamais": 31,
+"peine": 31
+},
+{
+"nom": "EQ_MISE_A_L_AIR_G",
+"atlas": "Y",
+"module": "equipement",
+"niv": 0,
+"tri": 312,
+"jamais": 47,
+"peine": 47
+},
+{
+"nom": "EQ_MISE_A_L_AIR_VIS_G",
+"atlas": "Y",
+"module": "equipement",
+"niv": 1,
+"tri": 44,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "EQ_PITOT_EMBASE_G",
+"atlas": "Y",
+"module": "equipement",
+"niv": 0,
+"tri": 220,
+"jamais": 82,
+"peine": 82
+},
+{
+"nom": "EQ_PITOT_MAT_G",
+"atlas": "Y",
+"module": "equipement",
+"niv": 0,
+"tri": 128,
+"jamais": 28,
+"peine": 28
+},
+{
+"nom": "EQ_PITOT_TROUS_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 1,
+"tri": 16,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "EQ_PITOT_TUBE_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 0,
+"tri": 720,
+"jamais": 20,
+"peine": 20
+},
+{
+"nom": "EQ_PITOT_VIS_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 1,
+"tri": 360,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "EQ_PURGE_EXT_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 0,
+"tri": 406,
+"jamais": 2,
+"peine": 2
+},
+{
+"nom": "EQ_PURGE_INT_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 0,
+"tri": 406,
+"jamais": 1,
+"peine": 1
+},
+{
+"nom": "EQ_PURGE_VIS_EXT_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 1,
+"tri": 240,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "EQ_PURGE_VIS_INT_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 1,
+"tri": 240,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "EQ_RADAR_COLLIER_G",
+"atlas": "Y",
+"module": "equipement",
+"niv": 5,
+"tri": 850,
+"jamais": 436,
+"peine": 436
+},
+{
+"nom": "EQ_RADAR_CORPS_G",
+"atlas": "Y",
+"module": "equipement",
+"niv": 5,
+"tri": 800,
+"jamais": 253,
+"peine": 253
+},
+{
+"nom": "EQ_RADAR_LISERE_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 0,
+"tri": 148,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "EQ_RADAR_MASTIC_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 0,
+"tri": 540,
+"jamais": 13,
+"peine": 13
+},
+{
+"nom": "EQ_RADAR_OREILLES_G",
+"atlas": "Y",
+"module": "equipement",
+"niv": 5,
+"tri": 656,
+"jamais": 119,
+"peine": 119
+},
+{
+"nom": "EQ_RADAR_QUEUE_G",
+"atlas": "Y",
+"module": "equipement",
+"niv": 5,
+"tri": 500,
+"jamais": 166,
+"peine": 166
+},
+{
+"nom": "EQ_RADAR_VIS_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 1,
+"tri": 488,
+"jamais": 49,
+"peine": 49
+},
+{
+"nom": "EQ_RADOME_G",
+"atlas": "Y",
+"module": "equipement",
+"niv": 5,
+"tri": 3712,
+"jamais": 64,
+"peine": 64
+},
+{
+"nom": "EQ_RADOME_POINTS_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 1,
+"tri": 1116,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "EQ_RADOME_RUBANS_G",
+"atlas": "Y",
+"module": "equipement",
+"niv": 0,
+"tri": 520,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "EQ_RADOME_VIS_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 1,
+"tri": 752,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "EQ_SONDE_EMBASE_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 0,
+"tri": 156,
+"jamais": 57,
+"peine": 57
+},
+{
+"nom": "EQ_SONDE_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 0,
+"tri": 208,
+"jamais": 24,
+"peine": 24
+},
+{
+"nom": "EQ_SONDE_VIS_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 1,
+"tri": 80,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "EQ_TERRE_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 0,
+"tri": 344,
+"jamais": 32,
+"peine": 32
+},
+{
+"nom": "EQ_TERRE_PIED_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 0,
+"tri": 220,
+"jamais": 82,
+"peine": 82
+},
+{
+"nom": "EQ_TERRE_VIS_G",
+"atlas": "X",
+"module": "equipement",
+"niv": 1,
+"tri": 160,
+"jamais": 1,
+"peine": 1
+},
+{
+"nom": "ETIQUETTE_EQ_BOUCHON_POIGNEE_G",
+"atlas": "E",
+"module": "equipement",
+"niv": 1,
+"tri": 2,
+"jamais": 2,
+"peine": 2
+},
+{
+"nom": "ETIQUETTE_EQ_BOUCHON_TEXTES_G",
+"atlas": "E",
+"module": "equipement",
+"niv": 1,
+"tri": 2,
+"jamais": 2,
+"peine": 2
+},
+{
+"nom": "ETIQUETTE_EQ_JET_ARRIERE_G",
+"atlas": "E",
+"module": "equipement",
+"niv": 1,
+"tri": 2,
+"jamais": 2,
+"peine": 2
+},
+{
+"nom": "ETIQUETTE_EQ_JET_AVANT_G",
+"atlas": "E",
+"module": "equipement",
+"niv": 1,
+"tri": 2,
+"jamais": 2,
+"peine": 2
+},
+{
+"nom": "ETIQUETTE_EQ_PLACARD_CARBURANT_G",
+"atlas": "E",
+"module": "equipement",
+"niv": 1,
+"tri": 320,
+"jamais": 320,
+"peine": 320
+},
+{
+"nom": "ETIQUETTE_LOGO_WINGLET_EXT_960_G",
+"atlas": "E",
+"module": "saumon",
+"niv": 1,
+"tri": 296,
+"jamais": 296,
+"peine": 296
+},
+{
+"nom": "ETIQUETTE_LOGO_WINGLET_EXT_G",
+"atlas": "E",
+"module": "saumon",
+"niv": 1,
+"tri": 264,
+"jamais": 264,
+"peine": 264
+},
+{
+"nom": "ETIQUETTE_LOGO_WINGLET_INT_960_G",
+"atlas": "E",
+"module": "saumon",
+"niv": 1,
+"tri": 296,
+"jamais": 296,
+"peine": 296
+},
+{
+"nom": "ETIQUETTE_LOGO_WINGLET_INT_G",
+"atlas": "E",
+"module": "saumon",
+"niv": 1,
+"tri": 272,
+"jamais": 272,
+"peine": 272
+},
+{
+"nom": "ETIQUETTE_MV_BIELLE_1_G",
+"atlas": "E",
+"module": "mecavolet",
+"niv": 1,
+"tri": 24,
+"jamais": 24,
+"peine": 24
+},
+{
+"nom": "ETIQUETTE_MV_BIELLE_2_G",
+"atlas": "E",
+"module": "mecavolet",
+"niv": 1,
+"tri": 24,
+"jamais": 24,
+"peine": 24
+},
+{
+"nom": "ETIQUETTE_MV_BIELLE_3_G",
+"atlas": "E",
+"module": "mecavolet",
+"niv": 1,
+"tri": 24,
+"jamais": 24,
+"peine": 24
+},
+{
+"nom": "ETIQUETTE_MV_BIELLE_4_G",
+"atlas": "E",
+"module": "mecavolet",
+"niv": 1,
+"tri": 24,
+"jamais": 24,
+"peine": 24
+},
+{
+"nom": "ETIQUETTE_MV_JACKING_POINT_G",
+"atlas": "E",
+"module": "mecavolet",
+"niv": 1,
+"tri": 760,
+"jamais": 760,
+"peine": 760
+},
+{
+"nom": "ETIQUETTE_MV_PALIER_1_G",
+"atlas": "E",
+"module": "mecavolet",
+"niv": 1,
+"tri": 52,
+"jamais": 52,
+"peine": 52
+},
+{
+"nom": "ETIQUETTE_MV_PALIER_2_G",
+"atlas": "E",
+"module": "mecavolet",
+"niv": 1,
+"tri": 52,
+"jamais": 52,
+"peine": 52
+},
+{
+"nom": "ETIQUETTE_MV_PALIER_3_G",
+"atlas": "E",
+"module": "mecavolet",
+"niv": 1,
+"tri": 52,
+"jamais": 52,
+"peine": 52
+},
+{
+"nom": "ETIQUETTE_MV_VERIN_EXTERNE_G",
+"atlas": "E",
+"module": "mecavolet",
+"niv": 1,
+"tri": 24,
+"jamais": 24,
+"peine": 24
+},
+{
+"nom": "ETIQUETTE_MV_VERIN_INTERNE_G",
+"atlas": "E",
+"module": "mecavolet",
+"niv": 1,
+"tri": 24,
+"jamais": 24,
+"peine": 24
+},
+{
+"nom": "ETIQUETTE_PLACARD_PRESSION_G",
+"atlas": "E",
+"module": "jambe",
+"niv": 1,
+"tri": 42,
+"jamais": 42,
+"peine": 42
+},
+{
+"nom": "ETIQUETTE_PLAQUE_BRAS_G",
+"atlas": "E",
+"module": "jambe",
+"niv": 1,
+"tri": 2,
+"jamais": 2,
+"peine": 2
+},
+{
+"nom": "ETIQUETTE_PLAQUE_COLLIER_G",
+"atlas": "E",
+"module": "jambe",
+"niv": 1,
+"tri": 24,
+"jamais": 24,
+"peine": 24
+},
+{
+"nom": "ETIQUETTE_PLAQUE_VERIN_G",
+"atlas": "E",
+"module": "jambe",
+"niv": 1,
+"tri": 90,
+"jamais": 90,
+"peine": 90
+},
+{
+"nom": "ETIQUETTE_ROUE_COMPTEUR_DISQUE_G",
+"atlas": "E",
+"module": "roue_princ",
+"niv": 1,
+"tri": 36,
+"jamais": 36,
+"peine": 36
+},
+{
+"nom": "ETIQUETTE_ROUE_ETIQUETTE_PARKER_G",
+"atlas": "E",
+"module": "roue_princ",
+"niv": 1,
+"tri": 36,
+"jamais": 36,
+"peine": 36
+},
+{
+"nom": "JAMBE_AXE_COMPAS_BAS_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 386,
+"jamais": 386,
+"peine": 386
+},
+{
+"nom": "JAMBE_AXE_COMPAS_HAUT_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 386,
+"jamais": 386,
+"peine": 386
+},
+{
+"nom": "JAMBE_BAGUES_BAS_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 1,
+"tri": 380,
+"jamais": 380,
+"peine": 380
+},
+{
+"nom": "JAMBE_BAGUES_FLEXIBLE_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 1,
+"tri": 198,
+"jamais": 198,
+"peine": 198
+},
+{
+"nom": "JAMBE_BAGUES_HAUT_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 1,
+"tri": 518,
+"jamais": 518,
+"peine": 518
+},
+{
+"nom": "JAMBE_BIELLE_NOYAU_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 275,
+"jamais": 275,
+"peine": 275
+},
+{
+"nom": "JAMBE_BLOC_COMPAS_BAS_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 594,
+"jamais": 594,
+"peine": 594
+},
+{
+"nom": "JAMBE_BLOC_COMPAS_HAUT_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 340,
+"jamais": 340,
+"peine": 340
+},
+{
+"nom": "JAMBE_BOUCHON_HAUT_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 1,
+"tri": 140,
+"jamais": 140,
+"peine": 140
+},
+{
+"nom": "JAMBE_BOUCHONS_BAS_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 1,
+"tri": 360,
+"jamais": 360,
+"peine": 360
+},
+{
+"nom": "JAMBE_BOULON_VERIN_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 1144,
+"jamais": 1144,
+"peine": 1144
+},
+{
+"nom": "JAMBE_CHROME_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 126,
+"jamais": 126,
+"peine": 126
+},
+{
+"nom": "JAMBE_COLLIER_FLEXIBLE_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 462,
+"jamais": 462,
+"peine": 462
+},
+{
+"nom": "JAMBE_COLLIERS_FUT_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 580,
+"jamais": 580,
+"peine": 580
+},
+{
+"nom": "JAMBE_COMPAS_BAS_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 1974,
+"jamais": 1974,
+"peine": 1974
+},
+{
+"nom": "JAMBE_COMPAS_HAUT_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 3120,
+"jamais": 3120,
+"peine": 3120
+},
+{
+"nom": "JAMBE_CONDUIT_CONTACTEUR_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 236,
+"jamais": 236,
+"peine": 236
+},
+{
+"nom": "JAMBE_CONDUIT_FREIN_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 1412,
+"jamais": 1412,
+"peine": 1412
+},
+{
+"nom": "JAMBE_CONTACTEUR_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 728,
+"jamais": 728,
+"peine": 728
+},
+{
+"nom": "JAMBE_CONTACTEUR_POUSSOIR_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 1,
+"tri": 538,
+"jamais": 538,
+"peine": 538
+},
+{
+"nom": "JAMBE_ESSIEU_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 934,
+"jamais": 934,
+"peine": 934
+},
+{
+"nom": "JAMBE_FILM_PLACARD_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 1,
+"tri": 14,
+"jamais": 14,
+"peine": 14
+},
+{
+"nom": "JAMBE_FLEXIBLE_FOURCHE_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 548,
+"jamais": 548,
+"peine": 548
+},
+{
+"nom": "JAMBE_FLEXIBLE_FREIN_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 1500,
+"jamais": 1500,
+"peine": 1500
+},
+{
+"nom": "JAMBE_FLEXIBLE_VERIN_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 476,
+"jamais": 476,
+"peine": 476
+},
+{
+"nom": "JAMBE_FOURCHE_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 2856,
+"jamais": 2856,
+"peine": 2856
+},
+{
+"nom": "JAMBE_FUT_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 7104,
+"jamais": 7104,
+"peine": 7104
+},
+{
+"nom": "JAMBE_JOINT_COLLIER_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 220,
+"jamais": 220,
+"peine": 220
+},
+{
+"nom": "JAMBE_PISTON_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 360,
+"jamais": 360,
+"peine": 360
+},
+{
+"nom": "JAMBE_PLAQUE_BRAS_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 1,
+"tri": 180,
+"jamais": 180,
+"peine": 180
+},
+{
+"nom": "JAMBE_RACLEUR_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 230,
+"jamais": 230,
+"peine": 230
+},
+{
+"nom": "JAMBE_SOMMET_COMPAS_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 888,
+"jamais": 888,
+"peine": 888
+},
+{
+"nom": "JAMBE_TOURILLONS_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 1016,
+"jamais": 1016,
+"peine": 1016
+},
+{
+"nom": "JAMBE_VALVE_BAS_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 2,
+"tri": 344,
+"jamais": 344,
+"peine": 344
+},
+{
+"nom": "JAMBE_VALVE_HAUT_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 2,
+"tri": 338,
+"jamais": 338,
+"peine": 338
+},
+{
+"nom": "JAMBE_VERIN_BAGUES_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 852,
+"jamais": 852,
+"peine": 852
+},
+{
+"nom": "JAMBE_VERIN_BOUCHONS_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 1,
+"tri": 330,
+"jamais": 330,
+"peine": 330
+},
+{
+"nom": "JAMBE_VERIN_CONTACTS_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 1268,
+"jamais": 1268,
+"peine": 1268
+},
+{
+"nom": "JAMBE_VERIN_CORPS_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 1268,
+"jamais": 1268,
+"peine": 1268
+},
+{
+"nom": "JAMBE_VERIN_FAISCEAU_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 904,
+"jamais": 904,
+"peine": 904
+},
+{
+"nom": "JAMBE_VERIN_FLEXIBLES_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 224,
+"jamais": 224,
+"peine": 224
+},
+{
+"nom": "JAMBE_VERIN_LIGATURES_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 1,
+"tri": 744,
+"jamais": 744,
+"peine": 744
+},
+{
+"nom": "JAMBE_VERIN_OEIL_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 776,
+"jamais": 776,
+"peine": 776
+},
+{
+"nom": "JAMBE_VERIN_ROTULE_FIXE_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 360,
+"jamais": 360,
+"peine": 360
+},
+{
+"nom": "JAMBE_VERIN_ROTULE_TIGE_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 136,
+"jamais": 136,
+"peine": 136
+},
+{
+"nom": "JAMBE_VERIN_TIGE_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 270,
+"jamais": 270,
+"peine": 270
+},
+{
+"nom": "JAMBE_VERIN_TUBE_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 180,
+"jamais": 180,
+"peine": 180
+},
+{
+"nom": "JAMBE_VERIN_VALVE_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 0,
+"tri": 1294,
+"jamais": 1294,
+"peine": 1294
+},
+{
+"nom": "JAMBE_VIS_FUT_G",
+"atlas": "J",
+"module": "jambe",
+"niv": 1,
+"tri": 242,
+"jamais": 242,
+"peine": 242
+},
+{
+"nom": "MVOLET_ACCOUPLEMENT_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 338,
+"jamais": 165,
+"peine": 165
+},
+{
+"nom": "MVOLET_ARBRE_E_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 188,
+"jamais": 181,
+"peine": 181
+},
+{
+"nom": "MVOLET_ARBRE_I_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 376,
+"jamais": 276,
+"peine": 276
+},
+{
+"nom": "MVOLET_ATTACHES_C_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1327,
+"jamais": 904,
+"peine": 904
+},
+{
+"nom": "MVOLET_AXES_E_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1999,
+"jamais": 611,
+"peine": 611
+},
+{
+"nom": "MVOLET_AXES_I_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 2175,
+"jamais": 811,
+"peine": 811
+},
+{
+"nom": "MVOLET_BIELLE_1_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 886,
+"jamais": 168,
+"peine": 168
+},
+{
+"nom": "MVOLET_BIELLE_2_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 922,
+"jamais": 197,
+"peine": 197
+},
+{
+"nom": "MVOLET_BIELLE_3_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 922,
+"jamais": 237,
+"peine": 237
+},
+{
+"nom": "MVOLET_BIELLE_4_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 841,
+"jamais": 356,
+"peine": 356
+},
+{
+"nom": "MVOLET_CARENAGE_FIXE_C_G",
+"atlas": "Y",
+"module": "mecavolet",
+"niv": 0,
+"tri": 2123,
+"jamais": 264,
+"peine": 264
+},
+{
+"nom": "MVOLET_CARENAGE_FIXE_E_G",
+"atlas": "Y",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1993,
+"jamais": 377,
+"peine": 377
+},
+{
+"nom": "MVOLET_CARENAGE_FIXE_I_G",
+"atlas": "Y",
+"module": "mecavolet",
+"niv": 0,
+"tri": 2119,
+"jamais": 254,
+"peine": 254
+},
+{
+"nom": "MVOLET_CARENAGE_MOBILE_C_G",
+"atlas": "Y",
+"module": "mecavolet",
+"niv": 0,
+"tri": 2171,
+"jamais": 229,
+"peine": 229
+},
+{
+"nom": "MVOLET_CARENAGE_MOBILE_E_G",
+"atlas": "Y",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1410,
+"jamais": 116,
+"peine": 116
+},
+{
+"nom": "MVOLET_CARENAGE_MOBILE_I_G",
+"atlas": "Y",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1751,
+"jamais": 183,
+"peine": 183
+},
+{
+"nom": "MVOLET_CHAPE_C_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1665,
+"jamais": 500,
+"peine": 500
+},
+{
+"nom": "MVOLET_CHAPES_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1613,
+"jamais": 1068,
+"peine": 1068
+},
+{
+"nom": "MVOLET_CHARIOT_E_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 2000,
+"jamais": 389,
+"peine": 389
+},
+{
+"nom": "MVOLET_CHARIOT_I_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 2340,
+"jamais": 754,
+"peine": 754
+},
+{
+"nom": "MVOLET_CORPS_E_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1100,
+"jamais": 1024,
+"peine": 1024
+},
+{
+"nom": "MVOLET_CORPS_I_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1100,
+"jamais": 1026,
+"peine": 1026
+},
+{
+"nom": "MVOLET_ECROU_E_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1214,
+"jamais": 481,
+"peine": 481
+},
+{
+"nom": "MVOLET_ECROU_I_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1214,
+"jamais": 468,
+"peine": 468
+},
+{
+"nom": "MVOLET_FERRURES_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 3064,
+"jamais": 1053,
+"peine": 1053
+},
+{
+"nom": "MVOLET_FUSELAGE_BIELLE_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 316,
+"jamais": 185,
+"peine": 185
+},
+{
+"nom": "MVOLET_GALET_C_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 360,
+"jamais": 106,
+"peine": 106
+},
+{
+"nom": "MVOLET_GALET_E1_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 360,
+"jamais": 57,
+"peine": 57
+},
+{
+"nom": "MVOLET_GALET_E2_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 360,
+"jamais": 92,
+"peine": 92
+},
+{
+"nom": "MVOLET_GALET_I1_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 360,
+"jamais": 99,
+"peine": 99
+},
+{
+"nom": "MVOLET_GALET_I2_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 360,
+"jamais": 130,
+"peine": 130
+},
+{
+"nom": "MVOLET_LANIERES_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 1,
+"tri": 644,
+"jamais": 26,
+"peine": 26
+},
+{
+"nom": "MVOLET_MOTEUR_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 868,
+"jamais": 579,
+"peine": 579
+},
+{
+"nom": "MVOLET_PALIER_1_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 637,
+"jamais": 260,
+"peine": 260
+},
+{
+"nom": "MVOLET_PALIER_2_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 637,
+"jamais": 287,
+"peine": 287
+},
+{
+"nom": "MVOLET_PALIER_3_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 637,
+"jamais": 282,
+"peine": 282
+},
+{
+"nom": "MVOLET_PALIER_AILERON_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 729,
+"jamais": 142,
+"peine": 142
+},
+{
+"nom": "MVOLET_RAIL_C_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1544,
+"jamais": 620,
+"peine": 620
+},
+{
+"nom": "MVOLET_RAIL_E_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 3772,
+"jamais": 1528,
+"peine": 1528
+},
+{
+"nom": "MVOLET_RAIL_I_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 3406,
+"jamais": 1066,
+"peine": 1066
+},
+{
+"nom": "MVOLET_SORTIE_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 619,
+"jamais": 575,
+"peine": 575
+},
+{
+"nom": "MVOLET_SUPPORT_E_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1278,
+"jamais": 1105,
+"peine": 1105
+},
+{
+"nom": "MVOLET_SUPPORT_I_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1356,
+"jamais": 1129,
+"peine": 1129
+},
+{
+"nom": "MVOLET_VERIN_E_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 3390,
+"jamais": 1732,
+"peine": 1732
+},
+{
+"nom": "MVOLET_VERIN_I_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1941,
+"jamais": 888,
+"peine": 888
+},
+{
+"nom": "MVOLET_VIS_E_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1684,
+"jamais": 216,
+"peine": 216
+},
+{
+"nom": "MVOLET_VIS_I_G",
+"atlas": "X",
+"module": "mecavolet",
+"niv": 0,
+"tri": 1704,
+"jamais": 313,
+"peine": 313
+},
+{
+"nom": "PORTE_ATTACHES_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 1220,
+"jamais": 1220,
+"peine": 1220
+},
+{
+"nom": "PORTE_BASSE_CAISSON_G",
+"atlas": "J",
+"module": "puits",
+"niv": 3,
+"tri": 1443,
+"jamais": 1443,
+"peine": 1443
+},
+{
+"nom": "PORTE_BASSE_JOINT_G",
+"atlas": "J",
+"module": "puits",
+"niv": 1,
+"tri": 352,
+"jamais": 352,
+"peine": 352
+},
+{
+"nom": "PORTE_BASSE_PANNEAU_G",
+"atlas": "Y",
+"module": "puits",
+"niv": 5,
+"tri": 1052,
+"jamais": 156,
+"peine": 156
+},
+{
+"nom": "PORTE_BASSE_VIS_G",
+"atlas": "Y",
+"module": "puits",
+"niv": 1,
+"tri": 992,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "PORTE_BIELLE_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 844,
+"jamais": 844,
+"peine": 844
+},
+{
+"nom": "PORTE_COL_AR_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 1000,
+"jamais": 1000,
+"peine": 1000
+},
+{
+"nom": "PORTE_COL_AV_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 1000,
+"jamais": 1000,
+"peine": 1000
+},
+{
+"nom": "PORTE_COLS_VIS_G",
+"atlas": "J",
+"module": "puits",
+"niv": 1,
+"tri": 304,
+"jamais": 304,
+"peine": 304
+},
+{
+"nom": "PORTE_EQUERRE_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 438,
+"jamais": 438,
+"peine": 438
+},
+{
+"nom": "PORTE_EQUERRE_VIS_G",
+"atlas": "J",
+"module": "puits",
+"niv": 1,
+"tri": 640,
+"jamais": 640,
+"peine": 640
+},
+{
+"nom": "PORTE_FERRURE_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 628,
+"jamais": 628,
+"peine": 628
+},
+{
+"nom": "PORTE_JAMBE_CAISSON_G",
+"atlas": "J",
+"module": "puits",
+"niv": 3,
+"tri": 2134,
+"jamais": 2134,
+"peine": 2134
+},
+{
+"nom": "PORTE_JAMBE_DOUBLEUR_G",
+"atlas": "J",
+"module": "puits",
+"niv": 3,
+"tri": 108,
+"jamais": 108,
+"peine": 108
+},
+{
+"nom": "PORTE_JAMBE_JOINT_G",
+"atlas": "J",
+"module": "puits",
+"niv": 1,
+"tri": 384,
+"jamais": 384,
+"peine": 384
+},
+{
+"nom": "PORTE_JAMBE_PANNEAU_G",
+"atlas": "Y",
+"module": "puits",
+"niv": 5,
+"tri": 848,
+"jamais": 59,
+"peine": 59
+},
+{
+"nom": "PORTE_SUPPORT_AR_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 444,
+"jamais": 444,
+"peine": 444
+},
+{
+"nom": "PORTE_SUPPORT_AV_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 444,
+"jamais": 444,
+"peine": 444
+},
+{
+"nom": "PUITS_AXE_VERIN_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 430,
+"jamais": 430,
+"peine": 430
+},
+{
+"nom": "PUITS_BOSSAGE_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 2000,
+"jamais": 2000,
+"peine": 2000
+},
+{
+"nom": "PUITS_COLLIERS_G",
+"atlas": "J",
+"module": "puits",
+"niv": 1,
+"tri": 1116,
+"jamais": 1116,
+"peine": 1116
+},
+{
+"nom": "PUITS_CONNECTEURS_G",
+"atlas": "J",
+"module": "puits",
+"niv": 1,
+"tri": 582,
+"jamais": 582,
+"peine": 582
+},
+{
+"nom": "PUITS_FAISCEAU_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 1342,
+"jamais": 1342,
+"peine": 1342
+},
+{
+"nom": "PUITS_FENTES_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 14,
+"jamais": 14,
+"peine": 14
+},
+{
+"nom": "PUITS_FIL_VERIN_G",
+"atlas": "J",
+"module": "puits",
+"niv": 1,
+"tri": 136,
+"jamais": 136,
+"peine": 136
+},
+{
+"nom": "PUITS_NERVURES_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 1116,
+"jamais": 1116,
+"peine": 1116
+},
+{
+"nom": "PUITS_PALIER_AR_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 720,
+"jamais": 720,
+"peine": 720
+},
+{
+"nom": "PUITS_PALIER_AV_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 680,
+"jamais": 680,
+"peine": 680
+},
+{
+"nom": "PUITS_PALIERS_VIS_G",
+"atlas": "J",
+"module": "puits",
+"niv": 1,
+"tri": 1008,
+"jamais": 1008,
+"peine": 1008
+},
+{
+"nom": "PUITS_POCHE_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 1500,
+"jamais": 1500,
+"peine": 1500
+},
+{
+"nom": "PUITS_POCHE_PLAFOND_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 580,
+"jamais": 580,
+"peine": 580
+},
+{
+"nom": "PUITS_POCHE_VIS_G",
+"atlas": "J",
+"module": "puits",
+"niv": 1,
+"tri": 1008,
+"jamais": 1008,
+"peine": 1008
+},
+{
+"nom": "PUITS_RAIDISSEURS_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 916,
+"jamais": 916,
+"peine": 916
+},
+{
+"nom": "PUITS_RIVETS_G",
+"atlas": "J",
+"module": "puits",
+"niv": 1,
+"tri": 705,
+"jamais": 705,
+"peine": 705
+},
+{
+"nom": "PUITS_TRANCHEE_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 278,
+"jamais": 278,
+"peine": 278
+},
+{
+"nom": "PUITS_TUYAUX_G",
+"atlas": "J",
+"module": "puits",
+"niv": 0,
+"tri": 1316,
+"jamais": 1316,
+"peine": 1316
+},
+{
+"nom": "ROUEP_ARRET_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 380,
+"jamais": 380,
+"peine": 380
+},
+{
+"nom": "ROUEP_BOUCHON_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 336,
+"jamais": 336,
+"peine": 336
+},
+{
+"nom": "ROUEP_BOUCHONS_FREIN_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 1,
+"tri": 128,
+"jamais": 128,
+"peine": 128
+},
+{
+"nom": "ROUEP_BOULONS_FREIN_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 792,
+"jamais": 792,
+"peine": 792
+},
+{
+"nom": "ROUEP_CALES_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 1,
+"tri": 340,
+"jamais": 340,
+"peine": 340
+},
+{
+"nom": "ROUEP_CLAVETTES_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 504,
+"jamais": 504,
+"peine": 504
+},
+{
+"nom": "ROUEP_COUDE_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 468,
+"jamais": 468,
+"peine": 468
+},
+{
+"nom": "ROUEP_DISQUE_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 864,
+"jamais": 864,
+"peine": 864
+},
+{
+"nom": "ROUEP_ECROU_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 656,
+"jamais": 656,
+"peine": 656
+},
+{
+"nom": "ROUEP_FIL_FREIN_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 1,
+"tri": 320,
+"jamais": 320,
+"peine": 320
+},
+{
+"nom": "ROUEP_FREIN_CORPS_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 3394,
+"jamais": 3394,
+"peine": 3394
+},
+{
+"nom": "ROUEP_GARNITURES_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 640,
+"jamais": 640,
+"peine": 640
+},
+{
+"nom": "ROUEP_JANTE_EXT_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 2388,
+"jamais": 2388,
+"peine": 2388
+},
+{
+"nom": "ROUEP_JANTE_INT_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 3600,
+"jamais": 3600,
+"peine": 3600
+},
+{
+"nom": "ROUEP_LETTRES_PNEU_G_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 1,
+"tri": 1372,
+"jamais": 1372,
+"peine": 1372
+},
+{
+"nom": "ROUEP_PISTONS_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 336,
+"jamais": 336,
+"peine": 336
+},
+{
+"nom": "ROUEP_PLATEAU_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 528,
+"jamais": 528,
+"peine": 528
+},
+{
+"nom": "ROUEP_PNEU_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 5424,
+"jamais": 5424,
+"peine": 5424
+},
+{
+"nom": "ROUEP_PRESSION_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 716,
+"jamais": 716,
+"peine": 716
+},
+{
+"nom": "ROUEP_PURGEUR_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 244,
+"jamais": 244,
+"peine": 244
+},
+{
+"nom": "ROUEP_REPERE_JANTE_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 1,
+"tri": 92,
+"jamais": 92,
+"peine": 92
+},
+{
+"nom": "ROUEP_REPERE_PNEU_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 1,
+"tri": 28,
+"jamais": 28,
+"peine": 28
+},
+{
+"nom": "ROUEP_ROULEMENT_EXT_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 128,
+"jamais": 128,
+"peine": 128
+},
+{
+"nom": "ROUEP_ROULEMENT_INT_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 264,
+"jamais": 264,
+"peine": 264
+},
+{
+"nom": "ROUEP_SECURITE_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 172,
+"jamais": 172,
+"peine": 172
+},
+{
+"nom": "ROUEP_TEMOINS_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 1,
+"tri": 240,
+"jamais": 240,
+"peine": 240
+},
+{
+"nom": "ROUEP_TIRANTS_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 1356,
+"jamais": 1356,
+"peine": 1356
+},
+{
+"nom": "ROUEP_VALVE_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 0,
+"tri": 220,
+"jamais": 220,
+"peine": 220
+},
+{
+"nom": "ROUEP_VIS_CLAVETTES_G",
+"atlas": "J",
+"module": "roue_princ",
+"niv": 1,
+"tri": 648,
+"jamais": 648,
+"peine": 648
+},
+{
+"nom": "SAUMON_BORD_FUITE_G",
+"atlas": "W",
+"module": "saumon",
+"niv": 5,
+"tri": 64,
+"jamais": 6,
+"peine": 6
+},
+{
+"nom": "SAUMON_BORD_G",
+"atlas": "W",
+"module": "saumon",
+"niv": 5,
+"tri": 632,
+"jamais": 141,
+"peine": 141
+},
+{
+"nom": "SAUMON_CADRE_G",
+"atlas": "W",
+"module": "saumon",
+"niv": 5,
+"tri": 1356,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "SAUMON_CLOISON_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 2,
+"tri": 156,
+"jamais": 84,
+"peine": 84
+},
+{
+"nom": "SAUMON_CLOISON_JONC_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 2,
+"tri": 404,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "SAUMON_CLOISON_TROUS_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 1,
+"tri": 240,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "SAUMON_COMPARTIMENT_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 3,
+"tri": 1090,
+"jamais": 148,
+"peine": 148
+},
+{
+"nom": "SAUMON_FEU_CARTES_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 3,
+"tri": 192,
+"jamais": 17,
+"peine": 17
+},
+{
+"nom": "SAUMON_FEU_CORPS_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 3,
+"tri": 286,
+"jamais": 83,
+"peine": 83
+},
+{
+"nom": "SAUMON_FEU_DIODES_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 2,
+"tri": 1152,
+"jamais": 12,
+"peine": 12
+},
+{
+"nom": "SAUMON_FEU_GAINE_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 1,
+"tri": 56,
+"jamais": 44,
+"peine": 44
+},
+{
+"nom": "SAUMON_FEU_VIS_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 1,
+"tri": 156,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "SAUMON_GLACE_G",
+"atlas": "V",
+"module": "saumon",
+"niv": 5,
+"tri": 764,
+"jamais": 764,
+"peine": 764
+},
+{
+"nom": "SAUMON_JOINTS_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 2,
+"tri": 380,
+"jamais": 4,
+"peine": 4
+},
+{
+"nom": "SAUMON_LUMIERE_ECLAT_G",
+"atlas": "L",
+"module": "saumon",
+"niv": 5,
+"tri": 96,
+"jamais": 96,
+"peine": 96
+},
+{
+"nom": "SAUMON_LUMIERE_NAV_ROUGE_G",
+"atlas": "L",
+"module": "saumon",
+"niv": 5,
+"tri": 24,
+"jamais": 24,
+"peine": 24
+},
+{
+"nom": "SAUMON_LUMIERE_PHARE_G",
+"atlas": "L",
+"module": "saumon",
+"niv": 5,
+"tri": 72,
+"jamais": 72,
+"peine": 72
+},
+{
+"nom": "SAUMON_LUMIERE_RECONNAISSANCE_G",
+"atlas": "L",
+"module": "saumon",
+"niv": 5,
+"tri": 24,
+"jamais": 24,
+"peine": 24
+},
+{
+"nom": "SAUMON_LUMIERE_ROULAGE_G",
+"atlas": "L",
+"module": "saumon",
+"niv": 5,
+"tri": 36,
+"jamais": 36,
+"peine": 36
+},
+{
+"nom": "SAUMON_MECHE_SOCLE_BAS_G",
+"atlas": "W",
+"module": "saumon",
+"niv": 3,
+"tri": 54,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "SAUMON_MECHE_SOCLE_HAUT_G",
+"atlas": "W",
+"module": "saumon",
+"niv": 3,
+"tri": 54,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "SAUMON_MECHE_VIS_G",
+"atlas": "W",
+"module": "saumon",
+"niv": 1,
+"tri": 184,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "SAUMON_MECHES_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 3,
+"tri": 280,
+"jamais": 5,
+"peine": 5
+},
+{
+"nom": "SAUMON_NERVURE_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 3,
+"tri": 293,
+"jamais": 142,
+"peine": 142
+},
+{
+"nom": "SAUMON_PHARE_BOITIER_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 3,
+"tri": 475,
+"jamais": 83,
+"peine": 83
+},
+{
+"nom": "SAUMON_PHARE_LENTILLES_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 3,
+"tri": 1610,
+"jamais": 3,
+"peine": 3
+},
+{
+"nom": "SAUMON_PHARE_VIS_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 1,
+"tri": 312,
+"jamais": 17,
+"peine": 17
+},
+{
+"nom": "SAUMON_SOMMET_G",
+"atlas": "W",
+"module": "saumon",
+"niv": 5,
+"tri": 232,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "SAUMON_VIS_COUPELLES_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 1,
+"tri": 1708,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "SAUMON_VIS_JOINT_G",
+"atlas": "X",
+"module": "saumon",
+"niv": 1,
+"tri": 1280,
+"jamais": 8,
+"peine": 8
+},
+{
+"nom": "SAUMON_WINGLET_G",
+"atlas": "W",
+"module": "saumon",
+"niv": 5,
+"tri": 3102,
+"jamais": 69,
+"peine": 69
+},
+{
+"nom": "SPOILER_APPUI_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 3,
+"tri": 1316,
+"jamais": 257,
+"peine": 257
+},
+{
+"nom": "SPOILER_BOULONS_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 888,
+"jamais": 401,
+"peine": 401
+},
+{
+"nom": "SPOILER_FERRURE_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 3,
+"tri": 1092,
+"jamais": 330,
+"peine": 330
+},
+{
+"nom": "SPOILER_JOINT_NOIR_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 68,
+"jamais": 12,
+"peine": 12
+},
+{
+"nom": "SPOILER_LANGUETTE_G",
+"atlas": "Y",
+"module": "gauchissement",
+"niv": 3,
+"tri": 38,
+"jamais": 3,
+"peine": 3
+},
+{
+"nom": "SPOILER_PLAQUE_G",
+"atlas": "Y",
+"module": "gauchissement",
+"niv": 5,
+"tri": 256,
+"jamais": 29,
+"peine": 29
+},
+{
+"nom": "TAB_BIELLETTE_1_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 728,
+"jamais": 239,
+"peine": 239
+},
+{
+"nom": "TAB_BIELLETTE_2_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 728,
+"jamais": 234,
+"peine": 234
+},
+{
+"nom": "TAB_BOULONS_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 432,
+"jamais": 159,
+"peine": 159
+},
+{
+"nom": "TAB_CHARNIERE_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 316,
+"jamais": 56,
+"peine": 56
+},
+{
+"nom": "TAB_CORPS_G",
+"atlas": "Y",
+"module": "gauchissement",
+"niv": 5,
+"tri": 236,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "TAB_FIXATIONS_G",
+"atlas": "Y",
+"module": "gauchissement",
+"niv": 2,
+"tri": 240,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "TAB_GUIGNOL_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 3,
+"tri": 180,
+"jamais": 44,
+"peine": 44
+},
+{
+"nom": "TAB_MECHE_G",
+"atlas": "Y",
+"module": "gauchissement",
+"niv": 3,
+"tri": 396,
+"jamais": 55,
+"peine": 55
+},
+{
+"nom": "TAB_VERIN_G",
+"atlas": "X",
+"module": "gauchissement",
+"niv": 2,
+"tri": 524,
+"jamais": 524,
+"peine": 524
+},
+{
+"nom": "TOLE_EXTRADOS_G",
+"atlas": "H",
+"module": "peau",
+"niv": 2,
+"tri": 154,
+"jamais": 154,
+"peine": 154
+},
+{
+"nom": "TOLE_INTRADOS_G.001",
+"atlas": "H",
+"module": "peau",
+"niv": 2,
+"tri": 1686,
+"jamais": 1686,
+"peine": 1686
+},
+{
+"nom": "TOLE_INTRADOS_G_G",
+"atlas": "H",
+"module": "peau",
+"niv": 2,
+"tri": 18,
+"jamais": 18,
+"peine": 18
+},
+{
+"nom": "VOLET_BANDE_NEZ_G",
+"atlas": "Y",
+"module": "volet",
+"niv": 0,
+"tri": 948,
+"jamais": 383,
+"peine": 383
+},
+{
+"nom": "VOLET_BOSSAGES_G",
+"atlas": "Y",
+"module": "volet",
+"niv": 0,
+"tri": 926,
+"jamais": 520,
+"peine": 520
+},
+{
+"nom": "VOLET_CORPS_G",
+"atlas": "Y",
+"module": "volet",
+"niv": 0,
+"tri": 6060,
+"jamais": 649,
+"peine": 649
+},
+{
+"nom": "VOLET_DOUBLURE_C_G",
+"atlas": "Y",
+"module": "volet",
+"niv": 0,
+"tri": 176,
+"jamais": 99,
+"peine": 99
+},
+{
+"nom": "VOLET_FONDS_G",
+"atlas": "Y",
+"module": "volet",
+"niv": 0,
+"tri": 116,
+"jamais": 38,
+"peine": 38
+},
+{
+"nom": "VOLET_JOINTS_G",
+"atlas": "Y",
+"module": "volet",
+"niv": 0,
+"tri": 68,
+"jamais": 15,
+"peine": 15
+},
+{
+"nom": "VOLET_MECHE_G",
+"atlas": "Y",
+"module": "volet",
+"niv": 0,
+"tri": 428,
+"jamais": 60,
+"peine": 60
+},
+{
+"nom": "VOLET_PLAQUE_E_G",
+"atlas": "Y",
+"module": "volet",
+"niv": 0,
+"tri": 284,
+"jamais": 23,
+"peine": 23
+},
+{
+"nom": "VOLET_PLAQUE_I_G",
+"atlas": "Y",
+"module": "volet",
+"niv": 0,
+"tri": 220,
+"jamais": 141,
+"peine": 141
+},
+{
+"nom": "VOLET_VIS_E_G",
+"atlas": "Y",
+"module": "volet",
+"niv": 1,
+"tri": 248,
+"jamais": 0,
+"peine": 0
+},
+{
+"nom": "VOLET_VIS_I_G",
+"atlas": "Y",
+"module": "volet",
+"niv": 1,
+"tri": 248,
+"jamais": 3,
+"peine": 3
+}
+]

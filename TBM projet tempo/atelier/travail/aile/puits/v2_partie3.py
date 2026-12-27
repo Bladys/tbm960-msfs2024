@@ -1,0 +1,524 @@
+# -*- coding: utf-8 -*-
+"""Module « puits » : poche ronde de la roue, tranchee de la jambe et du verin, paliers de la jambe, axe de l'oeil du verin, porte de jambe et porte basse avec leurs cols de cygne, leur bielle et leurs ferrures.
+Aile GAUCHE, train SORTI, amortisseur detendu. Les portes sont dessinees FERMEES sur la peau d'intrados puis ramenees sorties par G.de_ferme : elles ferment donc au ras de la peau.
+
+Formes relevees sur des photos dont la camera a ete calee : N850BN en vol (poche, pli du plafond, vis, echancrure, goussets), vue officielle du verin (etoile de l'oeil, raidisseurs), photo Daher « trappe basse b » d'un TBM 960
+(cols, equerre, bandes en biseau des portes, ferrures de la porte basse), photo Daher « c » (contour de la porte de jambe vu de l'exterieur), photo Daher « e » (ame peinte en clair : la tranchee n'est pas verte), D-FBNV et photo officielle du TBM 960 en vol (contours, fentes de la levre)."""
+import math
+import numpy as np
+import bpy, bmesh
+from mathutils import Matrix
+from geo import *
+from formes import *
+import cotes_aile as G
+import tolerie as T
+from fonte import cylindre, prisme, plan, union, moins, inter, coule, pave
+
+RD = math.pi / 180; I4 = np.eye(4); UX, UY, UA = (1.0, 0, 0), (0, 1.0, 0), (0, 0, 1.0)
+CX, CA = G.PUITS_ROUE["centre"]; R_P = G.PUITS_ROUE["r"] + .04                         # paroi de la poche : derriere le bord plie de la peau
+TOIT = .10                                                                            # doublage du plafond de la tranchee, sous la face exterieure de l'extrados
+AV = -145.0                                                                           # face arriere du longeron avant
+BLANC, PEINT, NID, LAQUE = "aile_int_blanc", "fuselage_ext", "nid_blanc", "train_blanc"
+STATIONS = (53.4, 62.2, 71.0)                                                         # nervures : moyenne de N850BN (52,4 ; 61,2) et de la vue officielle du verin (54,8 ; 63,4 ; 71)
+VB = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1.0]])
+J_, B_ = G.de_ferme("porte_jambe"), G.de_ferme("porte_basse")
+P3 = lambda *p: np.array(p, float)
+lin = np.linspace
+
+
+def ame(x): return G.LONGERON_AR(x) + .15                                             # face avant du doublage de l'ame du longeron arriere
+def yb(x, a): x, a = np.broadcast_arrays(np.asarray(x, float), np.asarray(a, float)); return G.peau(x.ravel(), a.ravel(), "b", 0)[:, 1].reshape(x.shape)
+def yh(x, a): x, a = np.broadcast_arrays(np.asarray(x, float), np.asarray(a, float)); return G.peau(x.ravel(), a.ravel(), "h", 0)[:, 1].reshape(x.shape)
+
+
+# ================================================================== outils
+def bouge(o, M):
+    """deplace un objet Blender (metres, repere Blender) par une matrice de H (pouces) ; ses normales suivent"""
+    B = np.eye(4); M = np.asarray(M, float); B[:3, :3] = M[:3, :3]; B[:3, 3] = M[:3, 3] * IN; o.data.transform(Matrix((VB @ B @ VB.T).tolist())); o.data.update(); return o
+
+
+def nappe(P, fin, uv, sens, garde=None):
+    """grille de points (m, n, 3) -> faces tournees vers le point sens ; garde(i, j) : faces a garder"""
+    P = np.asarray(P, float); m, n = P.shape[:2]; F, U = [], []
+    for i in range(m - 1):
+        for j in range(n - 1):
+            if garde is not None and not garde[i, j]: continue
+            q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]; X = np.array([P[a] for a in q]); N = np.cross(X[2] - X[0], X[3] - X[1])
+            if N @ (np.asarray(sens, float) - X.mean(0)) < 0: q = q[::-1]
+            F.append([a * n + b for a, b in q]); U.append([tuple(uv[a, b]) for a, b in q])
+    return propre(Piece().ajoute(P.reshape(-1, 3), F, U, fin))
+
+
+def profile(P, U, V, prof, fin):
+    """solide de section constante : prof [(u, v)] place aux points P suivant les vecteurs U et V (un par point ou un seul)"""
+    P = np.asarray(P, float); n, m = len(P), len(prof); U, V = (np.broadcast_to(np.asarray(q, float), P.shape) for q in (U, V)); X = np.stack([P + u * U + v * V for u, v in prof], 1).reshape(-1, 3)
+    L = longueur(P); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; pr = np.asarray(prof, float); H = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.r_[pr, pr[:1]], axis=0), axis=1))]; F, W = [], []
+    for i in range(n - 1):
+        for q in range(m): r = (q + 1) % m; F.append((i * m + q, (i + 1) * m + q, (i + 1) * m + r, i * m + r)); W.append([(L[i], H[q]), (L[i + 1], H[q]), (L[i + 1], H[q + 1]), (L[i], H[q + 1])])
+    for i, s in ((0, 40), (n - 1, 60)): F.append(tuple(i * m + q for q in range(m))); W.append([(s + x, y) for x, y in prof])
+    return Piece().ajoute(X, F, W, fin)
+
+
+def plan_x(x): return np.array([[0, 0, 1.0, x], [0, 1.0, 0, 0], [-1.0, 0, 0, 0], [0, 0, 0, 1.0]])      # contour (-a, y) extrude suivant x
+
+
+def rivets(P, n, r=.085, fin="visserie"):
+    """tetes rondes basses aux points P, normale n ; dessous ouvert, contre la tole"""
+    q = revolution([(0, r), (.50 * r, .78 * r), (.80 * r, 0)], 5, fin, seuil=70); return somme([q.T(repere(p, n)) for p in P])
+
+
+def vis(r, e, R, h, fin="acier_sombre", rt=0.0, t=0.0, n=8):
+    """tete ou ecrou six pans (rayon R sur angles, hauteur h) sur rondelle (rayon r, epaisseur e), bout de filet (rayon rt, longueur t) ; dessous ouvert, contre la piece"""
+    q = revolution([(0, r), (e, r), (e, R * .8)], n, fin) + revolution([(e, R), (e + h * .84, R), (e + h, R * .86), (e + h, .9 * rt)], 6, fin, seuil=20)
+    return q + revolution([(e + h - .02, rt), (e + h + t, rt), (e + h + t + .035, 0)], 6, fin, seuil=20) if rt else q
+
+
+def gradins(C, prof, fin, fond=True, dessous=False):
+    """boucles empilees sur un contour plan : prof = [(retrait vers l'interieur, hauteur), ...] ; fond : ferme la derniere boucle, dessous : la premiere"""
+    P = [tuple(q) for q in C]; P = P if aire(P) > 0 else P[::-1]; m = len(P); B = [np.array(rentre(P, e) if abs(e) > 1e-6 else P) for e, _ in prof]; V = np.concatenate([np.c_[b, np.full(m, z)] for b, (_, z) in zip(B, prof)])
+    L = np.r_[0, np.cumsum([math.dist(P[i], P[(i + 1) % m]) for i in range(m)])]; h = np.r_[0, np.cumsum([math.hypot(prof[k + 1][0] - prof[k][0], prof[k + 1][1] - prof[k][1]) for k in range(len(prof) - 1)])]; F, U = [], []
+    for k in range(len(prof) - 1):
+        for i in range(m): j = (i + 1) % m; F.append((k * m + i, k * m + j, (k + 1) * m + j, (k + 1) * m + i)); U.append([(L[i] + 30, h[k]), (L[i + 1] + 30, h[k]), (L[i + 1] + 30, h[k + 1]), (L[i] + 30, h[k + 1])])
+    if fond: k = len(prof) - 1; F.append(tuple(k * m + i for i in range(m))); U.append([tuple(q) for q in B[-1]])
+    if dessous: F.append(tuple(reversed(range(m)))); U.append([(-q[0] + 90, q[1]) for q in B[0][::-1]])
+    return Piece().ajoute(V, F, U, fin)
+
+
+def fonte(f, lo, hi, nom, n, fin, M=None, pas=.05):
+    """piece moulee sans trou : la reduction des triangles laisse parfois une fente, on recommence alors avec quelques triangles de plus"""
+    for k in range(9):
+        o = coule(f, lo, hi, nom, n + 38 * k, fin, M, pas); b = bmesh.new(); b.from_mesh(o.data); mal = sum(1 for e in b.edges if len(e.link_faces) != 2) + sum(1 for v in b.verts if not v.link_faces); b.free()
+        if not mal: return o
+        if k < 8: me = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
+    print("   fente restante :", nom, mal); return o
+
+
+def anneau(C, e, ferme=True):
+    """contour direct rentre de e, sans les boucles que font les coins serres"""
+    D = T.serre(C, .7, .7, ferme); Q = T.decale(D, -e, ferme); Q = Q[T.distance(Q, D, ferme) > e - .03]; return Q[np.r_[True, np.linalg.norm(np.diff(Q, axis=0), axis=1) > .25]]
+
+
+# ================================================================== 1. poche ronde
+_CHUTE = G.pchip([0, 6.4, 7.5, 8.4, 9.2, 10.0, 10.5], [0, 0, .06, .30, .82, 1.70, 2.4])      # [M] N850BN : pli a 1,7 in sous le plafond, au-dessus un pan arrondi
+def _poids(d): return np.interp(d, [0, 43, 62, 281.5, 303.5, 317, 360], [0, 0, 1, 1, .55, 0, 0])      # le pan s'efface vers le passage de la tranchee
+def y_fond(x, a):
+    x, a = np.broadcast_arrays(np.asarray(x, float), np.asarray(a, float)); r = np.hypot(x - CX, a - CA); d = np.degrees(np.arctan2(a - CA, x - CX)) % 360
+    return yh(x, a) - G.PLAFOND_PUITS - _CHUTE(np.minimum(r, 10.5)) * _poids(d)
+
+
+def sur_mur(t, r=R_P): t = np.asarray(t, float) * RD; return CX + r * np.cos(t), CA + r * np.sin(t)
+def h_coupe(d): return np.interp(d, [281.5, 286.3, 312.0], [7.2, 4.4, .06])            # echancrure octogonale : hauteur du bord libre au-dessus de la peau [M] N850BN
+MUR = T.CarteFonction(lambda u, v: np.stack([CX + R_P * np.cos(u / R_P), yb(*sur_mur(u / R_P / RD)) + v, CA + R_P * np.sin(u / R_P)], 1), lambda u, v: np.stack([-np.cos(u / R_P), 0 * u, -np.sin(u / R_P)], 1))
+FOND = T.CarteFonction(lambda u, v: np.stack([u, y_fond(u, v), v], 1))                 # u = x, v = a : la normale regarde vers le bas
+FENTES = [(166.5, 171.5, .20, .42), (179.0, 191.5, .16, .40)]; TROU = (199.0, .50, .17)      # [M] photo officielle du 960 : deux fentes et un trou dans la levre cote fuselage
+
+
+def p_mur():
+    d = np.r_[32, lin(37, 281.5, 50)]; x, a = sur_mur(d); top = np.where(d < 42.9, yh(x, a) - TOIT, y_fond(x, a)) + .03 - yb(x, a); u = lambda q: np.asarray(q, float) * RD * R_P
+    bas = lin(32, 312, 57); C = np.concatenate([np.stack([u(bas), 0 * bas + .06], 1), [(u(299), h_coupe(299)), (u(286.3), 4.4)], np.stack([u(d), top], 1)[::-1]])
+    tr = [T.arrondi([(u(a0), h0), (u(a1), h0), (u(a1), h1), (u(a0), h1)], .10, .06) for a0, a1, h0, h1 in FENTES] + [np.array(cercle(u(TROU[0]), TROU[1], TROU[2], 14))]
+    return T.tole("PUITS_POCHE", MUR, C, tr, d0=-.06, d1=0, maille=(2.0, 3.4), bord=(1.0, 3.0), biseau=.015, fin=PEINT, fin_dos=BLANC, fin_chant=PEINT)
+
+
+def p_fond():
+    d = lin(43.2, 281.5, 49); x, a = sur_mur(d, R_P + .03); C = np.concatenate([np.stack([x, a], 1), [(46.2, -164.5), (48.0, -162.9)], np.stack([np.full(5, 48.0), lin(-160.0, -151.5, 5)], 1)])
+    r = [np.stack(sur_mur(lin(a0, a1, 30), q), 1) for q, a0, a1 in ((9.2, 48, 292), (8.4, 48, 298), (7.4, 46, 302))]
+    return T.tole("PUITS_POCHE_PLAFOND", FOND, C, d0=-.07, d1=0, maille=(2.6, 2.6), bord=(1.0, 1.0), biseau=.02, fin=PEINT, fin_chant=PEINT, dos=False, aretes=r)
+
+
+def p_fentes():
+    """fond sombre derriere les fentes et le trou de la levre"""
+    d = lin(160, 206, 8); x, a = sur_mur(d, R_P + .42); y = yb(x, a); P = np.array([np.stack([x, y + h, a], 1) for h in (.05, 2.0)]); return garde_sens(nappe(P, "noir_mat", np.stack([np.tile(d * .18, (2, 1)), np.repeat([[0.], [2.]], 8, 1)], -1), (CX, -23, CA)))
+
+
+def p_vis_poche():
+    """deux rangees de vis sombres : sur le pli du plafond et juste au-dessus du bord"""
+    v = revolution([(0, .175), (.045, .165), (.085, .110), (.045, .055), (.045, 0)], 8, "acier_phosphate", seuil=30); q = Piece()
+    for d in (74, 98, 122, 146, 170, 194, 218, 242, 266): x, a = sur_mur(d, R_P); q = q + v.T(repere((x, float(y_fond(x, a)) - .22, a), (-math.cos(d * RD), 0, -math.sin(d * RD))))
+    for d in (40, 64, 88, 112, 134, 156, 221, 241, 261, 283): x, a = sur_mur(d, R_P); q = q + v.T(repere((x, float(yb(x, a)) + .70, a), (-math.cos(d * RD), 0, -math.sin(d * RD))))
+    return garde_sens(q)
+
+
+# ================================================================== 2. tranchee
+def _bord(x, avant):
+    O = np.array(sorted([tuple(p) for p in G.OUVERTURE_TRAIN if np.hypot(p[0] - CX, p[1] - CA) > 10.05 and (p[1] > -160) == avant])); return np.interp(x, O[:, 0], O[:, 1])
+def bord_av(x): return _bord(x, True)
+def bord_ar(x): return _bord(x, False)
+
+
+def p_tranchee():
+    """doublages clairs : ame du longeron arriere, longeron avant, plafond, cloison devant la poche, bout exterieur, fond derriere la poche"""
+    v = (66, -17.6, -156); X = np.r_[36, 40, 44, 47.9, 50.55, 53.4, 56.4, 57, 60, 63, 66, 66.8, 71, 75, 80, 84.3]; A = ame(X); bas = np.where((X > 56.5) & (X < 66.7), .13, .06); q = Piece()
+    P = np.array([np.stack([X, yb(X, A) + bas, A], 1), np.stack([X, yh(X, A) - TOIT, A], 1)]); q = q + nappe(P, BLANC, np.stack([P[..., 0], P[..., 1]], -1), v)
+    x = X[4:]; P = np.array([np.stack([x, yb(x, AV) + .06, 0 * x + AV], 1), np.stack([x, yh(x, AV) - TOIT, 0 * x + AV], 1)]); q = q + nappe(P, BLANC, np.stack([P[..., 0] + 200, P[..., 1]], -1), v)
+    x = X[3:]; t = lin(0, 1, 8)[:, None]; a = AV + (ame(x) - AV) * t; xx = np.broadcast_to(x, a.shape); P = np.stack([xx, yh(xx, a) - TOIT, a], -1); q = q + nappe(P, BLANC, np.stack([xx + 400, a], -1), v)
+    x = X[:4]; t = lin(0, 1, 3)[:, None]; a = -162.4 + (ame(x) + 162.4) * t; xx = np.broadcast_to(x, a.shape); P = np.stack([xx, yh(xx, a) - TOIT, a], -1); q = q + nappe(P, BLANC, np.stack([xx + 400, a + 40], -1), (42, -20, -165))
+    C = np.array([(50.55, AV), (50.55, -148.0), (50.55, -151.22), (49.05, -150.86)]); P = np.array([np.stack([C[:, 0], yb(C[:, 0], C[:, 1]) + .06, C[:, 1]], 1), np.stack([C[:, 0], yh(C[:, 0], C[:, 1]) - TOIT, C[:, 1]], 1)]); q = q + nappe(P, BLANC, np.stack([P[..., 2] - P[..., 0] + 700, P[..., 1]], -1), (75, -17.6, -160))
+    for x0, a0, a1, s in ((84.3, AV, ame(84.3), (60, -17, -156)), (36.0, -165.25, ame(36.0), (60, -20, -166.5))):
+        a = lin(a0, a1, 7); xx = np.full(7, x0); P = np.array([np.stack([xx, yb(xx, a) + .06, a], 1), np.stack([xx, yh(xx, a) - TOIT, a], 1)]); q = q + nappe(P, BLANC, np.stack([P[..., 2] + 900 + x0, P[..., 1]], -1), s)
+    x = lin(56.45, 66.75, 9); a = np.array([ame(x), np.minimum(bord_ar(x), ame(x)) - .12]); xx = np.tile(x, (2, 1)); P = np.stack([xx, yb(xx, a) + .165, a], -1); q = q + nappe(P, BLANC, np.stack([xx + 1100, a], -1), (62, -60, -166.5))      # entre l'ame et le bord plie, la ou l'ouverture passe derriere l'ame
+    return garde_sens(q)
+
+
+def nervure(x, gousset, h=1.15):
+    """nervure transversale : pied avant plein jusqu'au bord de l'ouverture, talon sous le plafond, gousset sur l'ame ; semelle sur le bord libre"""
+    af = float(bord_av(x)) + .26; ar = float(ame(x)); yt = lambda a: float(yh(x, a)) - h; d, y1 = gousset
+    L = np.array([(-af, float(yb(x, af)) + .10), (-af, yt(af) - .9), (-af + .9, yt(af - .9))] + [(-a, yt(a)) for a in lin(af - 2.6, ar + d, 4)] + [(-ar + .02, y1)]); R = [0, .5, .5] + [0] * (len(L) - 5) + [.8, 0]
+    L = np.concatenate([L[:1], np.array(adouci([tuple(p) for p in L], R, 30))[1:-1], L[-1:]])
+    haut = [(-a, float(yh(x, a)) - .07) for a in lin(ar, AV, 6)]; C = [tuple(p) for p in L] + [(-ar + .02, haut[0][1])] + haut[1:-1] + [(-AV - .02, haut[-1][1]), (-AV - .02, float(yb(x, AV)) + .10)]
+    mil = .5 * (float(yb(x, -148)) + float(yh(x, -148))); r, c = (1.55, (148.3, mil - .2)) if af < -150.5 else (min(1.1, .5 * abs(AV - af) - .45), (.5 * (-AV - af), mil))
+    q = extrusion(C, -.035, .035, [cercle(*c, r, 16)], BLANC).T(plan_x(x)); s = T.bande(L, .07); q = q + extrusion([tuple(p) for p in s], -.30, .30, (), BLANC).T(plan_x(x))
+    return q + revolution([(-.09, r - .01), (-.09, r + .07), (.09, r + .07), (.09, r - .01)], 16, BLANC, ferme=True).T(plan_x(x) @ tra(*c, 0))
+
+
+def corniere(x, y0, y1, a0, sens=1, l=.55, h=.62, e=.055, cote=1):
+    """raidisseur vertical en L sur un longeron ; sens +1 : tourne vers l'avant"""
+    C = [(-e / 2, 0), (l, 0), (l, e), (e / 2, e), (e / 2, h), (-e / 2, h)]; M = np.eye(4); M[:3, 0], M[:3, 1], M[:3, 2] = (cote, 0, 0), (0, 0, sens), (0, -cote * sens, 0); M[:3, 3] = (x, 0, a0 - .015 * sens); z = sorted((-cote * sens * y0, -cote * sens * y1)); return extrusion(C, z[0], z[1], fin=BLANC).T(M)
+
+
+EQ = [(-.02, .02), (-.02, -.80), (.055, -.80), (.055, -.05), (.75, -.02), (.75, .03)]
+def p_raidisseurs():
+    q = Piece()
+    for x, y0, y1, h in ((42.6, .12, 8.5, .55), (47.0, .12, 1.55, .80), (48.1, .12, 1.15, .80), (57.8, .25, 7.9, .50), (66.6, .25, 7.7, .50), (81.2, .12, 7.5, .62)): a = float(ame(x)); b = float(yb(x, a)); q = q + corniere(x, b + y0, b + y1, a, 1, h=h)
+    for x, k in zip(STATIONS, (2.6, 3.4, 4.0)): a = float(ame(x)); q = q + corniere(x, float(yb(x, a)) + .20, float(yh(x, a)) - k, a, 1, h=.5)
+    for x in (57.8, 66.6, 74.6, 81.2): q = q + corniere(x, float(yb(x, AV)) + .12, float(yh(x, AV)) - .15, AV, -1, h=.6)
+    for x0, x1 in ((36.2, 53.3), (53.5, 62.1), (62.3, 70.9), (71.1, 84.2)): x = lin(x0, x1, 5); a = ame(x); q = q + profile(np.stack([x, yh(x, a) - TOIT, a], 1), UA, UY, EQ, BLANC)      # cornieres entre le plafond et les ames
+    for x0, x1 in ((50.7, 53.3), (53.5, 62.1), (62.3, 70.9), (71.1, 84.2)): x = lin(x0, x1, 4); q = q + profile(np.stack([x, yh(x, AV) - TOIT, 0 * x + AV], 1), (0, 0, -1), UY, EQ, BLANC)
+    return q
+
+
+def p_nervures(): return somme([nervure(x, g) for x, g in zip(STATIONS, ((3.4, -17.35), (3.6, -15.6), (2.6, -15.0)))])
+
+
+def p_rivets():
+    q = []
+    for x in np.arange(51.5, 84, 1.35): a = float(ame(x)); q.append((x, float(yh(x, a)) - TOIT - .45, a + .055))
+    for x, y0, y1 in ((53.4, .8, 4.9), (62.2, .8, 5.3), (57.8, .8, 7.4), (66.6, .8, 7.2), (81.2, .8, 7.0)): a = float(ame(x)); b = float(yb(x, a)); q += [(x + .30, y, a + .04) for y in np.arange(b + y0, b + y1, 1.25)]
+    return rivets(q, UA)
+
+
+# ================================================================== 3. etoile de l'oeil du verin, axe
+VF = np.asarray(G.VERIN_FIXE, float); ZE = float(ame(VF[0])); H_MOYEU = float(VF[2] - .56 - ZE)      # repere de l'etoile : (x, y) depuis l'axe de l'oeil, z depuis l'ame vers l'avant ; le moyeu finit juste derriere la rotule de l'oeil
+PENTE = float(ame(60) - ame(50)) / 10                                                 # le longeron arriere est un peu en biais
+
+
+def _nerf(p0, p1, z0, z1, e=.19):
+    """nervure effilee du moyeu vers l'ame"""
+    p0, p1 = P3(*p0, 0), P3(*p1, 0); u = norme(p1 - p0); L = float(np.linalg.norm(p1 - p0)); M = np.eye(4); M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = u, UA, np.cross(u, UA), p0; return prisme([(-.5, -.5), (L, -.5), (L, z1 - .06), (L - .06, z1), (0, z0), (-.5, z0)], M, -e / 2, e / 2, .03)
+
+
+def contre_ame(f, s=1): n = np.array([PENTE * s, 0, -1.0]); return inter(f, plan((0, 0, -.03), n / np.linalg.norm(n)))
+
+
+def p_etoile():
+    """moyeu a pans et ses nervures, sur l'ame du longeron arriere [M] vue officielle du verin, recentree sur l'oeil"""
+    oct_ = lambda r, t=22.5: [(r * math.cos((t + 45 * i) * RD), r * math.sin((t + 45 * i) * RD)) for i in range(8)]; H = H_MOYEU
+    f = union(prisme(oct_(2.55), I4, -.5, .13, .04), prisme(oct_(1.72), I4, -.5, H - .42, .10, .10), r=.20); f = union(f, cylindre((0, 0, 0), (0, 0, H - .06), 1.02, .06), r=.12); f = union(f, cylindre((0, 0, 0), (0, 0, H), .56, .03), r=.03)
+    B = [((-1.2, -.13), (-5.6, 1.34), 1.05, .26), ((-.9, .87), (-3.9, 2.74), .95, .24), ((.2, 1.2), (.86, 4.75), 1.0, .24), ((-1.45, -.95), (-5.6, -2.08), 1.0, .24), ((.15, -1.2), (.15, -2.85), .95, .30), ((1.25, .85), (3.1, 2.05), .62, .22), ((1.25, -.85), (3.1, -1.9), .62, .22)]
+    for b in B: f = union(f, _nerf(*b), r=.14)
+    c = T.bande(np.array(souple([(-2.35, -1.15, 0), (-1.75, -1.45, 0), (-1.25, -1.95, 0), (-1.05, -2.75, 0)], .3))[:, :2], .13); f = union(f, prisme([tuple(p) for p in c], I4, -.5, .42, .02), r=.05)
+    f = contre_ame(moins(f, cylindre((0, 0, H - .55), (0, 0, H + .2), .378, .01), r=.02)); return fonte(f, (-6.0, -3.2, -.5), (3.5, 5.1, H + .1), "PUITS_BOSSAGE", 2050, BLANC, tra(VF[0], VF[1], ZE), .05)
+
+
+def p_axe_verin():
+    """axe en porte-a-faux, rondelle, ecrou crenele jaune ; la partie prise dans l'oeil et dans le moyeu n'est pas dessinee"""
+    M = tra(*VF); r = G.D_AXES["verin"] / 2; q = revolution([(.48, r), (1.02, r), (1.06, r - .04), (1.06, .15), (.86, .15), (.86, 0)], 18, "acier_usine") + revolution([(.515, .60), (.575, .60), (.585, .585), (.585, r)], 20, "noir_satin")
+    q = q + revolution([(.585, .566), (.86, .566), (.925, .50), (.925, r - .01)], 6, "cadmium_jaune", seuil=20)
+    for i in range(6): q = q + boite((r - .01, .455), (-.115, .115), (.90, 1.02), "cadmium_jaune").T(rot("Z", 60 * i + 30))
+    return garde_sens(q.T(M))
+
+
+def p_fil_verin():
+    P = souple([VF + np.array(p) for p in ((.42, .10, .97), (.30, .52, .99), (-.35, .60, .84), (-.78, .62, .30), (-.86, .72, -.35), (-.80, .80, -.62))], .34); return balaye(P, .028, 4, "or_verin") + balaye(P + P3(.03, .05, .01), .028, 4, "or_verin")
+
+
+# ================================================================== 4. paliers de la jambe
+AXJ = norme(np.asarray(G.ROTULE_AV, float) - np.asarray(G.ROTULE_AR, float))
+def sur_axe(a): return np.asarray(G.ROTULE_AV, float) + AXJ * ((a - G.ROTULE_AV[2]) / AXJ[2])
+
+
+def palier(nom, a_ame, a_bout, r_trou, R, plaque, vis, triangles, pente=0.0):
+    """boite de rotule boulonnee sur un longeron : platine, corps rond, quatre nervures"""
+    s = 1 if a_bout > a_ame else -1; M = np.eye(4); M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = (s, 0, 0), UY, (0, 0, s), sur_axe(a_ame)      # z local : du longeron vers la jambe
+    b = (np.linalg.inv(M) @ np.r_[sur_axe(a_bout), 1])[:3]; H = abs(a_bout - a_ame); f = union(prisme(plaque, I4, -.3, .20, .05), cylindre((0, 0, -.2), b, R + .16, .06, R), r=.20)
+    for x, y in vis:
+        l = math.hypot(x, y); u = norme((x, y, 0)); N = np.eye(4); N[:3, 0], N[:3, 1], N[:3, 2] = u, UA, np.cross(u, UA); f = union(f, prisme([(0, -.1), (l - .34, -.1), (l - .34, .22), (R, max(.24, H - .10)), (0, max(.24, H - .10))], N, -.11, .11, .03), r=.10); f = union(f, cylindre((x, y, -.1), (x, y, .26), .36, .03), r=.06)
+    A = np.linalg.inv(M)[:3, :3] @ AXJ * s; f = moins(f, cylindre(b - A * 1.6, b + A * .3, r_trou, .01), r=.01); f = moins(f, cylindre(b - A * .10, b + A * .3, r_trou + .11, .01), r=.02); f = contre_ame(f, 1) if pente else inter(f, plan((0, 0, -.03), (0, 0, -1)))
+    c = np.array(plaque); return fonte(f, (c[:, 0].min() - .1, c[:, 1].min() - .1, -.3), (c[:, 0].max() + .1, c[:, 1].max() + .1, H + .1), nom, triangles, "train_blanc", M, .05), M
+
+
+PL_AV = adouci([(-1.75, -1.55), (1.65, -1.55), (1.95, 0), (1.65, 1.75), (-1.75, 1.75), (-2.05, 0)], .45); VIS_AV = [(-1.42, -1.20), (1.32, -1.20), (1.32, 1.38), (-1.42, 1.38)]
+PL_AR = adouci([(-2.05, -1.95), (2.05, -1.95), (2.35, 0), (1.95, 2.25), (-1.95, 2.25), (-2.35, 0)], .50); VIS_AR = [(-1.68, -1.55), (1.68, -1.55), (1.60, 1.80), (-1.60, 1.80)]
+def p_palier_av(): return palier("PUITS_PALIER_AV", AV, -145.57, .572, .98, PL_AV, VIS_AV, 700)
+def p_palier_ar(): return palier("PUITS_PALIER_AR", float(ame(G.ROTULE_AR[0])), -165.09, .647, 1.14, PL_AR, VIS_AR, 760, 1)
+
+
+def p_vis_paliers(L):
+    q = Piece(); e = vis(.30, .05, .27, .22, "cadmium_jaune", .13, .12)
+    for M, V, r, a, s in L:
+        for i, (x, y) in enumerate(V): q = q + e.T(M @ tra(x, y, .25) @ rot("Z", 17 * i + 8))
+        q = q + revolution([(0, r + .10), (.025, r + .09), (.025, r), (-.12, r)], 20, "bronze").T(repere(sur_axe(a), AXJ * s))
+    return garde_sens(q)
+
+
+# ================================================================== 5. tuyauterie et faisceau qui prolongent ceux du verin, derriere la poche
+MV_ = repere(VF, np.asarray(G.VERIN_TIGE0, float) - VF, UY)                            # repere du verin du module jambe : x vers le haut, y vers l'avant, z le long de l'axe depuis l'oeil fixe
+def tv(*p): return (MV_ @ np.r_[np.array(p, float), 1])[:3]
+
+
+def ecrou_tuyau(p, d, r):
+    """ecrou de raccord et sa manchette, bouts perdus dans les tuyaux"""
+    return (revolution([(0, r), (0, 1.62 * r), (1.7 * r, 1.62 * r), (1.7 * r, 1.2 * r)], 6, "inox", seuil=20) + revolution([(1.68 * r, 1.32 * r), (3.0 * r, 1.32 * r), (3.0 * r, r)], 8, "inox")).T(repere(p, d))
+
+
+def p_tuyaux():
+    """tuyaux hydrauliques gris clair : l'un part du flexible du verin et passe derriere la poche vers le fuselage, l'autre descend de l'ame puis suit le plafond [M] vue officielle"""
+    A = tv(2.80, -.44, -1.93); g = "alu_brosse"; q = ecrou_tuyau(A + P3(-.02, 0, 0), (-1, 0, 0), .15) + balaye(coude([A + P3(-.3, 0, 0), (46.6, -17.02, -165.32), (45.0, -17.3, -166.52), (41.0, -17.8, -166.78), (35.9, -18.4, -167.0)], .6, 30), .13, 8, g)
+    q = q + balaye(coude([(35.9, -19.7, -167.02), (41.0, -19.75, -166.82), (44.2, -19.35, -166.55), (45.3, -18.6, -166.35), (47.4, -18.1, -166.30), (52.3, -17.95, -166.10), (52.3, -15.6, -166.10), (52.3, -15.35, -165.4), (52.3, -15.0, -164.2), (54.6, -14.75, -164.2), (60.9, -14.2, -164.2), (69.6, -13.5, -164.2), (71.9, -13.4, -164.9), (72.2, -13.6, -165.6), (72.2, -14.6, -165.72)], .5, 30), .13, 8, g)
+    return garde_sens(q + ecrou_tuyau((72.2, -14.0, -165.68), (0, -1, 0), .15))
+
+
+def bride(p, d, r, t, ep=.07, l=.34):
+    """collier de tuyau : bande de silicone bleue, feuillard, patte et vis"""
+    M = repere(p, d, t); q = revolution([(-l / 2, r), (-l / 2, r + ep), (l / 2, r + ep), (l / 2, r)], 10, "silicone_bleu", seuil=20) + revolution([(-.06, r + ep), (-.06, r + ep + .03), (.06, r + ep + .03), (.06, r + ep)], 10, "inox", seuil=20)
+    return (q + boite((r + ep - .02, r + ep + .56), (-.05, .05), (-.11, .11), "inox") + vis(.11, .02, .10, .09, "inox", n=6).T(repere((r + ep + .34, .05, 0), (0, 1, 0)))).T(M)
+
+
+def p_colliers():
+    q = Piece()
+    for p, d, t in (((44.0, -17.43, -166.6), (-1, -.12, -.06), (0, 0, -1)), ((39.0, -18.05, -166.87), (-1, -.12, -.04), (0, 0, -1)), ((42.4, -19.62, -166.74), (1, .12, .08), (0, 0, -1)), ((49.8, -18.05, -166.2), (1, .03, .04), (0, 0, -1)), ((57.7, -14.48, -164.2), (1, .087, 0), UY), ((66.5, -13.75, -164.2), (1, .08, 0), UY)): q = q + bride(p, d, .13, t)
+    return garde_sens(q)
+
+
+def p_faisceau():
+    """gaine noire du verin prolongee vers le fuselage, gaine brune sous la corniere du plafond"""
+    A = tv(3.05, .06, .20); q = balaye(souple([A + P3(.12, -.03, 0), A + P3(-.4, .12, 0), (48.9, -16.45, -164.95), (47.2, -16.35, -165.6), (45.2, -16.55, -166.45), (42.0, -16.95, -166.7), (35.9, -17.6, -166.95)], .9), .20, 9, "gaine_noire")
+    P = souple([(48.6, -16.42, -165.15), (50.4, -15.95, -165.9), (52.5, -15.45, -166.05), (56, -15.15, -165.98), (61.5, -14.75, -165.75), (66, -14.3, -165.62), (70.6, -13.95, -165.5), (74.2, -12.75, -164.95), (78.8, -12.6, -164.9), (84.2, -12.3, -164.75)], 1.3); return q + balaye(P, .16, 7, "ruban_brun")
+
+
+def p_connecteurs():
+    """deux fiches rondes enfilees sur la gaine et trois ligatures bleues"""
+    def fiche(r, l, f, m, lm): return revolution([(0, .7 * r), (0, r), (.22 * l, r), (.22 * l, 1.14 * r), (.56 * l, 1.14 * r), (.56 * l, .92 * r), (l, .88 * r)], 12, f, seuil=20) + revolution([(l - .05, .90 * r), (l + .45 * lm, .80 * r), (l + lm, .56 * r)], 12, m, seuil=40)
+    q = fiche(.27, 1.15, "noir_satin", "gaine_noire", .45).T(repere((57.3, -15.06, -165.93), (1, .075, .04))) + fiche(.24, 1.0, "noir_satin", "manchon_rouge", .4).T(repere((67.6, -14.18, -165.58), (1, .08, .03)))
+    for p, d in (((54.2, -15.3, -166.0), (1, .09, .03)), ((63.8, -14.53, -165.68), (1, .1, .03)), ((79.6, -12.55, -164.88), (1, .06, .03))): q = q + (revolution([(-.08, .15), (-.08, .205), (.08, .205), (.08, .15)], 9, "nylon_bleu", seuil=20) + boite((.18, .33), (-.11, .11), (-.10, .10), "nylon_bleu")).T(repere(p, d, (0, 0, -1)))
+    return garde_sens(q)
+
+
+# ================================================================== 6. portes
+def lisse_contour(C, R=2.0):
+    """arrondit les coins saillants du polygone releve (un rayon, ou un par coin) ; les creux restent presque vifs"""
+    P = np.asarray(C, float); s = np.sign(T.aire(P)); e0, e1 = P - np.roll(P, 1, 0), np.roll(P, -1, 0) - P; l0, l1 = np.linalg.norm(e0, axis=1), np.linalg.norm(e1, axis=1); k = s * (e0[:, 0] * e1[:, 1] - e0[:, 1] * e1[:, 0]) > 0; t = np.tan(np.arccos(np.clip((e0 * e1).sum(1) / l0 / l1, -1, 1)) / 2); lim = .42 * np.minimum(l0, l1) / np.maximum(t, 1e-3)
+    return T.arrondi(P, [float(min(r if a else .15, l)) for a, r, l in zip(k, np.broadcast_to(np.asarray(R, float), len(P)), lim)], .5)
+
+
+def _sur_peau(P, pas=1.8): Q = T.propre(T.serre(np.asarray(P, float), pas, pas), .02); return T.direct(np.asarray(G.uv(Q[:, 0], Q[:, 1], "b"), float))      # (x, a) -> carte de la peau ; les coins gardent leurs points serres
+def contour_jambe(): n = len(G.PORTE_JAMBE); return _sur_peau(lisse_contour(G.PORTE_JAMBE, [.22] + [2.0] * (n - 2) + [.22]))      # [M] photo Daher c : coins du bas presque vifs, grands arrondis en haut
+XH = 50.72                                                                            # bout haut de la porte basse : il passe sous la levre de la porte de jambe, qui le recouvre d'un quart de pouce [M] photo Daher b (50,7) et vue officielle (14,3 in de haut)
+def contour_basse():
+    """contour releve, avec deux corrections mesurees : coin bas avant a x 36,5 (OE-EKZ, photo Daher b) et haut allonge en un col droit apres un creux vif ; le tour reste a .12 du bord plie"""
+    L = [tuple(p) for p in G.PORTE_BASSE]; i = L.index((50.2, -152.2)); L[0] = (36.5, -147.45); P = np.array(L[:i] + [(49.36, -151.93), (XH, -152.32), (XH, -163.95), (49.6, -164.02)] + L[i + 2:], float); R = [1.2] * len(P); R[0] = .35; R[i + 1] = R[i + 2] = .15
+    w = P - (CX, CA); r = np.hypot(*w.T); m = (P[:, 0] < 49.0) & (r > 9.79); P[m] = np.array([CX, CA]) + w[m] / r[m, None] * 9.79; return _sur_peau(lisse_contour(P, R))
+
+
+def panneau(nom, C, M, d0=-.05, **k): return bouge(T.tole(nom, G.PEAU, C, d0=d0, d1=0.0, maille=(3.6, 3.6), bord=(1.9, 1.9), biseau=.012, fin=PEINT, fin_dos=LAQUE, fin_chant="composite_blanc", **k), M)
+
+
+def caisson(nom, bord, hauteur, plis, M, plateau, maille=3.6):
+    """face interieure d'une porte : hauteur(P) au-dessus de la peau pour des points (u, v) ; bord : contour ; plis : lignes ou la pente change ; plateau(P) : vrai sur la partie lisse et brillante, la rampe garde la trame du nid d'abeilles [M] photo Daher b"""
+    mi = lambda P: np.asarray(P, float) * (-1, 1)
+    def pt(u, v): P = np.stack([-u, v], 1); return G.PEAU.point(P) - hauteur(P)[:, None] * G.PEAU.normale(P)
+    o = T.tole(nom, T.CarteFonction(pt), mi(bord)[::-1], d0=-.07, d1=0.0, maille=(maille, maille), bord=(1.9, 1.9), biseau=.01, fin=NID, dos=False, pliures=[mi(p) for p in plis]); me = o.data; u = me.uv_layers[0].data; c = np.array([np.mean([u[l].uv[:] for l in p.loop_indices], 0) for p in me.polygons]); k = c[:, 0] < 3000; k[k] = plateau(mi(c[k])); me.materials.append(matiere(LAQUE))
+    for p in np.nonzero(k)[0]: me.polygons[int(p)].material_index = len(me.materials) - 1
+    return bouge(o, M)
+
+
+_BANDE = G.pchip([0, .12, .35, .80, 1.42], [.045, .075, .29, .57, .80])                 # porte de jambe : bande en biseau, un peu bombee, le long du bord [M] photo Daher b : 1,35 in de large ; vue officielle
+_BANDE_B = G.pchip([0, .06, .14, .52, .64, 1.14, 1.28], [.15, .16, .19, .21, .25, .54, .58])      # porte basse : les deux peaux collees sur un demi-pouce, puis la rampe du nid d'abeilles [M] photo Daher b
+EP_J, EP_B = .80, .58                                                                 # hauteur du plateau interieur des deux portes
+
+
+def portes_jambe():
+    C = contour_jambe(); D = C.copy(); D[:, 0] = np.minimum(D[:, 0], -(50.45 + 1.0)); D = D[np.linalg.norm(D - np.roll(D, 1, 0), axis=1) > .05]      # vers le bas, la peau exterieure depasse le caisson d'un pouce
+    h = lambda P: _BANDE(np.clip(T.distance(P, D), 0, 1.42)); a = anneau(D, 1.42); return panneau("PORTE_JAMBE_PANNEAU", C, J_), caisson("PORTE_JAMBE_CAISSON", anneau(D, .12), h, [np.r_[a, a[:1]]], J_, lambda P: T.distance(P, D) > 1.36)
+
+
+def _sans_haut(C, x):
+    """contour ferme coupe a la hauteur x : (tour ouvert sans le bout haut, bout haut)"""
+    C = C.copy(); C[:, 0] = np.maximum(C[:, 0], -x); C = T.propre(C, .02); h = -C[:, 0] > x - .02; i = int(np.nonzero(h & ~np.roll(h, 1))[0][0]); C = np.roll(C, -i, 0); n = int((-C[:, 0] > x - .02).sum()); return C, np.r_[C[n - 1:], C[:1]], C[:n]
+
+
+def portes_basse():
+    """panneau dont le haut est en retrait de .10 sous la levre de la porte de jambe, et caisson coupe droit en haut"""
+    C = contour_basse(); D, L, H = _sans_haut(C, 50.12); L = T.serre(L, .7, .7, False); a0, a1 = C[C[:, 0] < -50.2][:, 1].min(), C[C[:, 0] < -50.2][:, 1].max(); marche = [np.stack([np.full(9, -x), lin(a0, a1, 9)], 1) for x in (50.26, 50.38)]
+    h = lambda P: np.maximum(np.minimum(_BANDE_B(np.clip(T.distance(P, L, False), 0, 1.28)), .165 + 3.0 * np.maximum(T.distance(P, H, False) - .06, 0)), .15)
+    def ligne(e): a = T.decale(L, -e, False); a = a[(T.distance(a, L, False) > e - .03) & (T.distance(a, H, False) > .25)]; return a[np.r_[True, np.linalg.norm(np.diff(a, axis=0), axis=1) > .25]]
+    return panneau("PORTE_BASSE_PANNEAU", C, B_, d0=-.165, aretes=marche, decalage=lambda P: -.10 * G.lisse((-P[:, 0] - 50.26) / .12)), caisson("PORTE_BASSE_CAISSON", anneau(D, .05), h, [ligne(.58), ligne(1.24)], B_, lambda P: (T.distance(P, L, False) > 1.18) | (T.distance(P, L, False) < .56))
+
+
+def p_joints():
+    """filet noir en saillie sur le chant ; le haut de la porte basse, cache sous la levre, n'en a pas"""
+    P = [(-.012, -.046), (.030, -.026), (-.012, -.010)]; return garde_sens(T.moulure(G.PEAU, contour_jambe(), P, "joint_noir", boucle=False, bord=(1.9, 1.9)).T(J_)), garde_sens(T.moulure(G.PEAU, _sans_haut(contour_basse(), 50.24)[1], P, "joint_noir", ferme=False, boucle=False, bord=(1.9, 1.9)).T(B_))
+
+
+DOUBLEUR = [(-164.3, -28.7), (-160.2, -28.7), (-159.95, -31.9), (-160.9, -34.1), (-161.0, -37.6), (-164.3, -37.6)]      # (a, y) porte sortie [M] photo Daher b (coin haut avant) et vue officielle (cran vers y -34) ; [E] bas et arriere
+def p_doubleur():
+    """plaque de renfort mince collee sur la face interieure de la porte de jambe"""
+    I = np.linalg.inv(J_); C = np.array(adouci(DOUBLEUR, [.3, .4, .4, .4, .3, .3], 30)); Q = G.applique(I, np.stack([np.full(len(C), 83.3), C[:, 1], C[:, 0]], 1)); D = np.asarray(G.uv(Q[:, 0], Q[:, 2], "b"), float); mi = lambda P: np.asarray(P, float) * (-1, 1)
+    def pt(u, v): P = np.stack([-u, v], 1); return G.PEAU.point(P) - (EP_J + .03) * G.PEAU.normale(P)
+    return bouge(T.tole("PORTE_JAMBE_DOUBLEUR", T.CarteFonction(pt), T.direct(mi(D)), d0=-.04, d1=0.0, maille=(4.0, 4.0), bord=(4.0, 4.0), biseau=.012, fin=LAQUE, dos=False), J_)
+
+
+def _trait_porte(x=63.2):
+    """trait fin en travers de la face exterieure de la porte de jambe, a 15,7 in du bord de charniere [R]"""
+    P = np.array(G.PORTE_JAMBE, float); n = len(P); c = [P[i, 1] + (x - P[i, 0]) / (P[(i + 1) % n, 0] - P[i, 0]) * (P[(i + 1) % n, 1] - P[i, 1]) for i in range(n) if (P[i, 0] - x) * (P[(i + 1) % n, 0] - x) < 0]; a = lin(max(c) - .06, min(c) + .06, 9); return G.applique(J_, G.peau(np.full(9, x), a, "b", 0)).tolist()
+LIGNES = [dict(genre="joint", largeur=.02, P=_trait_porte())]
+
+
+# ------------------------------------------------------------------ cols de cygne
+CH = np.asarray(G.CHARNIERE_AV, float); X_PL = 81.34                                    # face visible de la semelle vissee dans la porte
+TRACE = np.array(souple([(80.70, -17.47, 0), (79.95, -17.20, 0), (79.12, -17.32, 0), (78.62, -17.88, 0), (78.52, -18.58, 0), (78.74, -19.22, 0)], .28))[:, :2]
+A_COL = ((-149.15, -149.92), (-160.80, -161.60)); Y_VIS = (-20.42, -21.54)               # (plan de la charniere, plan de la semelle) [M] photo Daher b, camera recalee sur la porte : les deux cols sont la meme piece, a 11,7 in l'une de l'autre
+SEM_B = [(78.62, -18.90), (78.86, -19.52), (79.38, -20.06), (80.02, -20.54), (80.62, -21.06), (81.16, -21.58), (81.62, -21.92)]; SEM_H = [(78.92, -18.80), (79.10, -19.38), (79.42, -19.74), (79.86, -19.96), (80.42, -20.06), (81.0, -20.06), (81.62, -20.0)]      # semelles basse et haute, trait milieu dans le plan (x, y)
+
+
+def p_col(nom, a0, a1, triangles=1000):
+    """col de cygne : bossage sur l'axe, cou qui contourne le bord de l'ouverture, puis bras en U ouvert vers l'avant (voile derriere, deux semelles) qui s'evase jusqu'a la patte a deux vis [M] photo Daher b (TBM 960)"""
+    ac = lambda Q: a0 + (a1 - a0) * G.lisse((-18.6 - Q[:, 1] + .30 * (Q[:, 0] - 78.6)) / 2.0)
+    droit = lambda f: (lambda Q: f(np.column_stack([Q[:, 0], Q[:, 1], Q[:, 2] - ac(Q)]))); A, B = TRACE[:-1], TRACE[1:]; D = B - A; l2 = (D * D).sum(1); ep = np.interp(lin(0, 1, len(TRACE)), [0, .25, .7, 1], [.34, .27, .25, .24])
+
+    def cou(Q):
+        d = np.full(len(Q), 9.0)
+        for i in range(len(A)): w = Q[:, :2] - A[i]; t = np.clip(w @ D[i] / l2[i], 0, 1); d = np.minimum(d, np.linalg.norm(w - t[:, None] * D[i], axis=1) - (ep[i] + (ep[i + 1] - ep[i]) * t))
+        e = np.abs(Q[:, 2]) - .46; r = .10; return np.minimum(np.maximum(d + r, e + r), 0) + np.hypot(np.maximum(d + r, 0), np.maximum(e + r, 0)) - r
+    ruban = lambda P, e: prisme([tuple(p) for p in T.bande(np.array(P, float), e)], I4, -.50, .50, .03); voile = prisme([tuple(p) for p in SEM_B] + [tuple(p) for p in SEM_H[::-1]], I4, -.50, -.36, .02); patte = pave(repere((X_PL + .24, -20.97, 0), UX, UY), 2.06, 1.0, .48, .09)
+    f = union(cou, union(voile, ruban(SEM_B, .15), ruban(SEM_H, .14), r=.09), r=.10); f = droit(union(f, patte, r=.07)); f = union(f, cylindre((CH[0], CH[1], a0 - .50), (CH[0], CH[1], a0 + .50), .44, .04), r=.06); f = moins(f, cylindre((CH[0], CH[1], a0 - 1), (CH[0], CH[1], a0 + 1), .165, .01))
+    return fonte(f, (77.9, -22.2, min(a0, a1) - .62), (82.0, -16.9, max(a0, a1) + .62), nom, triangles, LAQUE, None, .05)
+
+
+def p_vis_cols():
+    """deux vis superposees par patte, freinees par un fil"""
+    q = Piece(); v = vis(.23, .035, .215, .16)
+    for _, a in A_COL:
+        for k, y in enumerate(Y_VIS): q = q + v.T(repere((X_PL, y, a + .03), (-1, 0, 0), UY) @ rot("Z", 20 + 25 * k))
+        q = q + balaye([(X_PL - .13, Y_VIS[0] - .16, a + .13), (X_PL - .05, Y_VIS[0] - .34, a + .07), (X_PL - .05, Y_VIS[1] + .34, a + .02), (X_PL - .13, Y_VIS[1] + .16, a - .07)], .016, 4, "inox")
+    return garde_sens(q)
+
+
+def p_support(a0):
+    """chape fixe de la charniere, boulonnee sur la peau d'intrados au bord de l'ouverture"""
+    q = Piece(); xs = lin(79.5, 82.6, 3); P = np.array([np.stack([xs, yb(xs, a0 + s) + z, xs * 0 + a0 + s], 1) for s, z in ((-1.35, .055), (1.35, .055), (1.35, .16), (-1.35, .16))]); F, U = [], []
+    for k in range(4):
+        for i in range(2): m = ((k + 1) % 4) * 3; F.append((k * 3 + i, k * 3 + i + 1, m + i + 1, m + i)); U.append([(i, k * 3), (i + 1, k * 3), (i + 1, k * 3 + 2.6), (i, k * 3 + 2.6)])
+    for i in (0, 2): F.append(tuple(k * 3 + i for k in range(4))); U.append([(20, 0), (22.6, 0), (22.6, .1), (20, .1)])
+    q = q + Piece().ajoute(P.reshape(-1, 3), F, U, LAQUE)
+    for s in (-1, 1):
+        z = a0 + s * .68; y0 = float(yb(81.6, z)) + .10; q = q + extrusion(adouci([(80.18, -17.70), (80.30, -17.02), (81.10, -17.02), (82.45, y0 + .1), (82.45, y0), (80.30, y0)], [.3, .42, .42, 0, 0, 0], 36), -.085, .085, fin=LAQUE).T(tra(0, 0, z))
+    q = q + revolution([(a0 - .80, .158), (a0 + .80, .158)], 10, "acier_usine").T(tra(CH[0], CH[1], 0))
+    for s in (-1, 1): q = q + vis(.27, .03, .25, .17, "cadmium_jaune").T(repere((CH[0], CH[1], a0 + s * .765), (0, 0, s))) + vis(.25, .04, .22, .18, "cadmium_jaune", .10, .10).T(repere((81.95, float(yb(81.95, a0 + s * 1.07)) + .15, a0 + s * 1.07), UY))
+    return garde_sens(q)
+
+
+# ------------------------------------------------------------------ bielle de la porte de jambe
+BF, BP = np.asarray(G.BIELLE_FUT0, float), np.asarray(G.BIELLE_PORTE0, float); LB = float(np.linalg.norm(BP - BF)); MB = repere(BF, BP - BF, UA)      # z le long de la bielle, x vers l'avant (l'axe des articulations)
+ZX = np.array([[0, 0, 1.0, 0], [0, -1.0, 0, 0], [1.0, 0, 0, 0], [0, 0, 0, 1.0]])      # contour (z, -y) extrude suivant x
+
+
+def p_bielle():
+    """chape qui enjambe le bloc cadmie du fut, ridoir d'acier, contre-ecrous, embout a rotule bronze"""
+    q = Piece(); r = G.D_AXES["bielle"] / 2; c = enveloppe([(0, 0, .30), (.72, 0, .27)], 20)
+    for s in (-1, 1): q = q + bloc(c, .315 if s > 0 else -.435, .435 if s > 0 else -.315, .03, "cadmium_jaune", bas=.03, trous=[cercle(0, 0, r, 12)]).T(MB @ ZX)
+    q = q + boite((-.435, .435), (-.27, .27), (.62, .92), "cadmium_jaune", .05).T(MB) + revolution([(.88, 0), (.88, .24), (1.05, .22), (1.05, 0)], 16, "cadmium_jaune").T(MB) + six_pans(.50, .17, 0, "acier_usine", z0=1.06, deux_faces=True).T(MB)
+    q = q + revolution([(1.0, 0), (1.0, .15), (1.24, .15), (1.24, 0)], 12, "acier_usine").T(MB) + revolution([(1.23, 0), (1.23, .19), (1.27, .215), (2.92, .215), (2.96, .19), (2.96, 0)], 18, "acier_usine").T(MB) + six_pans(.52, .42, 0, "acier_usine", z0=1.88, deux_faces=True).T(MB)
+    q = q + revolution([(2.95, 0), (2.95, .15), (3.5, .15), (3.5, 0)], 12, "acier_usine").T(MB) + six_pans(.50, .17, 0, "acier_usine", z0=2.99, deux_faces=True).T(MB) + revolution([(3.24, 0), (3.24, .21), (3.62, .24), (3.94, .20), (3.94, 0)], 16, "bronze").T(MB)
+    E = MB @ tra(0, 0, LB) @ repere((0, 0, 0), UX, UY); q = q + revolution([(-.16, .285), (-.16, .37), (-.12, .41), (.12, .41), (.16, .37), (.16, .285), (.10, .27), (-.10, .27)], 24, "bronze", ferme=True).T(E)
+    q = q + revolution([(-.205, r - .002)] + [(z, math.sqrt(.278 ** 2 - z * z)) for z in lin(-.205, .205, 7)] + [(.205, r - .002)], 20, "inox_poli", ferme=True, seuil=50).T(E)
+    F = MB @ repere((0, 0, 0), UX, UY); return q + tige(-.62, .60, r - .004, 12, "acier_usine").T(F) + six_pans(.44, .16, 0, "acier_usine", z0=.438).T(F) + six_pans(.44, .15, 0, "cadmium_jaune", z0=-.60).T(F)
+
+
+def repere_porte(x, a, d, M):
+    """repere pose sur la face interieure d'une porte fermee : Z vers l'interieur de l'aile, X vers le nez, Y vers la charniere ; rendu porte sortie"""
+    p = G.peau(x, a, "b", 0)[0]; n = -G.norm(x, a, "b")[0]; return M @ repere(p + n * d, n, UA)
+
+
+VIS_EQ = ((1.55, .22), (2.05, -1.28))                                                 # vis de l'equerre : (vers le nez, vers la charniere) depuis l'axe de la bielle [M] photo Daher b
+def p_equerre():
+    """equerre blanche vissee dans la porte : l'oreille est devant l'embout de la bielle [M] photo Daher b"""
+    M = repere_porte(66.70, float(BP[2]), .78, J_); _, c, h, _ = np.linalg.inv(M) @ np.r_[BP, 1]; r = G.D_AXES["bielle"] / 2; P = adouci([(.24, -1.05), (1.00, -1.20), (1.55, -1.78), (2.48, -1.78), (2.58, -.95), (2.02, -.25), (2.00, .62), (1.10, .74), (.24, .55)], [.1, .3, .3, .38, .3, .3, .38, .3, .1])
+    q = bloc(P, 0, .17, .035, "train_blanc", trous=[cercle(*p, .13, 10) for p in VIS_EQ]).T(M); YZ = np.array([[0, 0, 1.0, 0], [1.0, 0, 0, 0], [0, 1.0, 0, 0], [0, 0, 0, 1.0]]); O_ = enveloppe([(c, h, .36), (c - .75, .06, .06), (c + .55, .06, .06)], 20); q = q + bloc(O_, .235, .40, .03, "train_blanc", bas=.03, trous=[cercle(c, h, r, 12)]).T(M @ YZ)
+    XZ = np.array([[1.0, 0, 0, 0], [0, 0, -1.0, 0], [0, 1.0, 0, 0], [0, 0, 0, 1.0]]); q = q + bloc([(.38, .10), (1.05, .10), (.38, h * .9)], -.05, .05, .015, "train_blanc", bas=.015).T(M @ tra(0, c - .55, 0) @ XZ); return q, M, (c, h)
+
+
+def p_vis_equerre(M, ch):
+    c, h = ch; q = Piece(); v = six_pans(.40, .15, 0, "bronze", z0=.025) + revolution([(0, 0), (0, .26), (.03, .25), (.03, 0)], 12, "bronze")
+    for x, y in VIS_EQ: q = q + v.T(M @ tra(x, y, .165) @ rot("Z", 12))
+    N = M @ repere((0, c, h), UX, UY); q = q + tige(-.34, .62, G.D_AXES["bielle"] / 2 - .004, 12, "acier_usine").T(N) + six_pans(.44, .15, 0, "acier_usine", z0=-.37).T(N) + tube(.40, .425, .15, .25, 14, "inox").T(N) + six_pans(.44, .15, 0, "cadmium_jaune", z0=.425).T(N)
+    P = souple([(N @ np.r_[p, 1])[:3] for p in ((.20, .10, .56), (.34, -.25, .60), (.30, -.75, .52), (.16, -1.25, .44))], .3); return q + balaye(P, .018, 5, "inox") + tige(0, .34, .035, 6, "cadmium_jaune").T(repere(P[-1], (0, -1, .2)))
+
+
+# ------------------------------------------------------------------ ferrures de la porte basse (repos : amortisseur detendu)
+XF = 81.13                                                                            # face d'appui des ferrures, juste hors de la fourche
+def x_porte(p): q = G.applique(np.linalg.inv(B_), np.asarray(p, float).reshape(1, 3))[0]; s = G.peau(q[0], q[2], "b", -(EP_B - .01)); return float(G.applique(B_, s)[0, 0])
+
+
+def p_ferrure():
+    """ferrure triangulaire gris clair entre la tete de fourche et le haut de la porte, et plaque ajouree autour du bout de l'essieu [M] photo Daher b, faits"""
+    C = adouci([(156.75, -41.72), (158.4, -41.35), (159.9, -41.75), (160.2, -42.7), (158.3, -44.75), (157.2, -45.02), (156.25, -44.62), (156.35, -43.6)], [.35, .5, .45, .5, .5, .4, .4, .8]); q = bloc(C, XF - .06, XF + .08, .03, "gris_boitier", bas=.02).T(plan_x(0))
+    e = np.asarray(G.ESSIEU, float); c = [(158.35, e[1] + .95), (159.6, e[1] + 1.55), (162.6, e[1] + 1.55), (164.05, e[1] + .95), (164.05, e[1] - 2.75), (162.7, e[1] - 2.0), (159.5, e[1] - 2.0), (158.25, e[1] - 2.75)]; return q + bloc(adouci(c, [.35, .9, .9, .35, .4, .9, .9, .4]), XF - .02, XF + .09, .03, "gris_boitier", bas=.02, trous=[cercle(-e[2], e[1], 1.27, 32)]).T(plan_x(0))
+
+
+def _attache(p, l=1.10, b=.92):
+    """attache sombre arrondie : plot de caoutchouc entre deux joues, boulon"""
+    x1 = x_porte((82, p[1], p[2])) + .03; x0 = XF + .07; h = x1 - x0; M = repere((x0, p[1], p[2]), UX, UY); q = bloc(rect(l, b, .34), 0, .10, .02, "noir_satin", bas=.02).T(M) + bloc(rect(l * .80, b * .78, .28), .08, h - .08, .03, "joint_caoutchouc").T(M) + bloc(rect(l * 1.04, b * 1.02, .34), h - .11, h, .02, "noir_satin").T(M)
+    return q + ecrou(.28, .2, .1, "noir_satin", True, 6, 10).T(repere((x0 - .10, p[1], p[2]), (-1, 0, 0)))
+
+
+def p_attaches():
+    q = Piece()
+    for x, a in G.VIS_PORTE_BASSE: p = G.applique(B_, G.peau(x, a, "b", 0))[0]; q = q + _attache((0, p[1], p[2] + (.35 if a > -156 else -.1)))
+    x1 = x_porte((82, -43.4, -157.3)); P = [(x1 - .05, -41.95, -157.45), (x1 - .06, -43.0, -157.15), (x1 - .07, -44.0, -156.85), (x1 - .16, -44.62, -156.75), (XF + .14, -44.70, -156.95), (XF + .10, -44.35, -157.3)]; q = q + profile(np.array(coude(P, .25, 25)), UX, (0, .25, .97), [(-.045, -.36), (.045, -.36), (.045, .36), (-.045, .36)], "noir_satin")      # bride d'acier sombre rabattue sur la porte
+    for y, a in ((-44.2, -157.35), (-44.15, -158.3), (-42.3, -158.5)): q = q + revolution([(0, 0), (0, .30), (.05, .29), (.05, .22), (.32, .20), (.38, .13), (.38, 0)], 14, "noir_satin", seuil=30).T(repere((XF - .06, y, a), (-1, 0, 0)))
+    return q
+
+
+def p_vis_basse():
+    """quatre paires de vis a 20 mm sur la face exterieure de la porte basse [M] D-FBNV"""
+    v = T.vis_fraisee(.34, "vis_peinte", "croix", n=12); q = Piece()
+    for x, a in G.VIS_PORTE_BASSE:
+        for s in (-1, 1): q = q + v.T(T.reperes(G.PEAU, np.atleast_2d(G.uv(x, a + s * .39, "b"))[:1], 0.0)[0])
+    return garde_sens(q.T(B_))
+
+
+# ================================================================== liste
+def pieces():
+    L_ = []
+
+    def a(nom, p, g, lib, ref, ecl, atlas="J", **k): L_.append(dict(p=p, nom=nom, os_=g, libelle=lib, ref=ref, eclate=ecl, atlas=atlas, **k))
+    H = (0, 7, 0)
+    a("PUITS_POCHE", p_mur(), "AILE", "Paroi de la poche ronde où se loge la roue, peinte comme la peau, avec ses deux fentes et son échancrure vers le vérin", "[M] N850BN, photo officielle du TBM 960", (0, 5, 0), densite=.55)
+    a("PUITS_POCHE_PLAFOND", p_fond(), "AILE", "Plafond de la poche, à pan arrondi", "[M] N850BN ; [P] poli du bord", (0, 9, 0), densite=.55, ouvert=1)
+    a("PUITS_FENTES", p_fentes(), "AILE", "Fond sombre derrière les fentes de la lèvre", "[E]", (-2, 5, 0), densite=.3, ouvert=1)
+    a("PUITS_POCHE_VIS", p_vis_poche(), "AILE", "Deux rangées de vis sombres de la poche", "[M] N850BN : pas de 21 à 24 degrés ; [E] côté nez", (0, 5, 0), niv=1)
+    a("PUITS_TRANCHEE", p_tranchee(), "AILE", "Tranchée de la jambe et du vérin : longerons, plafond et cloisons, peints en clair", "[M] photo Daher e, N850BN ; [E] partie avant", H, densite=.5, ouvert=1)
+    a("PUITS_NERVURES", p_nervures(), "AILE", "Trois nervures sous le plafond de la tranchée, avec leurs goussets sur le longeron arrière", "[M] N850BN et vue officielle du vérin (goussets) ; [E] pieds avant", H, densite=.6)
+    a("PUITS_RAIDISSEURS", p_raidisseurs(), "AILE", "Raidisseurs des longerons et cornières du plafond", "[M] vue officielle : x 42,6, 47, 48,1 et 53,4 ; [E] les autres", H, densite=.6)
+    a("PUITS_RIVETS", p_rivets(), "AILE", "Rivets de l'âme du longeron arrière", "[E]", H, niv=1, densite=.7)
+    a("PUITS_BOSSAGE", p_etoile(), "AILE", "Bossage de l'œil fixe du vérin et ses nervures en étoile, sur le longeron arrière", "[M] vue officielle du vérin ; [E] côté caché par le vérin", (0, 0, -4))
+    a("PUITS_AXE_VERIN", p_axe_verin(), "AILE", "Axe de l'œil fixe du vérin et son écrou crénelé", "[P] vidéo d'un TBM 940 ; [M] diamètre des cotes", (0, 0, 3))
+    a("PUITS_FIL_VERIN", p_fil_verin(), "AILE", "Fil à freiner de l'écrou de l'œil", "[P] vidéo d'un TBM 940", (0, 0, 4), niv=1)
+    av, Mav = p_palier_av(); ar, Mar = p_palier_ar()
+    a("PUITS_PALIER_AV", av, "AILE", "Palier avant de la jambe, boulonné au longeron avant", "[M] position ; [E] forme", (0, 0, 5)); a("PUITS_PALIER_AR", ar, "AILE", "Palier arrière de la jambe, boulonné au longeron arrière", "[M] position ; [E] forme", (0, 0, -5))
+    a("PUITS_PALIERS_VIS", p_vis_paliers([(Mav, VIS_AV, .574, -145.57, -1), (Mar, VIS_AR, .650, -165.09, 1)]), "AILE", "Boulons et bagues des paliers", "[E]", (0, 4, 0), niv=1)
+    a("PUITS_TUYAUX", p_tuyaux(), "AILE", "Tuyaux hydrauliques rigides, au-dessus du vérin et derrière la poche", "[M] vue officielle du vérin ; [E] bouts", (0, 6, -2)); a("PUITS_COLLIERS", p_colliers(), "AILE", "Colliers des tuyaux", "[E]", (0, 6, -3), niv=1)
+    a("PUITS_FAISCEAU", p_faisceau(), "AILE", "Faisceau électrique du puits", "[P] photo Daher e et vidéo d'un TBM 940 ; [E] trajet", (0, 6, -2)); a("PUITS_CONNECTEURS", p_connecteurs(), "AILE", "Connecteurs et ligatures du faisceau", "[P] vidéo d'un TBM 940", (0, 6, -2), niv=1)
+    pj, cj = portes_jambe(); pb, cb = portes_basse(); j1, j2 = p_joints()
+    a("PORTE_JAMBE_PANNEAU", pj, "PORTE_JAMBE", "Porte de jambe, face extérieure", "[M] D-FBNV, photo Daher b", (9, 0, 0), "Y", niv=5); a("PORTE_JAMBE_CAISSON", cj, "PORTE_JAMBE", "Porte de jambe : caisson en nid d'abeilles à bord en biseau", "[M] photo Daher b, vue officielle", (7, 0, 0), densite=.8, ouvert=1, niv=3)
+    a("PORTE_JAMBE_JOINT", j1, "PORTE_JAMBE", "Joint noir du chant de la porte de jambe", "[E]", (9, 0, 0), densite=.5, niv=1)
+    a("PORTE_COL_AV", p_col("PORTE_COL_AV", *A_COL[0]), "PORTE_JAMBE", "Col de cygne avant de la porte de jambe", "[M] photo Daher b, vue officielle", (5, 2, 3)); a("PORTE_COL_AR", p_col("PORTE_COL_AR", *A_COL[1]), "PORTE_JAMBE", "Col de cygne arrière de la porte de jambe", "[M] photo Daher b", (5, 2, -3))
+    a("PORTE_COLS_VIS", p_vis_cols(), "PORTE_JAMBE", "Vis des platines des deux cols", "[M] photo Daher b", (4, 1, 0), niv=1)
+    a("PORTE_SUPPORT_AV", p_support(A_COL[0][0]), "AILE", "Chape fixe avant de la charnière de porte", "[E] forme ; [M] axe", (0, 5, 3)); a("PORTE_SUPPORT_AR", p_support(A_COL[1][0]), "AILE", "Chape fixe arrière de la charnière de porte", "[E] forme ; [M] axe", (0, 5, -3))
+    a("PORTE_BIELLE", p_bielle(), "BIELLE_PORTE", "Bielle réglable qui entraîne la porte de jambe", "[M] longueur ; [P] photo Daher b", (4, -2, 4)); e, Me, ch = p_equerre()
+    a("PORTE_EQUERRE", e, "PORTE_JAMBE", "Équerre blanche de la bielle, vissée dans la porte", "[M] photo Daher b", (6, 0, 0)); a("PORTE_EQUERRE_VIS", p_vis_equerre(Me, ch), "PORTE_JAMBE", "Vis, axe et goupille de l'équerre", "[P] photo Daher b", (5, 0, 0), niv=1)
+    a("PORTE_BASSE_PANNEAU", pb, "COULISSE", "Porte basse, solidaire de la fourche : face extérieure", "[M] D-FBNV, photo Daher b", (7, -5, 0), "Y", niv=5); a("PORTE_BASSE_CAISSON", cb, "COULISSE", "Porte basse : face intérieure à bord en biseau", "[M] photo Daher b", (5, -5, 0), densite=.8, ouvert=1, niv=3)
+    a("PORTE_BASSE_JOINT", j2, "COULISSE", "Joint noir du chant de la porte basse", "[E]", (7, -5, 0), densite=.5, niv=1); a("PORTE_FERRURE", p_ferrure(), "COULISSE", "Ferrures gris clair qui tiennent la porte basse sur la fourche", "[M] photo Daher b (ferrure haute) ; [E] plaque de l'essieu", (3, -5, 0))
+    a("PORTE_ATTACHES", p_attaches(), "COULISSE", "Attaches sombres et boulons de la porte basse", "[M] photo Daher b", (4, -5, 0)); a("PORTE_BASSE_VIS", p_vis_basse(), "COULISSE", "Quatre paires de vis de la porte basse", "[M] D-FBNV, à 20 mm", (8, -5, 0), "Y", niv=1, ouvert=1)
+    return L_

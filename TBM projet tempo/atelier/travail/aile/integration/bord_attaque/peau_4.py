@@ -1,0 +1,3 @@
+rempl('''k = np.interp(s, [0, .10, .35, .8, 1.6], [.20, .22, .42, .75, 1.0]); W =''', '''k = np.minimum(np.interp(s, [0, .10, .35, .8, 1.6], [.20, .22, .42, .75, 1.0]), np.interp(s.max() - s, [.05, .12, .9], [.20, .26, 1.0])); W =''')
+rempl('''lin(a0 - 7, ar + .05, 7), ar + .015, ar]; g = np.r_[np.full(11, e), e - .015, e - .05]''', '''lin(a0 - 7, ar + 1.2, 6), ar + .5, ar + .05, ar + .015, ar]; g = np.r_[np.full(12, e), e - .015, e - .05]''')
+rempl('''    n = 44; t = lin(0, 2 * np.pi, n + 1)[:-1]; c = np.stack([np.cos(t), np.sin(t)], 1); vis = tete_plate(''', '''    n = 36; t = lin(0, 2 * np.pi, n + 1)[:-1]; c = np.stack([np.cos(t), np.sin(t)], 1); vis = tete_plate(''')

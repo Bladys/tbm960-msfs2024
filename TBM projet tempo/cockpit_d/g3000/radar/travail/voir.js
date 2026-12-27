@@ -1,0 +1,1 @@
+const fs=require("fs"); const m=new WebAssembly.Module(fs.readFileSync(process.argv[2])); console.log("IMPORTS"); console.log(WebAssembly.Module.imports(m).map(i=>i.module+"."+i.name).join("  ")); console.log("EXPORTS"); console.log(WebAssembly.Module.exports(m).map(i=>i.name+(i.kind=="function"?"":"("+i.kind+")")).join("  "));

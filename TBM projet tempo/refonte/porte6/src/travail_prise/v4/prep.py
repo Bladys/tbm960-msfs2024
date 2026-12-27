@@ -1,0 +1,2 @@
+exec(open("H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte6/src/travail_prise/v4/essai.py").read())
+rim,S0,an,fo,*_=PR.creux(); np.save(W_+"src/travail_prise/v4/ctl/pocket_v.npy",np.r_[an.V,fo.V]); ce=PR.surface(*rim).mean(0); q,d=K.vers_carte(ce[None]); qx,dx=K.vers_carte(ce[None],"X"); pickle.dump(dict(c=ce,M=K.normale(q)[0],Ng=-K.normale(qx,K._CX)[0]),open(W_+"src/travail_prise/v4/ctl/creux.pkl","wb")); print(ce)

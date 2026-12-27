@@ -1,0 +1,221 @@
+{
+ "zones": [
+  {
+   "zone": "Fuselage avant",
+   "tri_auj": 47010,
+   "mo_auj": 30.8,
+   "tri_vise": 45000,
+   "jeux": "C4 M2 n4",
+   "mo_vise": 50.3,
+   "matieres": 1,
+   "module": "FUSELAGE"
+  },
+  {
+   "zone": "Fuselage arriere",
+   "tri_auj": 66116,
+   "mo_auj": 30.8,
+   "tri_vise": 55000,
+   "jeux": "C4 M2 n4",
+   "mo_vise": 50.3,
+   "matieres": 1,
+   "module": "FUSELAGE"
+  },
+  {
+   "zone": "Vitrages, feux, etiquettes, immatriculation",
+   "tri_auj": 15868,
+   "mo_auj": 28.0,
+   "tri_vise": 15000,
+   "jeux": "a4",
+   "mo_vise": 22.4,
+   "matieres": 9,
+   "module": "FUSELAGE"
+  },
+  {
+   "zone": "Empennage",
+   "tri_auj": 125722,
+   "mo_auj": 30.8,
+   "tri_vise": 65000,
+   "jeux": "C4 m2 n2",
+   "mo_vise": 30.8,
+   "matieres": 1,
+   "module": "EMPENNAGE"
+  },
+  {
+   "zone": "Portes, escalier, tranches, cadres",
+   "tri_auj": 186540,
+   "mo_auj": 30.8,
+   "tri_vise": 175000,
+   "jeux": "C4 M2 n4",
+   "mo_vise": 50.3,
+   "matieres": 1,
+   "module": "PORTES"
+  },
+  {
+   "zone": "Cabine sans les sieges",
+   "tri_auj": 59301,
+   "mo_auj": 19.6,
+   "tri_vise": 70000,
+   "jeux": "c4 m2 n4",
+   "mo_vise": 36.4,
+   "matieres": 1,
+   "module": "CABINE"
+  },
+  {
+   "zone": "Sieges passagers (4)",
+   "tri_auj": 13528,
+   "mo_auj": 0,
+   "tri_vise": 100000,
+   "jeux": "c4 M2 n4",
+   "mo_vise": 39.1,
+   "matieres": 1,
+   "module": "CABINE"
+  },
+  {
+   "zone": "Cockpit et ses 2 sieges",
+   "tri_auj": 214235,
+   "mo_auj": 144.7,
+   "tri_vise": 230000,
+   "jeux": "7*c4 7*m2 4*n4 3*n2 a4 e4 c1 e1",
+   "mo_vise": 239.1,
+   "matieres": 16,
+   "module": "COCKPIT"
+  },
+  {
+   "zone": "Capot (dehors et dedans)",
+   "tri_auj": 120835,
+   "mo_auj": 67.1,
+   "tri_vise": 85000,
+   "jeux": "C4 M2 n4 c2 m2 n2",
+   "mo_vise": 61.5,
+   "matieres": 2,
+   "module": "CAPOT"
+  },
+  {
+   "zone": "Moteur et son entourage",
+   "tri_auj": 325361,
+   "mo_auj": 91.1,
+   "tri_vise": 225000,
+   "jeux": "2*c4 2*m2 2*n4 ch mh nh ah mh nh",
+   "mo_vise": 74.3,
+   "matieres": 4,
+   "module": "MOTEUR"
+  },
+  {
+   "zone": "Helice et cone",
+   "tri_auj": 81293,
+   "mo_auj": 58.7,
+   "tri_vise": 65000,
+   "jeux": "c4 m2 n2 C2 M2 n2",
+   "mo_vise": 36.4,
+   "matieres": 4,
+   "module": "HELICE"
+  },
+  {
+   "zone": "Ailes (peaux, 2 ailes)",
+   "tri_auj": 116344,
+   "mo_auj": 61.5,
+   "tri_vise": 95000,
+   "jeux": "2*C4 2*m2 2*n2",
+   "mo_vise": 61.5,
+   "matieres": 4,
+   "module": "AILE_x"
+  },
+  {
+   "zone": "Volets et mecanismes (2 ailes)",
+   "tri_auj": 135077,
+   "mo_auj": 19.6,
+   "tri_vise": 85000,
+   "jeux": "c4 m2 n2",
+   "mo_vise": 19.6,
+   "matieres": 1,
+   "module": "AILE_x"
+  },
+  {
+   "zone": "Jambes de train (3)",
+   "tri_auj": 197960,
+   "mo_auj": 64.3,
+   "tri_vise": 150000,
+   "jeux": "c4 m2 n4",
+   "mo_vise": 36.4,
+   "matieres": 2,
+   "module": "TRAIN, TRAIN_x"
+  },
+  {
+   "zone": "Roues (3)",
+   "tri_auj": 58073,
+   "mo_auj": 11.2,
+   "tri_vise": 50000,
+   "jeux": "c2 m2 n2",
+   "mo_vise": 11.2,
+   "matieres": 1,
+   "module": "TRAIN, TRAIN_x"
+  },
+  {
+   "zone": "Logements et trappes de train",
+   "tri_auj": 80275,
+   "mo_auj": 44.7,
+   "tri_vise": 60000,
+   "jeux": "c4 m2 n2",
+   "mo_vise": 19.6,
+   "matieres": 1,
+   "module": "TRAIN, AILE_x"
+  },
+  {
+   "zone": "Groupe de parc",
+   "tri_auj": 74018,
+   "mo_auj": 83.9,
+   "tri_vise": 50000,
+   "jeux": "c4 m2 n2 a2 e1",
+   "mo_vise": 25.9,
+   "matieres": 6,
+   "module": "GROUPE_PARC"
+  },
+  {
+   "zone": "Cales (3)",
+   "tri_auj": 48698,
+   "mo_auj": 16.8,
+   "tri_vise": 12000,
+   "jeux": "c1 m1 n1 a1",
+   "mo_vise": 4.2,
+   "matieres": 2,
+   "module": "CALES_x"
+  },
+  {
+   "zone": "Tablette",
+   "tri_auj": 16963,
+   "mo_auj": 0.3,
+   "tri_vise": 17000,
+   "jeux": "C2 m1 n1",
+   "mo_vise": 7.7,
+   "matieres": 2,
+   "module": "TABLETTE"
+  },
+  {
+   "zone": "Commun : vis et rivets en decalcomanie",
+   "tri_auj": 0,
+   "mo_auj": 0,
+   "tri_vise": 0,
+   "jeux": "a2 m2 n2",
+   "mo_vise": 14.0,
+   "matieres": 1,
+   "module": "tous"
+  },
+  {
+   "zone": "Commun : 4 cartes de detail (cuir, moquette, peau d'orange, brosse)",
+   "tri_auj": 0,
+   "mo_auj": 0,
+   "tri_vise": 0,
+   "jeux": "4*n1 4*m1",
+   "mo_vise": 8.4,
+   "matieres": 0,
+   "module": "tous"
+  }
+ ],
+ "total": [
+  1983217,
+  834.4752480000001,
+  1649000,
+  899.1539199999996,
+  61
+ ]
+}

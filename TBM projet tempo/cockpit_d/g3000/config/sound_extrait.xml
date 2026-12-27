@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TBM 960 : sons du G3000. Bloc écrit par g3000/outils/ecrit_sons.py ; il se pose avec g3000/outils/pose_sons.py <dossier sound de l'avion>,
+  qui copie aussi les wav. Ne pas le corriger à la main.
+  Pourquoi pas <AvionicSounds> : avec des fichiers wav, le jeu n'accepte que des noms de places imposés [D page Wave Data Sound Properties] ;
+  les noms demandés par le G3000 (tone_warning, aural_pull_up_f...) n'en font pas partie. Le greffon de l'écran central reçoit ces demandes et écrit
+  le numéro du son dans L:1:TBM960_VOIX ; chaque ligne ci-dessous attend son numéro. Les files et les priorités restent celles du G3000.
+  47 sons. Voix : voix de Windows, provisoires, à remplacer avant toute publication.
+-->
+<SoundInfo Version="1.0">
+	<MiscellaneousSounds>
+		<!-- Pilote automatique débrayé [O p621 « AP chime »] : place prévue par le jeu, jouée par lui -->
+		<Sound WwiseData="false" WwiseEvent="AP_DISENGAGE_SOUND" FileName="avio_ton_pa" ViewPoint="Inside"/>
+	</MiscellaneousSounds>
+	<SimVarSounds>
+		<!-- Carillons -->
+		<Sound WwiseData="false" WwiseEvent="custom_warning_cockpit_sound_01" FileName="avio_ton_rouge" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="0.6" UpperBound="1.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_cockpit_sound_02" FileName="avio_ton_ambre" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="1.6" UpperBound="2.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_cockpit_sound_03" FileName="avio_ton_altitude" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="2.6" UpperBound="3.4"/>
+		</Sound>
+		<!-- Terrain, TAWS de classe B -->
+		<Sound WwiseData="false" WwiseEvent="custom_warning_cockpit_sound_04" FileName="avio_pull_up" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="3.6" UpperBound="4.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_cockpit_sound_05" FileName="avio_terrain_terrain" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="4.6" UpperBound="5.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_cockpit_sound_06" FileName="avio_too_low_terrain" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="5.6" UpperBound="6.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_cockpit_sound_07" FileName="avio_sink_rate" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="6.6" UpperBound="7.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_cockpit_sound_08" FileName="avio_dont_sink" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="7.6" UpperBound="8.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_cockpit_sound_09" FileName="avio_500" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="8.6" UpperBound="9.4"/>
+		</Sound>
+		<!-- Minimums -->
+		<Sound WwiseData="false" WwiseEvent="custom_warning_cockpit_sound_10" FileName="avio_minimums" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="9.6" UpperBound="10.4"/>
+		</Sound>
+		<!-- Cabine -->
+		<Sound WwiseData="false" WwiseEvent="custom_warning_cockpit_sound_11" FileName="avio_use_oxygen_mask" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="10.6" UpperBound="11.4"/>
+		</Sound>
+		<!-- Trafic -->
+		<Sound WwiseData="false" WwiseEvent="custom_warning_cockpit_sound_12" FileName="avio_traffic" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="11.6" UpperBound="12.4"/>
+		</Sound>
+		<!-- Descente -->
+		<Sound WwiseData="false" WwiseEvent="custom_warning_headset_sound_01" FileName="avio_vertical_track" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="12.6" UpperBound="13.4"/>
+		</Sound>
+		<!-- Terrain, TAWS de classe B -->
+		<Sound WwiseData="false" WwiseEvent="custom_warning_headset_sound_02" FileName="avio_taws_test_ok" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="13.6" UpperBound="14.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_headset_sound_03" FileName="avio_taws_not_available" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="14.6" UpperBound="15.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_headset_sound_04" FileName="avio_taws_available" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="15.6" UpperBound="16.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_headset_sound_05" FileName="avio_taws_failure" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="16.6" UpperBound="17.4"/>
+		</Sound>
+		<!-- Trafic -->
+		<Sound WwiseData="false" WwiseEvent="custom_warning_headset_sound_06" FileName="avio_high" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="17.6" UpperBound="18.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_headset_sound_07" FileName="avio_low" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="18.6" UpperBound="19.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_headset_sound_08" FileName="avio_same_altitude" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="19.6" UpperBound="20.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_headset_sound_09" FileName="avio_altitude_not_available" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="20.6" UpperBound="21.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_headset_sound_10" FileName="avio_no_bearing" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="21.6" UpperBound="22.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_headset_sound_11" FileName="avio_less_than_one_mile" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="22.6" UpperBound="23.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_warning_headset_sound_12" FileName="avio_one_mile" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="23.6" UpperBound="24.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_instrument_sound_03" FileName="avio_one_o_clock" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="24.6" UpperBound="25.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_instrument_sound_04" FileName="avio_two_o_clock" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="25.6" UpperBound="26.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_instrument_sound_05" FileName="avio_three_o_clock" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="26.6" UpperBound="27.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_instrument_sound_06" FileName="avio_four_o_clock" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="27.6" UpperBound="28.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_instrument_sound_07" FileName="avio_five_o_clock" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="28.6" UpperBound="29.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_instrument_sound_08" FileName="avio_six_o_clock" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="29.6" UpperBound="30.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_instrument_sound_09" FileName="avio_seven_o_clock" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="30.6" UpperBound="31.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_instrument_sound_10" FileName="avio_eight_o_clock" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="31.6" UpperBound="32.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_instrument_sound_11" FileName="avio_nine_o_clock" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="32.6" UpperBound="33.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_instrument_sound_12" FileName="avio_ten_o_clock" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="33.6" UpperBound="34.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_ground_sound_01" FileName="avio_eleven_o_clock" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="34.6" UpperBound="35.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_ground_sound_02" FileName="avio_twelve_o_clock" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="35.6" UpperBound="36.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_ground_sound_03" FileName="avio_two_miles" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="36.6" UpperBound="37.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_ground_sound_04" FileName="avio_three_miles" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="37.6" UpperBound="38.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_ground_sound_05" FileName="avio_four_miles" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="38.6" UpperBound="39.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_ground_sound_06" FileName="avio_five_miles" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="39.6" UpperBound="40.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_ground_sound_07" FileName="avio_six_miles" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="40.6" UpperBound="41.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_ground_sound_08" FileName="avio_seven_miles" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="41.6" UpperBound="42.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_ground_sound_09" FileName="avio_eight_miles" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="42.6" UpperBound="43.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_ground_sound_10" FileName="avio_nine_miles" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="43.6" UpperBound="44.4"/>
+		</Sound>
+		<Sound WwiseData="false" WwiseEvent="custom_ground_sound_11" FileName="avio_ten_miles" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="44.6" UpperBound="45.4"/>
+		</Sound>
+		<!-- Automanette debrayee -->
+		<Sound WwiseData="false" WwiseEvent="custom_ground_sound_12" FileName="avio_autothrottle" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
+			<Range LowerBound="45.6" UpperBound="46.4"/>
+		</Sound>
+	</SimVarSounds>
+</SoundInfo>

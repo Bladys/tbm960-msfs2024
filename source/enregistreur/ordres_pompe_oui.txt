@@ -1,0 +1,1 @@
+Demarrage : pompe en marche | FUELSYSTEM_PUMP_SET | 1 | 1 | FUELSYSTEM PUMP SWITCH:1;Bool | 1 | .1 | 3

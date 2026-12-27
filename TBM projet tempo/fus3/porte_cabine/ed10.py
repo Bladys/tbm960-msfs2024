@@ -1,0 +1,2 @@
+exec(open("C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/fus3/porte_cabine/ed2.py", encoding="utf-8").read().split("\ned(")[0])
+ed("pieces_fus_porte_cabine.py", ("(X[:, 2] > -233.5) & (X[:, 2] < -197.6); return np.where(g, np.minimum(0, t - EC(X[:, 2]) + .115) * np.interp(X[:, 2], [-233.5, -229.0], [.4, 1.0]), 0.0)", "(X[:, 2] > -237.3) & (X[:, 2] < -197.6); return np.where(g, np.minimum(0, t - EC(X[:, 2]) + .115) * np.interp(X[:, 2], [-237.3, -235.6], [.4, 1.0]), 0.0)"))

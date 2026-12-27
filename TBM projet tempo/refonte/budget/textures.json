@@ -1,0 +1,2299 @@
+{
+"installe": {
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_AILE_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_AILE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_AILE_ETIQUETTES_ALBD.PNG.KTX2": {
+"vk": 137,
+"nom": "BC3",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593040
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_AILE_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_MECANISME_AILE_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_MECANISME_AILE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_MECANISME_AILE_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_TRAIN_PRINCIPAL_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_TRAIN_PRINCIPAL_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_TRAIN_PRINCIPAL_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_VOILURE_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_VOILURE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_VOILURE_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Cales/texture/TBM960_CALES_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796808
+},
+"attachments/Rays/TBM960_Cales/texture/TBM960_CALES_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Cales/texture/TBM960_CALES_ETIQUETTES_ALBD.PNG.KTX2": {
+"vk": 137,
+"nom": "BC3",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593040
+},
+"attachments/Rays/TBM960_Cales/texture/TBM960_CALES_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Capot/texture/TBM960_CAPOT_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"attachments/Rays/TBM960_Capot/texture/TBM960_CAPOT_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185464
+},
+"attachments/Rays/TBM960_Capot/texture/TBM960_CAPOT_INT_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796808
+},
+"attachments/Rays/TBM960_Capot/texture/TBM960_CAPOT_INT_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Capot/texture/TBM960_CAPOT_INT_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Capot/texture/TBM960_CAPOT_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370304
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_CONSOLE_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 256,
+"h": 256,
+"niveaux": 9,
+"sup": 0,
+"octets": 44216
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_CONSOLE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 256,
+"h": 256,
+"niveaux": 9,
+"sup": 0,
+"octets": 44248
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_CONSOLE_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 256,
+"h": 256,
+"niveaux": 9,
+"sup": 0,
+"octets": 87968
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_COQUE_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 256,
+"h": 256,
+"niveaux": 9,
+"sup": 0,
+"octets": 44216
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_COQUE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 256,
+"h": 256,
+"niveaux": 9,
+"sup": 0,
+"octets": 44248
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_COQUE_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 256,
+"h": 256,
+"niveaux": 9,
+"sup": 0,
+"octets": 87968
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_GRAVURES_ALBD.PNG.KTX2": {
+"vk": 137,
+"nom": "BC3",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_GRAVURES_EMIS.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLAFOND_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 256,
+"h": 256,
+"niveaux": 9,
+"sup": 0,
+"octets": 44216
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLAFOND_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 256,
+"h": 256,
+"niveaux": 9,
+"sup": 0,
+"octets": 44248
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLAFOND_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 256,
+"h": 256,
+"niveaux": 9,
+"sup": 0,
+"octets": 87968
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLANCHE_A_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLANCHE_A_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLANCHE_A_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370304
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLANCHE_B_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLANCHE_B_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLANCHE_B_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370304
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_SIEGES_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_SIEGES_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_SIEGES_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370304
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_VOLANTS_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 256,
+"h": 256,
+"niveaux": 9,
+"sup": 0,
+"octets": 44216
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_VOLANTS_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 256,
+"h": 256,
+"niveaux": 9,
+"sup": 0,
+"octets": 44248
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_VOLANTS_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 256,
+"h": 256,
+"niveaux": 9,
+"sup": 0,
+"octets": 87968
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_VOYANTS_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 1024,
+"h": 1024,
+"niveaux": 11,
+"sup": 0,
+"octets": 699624
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_VOYANTS_EMIS.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 1024,
+"h": 1024,
+"niveaux": 11,
+"sup": 0,
+"octets": 699624
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_CABINE_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_CABINE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_CABINE_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_EMPENNAGE_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_EMPENNAGE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_EMPENNAGE_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_ETIQUETTES_ALBD.PNG.KTX2": {
+"vk": 137,
+"nom": "BC3",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_FUSELAGE_AR_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_FUSELAGE_AR_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_FUSELAGE_AR_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_FUSELAGE_AV_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_FUSELAGE_AV_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_FUSELAGE_AV_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_HUBLOTS_ALBD.PNG.KTX2": {
+"vk": 137,
+"nom": "BC3",
+"bpp": 8,
+"w": 64,
+"h": 64,
+"niveaux": 7,
+"sup": 0,
+"octets": 5968
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_OUVRANTS_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_OUVRANTS_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_OUVRANTS_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_CAISSE_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_CAISSE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_CAISSE_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_CHASSIS_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_CHASSIS_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_CHASSIS_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_ETIQUETTES_ALBD.PNG.KTX2": {
+"vk": 137,
+"nom": "BC3",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_ETIQUETTES_EMIS.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796808
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_PUPITRE_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_PUPITRE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_PUPITRE_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Helice/texture/TBM960_CONE_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593040
+},
+"attachments/Rays/TBM960_Helice/texture/TBM960_CONE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Helice/texture/TBM960_CONE_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Helice/texture/TBM960_HELICE_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Helice/texture/TBM960_HELICE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185464
+},
+"attachments/Rays/TBM960_Helice/texture/TBM960_HELICE_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370304
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_ALENTOUR_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_ALENTOUR_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185464
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_ALENTOUR_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370304
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_GAUFRE_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 512,
+"h": 512,
+"niveaux": 10,
+"sup": 0,
+"octets": 175320
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_GAUFRE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 512,
+"h": 512,
+"niveaux": 10,
+"sup": 0,
+"octets": 175336
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_GAUFRE_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 512,
+"h": 512,
+"niveaux": 10,
+"sup": 0,
+"octets": 350128
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_MOTEUR_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_MOTEUR_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185464
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_MOTEUR_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370304
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_TAMIS_ALBD.PNG.KTX2": {
+"vk": 137,
+"nom": "BC3",
+"bpp": 8,
+"w": 512,
+"h": 512,
+"niveaux": 10,
+"sup": 0,
+"octets": 350112
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_TAMIS_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 512,
+"h": 512,
+"niveaux": 10,
+"sup": 0,
+"octets": 175336
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_TAMIS_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 512,
+"h": 512,
+"niveaux": 10,
+"sup": 0,
+"octets": 350128
+},
+"attachments/Rays/TBM960_Tablette/texture/TBM960_TABLETTE_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 512,
+"h": 256,
+"niveaux": 10,
+"sup": 0,
+"octets": 175360
+},
+"attachments/Rays/TBM960_Tablette/texture/TBM960_TABLETTE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 512,
+"h": 256,
+"niveaux": 10,
+"sup": 0,
+"octets": 87960
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_ROUE_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796808
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_ROUE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_ROUE_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593056
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_SOUTE_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_SOUTE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185464
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_SOUTE_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370304
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_TRAIN_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_TRAIN_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185464
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_TRAIN_NORM.PNG.KTX2": {
+"vk": 142,
+"nom": "BC5 s",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370304
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_AILE_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_AILE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_AILE_ETIQUETTES_ALBD.PNG.KTX2": {
+"vk": 137,
+"nom": "BC3",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593040
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_CAPOT_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_CAPOT_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185464
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_CONE_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 5593040
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_CONE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_EMPENNAGE_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_EMPENNAGE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_ETIQUETTES_ALBD.PNG.KTX2": {
+"vk": 137,
+"nom": "BC3",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_FUSELAGE_AR_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_FUSELAGE_AR_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_FUSELAGE_AV_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_FUSELAGE_AV_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_HELICE_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_HELICE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185464
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_HUBLOTS_ALBD.PNG.KTX2": {
+"vk": 137,
+"nom": "BC3",
+"bpp": 8,
+"w": 64,
+"h": 64,
+"niveaux": 7,
+"sup": 0,
+"octets": 5968
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_MECANISME_AILE_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_MECANISME_AILE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_OUVRANTS_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_OUVRANTS_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_SOUTE_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_SOUTE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185464
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_TRAIN_PRINCIPAL_ALBD.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 11185432
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_TRAIN_PRINCIPAL_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_VOILURE_ALBD.PNG.KTX2": {
+"vk": 145,
+"nom": "BC7",
+"bpp": 8,
+"w": 4096,
+"h": 4096,
+"niveaux": 13,
+"sup": 0,
+"octets": 22370272
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_VOILURE_COMP.PNG.KTX2": {
+"vk": 133,
+"nom": "BC1 RGBA",
+"bpp": 4,
+"w": 2048,
+"h": 2048,
+"niveaux": 12,
+"sup": 0,
+"octets": 2796824
+}
+},
+"source": {
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_AILE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 1752841
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_AILE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 1061709
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_AILE_ETIQUETTES_ALBD.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 4,
+"octets": 592876
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_AILE_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 176699
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_MECANISME_AILE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 7904559
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_MECANISME_AILE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 3492305
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_MECANISME_AILE_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 2183803
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_TRAIN_PRINCIPAL_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 7904749
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_TRAIN_PRINCIPAL_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 3610596
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_TRAIN_PRINCIPAL_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 2260443
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_VOILURE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 2087072
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_VOILURE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 1624156
+},
+"attachments/Rays/TBM960_Aile_Gauche/texture/TBM960_VOILURE_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 270514
+},
+"attachments/Rays/TBM960_Cales/texture/TBM960_CALES_ALBD.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 3236651
+},
+"attachments/Rays/TBM960_Cales/texture/TBM960_CALES_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 3403188
+},
+"attachments/Rays/TBM960_Cales/texture/TBM960_CALES_ETIQUETTES_ALBD.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 4,
+"octets": 402823
+},
+"attachments/Rays/TBM960_Cales/texture/TBM960_CALES_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 4056620
+},
+"attachments/Rays/TBM960_Capot/texture/TBM960_CAPOT_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 3635966
+},
+"attachments/Rays/TBM960_Capot/texture/TBM960_CAPOT_COMP.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 6343505
+},
+"attachments/Rays/TBM960_Capot/texture/TBM960_CAPOT_INT_ALBD.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 1282697
+},
+"attachments/Rays/TBM960_Capot/texture/TBM960_CAPOT_INT_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 2471147
+},
+"attachments/Rays/TBM960_Capot/texture/TBM960_CAPOT_INT_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 1018644
+},
+"attachments/Rays/TBM960_Capot/texture/TBM960_CAPOT_NORM.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 785346
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_CONSOLE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 2913812
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_CONSOLE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 2246317
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_CONSOLE_NORM.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 15584773
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_COQUE_ALBD.png": {
+"w": 256,
+"h": 256,
+"bits": 8,
+"canaux": 3,
+"octets": 690
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_COQUE_COMP.png": {
+"w": 256,
+"h": 256,
+"bits": 8,
+"canaux": 3,
+"octets": 645
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_COQUE_NORM.png": {
+"w": 256,
+"h": 256,
+"bits": 8,
+"canaux": 3,
+"octets": 566
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_GRAVURES_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 4,
+"octets": 1265423
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_GRAVURES_EMIS.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 572038
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLAFOND_ALBD.png": {
+"w": 256,
+"h": 256,
+"bits": 8,
+"canaux": 3,
+"octets": 770
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLAFOND_COMP.png": {
+"w": 256,
+"h": 256,
+"bits": 8,
+"canaux": 3,
+"octets": 693
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLAFOND_NORM.png": {
+"w": 256,
+"h": 256,
+"bits": 8,
+"canaux": 3,
+"octets": 566
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLANCHE_A_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 1100191
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLANCHE_A_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 1985179
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLANCHE_A_NORM.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 9096086
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLANCHE_B_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 1421641
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLANCHE_B_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 2050261
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_PLANCHE_B_NORM.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 9553531
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_SIEGES_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 13256805
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_SIEGES_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 4145192
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_SIEGES_NORM.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 19557282
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_VOLANTS_ALBD.png": {
+"w": 256,
+"h": 256,
+"bits": 8,
+"canaux": 3,
+"octets": 676
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_VOLANTS_COMP.png": {
+"w": 256,
+"h": 256,
+"bits": 8,
+"canaux": 3,
+"octets": 648
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_VOLANTS_NORM.png": {
+"w": 256,
+"h": 256,
+"bits": 8,
+"canaux": 3,
+"octets": 566
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_VOYANTS_ALBD.png": {
+"w": 1024,
+"h": 1024,
+"bits": 8,
+"canaux": 3,
+"octets": 27165
+},
+"attachments/Rays/TBM960_Cockpit/texture/CKP_VOYANTS_EMIS.png": {
+"w": 1024,
+"h": 1024,
+"bits": 8,
+"canaux": 3,
+"octets": 27165
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_CABINE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 5879535
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_CABINE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 3875781
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_CABINE_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 2164490
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_EMPENNAGE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 2600018
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_EMPENNAGE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 1715781
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_EMPENNAGE_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 458201
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_ETIQUETTES_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 4,
+"octets": 4656529
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_FUSELAGE_AR_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 4454682
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_FUSELAGE_AR_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 2265869
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_FUSELAGE_AR_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 436226
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_FUSELAGE_AV_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 4078426
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_FUSELAGE_AV_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 2267737
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_FUSELAGE_AV_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 408522
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_HUBLOTS_ALBD.png": {
+"w": 64,
+"h": 64,
+"bits": 8,
+"canaux": 4,
+"octets": 186
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_OUVRANTS_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 5765659
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_OUVRANTS_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 3208374
+},
+"attachments/Rays/TBM960_Fuselage/texture/TBM960_OUVRANTS_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 1621452
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_CAISSE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 4204186
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_CAISSE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 2547587
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_CAISSE_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 1000176
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_CHASSIS_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 6400932
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_CHASSIS_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 3746138
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_CHASSIS_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 1733980
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_ETIQUETTES_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 4,
+"octets": 1076994
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_ETIQUETTES_EMIS.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 220293
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_PUPITRE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 6811471
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_PUPITRE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 3725032
+},
+"attachments/Rays/TBM960_Groupe_Parc/texture/TBM960_GPU_PUPITRE_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 2186421
+},
+"attachments/Rays/TBM960_Helice/texture/TBM960_CONE_ALBD.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 455126
+},
+"attachments/Rays/TBM960_Helice/texture/TBM960_CONE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 1011280
+},
+"attachments/Rays/TBM960_Helice/texture/TBM960_CONE_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 228897
+},
+"attachments/Rays/TBM960_Helice/texture/TBM960_HELICE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 5553335
+},
+"attachments/Rays/TBM960_Helice/texture/TBM960_HELICE_COMP.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 8468272
+},
+"attachments/Rays/TBM960_Helice/texture/TBM960_HELICE_NORM.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 4866271
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_ALENTOUR_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 7076094
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_ALENTOUR_COMP.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 13489613
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_ALENTOUR_NORM.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 7197517
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_GAUFRE_ALBD.png": {
+"w": 512,
+"h": 512,
+"bits": 8,
+"canaux": 3,
+"octets": 60772
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_GAUFRE_COMP.png": {
+"w": 512,
+"h": 512,
+"bits": 8,
+"canaux": 3,
+"octets": 112187
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_GAUFRE_NORM.png": {
+"w": 512,
+"h": 512,
+"bits": 8,
+"canaux": 3,
+"octets": 225482
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_MOTEUR_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 6006164
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_MOTEUR_COMP.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 14743148
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_MOTEUR_NORM.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 6559571
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_TAMIS_ALBD.png": {
+"w": 512,
+"h": 512,
+"bits": 8,
+"canaux": 4,
+"octets": 15408
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_TAMIS_COMP.png": {
+"w": 512,
+"h": 512,
+"bits": 8,
+"canaux": 3,
+"octets": 10544
+},
+"attachments/Rays/TBM960_Moteur/texture/TBM960_TAMIS_NORM.png": {
+"w": 512,
+"h": 512,
+"bits": 8,
+"canaux": 3,
+"octets": 4578
+},
+"attachments/Rays/TBM960_Tablette/texture/TBM960_TABLETTE_ALBD.png": {
+"w": 512,
+"h": 256,
+"bits": 8,
+"canaux": 3,
+"octets": 24886
+},
+"attachments/Rays/TBM960_Tablette/texture/TBM960_TABLETTE_COMP.png": {
+"w": 512,
+"h": 256,
+"bits": 8,
+"canaux": 3,
+"octets": 17674
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_ROUE_ALBD.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 1771232
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_ROUE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 2851422
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_ROUE_NORM.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 2511126
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_SOUTE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 5929463
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_SOUTE_COMP.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 9424758
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_SOUTE_NORM.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 4229041
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_TRAIN_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 6086018
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_TRAIN_COMP.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 10042427
+},
+"attachments/Rays/TBM960_Train/texture/TBM960_TRAIN_NORM.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 3921021
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_AILE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 1248806
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_AILE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 721148
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_AILE_ETIQUETTES_ALBD.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 4,
+"octets": 522767
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_CAPOT_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 1185696
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_CAPOT_COMP.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 6133603
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_CONE_ALBD.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 496815
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_CONE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 1052477
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_EMPENNAGE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 1763953
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_EMPENNAGE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 1279842
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_ETIQUETTES_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 4,
+"octets": 4630955
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_FUSELAGE_AR_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 3795848
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_FUSELAGE_AR_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 2156995
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_FUSELAGE_AV_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 3337385
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_FUSELAGE_AV_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 2149254
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_HELICE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 5105769
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_HELICE_COMP.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 7916546
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_HUBLOTS_ALBD.png": {
+"w": 64,
+"h": 64,
+"bits": 8,
+"canaux": 4,
+"octets": 186
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_MECANISME_AILE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 7904455
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_MECANISME_AILE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 3491990
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_OUVRANTS_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 5266808
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_OUVRANTS_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 3167656
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_SOUTE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 5893215
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_SOUTE_COMP.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 9598785
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_TRAIN_PRINCIPAL_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 7899327
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_TRAIN_PRINCIPAL_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 3609427
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_VOILURE_ALBD.png": {
+"w": 4096,
+"h": 4096,
+"bits": 8,
+"canaux": 3,
+"octets": 1419260
+},
+"liveries/Rays/Raystudio_N530VX/texture/TBM960_VOILURE_COMP.png": {
+"w": 2048,
+"h": 2048,
+"bits": 8,
+"canaux": 3,
+"octets": 1254432
+},
+"liveries/Rays/Raystudio_N530VX/thumbnail/thumbnail.png": {
+"w": 720,
+"h": 344,
+"bits": 8,
+"canaux": 3,
+"octets": 192582
+},
+"liveries/Rays/Raystudio_N530VX/thumbnail/thumbnail_button.png": {
+"w": 830,
+"h": 260,
+"bits": 8,
+"canaux": 4,
+"octets": 76612
+},
+"liveries/Rays/Raystudio_N530VX/thumbnail/thumbnail_side.png": {
+"w": 930,
+"h": 340,
+"bits": 8,
+"canaux": 4,
+"octets": 141745
+},
+"presets/Rays/TBM960_Sons930/thumbnail/thumbnail.png": {
+"w": 720,
+"h": 344,
+"bits": 8,
+"canaux": 3,
+"octets": 196627
+},
+"presets/Rays/TBM960_Sons930/thumbnail/thumbnail_button.png": {
+"w": 830,
+"h": 260,
+"bits": 8,
+"canaux": 4,
+"octets": 81212
+},
+"presets/Rays/TBM960_Sons930/thumbnail/thumbnail_side.png": {
+"w": 930,
+"h": 340,
+"bits": 8,
+"canaux": 4,
+"octets": 154946
+},
+"presets/Rays/TBM960_Sons930/thumbnail/thumbnail_variation.png": {
+"w": 660,
+"h": 300,
+"bits": 8,
+"canaux": 3,
+"octets": 165021
+}
+}
+}

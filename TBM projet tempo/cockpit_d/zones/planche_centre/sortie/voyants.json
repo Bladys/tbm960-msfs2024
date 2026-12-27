@@ -1,0 +1,116 @@
+[
+ {
+  "noeud": "CEN_001_LUM",
+  "couleur": "ORANGE",
+  "cellule": "ORANGE",
+  "allume": "HOMESAFE demandé ou engagé"
+ },
+ {
+  "noeud": "CEN_002_LUM",
+  "couleur": "CYAN",
+  "cellule": "CYAN",
+  "allume": "lettres LVL : allumées dès que le poste est sous tension, de jour aussi (photos 04a, 04b), pleines quand le mode Level est engagé"
+ },
+ {
+  "noeud": "CEN_008_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "barre : mode cap"
+ },
+ {
+  "noeud": "CEN_009_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "barre : mode approche"
+ },
+ {
+  "noeud": "CEN_010_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "barre : mode navigation"
+ },
+ {
+  "noeud": "CEN_012_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "barre : pilote automatique engagé"
+ },
+ {
+  "noeud": "CEN_013_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "barre : amortisseur de lacet engagé"
+ },
+ {
+  "noeud": "CEN_014_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "barre : tenue d'altitude"
+ },
+ {
+  "noeud": "CEN_015_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "barre : vitesse verticale"
+ },
+ {
+  "noeud": "CEN_016_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "barre : tenue de vitesse FLC"
+ },
+ {
+  "noeud": "CEN_017_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "barre : automanette engagée"
+ },
+ {
+  "noeud": "CEN_018_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "barre : approche en route inverse (BC)"
+ },
+ {
+  "noeud": "CEN_019_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "barre : inclinaison limitée"
+ },
+ {
+  "noeud": "CEN_020_LUM_DROITE",
+  "couleur": "DROITE",
+  "cellule": "BLANC",
+  "allume": "le PFD droit a la main (XFR)"
+ },
+ {
+  "noeud": "CEN_020_LUM_GAUCHE",
+  "couleur": "GAUCHE",
+  "cellule": "BLANC",
+  "allume": "le PFD gauche a la main (XFR)"
+ },
+ {
+  "noeud": "CEN_021_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "barre : descente VNV"
+ },
+ {
+  "noeud": "CEN_GMC711_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "anneaux au pied des boutons du GMC et de la molette : même éclairage que les gravures, environ 750 nits (0,15 fois la matière)"
+ },
+ {
+  "noeud": "GAU_005_LUM",
+  "couleur": "ROUGE",
+  "cellule": "ROUGE",
+  "allume": "alarme rouge non acquittée au CAS ; clignote, un appui l'éteint"
+ },
+ {
+  "noeud": "GAU_006_LUM",
+  "couleur": "AMBRE",
+  "cellule": "AMBRE",
+  "allume": "alarme ambre non acquittée au CAS ; un appui l'éteint"
+ }
+]

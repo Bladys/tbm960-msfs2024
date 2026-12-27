@@ -1,0 +1,158 @@
+{
+ "zone": "console",
+ "triangles": 27153,
+ "budget": 30000,
+ "noeuds": 28,
+ "triangles_par_noeud": {
+  "CONSOLE_DESSUS": 3159,
+  "CONSOLE_DOS": 1956,
+  "CONSOLE_CAISSE": 4060,
+  "CONSOLE_PUITS": 296,
+  "CON_001": 6416,
+  "CON_001_TOILE": 352,
+  "CON_002": 564,
+  "CON_003": 216,
+  "CON_004": 168,
+  "CON_005": 1312,
+  "CON_006": 3496,
+  "CON_007": 204,
+  "CON_008": 58,
+  "CON_009": 378,
+  "CON_010": 1942,
+  "CONSOLE_PLUME": 120,
+  "CON_008_LUM": 2,
+  "CON_009_VERRE": 10,
+  "SOL_001": 180,
+  "SOL_002": 256,
+  "SOL_003": 530,
+  "SOL_004": 568,
+  "CONSOLE_POMPE": 256,
+  "CONSOLE_VIS_01": 40,
+  "CONSOLE_VIS_02": 40
+ },
+ "ngones": {},
+ "aretes_libres": {
+  "CONSOLE_DESSUS": 269,
+  "CONSOLE_DOS": 216,
+  "CONSOLE_CAISSE": 160,
+  "CONSOLE_PUITS": 8,
+  "CON_001": 204,
+  "CON_001_TOILE": 54,
+  "CON_003": 24,
+  "CON_004": 24,
+  "CON_005": 34,
+  "CON_008": 12,
+  "CON_009": 32,
+  "CON_010": 84,
+  "CONSOLE_PLUME": 24,
+  "CON_008_LUM": 4,
+  "CON_009_VERRE": 12,
+  "SOL_002": 32,
+  "SOL_003": 28,
+  "SOL_004": 44,
+  "CONSOLE_POMPE": 36,
+  "CONSOLE_VIS_01": 14,
+  "CONSOLE_VIS_02": 14
+ },
+ "aretes_multiples": {
+  "CON_001": 2
+ },
+ "sens_contraire": {},
+ "doublons": {},
+ "faces_nulles": {},
+ "faces_fines": {
+  "CONSOLE_DESSUS": 52,
+  "CONSOLE_DOS": 35,
+  "CONSOLE_CAISSE": 116,
+  "CONSOLE_PUITS": 23,
+  "CON_001": 95,
+  "CON_001_TOILE": 26,
+  "CON_002": 22,
+  "CON_008": 4,
+  "CON_009": 15,
+  "CON_010": 12,
+  "CONSOLE_PLUME": 6,
+  "CON_009_VERRE": 4,
+  "SOL_001": 6,
+  "SOL_002": 34,
+  "SOL_003": 28,
+  "SOL_004": 22
+ },
+ "vues_de_dos": {
+  "CONSOLE_PUITS": [
+   1123,
+   1890
+  ]
+ },
+ "confondues": {
+  "CON_001 / CON_001": 72,
+  "CONSOLE_DESSUS / CONSOLE_DESSUS": 11,
+  "CON_005 / CON_005": 4,
+  "CONSOLE_CAISSE / CONSOLE_CAISSE": 1
+ },
+ "textures": {
+  "part": 2.384185791015625e-07,
+  "remplie": 0.46112060546875,
+  "paires": {},
+  "hors_carre": []
+ },
+ "densite_px_mm": {
+  "CONSOLE_DESSUS": 3.67,
+  "CONSOLE_DOS": 6.22,
+  "CONSOLE_CAISSE": 2.16,
+  "CONSOLE_PUITS": 1.34,
+  "CON_001": 5.53,
+  "CON_001_TOILE": 5.35,
+  "CON_002": 6.08,
+  "CON_003": 6.31,
+  "CON_004": 6.07,
+  "CON_005": 5.57,
+  "CON_006": 3.29,
+  "CON_007": 6.17,
+  "CON_008": 6.19,
+  "CON_009": 6.28,
+  "CON_010": 4.35,
+  "CONSOLE_PLUME": 6.49,
+  "SOL_001": 2.69,
+  "SOL_002": 4.34,
+  "SOL_003": 3.72,
+  "SOL_004": 3.0,
+  "CONSOLE_POMPE": 2.44,
+  "CONSOLE_VIS_01": 6.2
+ },
+ "collisions": {
+  "en_mouvement": {
+   "CON_005 / CONSOLE_DESSUS": {
+    "3.91": 45,
+    "11.74": 49
+   },
+   "SOL_001 / CONSOLE_PUITS": {
+    "68": 29,
+    "136": 25
+   },
+   "SOL_004 / SOL_001": {
+    "17": 185,
+    "34": 108,
+    "35": 104,
+    "51": 98,
+    "68": 94
+   },
+   "SOL_004 / SOL_002": {
+    "17": 4
+   }
+  },
+  "au_repos": {},
+  "dans_leur_trou": {
+   "SOL_003 / SOL_001": {
+    "22": 62
+   }
+  }
+ },
+ "matieres": [
+  "CKP_CONSOLE",
+  "CKP_GRAVURES",
+  "CKP_VERRE",
+  "CKP_VOYANTS"
+ ],
+ "noms_interdits": []
+}

@@ -1,0 +1,710 @@
+{
+  "in_lo": {
+    "titre": "Ralenti",
+    "fichier": "MSFS2024/common/sound/tbm960_cockpit_ralenti.wav",
+    "famille": "Boucle",
+    "vue": "Cockpit",
+    "secondes": 6.064146,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 128.2,
+    "fin_s": 135.52,
+    "pales_Hz": 90,
+    "regime_tr_min": 1080,
+    "fondu_boucle_s": 1.115854
+  },
+  "in_lo_a30": {
+    "titre": "Ralenti",
+    "fichier": "MSFS2024/common/sound/tbm960_cockpit_ralenti_a30.wav",
+    "famille": "Boucle",
+    "vue": "Bose A30",
+    "secondes": 6.064146,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 128.2,
+    "fin_s": 135.52,
+    "pales_Hz": 90,
+    "regime_tr_min": 1080,
+    "fondu_boucle_s": 1.115854,
+    "derive_de": "in_lo"
+  },
+  "in_md": {
+    "titre": "Régime intermédiaire",
+    "fichier": "MSFS2024/common/sound/tbm960_cockpit_intermediaire.wav",
+    "famille": "Boucle",
+    "vue": "Cockpit",
+    "secondes": 3.515312,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 45.36,
+    "fin_s": 49.68,
+    "pales_Hz": 145,
+    "regime_tr_min": 1740,
+    "fondu_boucle_s": 0.664688
+  },
+  "in_md_a30": {
+    "titre": "Régime intermédiaire",
+    "fichier": "MSFS2024/common/sound/tbm960_cockpit_intermediaire_a30.wav",
+    "famille": "Boucle",
+    "vue": "Bose A30",
+    "secondes": 3.515312,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 45.36,
+    "fin_s": 49.68,
+    "pales_Hz": 145,
+    "regime_tr_min": 1740,
+    "fondu_boucle_s": 0.664688,
+    "derive_de": "in_md"
+  },
+  "in_hi": {
+    "titre": "Pleine puissance",
+    "fichier": "MSFS2024/common/sound/tbm960_cockpit_puissance.wav",
+    "famille": "Boucle",
+    "vue": "Cockpit",
+    "secondes": 5.657896,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 21.21,
+    "fin_s": 27.88,
+    "pales_Hz": 160.4167,
+    "regime_tr_min": 1925,
+    "fondu_boucle_s": 0.872104
+  },
+  "in_hi_a30": {
+    "titre": "Pleine puissance",
+    "fichier": "MSFS2024/common/sound/tbm960_cockpit_puissance_a30.wav",
+    "famille": "Boucle",
+    "vue": "Bose A30",
+    "secondes": 5.657896,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 21.21,
+    "fin_s": 27.88,
+    "pales_Hz": 160.4167,
+    "regime_tr_min": 1925,
+    "fondu_boucle_s": 0.872104,
+    "derive_de": "in_hi"
+  },
+  "in_rv": {
+    "titre": "Inversion de poussée",
+    "fichier": "MSFS2024/common/sound/tbm960_cockpit_inversion.wav",
+    "famille": "Boucle",
+    "vue": "Cockpit",
+    "secondes": 2.850563,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 109.96,
+    "fin_s": 113.36,
+    "pales_Hz": 158.3333,
+    "regime_tr_min": 1900,
+    "fondu_boucle_s": 0.409438
+  },
+  "in_rv_a30": {
+    "titre": "Inversion de poussée",
+    "fichier": "MSFS2024/common/sound/tbm960_cockpit_inversion_a30.wav",
+    "famille": "Boucle",
+    "vue": "Bose A30",
+    "secondes": 2.850563,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 109.96,
+    "fin_s": 113.36,
+    "pales_Hz": 158.3333,
+    "regime_tr_min": 1900,
+    "fondu_boucle_s": 0.409438,
+    "derive_de": "in_rv"
+  },
+  "alt_beta": {
+    "titre": "Inversion à bas régime",
+    "fichier": "Variantes/tbm960_cockpit_inversion_basse.wav",
+    "famille": "Variante",
+    "vue": "Cockpit",
+    "secondes": 5.216896,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 118.82,
+    "fin_s": 125.22,
+    "pales_Hz": 96,
+    "regime_tr_min": 1152,
+    "fondu_boucle_s": 1.043104
+  },
+  "alt_beta_a30": {
+    "titre": "Inversion à bas régime",
+    "fichier": "Variantes/tbm960_cockpit_inversion_basse_a30.wav",
+    "famille": "Variante",
+    "vue": "Bose A30",
+    "secondes": 5.216896,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 118.82,
+    "fin_s": 125.22,
+    "pales_Hz": 96,
+    "regime_tr_min": 1152,
+    "fondu_boucle_s": 1.043104,
+    "derive_de": "alt_beta"
+  },
+  "out_lo": {
+    "titre": "Ralenti de face",
+    "fichier": "MSFS2024/common/sound/tbm960_exterieur_ralenti.wav",
+    "famille": "Boucle",
+    "vue": "Extérieur",
+    "secondes": 12.698104,
+    "boucle": true,
+    "source": "2026-12-23 23-09-28.mkv",
+    "debut_s": 0.76,
+    "fin_s": 15.1,
+    "pales_Hz": 90,
+    "regime_tr_min": 1080,
+    "fondu_boucle_s": 1.501896
+  },
+  "out_md": {
+    "titre": "Régime intermédiaire",
+    "fichier": "MSFS2024/common/sound/tbm960_exterieur_intermediaire.wav",
+    "famille": "Boucle",
+    "vue": "Extérieur",
+    "secondes": 2.962167,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 137.91,
+    "fin_s": 141.55,
+    "pales_Hz": 145,
+    "regime_tr_min": 1740,
+    "fondu_boucle_s": 0.537833
+  },
+  "out_hi": {
+    "titre": "Pleine puissance de profil",
+    "fichier": "MSFS2024/common/sound/tbm960_exterieur_puissance.wav",
+    "famille": "Boucle",
+    "vue": "Extérieur",
+    "secondes": 9.370167,
+    "boucle": true,
+    "source": "2026-12-23 23-09-55.mkv",
+    "debut_s": 6.6,
+    "fin_s": 17.26,
+    "pales_Hz": 160.4167,
+    "regime_tr_min": 1925,
+    "fondu_boucle_s": 1.149833
+  },
+  "alt_face": {
+    "titre": "Pleine puissance de face",
+    "fichier": "Variantes/tbm960_exterieur_puissance_face.wav",
+    "famille": "Variante",
+    "vue": "Extérieur",
+    "secondes": 2.314604,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 143.0,
+    "fin_s": 146.15,
+    "pales_Hz": 160.4167,
+    "regime_tr_min": 1925,
+    "fondu_boucle_s": 0.695396
+  },
+  "alt_trois": {
+    "titre": "Ralenti de trois quarts",
+    "fichier": "Variantes/tbm960_exterieur_ralenti_oblique.wav",
+    "famille": "Variante",
+    "vue": "Extérieur",
+    "secondes": 3.618896,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 177.94,
+    "fin_s": 182.56,
+    "pales_Hz": 90,
+    "regime_tr_min": 1080,
+    "fondu_boucle_s": 0.861104
+  },
+  "rv_air": {
+    "titre": "Souffle de l’inversion",
+    "fichier": "MSFS2024/common/sound/tbm960_cockpit_souffle_inverse.wav",
+    "famille": "Couche",
+    "vue": "Cockpit",
+    "secondes": 2.850563,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 109.96,
+    "fin_s": 113.36,
+    "pales_Hz": 158.3333,
+    "regime_tr_min": 1900
+  },
+  "rv_air_a30": {
+    "titre": "Souffle de l’inversion",
+    "fichier": "MSFS2024/common/sound/tbm960_cockpit_souffle_inverse_a30.wav",
+    "famille": "Couche",
+    "vue": "Bose A30",
+    "secondes": 2.850563,
+    "boucle": true,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 109.96,
+    "fin_s": 113.36,
+    "pales_Hz": 158.3333,
+    "regime_tr_min": 1900,
+    "derive_de": "rv_air"
+  },
+  "up": {
+    "titre": "Montée en puissance",
+    "fichier": "Transitions/tbm960_cockpit_montee.wav",
+    "famille": "Transition",
+    "vue": "Cockpit",
+    "secondes": 15.86,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 41.08,
+    "fin_s": 56.94
+  },
+  "up_a30": {
+    "titre": "Montée en puissance",
+    "fichier": "Transitions/tbm960_cockpit_montee_a30.wav",
+    "famille": "Transition",
+    "vue": "Bose A30",
+    "secondes": 15.86,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 41.08,
+    "fin_s": 56.94,
+    "derive_de": "up"
+  },
+  "up_ref": {
+    "titre": "Montée en puissance",
+    "fichier": "Comparaison/tbm930_cockpit_montee.wav",
+    "famille": "Référence",
+    "vue": "Cockpit",
+    "secondes": 15.86,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 41.08,
+    "fin_s": 56.94
+  },
+  "down": {
+    "titre": "Retour au ralenti",
+    "fichier": "Transitions/tbm960_cockpit_reduction.wav",
+    "famille": "Transition",
+    "vue": "Cockpit",
+    "secondes": 16.18,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 60.14,
+    "fin_s": 76.32
+  },
+  "down_a30": {
+    "titre": "Retour au ralenti",
+    "fichier": "Transitions/tbm960_cockpit_reduction_a30.wav",
+    "famille": "Transition",
+    "vue": "Bose A30",
+    "secondes": 16.18,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 60.14,
+    "fin_s": 76.32,
+    "derive_de": "down"
+  },
+  "rv1": {
+    "titre": "Inversion courte",
+    "fichier": "Transitions/tbm960_cockpit_inversion_courte.wav",
+    "famille": "Transition",
+    "vue": "Cockpit",
+    "secondes": 17.72,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 80.14,
+    "fin_s": 97.86
+  },
+  "rv1_a30": {
+    "titre": "Inversion courte",
+    "fichier": "Transitions/tbm960_cockpit_inversion_courte_a30.wav",
+    "famille": "Transition",
+    "vue": "Bose A30",
+    "secondes": 17.72,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 80.14,
+    "fin_s": 97.86,
+    "derive_de": "rv1"
+  },
+  "rv1_ref": {
+    "titre": "Inversion courte",
+    "fichier": "Comparaison/tbm930_cockpit_inversion_courte.wav",
+    "famille": "Référence",
+    "vue": "Cockpit",
+    "secondes": 17.72,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 80.14,
+    "fin_s": 97.86
+  },
+  "rv2": {
+    "titre": "Inversion prolongée",
+    "fichier": "Transitions/tbm960_cockpit_inversion_longue.wav",
+    "famille": "Transition",
+    "vue": "Cockpit",
+    "secondes": 31.5,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 98.18,
+    "fin_s": 129.68
+  },
+  "rv2_a30": {
+    "titre": "Inversion prolongée",
+    "fichier": "Transitions/tbm960_cockpit_inversion_longue_a30.wav",
+    "famille": "Transition",
+    "vue": "Bose A30",
+    "secondes": 31.5,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 98.18,
+    "fin_s": 129.68,
+    "derive_de": "rv2"
+  },
+  "power": {
+    "titre": "Première mise en puissance",
+    "fichier": "Transitions/tbm960_cockpit_premiere_montee.wav",
+    "famille": "Transition",
+    "vue": "Cockpit",
+    "secondes": 16.4,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 0.18,
+    "fin_s": 16.58
+  },
+  "power_a30": {
+    "titre": "Première mise en puissance",
+    "fichier": "Transitions/tbm960_cockpit_premiere_montee_a30.wav",
+    "famille": "Transition",
+    "vue": "Bose A30",
+    "secondes": 16.4,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 0.18,
+    "fin_s": 16.58,
+    "derive_de": "power"
+  },
+  "rise": {
+    "titre": "Montée de face",
+    "fichier": "Transitions/tbm960_exterieur_montee.wav",
+    "famille": "Transition",
+    "vue": "Extérieur",
+    "secondes": 9.52,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 136.63,
+    "fin_s": 146.15
+  },
+  "fall": {
+    "titre": "Réduction de profil",
+    "fichier": "Transitions/tbm960_exterieur_reduction.wav",
+    "famille": "Transition",
+    "vue": "Extérieur",
+    "secondes": 10.68,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 149.23,
+    "fin_s": 159.91
+  },
+  "side": {
+    "titre": "Montée de profil",
+    "fichier": "Transitions/tbm960_exterieur_profil.wav",
+    "famille": "Transition",
+    "vue": "Extérieur",
+    "secondes": 11.25,
+    "boucle": false,
+    "source": "2026-12-23 23-09-55.mkv",
+    "debut_s": 0.21,
+    "fin_s": 11.46
+  },
+  "side_ref": {
+    "titre": "Montée de profil",
+    "fichier": "Comparaison/tbm930_exterieur_profil.wav",
+    "famille": "Référence",
+    "vue": "Extérieur",
+    "secondes": 11.25,
+    "boucle": false,
+    "source": "2026-12-23 23-09-55.mkv",
+    "debut_s": 0.21,
+    "fin_s": 11.46
+  },
+  "tax": {
+    "titre": "Bas régime de profil",
+    "fichier": "Transitions/tbm960_exterieur_bas_regime.wav",
+    "famille": "Transition",
+    "vue": "Extérieur",
+    "secondes": 7.99,
+    "boucle": false,
+    "source": "2026-12-23 23-10-42.mkv",
+    "debut_s": 163.91,
+    "fin_s": 171.9
+  },
+  "start": {
+    "titre": "Démarrage et ralenti",
+    "fichier": "Mixage/TBM960_Demarrage_et_ralenti.wav",
+    "famille": "Mixage",
+    "vue": "Cockpit",
+    "secondes": 55.0,
+    "boucle": false,
+    "reperes": [
+      [
+        0,
+        "Démarrage"
+      ],
+      [
+        6.8,
+        "Allumage"
+      ],
+      [
+        34,
+        "Raccord"
+      ],
+      [
+        46.6,
+        "Ralenti"
+      ]
+    ]
+  },
+  "start_a30": {
+    "titre": "Démarrage et ralenti",
+    "fichier": "Mixage/TBM960_Demarrage_et_ralenti_a30.wav",
+    "famille": "Mixage",
+    "vue": "Bose A30",
+    "secondes": 55.0,
+    "boucle": false,
+    "derive_de": "start",
+    "reperes": [
+      [
+        0,
+        "Démarrage"
+      ],
+      [
+        6.8,
+        "Allumage"
+      ],
+      [
+        34,
+        "Raccord"
+      ],
+      [
+        46.6,
+        "Ralenti"
+      ]
+    ]
+  },
+  "solo": {
+    "titre": "Démarrage seul ajusté",
+    "fichier": "Mixage/01_Demarrage_ajuste.wav",
+    "famille": "Piste",
+    "vue": "Cockpit",
+    "secondes": 55.0,
+    "boucle": false
+  },
+  "body": {
+    "titre": "Cabine et ralenti",
+    "fichier": "Mixage/02_Cabine_et_ralenti.wav",
+    "famille": "Piste",
+    "vue": "Cockpit",
+    "secondes": 55.0,
+    "boucle": false
+  },
+  "starter": {
+    "titre": "Démarreur",
+    "fichier": "MSFS2024/common/sound/tbm960_starter.wav",
+    "famille": "Événement",
+    "vue": "Cockpit",
+    "secondes": 7.0,
+    "boucle": false
+  },
+  "combustion_start": {
+    "titre": "Allumage et stabilisation",
+    "fichier": "MSFS2024/common/sound/tbm960_combustion_start.wav",
+    "famille": "Événement",
+    "vue": "Cockpit",
+    "secondes": 39.8,
+    "boucle": false
+  },
+  "starter_a30": {
+    "titre": "Démarreur",
+    "fichier": "MSFS2024/common/sound/tbm960_starter_a30.wav",
+    "famille": "Événement",
+    "vue": "Bose A30",
+    "secondes": 7.0,
+    "boucle": false
+  },
+  "combustion_start_a30": {
+    "titre": "Allumage et stabilisation",
+    "fichier": "MSFS2024/common/sound/tbm960_combustion_start_a30.wav",
+    "famille": "Événement",
+    "vue": "Bose A30",
+    "secondes": 39.8,
+    "boucle": false
+  },
+  "full": {
+    "titre": "Du démarrage à l’inversion",
+    "fichier": "Mixage/TBM960_Mix_complet_cockpit.wav",
+    "famille": "Mixage",
+    "vue": "Cockpit",
+    "secondes": 105.88,
+    "boucle": false,
+    "reperes": [
+      [
+        0,
+        "Démarrage"
+      ],
+      [
+        6.8,
+        "Allumage"
+      ],
+      [
+        34,
+        "Raccord"
+      ],
+      [
+        46.6,
+        "Ralenti"
+      ],
+      [
+        50.3,
+        "Montée en puissance"
+      ],
+      [
+        64.51,
+        "Pleine puissance"
+      ],
+      [
+        67.24,
+        "Retour au ralenti"
+      ],
+      [
+        81.92,
+        "Ralenti"
+      ],
+      [
+        84.62,
+        "Inversion courte"
+      ],
+      [
+        100.98,
+        "Ralenti"
+      ]
+    ]
+  },
+  "full_a30": {
+    "titre": "Du démarrage à l’inversion",
+    "fichier": "Mixage/TBM960_Mix_complet_cockpit_a30.wav",
+    "famille": "Mixage",
+    "vue": "Bose A30",
+    "secondes": 105.88,
+    "boucle": false,
+    "derive_de": "full",
+    "reperes": [
+      [
+        0,
+        "Démarrage"
+      ],
+      [
+        6.8,
+        "Allumage"
+      ],
+      [
+        34,
+        "Raccord"
+      ],
+      [
+        46.6,
+        "Ralenti"
+      ],
+      [
+        50.3,
+        "Montée en puissance"
+      ],
+      [
+        64.51,
+        "Pleine puissance"
+      ],
+      [
+        67.24,
+        "Retour au ralenti"
+      ],
+      [
+        81.92,
+        "Ralenti"
+      ],
+      [
+        84.62,
+        "Inversion courte"
+      ],
+      [
+        100.98,
+        "Ralenti"
+      ]
+    ]
+  },
+  "ext": {
+    "titre": "Du ralenti à la puissance",
+    "fichier": "Mixage/TBM960_Mix_exterieur.wav",
+    "famille": "Mixage",
+    "vue": "Extérieur",
+    "secondes": 29.628896,
+    "boucle": false,
+    "reperes": [
+      [
+        0,
+        "Face"
+      ],
+      [
+        3.36,
+        "Montée"
+      ],
+      [
+        11.68,
+        "Profil"
+      ],
+      [
+        16.48,
+        "Réduction"
+      ],
+      [
+        26.01,
+        "Ralenti"
+      ]
+    ]
+  },
+  "ex_start": {
+    "titre": "Démarrage extérieur reconstitué",
+    "fichier": "Mixage/TBM960_Demarrage_exterieur_reconstitue.wav",
+    "famille": "Mixage",
+    "vue": "Extérieur",
+    "secondes": 55.0,
+    "boucle": false,
+    "reperes": [
+      [
+        0,
+        "Démarrage"
+      ],
+      [
+        6.8,
+        "Allumage"
+      ],
+      [
+        21,
+        "Accélération"
+      ],
+      [
+        37.6,
+        "Ralenti"
+      ]
+    ]
+  },
+  "ex_st": {
+    "titre": "Démarreur extérieur",
+    "fichier": "MSFS2024/common/sound/tbm960_exterieur_starter.wav",
+    "famille": "Événement",
+    "vue": "Extérieur",
+    "secondes": 7.0,
+    "boucle": false
+  },
+  "ex_ig": {
+    "titre": "Allumage extérieur",
+    "fichier": "MSFS2024/common/sound/tbm960_exterieur_combustion_start.wav",
+    "famille": "Événement",
+    "vue": "Extérieur",
+    "secondes": 30.8,
+    "boucle": false
+  }
+}

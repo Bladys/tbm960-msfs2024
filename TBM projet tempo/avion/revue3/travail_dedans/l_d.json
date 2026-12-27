@@ -1,0 +1,3 @@
+[{"nom":"h01_montant_g_ao","oeil":[11,25,-135],"vers":[11,-0.5,20],"champ":34,"W":1000,"H":800},
+ {"nom":"h02_montant_g_sans_ao","oeil":[11,25,-135],"vers":[11,-0.5,20],"champ":34,"W":1000,"H":800,"ao":false},
+ {"nom":"h03_montant_d","oeil":[-11,25,-135],"vers":[-12,-2,16],"champ":34,"W":1000,"H":800}]

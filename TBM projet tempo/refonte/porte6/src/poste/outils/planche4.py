@@ -1,0 +1,2 @@
+import sys; from PIL import Image
+T="H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte6/img/poste/"; I=[Image.open(T+"%s.jpg"%(v if "pieds_" in v[:6] else "plafond_"+v)) for v in sys.argv[2:]]; w,h=I[0].size; n=len(I); o=Image.new("RGB",(2*w,((n+1)//2)*h)); [o.paste(i.resize((w,h)),((k%2)*w,(k//2)*h)) for k,i in enumerate(I)]; o.resize((1800,int(900*h/w)*((n+1)//2))).save(T+"travail/"+sys.argv[1],quality=88)

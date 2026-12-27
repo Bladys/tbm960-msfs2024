@@ -1,0 +1,337 @@
+{
+ "TBM960_AILE_GAUCHE": {
+  "noeuds": {
+   "VOLET_G": "volet",
+   "VERIN_VOLET_I_G": "volet",
+   "ECROU_I_G": "volet",
+   "VERIN_VOLET_E_G": "volet",
+   "ECROU_E_G": "volet",
+   "VIS_I_G": "volet",
+   "VIS_E_G": "volet",
+   "AILERON_G": "aileron",
+   "TAB_G": "tab",
+   "SPOILER_G": "aileron",
+   "GALET_I1_G": "volet",
+   "GALET_I2_G": "volet",
+   "GALET_E1_G": "volet",
+   "GALET_E2_G": "volet",
+   "GALET_C_G": "volet",
+   "BIELLE_0_G": "volet",
+   "BIELLE_1_G": "volet",
+   "BIELLE_2_G": "volet",
+   "BIELLE_3_G": "volet",
+   "BIELLE_4_G": "volet",
+   "ARBRE_I_G": "volet",
+   "ARBRE_E_G": "volet",
+   "COMMANDE_TAMBOUR_G": "aileron",
+   "COMMANDE_MAILLON_G": "aileron",
+   "COMMANDE_RENVOI_G": "aileron",
+   "COMMANDE_NOIX_G": "aileron",
+   "COMMANDE_BIELLETTE_G": "aileron",
+   "COMMANDE_TAMBOUR_E_G": "aileron",
+   "COMMANDE_BIELLE_I_G": "aileron",
+   "COMMANDE_RENVOI_E_G": "aileron",
+   "COMMANDE_POUSSOIR_G": "aileron",
+   "AILERON_JOINT_G": "aileron",
+   "SPOILER_JOINT_G": "aileron",
+   "TAB_TIGE_1_G": "tab",
+   "TAB_TIGE_2_G": "tab"
+  },
+  "feux": [
+   {
+    "nom": "aile_atterrissage_G",
+    "genre": "atterrissage",
+    "p": [
+     238.07132507877768,
+     3.909083753430195,
+     -137.20403646198352
+    ],
+    "dir": [
+     -0.03349842444658137,
+     -0.018324931396102796,
+     0.9992707603292137
+    ],
+    "piece": "SAUMON_LUMIERE_PHARE",
+    "module": "saumon",
+    "maille": "SAUMON_LUMIERE_ROULAGE_G"
+   },
+   {
+    "nom": "aile_roulage_G",
+    "genre": "roulage",
+    "p": [
+     238.09473589536998,
+     3.912121570381714,
+     -137.203195955795
+    ],
+    "dir": [
+     -0.03349842444658137,
+     -0.018324931396102796,
+     0.9992707603292137
+    ],
+    "piece": "SAUMON_LUMIERE_ROULAGE",
+    "module": "saumon",
+    "maille": "SAUMON_LUMIERE_ROULAGE_G"
+   },
+   {
+    "nom": "aile_nav_G",
+    "genre": "nav",
+    "p": [
+     241.955081884415,
+     4.401554213335213,
+     -139.6582831777337
+    ],
+    "dir": [
+     0.8181131851931268,
+     0.14582417306103407,
+     0.5562608441767427
+    ],
+    "piece": "SAUMON_LUMIERE_NAV_ROUGE",
+    "cote": "g",
+    "module": "saumon",
+    "maille": "SAUMON_LUMIERE_NAV_ROUGE_G"
+   },
+   {
+    "nom": "aile_eclats_G",
+    "genre": "eclat",
+    "p": [
+     243.13558632623577,
+     4.520622781614281,
+     -140.55940375159494
+    ],
+    "dir": [
+     0.7846680980745135,
+     0.14359102726295306,
+     0.6030568735647539
+    ],
+    "piece": "SAUMON_LUMIERE_ECLAT",
+    "module": "saumon",
+    "maille": "SAUMON_LUMIERE_ECLAT_G"
+   },
+   {
+    "nom": "aile_reconnaissance_G",
+    "genre": "reconnaissance",
+    "p": [
+     243.45921316690684,
+     4.488644096850156,
+     -142.01168777123212
+    ],
+    "dir": [
+     0.99012,
+     0.14007,
+     -0.00594
+    ],
+    "piece": "SAUMON_LUMIERE_RECONNAISSANCE",
+    "module": "saumon",
+    "maille": "SAUMON_LUMIERE_RECONNAISSANCE_G"
+   }
+  ],
+  "cote": "g",
+  "animations": [
+   "AILERON_D",
+   "AILERON_G",
+   "AMORTISSEUR_PRINCIPAL_D",
+   "AMORTISSEUR_PRINCIPAL_G",
+   "COMPENSATEUR_AILERON_G",
+   "ROUE_PRINCIPALE_D",
+   "ROUE_PRINCIPALE_G",
+   "TRAIN_PRINCIPAL_D",
+   "TRAIN_PRINCIPAL_G",
+   "VOLET_D",
+   "VOLET_G"
+  ]
+ },
+ "TBM960_AILE_DROITE": {
+  "noeuds": {
+   "VOLET_D": "volet",
+   "VERIN_VOLET_I_D": "volet",
+   "ECROU_I_D": "volet",
+   "VERIN_VOLET_E_D": "volet",
+   "ECROU_E_D": "volet",
+   "VIS_I_D": "volet",
+   "VIS_E_D": "volet",
+   "AILERON_D": "aileron",
+   "SPOILER_D": "aileron",
+   "GALET_I1_D": "volet",
+   "GALET_I2_D": "volet",
+   "GALET_E1_D": "volet",
+   "GALET_E2_D": "volet",
+   "GALET_C_D": "volet",
+   "BIELLE_0_D": "volet",
+   "BIELLE_1_D": "volet",
+   "BIELLE_2_D": "volet",
+   "BIELLE_3_D": "volet",
+   "BIELLE_4_D": "volet",
+   "ARBRE_I_D": "volet",
+   "ARBRE_E_D": "volet",
+   "COMMANDE_TAMBOUR_D": "aileron",
+   "COMMANDE_MAILLON_D": "aileron",
+   "COMMANDE_RENVOI_D": "aileron",
+   "COMMANDE_NOIX_D": "aileron",
+   "COMMANDE_BIELLETTE_D": "aileron",
+   "COMMANDE_TAMBOUR_E_D": "aileron",
+   "COMMANDE_BIELLE_I_D": "aileron",
+   "COMMANDE_RENVOI_E_D": "aileron",
+   "COMMANDE_POUSSOIR_D": "aileron",
+   "AILERON_JOINT_D": "aileron",
+   "SPOILER_JOINT_D": "aileron"
+  },
+  "feux": [
+   {
+    "nom": "aile_atterrissage_D",
+    "genre": "atterrissage",
+    "p": [
+     238.07132507877768,
+     3.909083753430195,
+     -137.20403646198352
+    ],
+    "dir": [
+     -0.03349842444658137,
+     -0.018324931396102796,
+     0.9992707603292137
+    ],
+    "piece": "SAUMON_LUMIERE_PHARE",
+    "module": "saumon",
+    "maille": "SAUMON_LUMIERE_ROULAGE_D"
+   },
+   {
+    "nom": "aile_roulage_D",
+    "genre": "roulage",
+    "p": [
+     238.09473589536998,
+     3.912121570381714,
+     -137.203195955795
+    ],
+    "dir": [
+     -0.03349842444658137,
+     -0.018324931396102796,
+     0.9992707603292137
+    ],
+    "piece": "SAUMON_LUMIERE_ROULAGE",
+    "module": "saumon",
+    "maille": "SAUMON_LUMIERE_ROULAGE_D"
+   },
+   {
+    "nom": "aile_nav_D",
+    "genre": "nav",
+    "p": [
+     241.955081884415,
+     4.401554213335213,
+     -139.6582831777337
+    ],
+    "dir": [
+     0.8181131851931268,
+     0.14582417306103407,
+     0.5562608441767427
+    ],
+    "piece": "SAUMON_LUMIERE_NAV_VERTE",
+    "cote": "d",
+    "module": "saumon",
+    "maille": "SAUMON_LUMIERE_NAV_VERTE_D"
+   },
+   {
+    "nom": "aile_eclats_D",
+    "genre": "eclat",
+    "p": [
+     243.13558632623577,
+     4.520622781614281,
+     -140.55940375159494
+    ],
+    "dir": [
+     0.7846680980745135,
+     0.14359102726295306,
+     0.6030568735647539
+    ],
+    "piece": "SAUMON_LUMIERE_ECLAT",
+    "module": "saumon",
+    "maille": "SAUMON_LUMIERE_ECLAT_D"
+   },
+   {
+    "nom": "aile_reconnaissance_D",
+    "genre": "reconnaissance",
+    "p": [
+     243.45921316690684,
+     4.488644096850156,
+     -142.01168777123212
+    ],
+    "dir": [
+     0.99012,
+     0.14007,
+     -0.00594
+    ],
+    "piece": "SAUMON_LUMIERE_RECONNAISSANCE",
+    "module": "saumon",
+    "maille": "SAUMON_LUMIERE_RECONNAISSANCE_D"
+   }
+  ],
+  "cote": "d",
+  "animations": [
+   "AILERON_D",
+   "AILERON_G",
+   "AMORTISSEUR_PRINCIPAL_D",
+   "AMORTISSEUR_PRINCIPAL_G",
+   "COMPENSATEUR_AILERON_G",
+   "ROUE_PRINCIPALE_D",
+   "ROUE_PRINCIPALE_G",
+   "TRAIN_PRINCIPAL_D",
+   "TRAIN_PRINCIPAL_G",
+   "VOLET_D",
+   "VOLET_G"
+  ]
+ },
+ "TBM960_TRAIN_GAUCHE": {
+  "noeuds": {
+   "JAMBE_G": "train",
+   "COULISSE_G": "amorti",
+   "ROUE_G": "roue",
+   "COMPAS_H_G": "amorti",
+   "COMPAS_B_G": "amorti",
+   "PORTE_JAMBE_G": "train",
+   "BIELLE_PORTE_G": "train",
+   "VERIN_CORPS_G": "train",
+   "VERIN_TIGE_G": "train"
+  },
+  "feux": [],
+  "cote": "g",
+  "animations": [
+   "AILERON_D",
+   "AILERON_G",
+   "AMORTISSEUR_PRINCIPAL_D",
+   "AMORTISSEUR_PRINCIPAL_G",
+   "COMPENSATEUR_AILERON_G",
+   "ROUE_PRINCIPALE_D",
+   "ROUE_PRINCIPALE_G",
+   "TRAIN_PRINCIPAL_D",
+   "TRAIN_PRINCIPAL_G",
+   "VOLET_D",
+   "VOLET_G"
+  ]
+ },
+ "TBM960_TRAIN_DROIT": {
+  "noeuds": {
+   "JAMBE_D": "train",
+   "COULISSE_D": "amorti",
+   "ROUE_D": "roue",
+   "COMPAS_H_D": "amorti",
+   "COMPAS_B_D": "amorti",
+   "PORTE_JAMBE_D": "train",
+   "BIELLE_PORTE_D": "train",
+   "VERIN_CORPS_D": "train",
+   "VERIN_TIGE_D": "train"
+  },
+  "feux": [],
+  "cote": "d",
+  "animations": [
+   "AILERON_D",
+   "AILERON_G",
+   "AMORTISSEUR_PRINCIPAL_D",
+   "AMORTISSEUR_PRINCIPAL_G",
+   "COMPENSATEUR_AILERON_G",
+   "ROUE_PRINCIPALE_D",
+   "ROUE_PRINCIPALE_G",
+   "TRAIN_PRINCIPAL_D",
+   "TRAIN_PRINCIPAL_G",
+   "VOLET_D",
+   "VOLET_G"
+  ]
+ }
+}

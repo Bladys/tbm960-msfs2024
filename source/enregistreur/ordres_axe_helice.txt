@@ -1,0 +1,2 @@
+Axe d'helice du jeu a zero | PROP_PITCH1_SET | 0 | 0 | GENERAL ENG PROPELLER LEVER POSITION:1;percent | 100 | 1 | 2
+Axe d'helice du jeu a 40 % | PROP_PITCH1_SET | 6500 | 0 | GENERAL ENG PROPELLER LEVER POSITION:1;percent | 100 | 1 | 2

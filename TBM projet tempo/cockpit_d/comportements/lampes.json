@@ -1,0 +1,341 @@
+{
+ "repere": "modèle glTF, mètres : x vers la gauche, y vers le haut, z vers l'avant ; positions et quaternions (x, y, z, w) absolus, au repos",
+ "noeuds": [
+  {
+   "nom": "LUM_POSTE_LISEUSE_G",
+   "parent": "COCKPIT_VIB_Y",
+   "position_m": [
+    0.17197,
+    0.80291,
+    -4.19861
+   ],
+   "quaternion": [
+    0.212926,
+    0.012461,
+    -0.002716,
+    0.976985
+   ],
+   "vise_m": [
+    0.2,
+    0.3,
+    -3.1
+   ],
+   "role": "Plafonnier pilote : par-dessus l'appuie-tête, le volant et les genoux"
+  },
+  {
+   "nom": "LUM_POSTE_RENVOI_G",
+   "parent": "COCKPIT_VIB_Y",
+   "position_m": [
+    0.24,
+    0.42,
+    -3.88
+   ],
+   "quaternion": [
+    0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "vise_m": [
+    0.24,
+    0.0,
+    -3.88
+   ],
+   "role": "Lumière renvoyée du plafonnier pilote"
+  },
+  {
+   "nom": "LUM_POSTE_SECOURS_G",
+   "parent": "SUP_024",
+   "position_m": [
+    0.20321,
+    0.82159,
+    -3.90469
+   ],
+   "quaternion": [
+    0.220277,
+    0.034495,
+    -0.007795,
+    0.974796
+   ],
+   "vise_m": [
+    0.2767,
+    0.3266,
+    -2.868
+   ],
+   "role": "Projecteur de secours pilote : la planche ; le faisceau suit la tête orientable"
+  },
+  {
+   "nom": "LUM_POSTE_LISEUSE_D",
+   "parent": "COCKPIT_VIB_Y",
+   "position_m": [
+    -0.17197,
+    0.80291,
+    -4.19861
+   ],
+   "quaternion": [
+    0.212926,
+    -0.012461,
+    0.002716,
+    0.976985
+   ],
+   "vise_m": [
+    -0.2,
+    0.3,
+    -3.1
+   ],
+   "role": "Plafonnier place droite : par-dessus l'appuie-tête, le volant et les genoux"
+  },
+  {
+   "nom": "LUM_POSTE_RENVOI_D",
+   "parent": "COCKPIT_VIB_Y",
+   "position_m": [
+    -0.24,
+    0.42,
+    -3.88
+   ],
+   "quaternion": [
+    0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "vise_m": [
+    -0.24,
+    0.0,
+    -3.88
+   ],
+   "role": "Lumière renvoyée du plafonnier place droite"
+  },
+  {
+   "nom": "LUM_POSTE_SECOURS_D",
+   "parent": "SUP_025",
+   "position_m": [
+    -0.20321,
+    0.82159,
+    -3.90469
+   ],
+   "quaternion": [
+    0.220277,
+    -0.034495,
+    0.007795,
+    0.974796
+   ],
+   "vise_m": [
+    -0.2767,
+    0.3266,
+    -2.868
+   ],
+   "role": "Projecteur de secours place droite : la planche ; le faisceau suit la tête orientable"
+  },
+  {
+   "nom": "LUM_POSTE_RENVOI_SECOURS",
+   "parent": "COCKPIT_VIB_Y",
+   "position_m": [
+    0.0,
+    0.5,
+    -3.4
+   ],
+   "quaternion": [
+    0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "vise_m": [
+    0.0,
+    0.0,
+    -3.4
+   ],
+   "role": "Lumière renvoyée des projecteurs de secours"
+  },
+  {
+   "nom": "LUM_POSTE_ACCES",
+   "parent": "COCKPIT_VIB_Y",
+   "position_m": [
+    0.0,
+    0.8,
+    -4.05
+   ],
+   "quaternion": [
+    0.698063,
+    0.0,
+    0.0,
+    0.716036
+   ],
+   "vise_m": [
+    0.0,
+    -0.38,
+    -4.02
+   ],
+   "role": "Lampe d'accès : le plancher entre les sièges et l'entrée du poste"
+  },
+  {
+   "nom": "LUM_POSTE_DISJONCTEURS",
+   "parent": "COCKPIT_VIB_Y",
+   "position_m": [
+    -0.4815,
+    0.09474,
+    -2.97153
+   ],
+   "quaternion": [
+    0.232247,
+    -0.758793,
+    0.491858,
+    0.358288
+   ],
+   "vise_m": [
+    -0.5649,
+    -0.1468,
+    -3.0402
+   ],
+   "role": "Réglette CB LIGHT : le panneau de disjoncteurs"
+  },
+  {
+   "nom": "LUM_POSTE_CASQUETTE_G",
+   "parent": "COCKPIT_VIB_Y",
+   "position_m": [
+    0.3255,
+    0.512,
+    -2.985
+   ],
+   "quaternion": [
+    0.519274,
+    0.0,
+    0.0,
+    0.854608
+   ],
+   "vise_m": [
+    0.3255,
+    0.2866,
+    -2.868
+   ],
+   "role": "Tube sous la casquette, à gauche"
+  },
+  {
+   "nom": "LUM_POSTE_CASQUETTE_C",
+   "parent": "COCKPIT_VIB_Y",
+   "position_m": [
+    0.0,
+    0.512,
+    -2.985
+   ],
+   "quaternion": [
+    0.519274,
+    0.0,
+    0.0,
+    0.854608
+   ],
+   "vise_m": [
+    0.0,
+    0.2866,
+    -2.868
+   ],
+   "role": "Tube sous la casquette, au centre"
+  },
+  {
+   "nom": "LUM_POSTE_CASQUETTE_D",
+   "parent": "COCKPIT_VIB_Y",
+   "position_m": [
+    -0.3255,
+    0.512,
+    -2.985
+   ],
+   "quaternion": [
+    0.519274,
+    0.0,
+    0.0,
+    0.854608
+   ],
+   "vise_m": [
+    -0.3255,
+    0.2866,
+    -2.868
+   ],
+   "role": "Tube sous la casquette, à droite"
+  },
+  {
+   "nom": "LUM_POSTE_PUPITRE",
+   "parent": "COCKPIT_VIB_Y",
+   "position_m": [
+    0.0,
+    0.515,
+    -3.0
+   ],
+   "quaternion": [
+    0.0,
+    0.749952,
+    -0.661493,
+    0.0
+   ],
+   "vise_m": [
+    0.0,
+    -0.0315,
+    -3.0688
+   ],
+   "role": "Pupitre et manettes"
+  },
+  {
+   "nom": "LUM_POSTE_ECRAN_G",
+   "parent": "COCKPIT_VIB_Y",
+   "position_m": [
+    0.3255,
+    0.34662,
+    -2.88801
+   ],
+   "quaternion": [
+    -0.003532,
+    -0.991639,
+    -0.125962,
+    0.027804
+   ],
+   "vise_m": [
+    0.293,
+    0.4966,
+    -3.468
+   ],
+   "role": "Lueur de l'écran gauche"
+  },
+  {
+   "nom": "LUM_POSTE_ECRAN_C",
+   "parent": "COCKPIT_VIB_Y",
+   "position_m": [
+    0.0,
+    0.34662,
+    -2.88801
+   ],
+   "quaternion": [
+    0.0,
+    0.992005,
+    0.1262,
+    0.0
+   ],
+   "vise_m": [
+    0.0,
+    0.4966,
+    -3.468
+   ],
+   "role": "Lueur de l'écran central"
+  },
+  {
+   "nom": "LUM_POSTE_ECRAN_D",
+   "parent": "COCKPIT_VIB_Y",
+   "position_m": [
+    -0.3255,
+    0.34662,
+    -2.88801
+   ],
+   "quaternion": [
+    -0.003532,
+    0.991639,
+    0.125962,
+    0.027804
+   ],
+   "vise_m": [
+    -0.293,
+    0.4966,
+    -3.468
+   ],
+   "role": "Lueur de l'écran droit"
+  }
+ ]
+}

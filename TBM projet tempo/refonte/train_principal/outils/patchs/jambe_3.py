@@ -1,0 +1,36 @@
+# pieces_aile_jambe.py, deuxieme tour : chrome dur, bout perce du boulon du sommet, segments utiles, moins de place sur la planche pour ce que personne ne voit
+R = [
+('''"JAMBE_FUT", 7200, dep=(_monte, _descend))''', '''"JAMBE_FUT", 6300, dep=(_monte, _descend))'''),
+('''"JAMBE_FOURCHE", 2900, M=ME)''', '''"JAMBE_FOURCHE", 2600, M=ME)'''),
+('''(9.97, RC), (9.97, 0)], 48, "chrome")''', '''(9.97, RC), (9.97, 0)], 48, "chrome_dur")'''),
+('''k = int(L_[-1] / .18); d = np.linspace(0, L_[-1], k + 1)''', '''k = int(L_[-1] / .20); d = np.linspace(0, L_[-1], k + 1)'''),
+('''q = balaye(allege(Q[:i + 1], 9), .26, 9, "tuyau_annele") + balaye(R, np.interp(R[:, 1], [2.6, 3.6, 7.0, 8.2], [.22, .27, .27, .30]) - .04 * (np.arange(k + 1) % 2), 9, "tuyau_annele", lg=9.0)''',
+ '''q = balaye(allege(Q[:i + 1], 9), .26, 8, "tuyau_annele") + balaye(R, np.interp(R[:, 1], [2.6, 3.6, 7.0, 8.2], [.22, .27, .27, .30]) - .04 * (np.arange(k + 1) % 2), 8, "tuyau_annele", lg=9.0)'''),
+('''for i in range(3)], 1), r, 16, "flexible_noir", bouts=True, lg=8.0)''', '''for i in range(3)], 1), r, 12, "flexible_noir", bouts=True, lg=8.0)'''),
+('''allege(Q[L_ < L_[-1] - .95], 6, 3.0), R_FLEX[1], 16, "flexible_noir", lg=8.0)''', '''allege(Q[L_ < L_[-1] - .95], 6, 3.0), R_FLEX[1], 12, "flexible_noir", lg=8.0)'''),
+('''(1.07, .17), (.60, .17), (.60, 0)], 24, "acier_usine", seuil=25).T(M)''', '''(1.07, .17), (.60, .17), (.60, 0)], 20, "acier_usine", seuil=25).T(M)'''),
+('''(.775, .90), (.79, .88), (.79, r)], 28, "inox", ferme=True).T(M)''', '''(.775, .90), (.79, .88), (.79, r)], 24, "inox", ferme=True).T(M)'''),
+('''(.05, .215), (.12, .18), (.17, 0)], 12, "anodise_noir", seuil=50)''', '''(.05, .215), (.12, .18), (.17, 0)], 10, "anodise_noir", seuil=50)'''),
+('''(4.02, .285), (4.14, .20), (4.14, 0)], 18, "inox").T(M)''', '''(4.02, .285), (4.14, .20), (4.14, 0)], 15, "inox").T(M)'''),
+# bout du boulon du sommet, cote fuselage : trou noir, bague claire, sillon sombre, grande bague [M] photo Daher b agrandie
+('''q = revolution([(-.86, 0), (-.86, .20), (-.84, .20), (-.84, .44), (-.82, .53), (-.78, .565), (-.66, .565), (-.62, .53), (-.62, 0)], 28, "acier_usine", seuil=25).T(M) + revolution([(-.875, 0), (-.875, .15), (-.855, .15), (-.855, 0)], 10, "acier_sombre").T(M)''',
+ '''q = revolution([(-.70, 0), (-.70, .125), (-.895, .125), (-.895, .235), (-.875, .255), (-.835, .255), (-.835, .315), (-.855, .335), (-.855, .44), (-.83, .53), (-.78, .565), (-.66, .565), (-.62, .53), (-.62, 0)], 24, None, fins=["interieur_noir"] * 2 + ["acier_usine"] * 3 + ["noir_satin"] * 2 + ["acier_usine"] * 6, seuil=25).T(M)'''),
+('''["noir_satin"] * 4 + ["acier_usine"] + ["noir_satin"] * 5, ferme=True, seuil=25).T(M)''', '''["noir_satin"] * 4 + ["acier_usine"] + ["noir_satin"] * 5, ferme=True, seuil=25).T(M)'''),
+('''(1.12, .45), (1.32, .36), (1.48, .24), (1.60, .10), (1.63, 0)], 26, "acier_usine", seuil=30).T(M)''', '''(1.12, .45), (1.32, .36), (1.48, .24), (1.60, .10), (1.63, 0)], 22, "acier_usine", seuil=30).T(M)'''),
+('''(1.99, .58), (2.005, .565), (2.005, .41)], 28, "acier_sombre", ferme=True)''', '''(1.99, .58), (2.005, .565), (2.005, .41)], 24, "acier_sombre", ferme=True)'''),
+# verin : fils et boulons
+('''for t in np.linspace(0, 2 * math.pi, 4, endpoint=False)], 40, "inox", ferme=True)''', '''for t in np.linspace(0, 2 * math.pi, 3, endpoint=False)], 30, "inox", ferme=True)'''),
+('''revolution([(0, 0), (0, .125), (.105, .125), (.125, .10), (.125, 0)], 7, "bronze").T(xv(1.35''', '''revolution([(0, 0), (0, .125), (.105, .125), (.125, .10), (.125, 0)], 6, "bronze").T(xv(1.35'''),
+('''math.radians(200 + 360 * 2.3 * k / 28)) for k in range(29))]''', '''math.radians(200 + 360 * 2.3 * k / 28)) for k in np.linspace(0, 28, 24))]'''),
+('''balaye(np.array(tv(h)), .042, 4, "plastique_blanc")''', '''balaye(np.array(tv(h)), .042, 3, "plastique_blanc")'''),
+('''(l / 2, r * .97)], 14 if r > .5 else 9, fin) + boite(''', '''(l / 2, r * .97)], 12 if r > .5 else 8, fin) + boite('''),
+('''(2.02, YH, 12.72)]), .13, .30, 10, "inox")''', '''(2.02, YH, 12.72)]), .13, .30, 8, "inox")'''),
+('''(2.96, -.44, 1.40)]), .13, .30, 10, "inox")''', '''(2.96, -.44, 1.40)]), .13, .30, 8, "inox")'''),
+# densites
+('''(pas vue sur un 960)", (0, 0, 0), densite=1.15)''', '''(pas vue sur un 960)", (0, 0, 0), densite=1.05)'''),
+('''"[M] diamètres des cotes ; [E] bouts et écrou", (0, 6, 4))''', '''"[M] diamètres des cotes ; [E] bouts et écrou", (0, 6, 4), densite=.6)'''),
+('''"[P] photo AVEX arrière", (0, 0, -9))''', '''"[P] photo AVEX arrière", (0, 0, -9), densite=.75)'''),
+('''"[P] N101NX, C-GOWX ; [E] gorges", (0, 14, 0), densite=.7)''', '''"[P] N101NX, C-GOWX ; [E] gorges", (0, 14, 0), densite=.5)'''),
+('''"[M] cotes de la fourche, AOPA de face, photo Daher b", (0, -13, 0), densite=1.1)''', '''"[M] cotes de la fourche, AOPA de face, photo Daher b", (0, -13, 0), densite=1.05)'''),
+('''"[M] diamètres Parker 40-489 ; [E] bout et alésage", (-12, -13, 0), ME)''', '''"[M] diamètres Parker 40-489 ; [E] bout et alésage", (-12, -13, 0), ME, densite=.5)'''),
+]

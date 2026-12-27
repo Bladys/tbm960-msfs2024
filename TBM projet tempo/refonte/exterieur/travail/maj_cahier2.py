@@ -1,0 +1,16 @@
+f = "../CAHIER.md"; s = open(f, encoding="utf-8").read()
+def rempl(a, b):
+    global s
+    assert s.count(a) == 1, (s.count(a), a[:70]); s = s.replace(a, b)
+rempl("1. **Les formes sont justes, ne pas les redessiner.**", "1. **Les formes sont justes à 2 ou 3 cm près, ne pas les redessiner.**")
+rempl("Les hublots droits sont entre 5 et 26 mm de N961PG, dans l'incertitude des photos : ne pas les bouger.", "La place des hublots n'est connue qu'à 3 cm près : ne pas les bouger sans une meilleure photo.")
+rempl("et des pièces du pare-brise perdues avec le poste détaillé.", "et le dégivrage du pare-brise perdu avec le poste détaillé.")
+rempl("borniers et barres claires du dégivrage électrique, encadrement et habillage du montant ont disparu ; au pied du verre on voit plancher, ciel et apprêt vert. Ces pièces étaient là dans la 0.7.0, comme sur le vrai F-HAHF", "les borniers et barres claires du dégivrage électrique ont disparu, l'habillage clair du montant central aussi ; au pied du verre on voit plancher, ciel et apprêt vert. Tout cela était là dans la 0.7.0, comme sur le vrai F-HAHF")
+rempl("ces pièces (`pieces_fus_vitrage.py` l. 328 à 330) partent avec | Remettre VITRE_PB_DEGIVRAGE, VITRE_PB_CADRE_INT et VITRE_PB_MONTANT_INT, accordés à la coque neuve ; casquette noire jusqu'au verre (avec la zone poste)", "ces pièces (`pieces_fus_vitrage.py` l. 328 à 330, planche C) partent avec | Remettre VITRE_PB_DEGIVRAGE, rattaché aux vitres et plus à la cabine, sinon la prochaine intégration l'ôtera encore ; casquette noire jusqu'au verre. Encadrement et montant : à la zone poste, la coque neuve a déjà son contour clair en haut et sur les côtés (ne pas doubler)")
+rempl("Vrai N330KT : points de 4 à 5 mm couleur de peau, tous les 38 mm, filet de 2 à 3 mm", "Vrai N330KT : vis aux mêmes places, mais tête noyée dans la peinture, seul le creux de 4 à 5 mm se voit ; filet de 2 à 3 mm")
+rempl("**Où sont les 504 326 triangles comptés du module FUSELAGE** :", "**Où sont les 504 326 triangles du module FUSELAGE** (508 634 moins le câble de parc, 4 280, et une zone de clic, 28) :")
+rempl("(une ligne de code ou une couleur chacun), et remettre les pièces du constat 7. C'est ce qui saute aux yeux sur les photos.", "(une ligne de code ou une couleur chacun). C'est ce qui saute aux yeux sur les photos. Juste après, avec la zone poste : dégivrage et pied du pare-brise (constat 7).")
+rempl("`vis_peinte` de 4,5 et 8,5 mm ;", "`vis_peinte` de 4,5 et 8,5 mm (tête noyée, seul le creux se voit) ;")
+rempl("écart de forme à garder sous 2 cm)", "écart de forme à garder sous 2 cm, 3 pour les hublots)")
+rempl("place des hublots droits à 3 cm près (le dernier est 26 mm trop en avant d'après N961PG, 32 mm trop en arrière d'après le relevé de N90KJ : nous sommes entre les deux).", "place des hublots (caméra calée sans eux, `hub_cale.py` : 26 à 32 mm trop en avant à gauche sur N330KT ; à droite, de 10 mm trop en arrière pour le premier à 29 mm trop en avant pour le dernier sur N961PG ; le relevé de N90KJ dit l'inverse pour ce dernier).")
+open(f, "w", encoding="utf-8").write(s); print(len(s.split("\n")), "lignes", len(s), "signes")

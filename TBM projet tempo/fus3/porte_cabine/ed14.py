@@ -1,0 +1,2 @@
+exec(open("C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/fus3/porte_cabine/ed2.py", encoding="utf-8").read().split("\ned(")[0])
+ed("pieces_fus_porte_cabine.py", ("a = np.linspace(EN0 - .55, CH1 - .05, 8); O, t, n, h = _coupe_axe(a); g = np.radians(np.linspace(-35, -180, 7));", "a = np.linspace(EN0 - .55, -235.4, 8); O, t, n, h = _coupe_axe(a); g = np.radians(np.linspace(-35, -180, 7));"))

@@ -1,0 +1,3 @@
+"""couture2.py : jour le long de la couture, mesure depuis pb_M vers la garniture (tout le bord V 7, U 0 a 2)"""
+import sys, numpy as np; f = sys.argv[1]; sys.argv = ["x", f]; exec(open("couture.py", encoding="utf8").read().split("A, B = bord")[0]); A, B = bord("entourage_porte"), bord("pb_M")
+k = [i for i, n in enumerate(I) if n["ile"] == "pb_M"][0]; g = np.linspace(0, 1, 6)[:, None, None]; Q = (B[None, :, 0] * (1 - g) + B[None, :, 1] * g).reshape(-1, 3); e = dist(Q, A) * 25.4; m = e < 1.5; print(f, "points", m.sum(), "jour maxi %.3f mm" % e[m].max(), "au-dela de .05 :", [(q.round(1).tolist(), round(float(x), 2)) for q, x in zip(Q[m], e[m]) if x > .05][:8])

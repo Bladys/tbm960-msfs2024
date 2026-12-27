@@ -1,0 +1,8 @@
+# planche.py <prefixe> : photo du joueur | notre forme, et dessin technique par-dessus la vue de profil
+import sys; PF=sys.argv[1]
+exec(open("H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte_pilote/travail/charge.py").read().replace("avion/src/fuselage","porte_pilote/travail/creux/src/fuselage"))
+from PIL import Image
+b=Image.open("H:/TBM 980/TBM 960/TBM projet tempo/cockpit_d/references_930/photos_utilisateur_2512/930_prise_de_main_silhouette.jpg").convert("RGB").crop((0,830,1171,1700)).resize((1077,800)); a=Image.open(PF+"_sil.png").convert("RGB").crop((150,0,1200,800)); c=Image.new("RGB",(1077+1050,800)); c.paste(b,(0,0)); c.paste(a,(1077,0)); c.save(PF+"_cote_a_cote.jpg",quality=90)
+v=Image.open(PF+"_dessin.png").convert("RGB"); W,H=v.size; f=H/2/math.tan(math.radians(9)); pj=lambda p:(W/2+f*(p[2]+128)/(p[0]+157), H/2-f*(p[1]-6)/(p[0]+157))
+S=K.point(S5,-.35); A,B=np.array(pj(S[3])),np.array(pj(S[4])); d0,d1=np.array([436,123])/.7202,np.array([1070,588])/.7202; z=complex(*(B-A))/complex(*(d1-d0)); print("echelle",abs(z),"rotation",math.degrees(math.atan2(z.imag,z.real)))
+g=Image.open("H:/TBM 980/TBM 960/TBM projet tempo/fuselage/recherche/portes/g980_pil.png").convert("L"); zi=1/z; o=complex(*d0)-zi*complex(*A); g=g.transform((W,H),Image.AFFINE,(zi.real,-zi.imag,o.real,zi.imag,zi.real,o.imag),Image.BILINEAR,fillcolor=255); G=np.array(g)[...,None]/255; r=np.array(v)*G+np.array([255,0,0])*(1-G); Image.fromarray(r.astype(np.uint8)).save(PF+"_sur_dessin.png"); x,y=pj(P.o if hasattr(P,"o") else P.rep_poche()[0]); Image.fromarray(r.astype(np.uint8)).crop((int(x)-260,int(y)-200,int(x)+260,int(y)+200)).resize((1300,1000)).save(PF+"_sur_dessin_zoom.png")

@@ -1,0 +1,15 @@
+p = "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/train/src/pieces_train_bas.py"; s = open(p, encoding="utf-8").read()
+def r(a, b, n=1):
+    global s
+    assert s.count(a) >= 1, a[:110]; s = s.replace(a, b) if n == 0 else s.replace(a, b, n)
+r("av=.42, pied=(.51, .585, 0, -.12, .315), rc=.43, ra=R_AXE_B,", "av=.437, pied=(.51, .585, 0, -.12, .312, .55), rc=.408, pc=.025, ra=R_AXE_B,")
+r("cote oppose, et rayon des pastilles ; rc : rayon du chambrage ;", "cote oppose, rayon des pastilles et hauteur du bras au droit de l'axe ; rc, pc : rayon et profondeur du chambrage ;")
+r("r1, rp, sp, wp, rd = pied", "r1, rp, sp, wp, rd, hc = pied"); r("(1.03, e + .07), (0, r1 + .02)], PYZ, a, b, .08)", "(1.03, e + .07), (0, hc)], PYZ, a, b, .08)")
+r("f = moins(f, cylindre((c * (x1 - .055), 0, 0), (c * 3, 0, 0), rc, 0), r=.012)", "f = moins(f, cylindre((c * (x1 - pc), 0, 0), (c * 3, 0, 0), rc, 0), r=.010)")
+r(".29, .56, (.552, .59, -.045, -.05, .275), .50, R_AXE,", ".29, .56, (.552, .59, -.045, -.05, .275, .54), .50, .055, R_AXE,")
+r("def axe_pivot(y, z, ra, x0, x1, xi, rj, off, rc, pas, bord):", "def axe_pivot(y, z, ra, x0, x1, xi, rj, off, rc, pc, pas, bord):")
+r("rc : rayon du chambrage ; pas : profondeur du premier diametre ;", "rc, pc : rayon et profondeur du chambrage ; pas : profondeur du premier diametre ;")
+r("((1.86, ra - .01), (1.86, rc - .004), (1.892, rc - .004), (u1, bord[1]), (u1, bord[1] - .02))", "((X_PIED[1] - pc + .012, ra - .01), (X_PIED[1] - pc + .012, rc - .004), (1.893, rc - .004), (u1, bord[1]), (u1, bord[1] - .02))")
+r("lambda v: abs(np.abs(v[:, 0]) - 1.86) < 1e-6)", "lambda v: np.abs(v[:, 0]) < 1.89)")
+r(".67, (0, 0), .50, .10, (-.03, R_AXE + .004))", ".67, (0, 0), .50, .055, .10, (-.03, R_AXE + .004))"); r(".60, (.078, -.045), .43, .04, (-.02, R_AXE_B + .004))", ".60, (.078, -.045), .408, .025, .04, (-.02, R_AXE_B + .004))")
+open(p, "w", encoding="utf-8").write(s); print("ok", len(s.splitlines()))

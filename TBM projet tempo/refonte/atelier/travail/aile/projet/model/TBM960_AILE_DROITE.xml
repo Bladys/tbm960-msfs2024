@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{69954dd9-a87d-4c4c-993d-a70dbc8e5b16}" version="1.1">
+	<LODS>
+		<LOD minSize="140" ModelFile="TBM960_AILE_DROITE_LOD0.gltf"/>
+		<LOD minSize="45" ModelFile="TBM960_AILE_DROITE_LOD1.gltf"/>
+		<LOD minSize="15" ModelFile="TBM960_AILE_DROITE_LOD2.gltf"/>
+		<LOD minSize="4.5" ModelFile="TBM960_AILE_DROITE_LOD3.gltf"/>
+		<LOD minSize="0" ModelFile="TBM960_AILE_DROITE_LOD4.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Réglages communs des interactions, à charger avant les gabarits de clic -->
+		<Component ID="CONFIG">
+			<Parameters Type="Override">
+				<UseParametersFn Name="ASOBO_Configure_Global_Parameters"/>
+			</Parameters>
+		</Component>
+		<!-- Volet : une seule animation pour le volet, ses chariots, ses galets, ses deux vérins à vis et les bielles -->
+		<Component ID="VOLET_D">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>VOLET_D</ANIM_NAME>
+				<ANIM_CODE>(A:TRAILING EDGE FLAPS RIGHT ANGLE, degrees) 34 / 100 * 0 max 100 min</ANIM_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Aileron, spoiler, tambours et bielles ; la variable est positive pour un virage à droite -->
+		<Component ID="AILERON_D">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>AILERON_D</ANIM_NAME>
+				<ANIM_CODE>50 (A:AILERON RIGHT DEFLECTION PCT, percent) 2 / + 0 max 100 min</ANIM_CODE>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

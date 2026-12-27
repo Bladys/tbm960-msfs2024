@@ -1,0 +1,115 @@
+# -*- coding: utf-8 -*-
+"""Construit le fichier maitre du fuselage du TBM 960 (toutes les pieces dans l'etat FERME : portes et trappes fermees, escaliers releves, gouvernes au neutre).
+blender --background --python construire_fus.py -- <dossier de travail> [brut] [modules=peau,coffre,...] [nom=fus0.blend]
+brut : pas de rangement des UV ; matieres d'apercu, pour les controles de forme."""
+import sys, os, math, json, time, importlib
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import file_attente                                                             # cinq programmes a la fois, selon la memoire libre
+import bpy
+import numpy as np
+from geo import *
+import mouvement_fus as K
+import atlas as AT
+from finitions import F
+
+ARGS = sys.argv[sys.argv.index("--") + 1:]; SORTIE = ARGS[0]; BRUT = "brut" in ARGS[1:]; OPT = dict(a.split("=", 1) for a in ARGS[1:] if "=" in a); T0 = time.time()
+ATLAS = (("A", "FUSELAGE_AV", 4096), ("B", "FUSELAGE_AR", 4096), ("Q", "EMPENNAGE", 4096), ("D", "OUVRANTS", 4096), ("C", "CABINE", 4096)); TOUS = K.MODULES; MODULES = OPT["modules"].split(",") if "modules" in OPT else TOUS
+for o in list(bpy.data.objects):
+    bpy.data.objects.remove(o)
+SC = bpy.context.scene; PIECES = []; DECORS = []; LIGNES = []; FEUX = []
+
+
+def collection(nom):
+    c = bpy.data.collections.get(nom)
+    if c is None:
+        c = bpy.data.collections.new(nom); SC.collection.children.link(c)
+    return c
+
+
+def enregistre(d, module):
+    """d : dict(p=Piece ou objet, nom, os_, libelle, ref, eclate=(0,0,0), atlas="T", densite=1.0, coupe=0)"""
+    p = d["p"]; o = p if hasattr(p, "data") else objet(p, d["nom"], angle=getattr(p, "angle", 35.0)); assert d["os_"] in K.GROUPES, (d["nom"], d["os_"]); assert d["nom"] not in {x.name for x in PIECES}, "nom en double " + d["nom"]
+    o.name = d["nom"]; o.data.name = d["nom"]
+    for c in list(o.users_collection):
+        c.objects.unlink(o)
+    collection("FUSELAGE").objects.link(o); inconnues = [m.name for m in o.data.materials if m.name not in F]; assert not inconnues, (d["nom"], "finitions inconnues", inconnues)
+    o["groupe"] = "FUSELAGE"; o["os"] = d["os_"]; o["libelle"] = d["libelle"]; o["ref"] = str(d.get("ref", "")); o["repere"] = "helice"; o["eclate"] = [float(x) for x in d.get("eclate", (0, 0, 0))]; o["atlas"] = d.get("atlas", "D"); o["densite"] = float(d.get("densite", 1.0)); o["coupe"] = int(d.get("coupe", 0)); o["module"] = module
+    o["niv"] = int(d.get("niv", 0))                                            # dernier niveau de detail ou la piece existe encore : 0 = automatique, 1 = le plus fin seulement, 5 = tous
+    for k in ("ouvert", "creux"):
+        if d.get(k): o[k] = 1
+    PIECES.append(o); return o
+
+
+for m in MODULES:
+    if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pieces_fus_%s.py" % m)):
+        print("module absent :", m); continue
+    t = time.time()
+    try: mod = importlib.import_module("pieces_fus_" + m); L = mod.pieces(); n = 0
+    except Exception as e:
+        import traceback; print("MODULE EN PANNE", m, repr(e)[:300]); traceback.print_exc(); continue
+    for d in L:
+        o = enregistre(d, m); o.data.calc_loop_triangles(); n += len(o.data.loop_triangles)
+    for cle, L_ in (("LIGNES", LIGNES), ("FEUX", FEUX)):                          # ce qui sera peint, et les sources de lumiere
+        v = getattr(mod, cle, []); v = ([] if BRUT and "lignes" not in ARGS else v()) if callable(v) else v; n_ = len(v)
+        for d in v:
+            q = dict(d, module=m)
+            if cle == "LIGNES": q["P"] = [[round(float(c), 3) for c in p] for p in d["P"]]; assert d["genre"] in ("joint", "rivets") and len(q["P"]) >= 2 and all(len(p) == 3 for p in q["P"]), (m, cle, str(d)[:120])
+            else: q["p"] = [float(c) for c in d["p"]]; q["dir"] = [float(c) for c in d["dir"]]; assert d["nom"] and d["genre"], (m, cle)
+            L_.append(q)
+        if n_: print("  %d %s" % (n_, "lignes a peindre" if cle == "LIGNES" else "feux"))
+    DECORS += [dict(d, module=m) for d in getattr(mod, "DECORS", [])]; print("module %-10s %3d objets %7d triangles  %.1f s" % (m, len(L), n, time.time() - t), flush=True)
+
+# ------------------------------------------------------------------ plaques et etiquettes : objets a part, avec la meme articulation que leur piece porteuse
+from formes import repere
+for d in DECORS:
+    o = bpy.data.objects.get(d["sur"])
+    if o is None:
+        print("decor sans piece porteuse :", d["nom"], d["sur"]); continue
+    q = AT.pose_decor(o, d, repere(d["o"], d["n"], d["x"])); q.name = "ETIQUETTE_" + d["nom"].upper(); q.data.name = q.name
+    for c in list(q.users_collection):
+        c.objects.unlink(q)
+    collection("FUSELAGE").objects.link(q)
+    for k in ("groupe", "os", "repere", "eclate"):
+        q[k] = o[k]
+    q["atlas"] = "E"; q["niv"] = 1                                             # les etiquettes ont leur propre planche, tiree directement des dessins, avec transparence
+    q["libelle"] = d.get("libelle", "Étiquette"); q["ref"] = d.get("ref", ""); q["densite"] = 1.0; q["coupe"] = 0; q["module"] = d["module"]; q["decor"] = d["nom"]; PIECES.append(q)
+
+
+def matieres_apercu():
+    """Matieres simples d'apres finitions.py, pour les rendus de controle."""
+    for m in bpy.data.materials:
+        m.use_nodes = True; b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if b is None:
+            continue
+        if m.name in F:
+            c, r, me = F[m.name][:3]; b.inputs["Base Color"].default_value = (*c, 1); b.inputs["Roughness"].default_value = r; b.inputs["Metallic"].default_value = me
+            if m.name in ("vitre", "vitre_cabine", "verre_feu"): b.inputs["Base Color"].default_value = (.03, .035, .04, 1); b.inputs["Roughness"].default_value = .02; b.inputs["Alpha"].default_value = .16; m.surface_render_method = "BLENDED"
+            if m.name in ("diode_blanche", "eclairage"): b.inputs["Emission Color"].default_value = (1, .96, .88, 1); b.inputs["Emission Strength"].default_value = 1.5
+        elif m.name.startswith("decor_"):
+            f = os.path.join(SORTIE, "decors", m.name[6:] + ".png"); f = f if os.path.exists(f) else os.path.join(os.path.dirname(os.path.abspath(__file__)), "decors", m.name[6:] + ".png")
+            if os.path.exists(f):
+                t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(f); u = m.node_tree.nodes.new("ShaderNodeUVMap"); u.uv_map = "DECOR"; m.node_tree.links.new(u.outputs[0], t.inputs[0]); m.node_tree.links.new(t.outputs[0], b.inputs["Base Color"]); m.node_tree.links.new(t.outputs["Alpha"], b.inputs["Alpha"]); b.inputs["Roughness"].default_value = .35
+
+
+bilan = {}
+for o in PIECES:
+    o.data.calc_loop_triangles(); bilan[o["os"]] = bilan.get(o["os"], 0) + len(o.data.loop_triangles)
+print("triangles", bilan, "total", sum(bilan.values())); print("plus lourds", sorted(((len(o.data.loop_triangles), o.name) for o in PIECES), reverse=True)[:12])
+if BRUT:
+    matieres_apercu()
+else:
+    # ------------------------------------------------------------------ UV : un atlas par famille ; normales ponderees, sauf pour les fonderies qui portent deja les leurs
+    for o in PIECES:
+        if len(o.data.polygons) and o.get("normales") != "champ" and "decor" not in o:
+            AT.normales_ponderees(o)
+    for lettre, nom, taille in ATLAS:
+        lots = [(o, None) for o in PIECES if o["atlas"] == lettre and len(o.data.polygons)]
+        if lots:
+            cote = taille; SC["ppi_" + lettre] = AT.range_atlas(nom, lots, 0, 0, cote, taille, marge_px=4, bavard=10)
+    SC["decors"] = json.dumps([dict(nom=d["nom"], rug=d.get("rug", .34), met=d.get("met", 0.0)) for d in DECORS if bpy.data.objects.get("ETIQUETTE_" + d["nom"].upper())])
+SC["lignes"] = json.dumps(LIGNES); SC["feux"] = json.dumps(FEUX); SC.unit_settings.system = "METRIC"; SC.unit_settings.length_unit = "MILLIMETERS"; SC["source"] = "Fuselage du TBM 960"; os.makedirs(SORTIE, exist_ok=True); 
+if not BRUT:                                                                   # lus par peindre_fus.py et exporter_fus.py
+    for n_ in ("lignes", "feux"): open(os.path.join(SORTIE, n_ + ".json"), "w", encoding="utf-8").write(SC[n_])
+bpy.context.preferences.filepaths.save_version = 0
+f = os.path.join(SORTIE, OPT.get("nom", "fus0.blend" if BRUT else "fus1.blend")); bpy.ops.wm.save_as_mainfile(filepath=f, compress=True); print("enregistre", f, "en %.1f s" % (time.time() - T0))

@@ -1,0 +1,1234 @@
+{
+  "content": [
+    {
+      "path": "contentinfo/rays-aircraft-tbm960-nez/thumbnail.jpg",
+      "size": 14700,
+      "date": 134423994250000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/model/tbm960_capot.actiondb",
+      "size": 2429,
+      "date": 134424743940065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/model/tbm960_capot.behavior.xml",
+      "size": 8672,
+      "date": 134424743940065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/model/tbm960_capot.xml",
+      "size": 460,
+      "date": 134424743940065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/model/tbm960_capot_lod0.bin",
+      "size": 4882144,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/model/tbm960_capot_lod0.gltf",
+      "size": 20078,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/model/tbm960_capot_lod1.bin",
+      "size": 1885504,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/model/tbm960_capot_lod1.gltf",
+      "size": 18388,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/model/tbm960_capot_lod2.bin",
+      "size": 574720,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/model/tbm960_capot_lod2.gltf",
+      "size": 18307,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/model/tbm960_capot_lod3.bin",
+      "size": 77432,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/model/tbm960_capot_lod3.gltf",
+      "size": 7957,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/model/tbm960_capot_lod4.bin",
+      "size": 23868,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/model/tbm960_capot_lod4.gltf",
+      "size": 3252,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/texture/tbm960_capot_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424734560000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/texture/tbm960_capot_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424734560000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/texture/tbm960_capot_comp.png.ktx2",
+      "size": 11185464,
+      "date": 134424734580000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/texture/tbm960_capot_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424734580000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/texture/tbm960_capot_int_albd.png.ktx2",
+      "size": 2796808,
+      "date": 134424734670000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/texture/tbm960_capot_int_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424734670000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/texture/tbm960_capot_int_comp.png.ktx2",
+      "size": 2796824,
+      "date": 134424734680000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/texture/tbm960_capot_int_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424734680000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/texture/tbm960_capot_int_norm.png.ktx2",
+      "size": 5593056,
+      "date": 134424734680000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/texture/tbm960_capot_int_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424734680000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/texture/tbm960_capot_norm.png.ktx2",
+      "size": 22370304,
+      "date": 134424734590000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_capot/texture/tbm960_capot_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424734590000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/config/systems.cfg",
+      "size": 2516,
+      "date": 134424761420000001
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/effects/tbm960_cabine.fx",
+      "size": 368,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/effects/tbm960_coffre.fx",
+      "size": 381,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/effects/tbm960_phare_givre.fx",
+      "size": 426,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/model/tbm960_fuselage.actiondb",
+      "size": 7777,
+      "date": 134424753610065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/model/tbm960_fuselage.behavior.xml",
+      "size": 29030,
+      "date": 134424753610065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/model/tbm960_fuselage.xml",
+      "size": 478,
+      "date": 134424753610065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/model/tbm960_fuselage_lod0.bin",
+      "size": 26758084,
+      "date": 134424753610262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/model/tbm960_fuselage_lod0.gltf",
+      "size": 181355,
+      "date": 134424753610262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/model/tbm960_fuselage_lod1.bin",
+      "size": 6261608,
+      "date": 134424753610262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/model/tbm960_fuselage_lod1.gltf",
+      "size": 174820,
+      "date": 134424753610262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/model/tbm960_fuselage_lod2.bin",
+      "size": 1548928,
+      "date": 134424753610262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/model/tbm960_fuselage_lod2.gltf",
+      "size": 107376,
+      "date": 134424753610262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/model/tbm960_fuselage_lod3.bin",
+      "size": 596148,
+      "date": 134424753610262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/model/tbm960_fuselage_lod3.gltf",
+      "size": 59159,
+      "date": 134424753610262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/model/tbm960_fuselage_lod4.bin",
+      "size": 211470,
+      "date": 134424753610262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/model/tbm960_fuselage_lod4.gltf",
+      "size": 19569,
+      "date": 134424753610262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/panel/panel.cfg",
+      "size": 589,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_cabine_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424749190000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_cabine_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424749190000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_cabine_comp.png.ktx2",
+      "size": 2796824,
+      "date": 134424749200000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_cabine_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424749200000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_cabine_norm.png.ktx2",
+      "size": 5593056,
+      "date": 134424749210000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_cabine_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424749210000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_empennage_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424748500000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_empennage_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424748500000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_empennage_comp.png.ktx2",
+      "size": 2796824,
+      "date": 134424748510000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_empennage_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424748510000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_empennage_norm.png.ktx2",
+      "size": 5593056,
+      "date": 134424748510000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_empennage_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424748510000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_etiquettes_albd.png.ktx2",
+      "size": 22370272,
+      "date": 134424749250000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_etiquettes_albd.png.ktx2.json",
+      "size": 119,
+      "date": 134424749250000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_fuselage_ar_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424748020000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_fuselage_ar_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424748020000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_fuselage_ar_comp.png.ktx2",
+      "size": 2796824,
+      "date": 134424748030000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_fuselage_ar_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424748030000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_fuselage_ar_norm.png.ktx2",
+      "size": 5593056,
+      "date": 134424748040000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_fuselage_ar_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424748040000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_fuselage_av_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424747610000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_fuselage_av_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424747610000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_fuselage_av_comp.png.ktx2",
+      "size": 2796824,
+      "date": 134424747620000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_fuselage_av_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424747620000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_fuselage_av_norm.png.ktx2",
+      "size": 5593056,
+      "date": 134424747630000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_fuselage_av_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424747630000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_ouvrants_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424748880000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_ouvrants_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424748880000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_ouvrants_comp.png.ktx2",
+      "size": 2796824,
+      "date": 134424748890000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_ouvrants_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424748890000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_ouvrants_norm.png.ktx2",
+      "size": 5593056,
+      "date": 134424748900000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_fuselage/texture/tbm960_ouvrants_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424748900000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/model/tbm960_helice.actiondb",
+      "size": 0,
+      "date": 134424653280065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/model/tbm960_helice.behavior.xml",
+      "size": 1357,
+      "date": 134424653280065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/model/tbm960_helice.xml",
+      "size": 466,
+      "date": 134424653280065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/model/tbm960_helice_lod0.bin",
+      "size": 4935104,
+      "date": 134424653280262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/model/tbm960_helice_lod0.gltf",
+      "size": 17523,
+      "date": 134424653280262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/model/tbm960_helice_lod1.bin",
+      "size": 2535296,
+      "date": 134424653280262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/model/tbm960_helice_lod1.gltf",
+      "size": 16003,
+      "date": 134424653280262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/model/tbm960_helice_lod2.bin",
+      "size": 724144,
+      "date": 134424653280262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/model/tbm960_helice_lod2.gltf",
+      "size": 15975,
+      "date": 134424653280262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/model/tbm960_helice_lod3.bin",
+      "size": 198068,
+      "date": 134424653280262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/model/tbm960_helice_lod3.gltf",
+      "size": 15943,
+      "date": 134424653280262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/model/tbm960_helice_lod4.bin",
+      "size": 47148,
+      "date": 134424653280262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/model/tbm960_helice_lod4.gltf",
+      "size": 11288,
+      "date": 134424653280262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/texture/tbm960_cone_albd.png.ktx2",
+      "size": 2796808,
+      "date": 134424642910000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/texture/tbm960_cone_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424642910000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/texture/tbm960_cone_comp.png.ktx2",
+      "size": 2796824,
+      "date": 134424642910000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/texture/tbm960_cone_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424642910000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/texture/tbm960_cone_norm.png.ktx2",
+      "size": 5593056,
+      "date": 134424642920000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/texture/tbm960_cone_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424642920000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/texture/tbm960_helice_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424642810000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/texture/tbm960_helice_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424642810000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/texture/tbm960_helice_comp.png.ktx2",
+      "size": 11185464,
+      "date": 134424642840000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/texture/tbm960_helice_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424642840000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/texture/tbm960_helice_norm.png.ktx2",
+      "size": 22370304,
+      "date": 134424642850000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_helice/texture/tbm960_helice_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424642850000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/config/attached_objects.cfg",
+      "size": 942,
+      "date": 134424046020000001
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur.actiondb",
+      "size": 1199,
+      "date": 134424743920065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur.behavior.xml",
+      "size": 5477,
+      "date": 134424743920065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur.xml",
+      "size": 528,
+      "date": 134424743920065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur_lod0.bin",
+      "size": 26055832,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur_lod0.gltf",
+      "size": 31399,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur_lod1.bin",
+      "size": 7337026,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur_lod1.gltf",
+      "size": 25106,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur_lod2.bin",
+      "size": 3632416,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur_lod2.gltf",
+      "size": 25054,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur_lod3.bin",
+      "size": 1274890,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur_lod3.gltf",
+      "size": 13805,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur_lod4.bin",
+      "size": 328038,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur_lod4.gltf",
+      "size": 9394,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur_lod5.bin",
+      "size": 5748,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/model/tbm960_moteur_lod5.gltf",
+      "size": 3746,
+      "date": 134424743940262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_alentour_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424734190000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_alentour_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424734190000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_alentour_comp.png.ktx2",
+      "size": 11185464,
+      "date": 134424734220000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_alentour_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424734220000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_alentour_norm.png.ktx2",
+      "size": 22370304,
+      "date": 134424734240000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_alentour_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424734240000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_gaufre_albd.png.ktx2",
+      "size": 175320,
+      "date": 134424734710000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_gaufre_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424734710000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_gaufre_comp.png.ktx2",
+      "size": 175336,
+      "date": 134424734710000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_gaufre_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424734710000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_gaufre_norm.png.ktx2",
+      "size": 350128,
+      "date": 134424734710000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_gaufre_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424734710000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_moteur_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424734100000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_moteur_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424734100000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_moteur_comp.png.ktx2",
+      "size": 11185464,
+      "date": 134424734130000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_moteur_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424734130000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_moteur_norm.png.ktx2",
+      "size": 22370304,
+      "date": 134424734150000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_moteur_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424734150000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_tamis_albd.png.ktx2",
+      "size": 350112,
+      "date": 134424734720000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_tamis_albd.png.ktx2.json",
+      "size": 119,
+      "date": 134424734720000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_tamis_comp.png.ktx2",
+      "size": 175336,
+      "date": 134424734720000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_tamis_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424734720000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_tamis_norm.png.ktx2",
+      "size": 350128,
+      "date": 134424734720000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_moteur/texture/tbm960_tamis_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424734720000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/config/systems.cfg",
+      "size": 778,
+      "date": 134424621810000001
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/effects/tbm960_phare_train.fx",
+      "size": 477,
+      "date": 134424621810000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/model/tbm960_train.actiondb",
+      "size": 0,
+      "date": 134424738500065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/model/tbm960_train.behavior.xml",
+      "size": 2784,
+      "date": 134424738500065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/model/tbm960_train.xml",
+      "size": 460,
+      "date": 134424738500065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/model/tbm960_train_lod0.bin",
+      "size": 10025560,
+      "date": 134424738500262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/model/tbm960_train_lod0.gltf",
+      "size": 59960,
+      "date": 134424738500262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/model/tbm960_train_lod1.bin",
+      "size": 2923366,
+      "date": 134424738500262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/model/tbm960_train_lod1.gltf",
+      "size": 58772,
+      "date": 134424738500262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/model/tbm960_train_lod2.bin",
+      "size": 855150,
+      "date": 134424738500262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/model/tbm960_train_lod2.gltf",
+      "size": 42642,
+      "date": 134424738500262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/model/tbm960_train_lod3.bin",
+      "size": 274280,
+      "date": 134424738500262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/model/tbm960_train_lod3.gltf",
+      "size": 26299,
+      "date": 134424738500262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/model/tbm960_train_lod4.bin",
+      "size": 130056,
+      "date": 134424738500262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/model/tbm960_train_lod4.gltf",
+      "size": 20380,
+      "date": 134424738500262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_roue_albd.png.ktx2",
+      "size": 2796808,
+      "date": 134424737590000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_roue_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424737590000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_roue_comp.png.ktx2",
+      "size": 2796824,
+      "date": 134424737600000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_roue_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424737600000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_roue_norm.png.ktx2",
+      "size": 5593056,
+      "date": 134424737600000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_roue_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424737600000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_soute_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424733750000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_soute_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424733750000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_soute_comp.png.ktx2",
+      "size": 11185464,
+      "date": 134424733760000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_soute_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424733760000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_soute_norm.png.ktx2",
+      "size": 22370304,
+      "date": 134424733770000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_soute_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424733770000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_train_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424733540000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_train_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424733540000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_train_comp.png.ktx2",
+      "size": 11185464,
+      "date": 134424733550000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_train_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424733550000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_train_norm.png.ktx2",
+      "size": 22370304,
+      "date": 134424733560000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/attachments/rays/tbm960_train/texture/tbm960_train_norm.png.ktx2.json",
+      "size": 160,
+      "date": 134424733560000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/config/ai.cfg",
+      "size": 1587,
+      "date": 134424761420000001
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/config/aircraft.cfg",
+      "size": 1367,
+      "date": 134424761420000001
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/config/cameras.cfg",
+      "size": 11918,
+      "date": 134424761420000001
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/config/cockpit.cfg",
+      "size": 5634,
+      "date": 134424761420000001
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/config/engines.cfg",
+      "size": 12647,
+      "date": 134424761420000001
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/config/flight_model.cfg",
+      "size": 21671,
+      "date": 134424761420000001
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/config/gameplay.cfg",
+      "size": 362,
+      "date": 134424761420000001
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/config/systems.cfg",
+      "size": 6479,
+      "date": 134424761420000001
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/model/exterior.actiondb",
+      "size": 0,
+      "date": 134424046020065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/model/exterior.behavior.xml",
+      "size": 1129,
+      "date": 134424046020065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/model/exterior.xml",
+      "size": 205,
+      "date": 134424046020065552
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/model/interior.xml",
+      "size": 123,
+      "date": 134423994260000003
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/model/model.cfg",
+      "size": 424,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/model/tbm960_origine.gltf",
+      "size": 701,
+      "date": 134424761420262164
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/common/panel/panel.cfg",
+      "size": 442,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/livery.cfg",
+      "size": 222,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_capot_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424734610000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_capot_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424734610000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_capot_comp.png.ktx2",
+      "size": 11185464,
+      "date": 134424734630000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_capot_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424734630000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_empennage_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424748680000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_empennage_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424748680000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_empennage_comp.png.ktx2",
+      "size": 2796824,
+      "date": 134424748690000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_empennage_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424748690000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_fuselage_ar_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424748160000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_fuselage_ar_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424748160000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_fuselage_ar_comp.png.ktx2",
+      "size": 2796824,
+      "date": 134424748170000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_fuselage_ar_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424748170000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_fuselage_av_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424747770000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_fuselage_av_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424747770000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_fuselage_av_comp.png.ktx2",
+      "size": 2796824,
+      "date": 134424747780000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_fuselage_av_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424747780000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_ouvrants_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424749020000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_ouvrants_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424749020000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_ouvrants_comp.png.ktx2",
+      "size": 2796824,
+      "date": 134424749030000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_ouvrants_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424749030000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_soute_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424733920000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_soute_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424733920000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_soute_comp.png.ktx2",
+      "size": 11185464,
+      "date": 134424733930000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/tbm960_soute_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424733930000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/texture/texture.cfg",
+      "size": 319,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/thumbnail/thumbnail.png",
+      "size": 158144,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/thumbnail/thumbnail_button.png",
+      "size": 55302,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/blanc_neutre/thumbnail/thumbnail_side.png",
+      "size": 72518,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/cone_noir/livery.cfg",
+      "size": 205,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/cone_noir/texture/tbm960_cone_albd.png.ktx2",
+      "size": 2796808,
+      "date": 134424653280000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/cone_noir/texture/tbm960_cone_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424653280000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/cone_noir/texture/tbm960_cone_comp.png.ktx2",
+      "size": 2796824,
+      "date": 134424653280000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/cone_noir/texture/tbm960_cone_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424653280000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/cone_noir/texture/tbm960_helice_albd.png.ktx2",
+      "size": 11185432,
+      "date": 134424657900000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/cone_noir/texture/tbm960_helice_albd.png.ktx2.json",
+      "size": 102,
+      "date": 134424657900000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/cone_noir/texture/tbm960_helice_comp.png.ktx2",
+      "size": 11185464,
+      "date": 134424657900000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/cone_noir/texture/tbm960_helice_comp.png.ktx2.json",
+      "size": 166,
+      "date": 134424657900000006
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/cone_noir/texture/texture.cfg",
+      "size": 319,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/cone_noir/thumbnail/thumbnail.png",
+      "size": 165150,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/cone_noir/thumbnail/thumbnail_button.png",
+      "size": 59849,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/liveries/rays/cone_noir/thumbnail/thumbnail_side.png",
+      "size": 79187,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/config/ai.cfg",
+      "size": 48,
+      "date": 134424761420065537
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/config/aircraft.cfg",
+      "size": 2037,
+      "date": 134424761420000001
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/config/attached_objects.cfg",
+      "size": 2188,
+      "date": 134424761420000001
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/config/cameras.cfg",
+      "size": 48,
+      "date": 134424761420065537
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/config/cockpit.cfg",
+      "size": 48,
+      "date": 134424761420065537
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/config/engines.cfg",
+      "size": 48,
+      "date": 134424761420065537
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/config/flight_model.cfg",
+      "size": 48,
+      "date": 134424761420065537
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/config/gameplay.cfg",
+      "size": 48,
+      "date": 134424761420065537
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/config/reference_points.cfg",
+      "size": 48,
+      "date": 134424761420065537
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/config/systems.cfg",
+      "size": 48,
+      "date": 134424761420065537
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/panel/panel.cfg",
+      "size": 532,
+      "date": 134424761420000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/thumbnail/thumbnail.png",
+      "size": 164908,
+      "date": 134423994260000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/thumbnail/thumbnail_button.png",
+      "size": 59235,
+      "date": 134423994260000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/thumbnail/thumbnail_side.png",
+      "size": 79079,
+      "date": 134423994260000000
+    },
+    {
+      "path": "simobjects/airplanes/rays_tbm960_nez/presets/rays/tbm960_nez/thumbnail/thumbnail_variation.png",
+      "size": 155336,
+      "date": 134423994260000000
+    }
+  ]
+}

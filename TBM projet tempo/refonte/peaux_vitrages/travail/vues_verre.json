@@ -1,0 +1,82 @@
+{
+ "av_gauche": {
+  "cam": {
+   "oeil": [
+    92,
+    6,
+    -62
+   ],
+   "vise": [
+    18,
+    2,
+    -112
+   ],
+   "focale": 24
+  }
+ },
+ "pres_hublot": {
+  "cam": {
+   "centre": [
+    23.5,
+    20.4,
+    -184
+   ],
+   "dir": [
+    1,
+    0.15,
+    0.3
+   ],
+   "large": 22,
+   "focale": 50
+  }
+ },
+ "pres_joint": {
+  "cam": {
+   "centre": [
+    25.5,
+    6,
+    -147
+   ],
+   "dir": [
+    1,
+    0.25,
+    0.35
+   ],
+   "large": 12,
+   "focale": 50
+  }
+ },
+ "p_hublot23": {
+  "cam": {
+   "photo": "n330kt",
+   "centre": [
+    24,
+    18,
+    -195
+   ],
+   "large": 40
+  }
+ },
+ "p_hub_d": {
+  "cam": {
+   "photo": "n961pg",
+   "centre": [
+    -24,
+    18,
+    -205
+   ],
+   "large": 60
+  }
+ },
+ "p_kar_mil": {
+  "cam": {
+   "photo": "n330kt",
+   "centre": [
+    27,
+    -14,
+    -165
+   ],
+   "large": 44
+  }
+ }
+}

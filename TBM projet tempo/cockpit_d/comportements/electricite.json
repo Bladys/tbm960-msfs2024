@@ -1,0 +1,2010 @@
+{
+ "titre": "TBM 960 : noms électriques du poste",
+ "ecrit": "2026-12-24 20:40",
+ "barres": [
+  "BusPrincipal",
+  "BATT_BUS",
+  "ESS_BUS_1",
+  "ESS_BUS_2",
+  "BusDeleste",
+  "BUS_1",
+  "BUS_2",
+  "BUS_3",
+  "BUS_4",
+  "BUS_5"
+ ],
+ "batteries": [
+  "BatteriePrincipale",
+  "BatterieDirecte"
+ ],
+ "generatrices": [
+  "GeneratricePrincipale",
+  "GeneratriceSecours"
+ ],
+ "parc": [
+  "GroupeParc"
+ ],
+ "ligne_tie": "Ligne_TIE",
+ "disjoncteurs": {
+  "DIS_003": {
+   "ligne": "Ligne_AP_SERVOS",
+   "barre": "BUS_1",
+   "calibre": 7.5,
+   "circuits": [
+    "Circuit_AP_SERVOS"
+   ],
+   "coupe": "servos du pilote automatique et compensateur électrique de profondeur"
+  },
+  "DIS_004": {
+   "ligne": "Ligne_FLAPS",
+   "barre": "BUS_1",
+   "calibre": 20,
+   "circuits": [
+    "CircuitVolets"
+   ],
+   "coupe": "moteur des volets"
+  },
+  "DIS_005": {
+   "ligne": "Ligne_AIL_TRIM",
+   "barre": "BUS_1",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_AIL_TRIM"
+   ],
+   "coupe": "compensateur électrique des ailerons"
+  },
+  "DIS_006": {
+   "ligne": "Ligne_RUD_TRIM",
+   "barre": "BUS_1",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_RUD_TRIM"
+   ],
+   "coupe": "compensateur électrique de direction"
+  },
+  "DIS_007": {
+   "ligne": "Ligne_LDG_GEAR",
+   "barre": "BUS_2",
+   "calibre": 35,
+   "circuits": [
+    "CircuitTrain"
+   ],
+   "coupe": "groupe hydraulique du train"
+  },
+  "DIS_008": {
+   "ligne": "Ligne_MASTER",
+   "barre": "BUS_4",
+   "calibre": 1,
+   "circuits": [
+    "Circuit_MASTER"
+   ],
+   "coupe": "commande générale des sièges chauffants [E]"
+  },
+  "DIS_010": {
+   "ligne": "Ligne_PFD_1",
+   "barre": "ESS_BUS_1",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_PFD_1"
+   ],
+   "coupe": "écran pilote gauche"
+  },
+  "DIS_011": {
+   "ligne": "Ligne_COM_1",
+   "barre": "ESS_BUS_1",
+   "calibre": 7.5,
+   "circuits": [
+    "Circuit_COM_1"
+   ],
+   "coupe": "radio 1"
+  },
+  "DIS_012": {
+   "ligne": "Ligne_GPS_NAV_1",
+   "barre": "ESS_BUS_1",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_GPS_NAV_1",
+    "Circuit_GPS_1"
+   ],
+   "coupe": "navigation 1 et GPS 1"
+  },
+  "DIS_013": {
+   "ligne": "Ligne_ADC_1",
+   "barre": "ESS_BUS_1",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_ADC_1"
+   ],
+   "coupe": "centrale anémométrique 1"
+  },
+  "DIS_014": {
+   "ligne": "Ligne_ENGINE_AIRFRAME_1",
+   "barre": "ESS_BUS_1",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_ENGINE_AIRFRAME_1"
+   ],
+   "coupe": "mesures d'huile, de couple et d'hélice"
+  },
+  "DIS_015": {
+   "ligne": "Ligne_ENGINE_AIRFRAME_2",
+   "barre": "ESS_BUS_1",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_ENGINE_AIRFRAME_2"
+   ],
+   "coupe": "mesures de Ng, de débit et d'ITT"
+  },
+  "DIS_016": {
+   "ligne": "Ligne_FUEL_GAGE_1",
+   "barre": "ESS_BUS_1",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_FUEL_GAGE_1"
+   ],
+   "coupe": "jauge gauche"
+  },
+  "DIS_017": {
+   "ligne": "Ligne_FUEL_GAGE_2",
+   "barre": "ESS_BUS_1",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_FUEL_GAGE_2"
+   ],
+   "coupe": "jauge droite"
+  },
+  "DIS_018": {
+   "ligne": "Ligne_FADEC_CH_A",
+   "barre": "ESS_BUS_1",
+   "calibre": 7.5,
+   "circuits": [
+    "Circuit_FADEC_CH_A"
+   ],
+   "coupe": "voie A du FADEC"
+  },
+  "DIS_020": {
+   "ligne": "Ligne_PASS_MASKS",
+   "barre": "ESS_BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_PASS_MASKS"
+   ],
+   "coupe": "ouverture des boîtes à masques des passagers"
+  },
+  "DIS_021": {
+   "ligne": "Ligne_STBY_INSTR",
+   "barre": "ESS_BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_STBY_INSTR"
+   ],
+   "coupe": "charge de l'instrument de secours MD302"
+  },
+  "DIS_022": {
+   "ligne": "Ligne_AUDIO",
+   "barre": "ESS_BUS_2",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_AUDIO"
+   ],
+   "coupe": "boîte audio"
+  },
+  "DIS_023": {
+   "ligne": "Ligne_TOUCH_CTRL_1",
+   "barre": "ESS_BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_TOUCH_CTRL_1"
+   ],
+   "coupe": "contrôleur tactile gauche"
+  },
+  "DIS_024": {
+   "ligne": "Ligne_XPDR_1",
+   "barre": "ESS_BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_XPDR_1"
+   ],
+   "coupe": "transpondeur 1"
+  },
+  "DIS_025": {
+   "ligne": "Ligne_AHRS_1",
+   "barre": "ESS_BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_AHRS_1"
+   ],
+   "coupe": "centrale d'attitude 1"
+  },
+  "DIS_026": {
+   "ligne": "Ligne_LDG_SIG",
+   "barre": "ESS_BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_LDG_SIG"
+   ],
+   "coupe": "voyants et alarme du train"
+  },
+  "DIS_027": {
+   "ligne": "Ligne_CPCS_PWR1",
+   "barre": "ESS_BUS_2",
+   "calibre": 2,
+   "circuits": [
+    "Circuit_CPCS_PWR1"
+   ],
+   "coupe": "pressurisation, alimentation 1"
+  },
+  "DIS_028": {
+   "ligne": "Ligne_CAB_BLEED",
+   "barre": "ESS_BUS_2",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_CAB_BLEED"
+   ],
+   "coupe": "prélèvement d'air de la cabine"
+  },
+  "DIS_029": {
+   "ligne": "Ligne_AP_CTRL",
+   "barre": "BUS_1",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_AP_CTRL"
+   ],
+   "coupe": "panneau et calculateur du pilote automatique"
+  },
+  "DIS_030": {
+   "ligne": "Ligne_PFD_2",
+   "barre": "BUS_1",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_PFD_2"
+   ],
+   "coupe": "écran pilote droit"
+  },
+  "DIS_031": {
+   "ligne": "Ligne_COM_2",
+   "barre": "BUS_1",
+   "calibre": 7.5,
+   "circuits": [
+    "Circuit_COM_2"
+   ],
+   "coupe": "radio 2"
+  },
+  "DIS_032": {
+   "ligne": "Ligne_GPS_NAV_2",
+   "barre": "BUS_1",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_GPS_NAV_2",
+    "Circuit_GPS_2"
+   ],
+   "coupe": "navigation 2 et GPS 2"
+  },
+  "DIS_033": {
+   "ligne": "Ligne_ADC_2",
+   "barre": "BUS_1",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_ADC_2"
+   ],
+   "coupe": "centrale anémométrique 2"
+  },
+  "DIS_034": {
+   "ligne": "Ligne_XPDR_2",
+   "barre": "BUS_1",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_XPDR_2"
+   ],
+   "coupe": "transpondeur 2 (le jeu n'en a qu'un)"
+  },
+  "DIS_035": {
+   "ligne": "Ligne_VDL",
+   "barre": "BUS_1",
+   "calibre": 10,
+   "circuits": [
+    "Circuit_VDL"
+   ],
+   "coupe": "liaison de données avec le contrôle"
+  },
+  "DIS_038": {
+   "ligne": "Ligne_IGNITION",
+   "barre": "ESS_BUS_2",
+   "calibre": 7.5,
+   "circuits": [
+    "Circuit_IGNITION"
+   ],
+   "coupe": "allumeurs"
+  },
+  "DIS_039": {
+   "ligne": "Ligne_AIRFRAME_DE_ICE",
+   "barre": "BUS_1",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_AIRFRAME_DE_ICE"
+   ],
+   "coupe": "boudins des ailes et de l'empennage"
+  },
+  "DIS_040": {
+   "ligne": "Ligne_INERT_DE_ICE",
+   "barre": "BUS_1",
+   "calibre": 2,
+   "circuits": [
+    "Circuit_INERT_DE_ICE"
+   ],
+   "coupe": "volet du séparateur inertiel"
+  },
+  "DIS_041": {
+   "ligne": "Ligne_R_WS_DE_ICE",
+   "barre": "BUS_1",
+   "calibre": 10,
+   "circuits": [
+    "Circuit_R_WS_DE_ICE"
+   ],
+   "coupe": "réchauffage du pare-brise droit"
+  },
+  "DIS_042": {
+   "ligne": "Ligne_PITOT_L",
+   "barre": "BUS_1",
+   "calibre": 10,
+   "circuits": [
+    "Circuit_PITOT_L"
+   ],
+   "coupe": "réchauffage du pitot gauche"
+  },
+  "DIS_043": {
+   "ligne": "Ligne_TOUCH_CTRL_2",
+   "barre": "BUS_1",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_TOUCH_CTRL_2"
+   ],
+   "coupe": "contrôleur tactile droit"
+  },
+  "DIS_045": {
+   "ligne": "Ligne_AHRS_2",
+   "barre": "BUS_1",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_AHRS_2"
+   ],
+   "coupe": "centrale d'attitude 2"
+  },
+  "DIS_046": {
+   "ligne": "Ligne_STROBE_LIGHT",
+   "barre": "BUS_1",
+   "calibre": 7.5,
+   "circuits": [
+    "CircuitEclats"
+   ],
+   "coupe": "feux à éclats"
+  },
+  "DIS_047": {
+   "ligne": "Ligne_SHAKER",
+   "barre": "BUS_1",
+   "calibre": 2,
+   "circuits": [
+    "Circuit_SHAKER"
+   ],
+   "coupe": "vibreur de manche"
+  },
+  "DIS_048": {
+   "ligne": "Ligne_HOME_SAFE",
+   "barre": "BUS_1",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_HOME_SAFE"
+   ],
+   "coupe": "HomeSafe"
+  },
+  "DIS_049": {
+   "ligne": "Ligne_ICE_DETEC",
+   "barre": "BUS_2",
+   "calibre": 15,
+   "circuits": [
+    "Circuit_ICE_DETEC"
+   ],
+   "coupe": "détecteur de givre"
+  },
+  "DIS_050": {
+   "ligne": "Ligne_PROP_DE_ICE",
+   "barre": "BUS_2",
+   "calibre": 15,
+   "circuits": [
+    "Circuit_PROP_DE_ICE"
+   ],
+   "coupe": "réchauffage de l'hélice"
+  },
+  "DIS_051": {
+   "ligne": "Ligne_ICE_LIGHT",
+   "barre": "BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "CircuitGivre"
+   ],
+   "coupe": "phare de bord d'attaque"
+  },
+  "DIS_052": {
+   "ligne": "Ligne_FLAPS_SIG",
+   "barre": "BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_FLAPS_SIG"
+   ],
+   "coupe": "indication des volets et des compensateurs"
+  },
+  "DIS_053": {
+   "ligne": "Ligne_AIR_COND",
+   "barre": "BUS_2",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_AIR_COND"
+   ],
+   "coupe": "ventilation et climatisation"
+  },
+  "DIS_054": {
+   "ligne": "Ligne_CPCS_PWR2",
+   "barre": "BUS_2",
+   "calibre": 2,
+   "circuits": [
+    "Circuit_CPCS_PWR2"
+   ],
+   "coupe": "pressurisation, alimentation 2"
+  },
+  "DIS_055": {
+   "ligne": "Ligne_A_C_COMP",
+   "barre": "BUS_2",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_A_C_COMP"
+   ],
+   "coupe": "embrayage du compresseur de climatisation"
+  },
+  "DIS_056": {
+   "ligne": "Ligne_NAV_RECOG_LIGHT",
+   "barre": "BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "CircuitNavigation",
+    "CircuitReconnaissance"
+   ],
+   "coupe": "feux de position et de reconnaissance"
+  },
+  "DIS_057": {
+   "ligne": "Ligne_CABIN_DOORS",
+   "barre": "BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_CABIN_DOORS"
+   ],
+   "coupe": "moteur de la porte de cabine"
+  },
+  "DIS_058": {
+   "ligne": "Ligne_FADEC_CH_B",
+   "barre": "BUS_2",
+   "calibre": 7.5,
+   "circuits": [
+    "Circuit_FADEC_CH_B"
+   ],
+   "coupe": "voie B du FADEC"
+  },
+  "DIS_059": {
+   "ligne": "Ligne_MFD",
+   "barre": "BUS_2",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_MFD"
+   ],
+   "coupe": "écran central"
+  },
+  "DIS_060": {
+   "ligne": "Ligne_CABIN",
+   "barre": "BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "CircuitCabine",
+    "Circuit_CABIN",
+    "Circuit_PLAFONNIER_G",
+    "Circuit_PLAFONNIER_D"
+   ],
+   "coupe": "liseuses et éclairage de la cabine"
+  },
+  "DIS_061": {
+   "ligne": "Ligne_PANEL_LIGHT",
+   "barre": "BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_PANEL_LIGHT",
+    "Circuit_PEDESTAL",
+    "Circuit_CB_LIGHT"
+   ],
+   "coupe": "éclairage de la planche, du pylône et des disjoncteurs"
+  },
+  "DIS_062": {
+   "ligne": "Ligne_TAS",
+   "barre": "BUS_2",
+   "calibre": 7.5,
+   "circuits": [
+    "Circuit_TAS"
+   ],
+   "coupe": "système de trafic"
+  },
+  "DIS_063": {
+   "ligne": "Ligne_WXR",
+   "barre": "BUS_2",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_WXR"
+   ],
+   "coupe": "radar météo"
+  },
+  "DIS_064": {
+   "ligne": "Ligne_DATA_LINK",
+   "barre": "BUS_2",
+   "calibre": 5,
+   "circuits": [
+    "Circuit_DATA_LINK"
+   ],
+   "coupe": "liaison de données"
+  },
+  "DIS_065": {
+   "ligne": "Ligne_LDG_CONT",
+   "barre": "BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_LDG_CONT"
+   ],
+   "coupe": "commande du train"
+  },
+  "DIS_066": {
+   "ligne": "Ligne_SATCOM",
+   "barre": "BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_SATCOM"
+   ],
+   "coupe": "téléphone satellite"
+  },
+  "DIS_067": {
+   "ligne": "Ligne_SATCOM_HEATER",
+   "barre": "BUS_2",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_SATCOM_HEATER"
+   ],
+   "coupe": "réchauffage du téléphone satellite"
+  },
+  "DIS_068": {
+   "ligne": "Ligne_OXYGEN_PRESS",
+   "barre": "BUS_3",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_OXYGEN_PRESS"
+   ],
+   "coupe": "indication de pression d'oxygène"
+  },
+  "DIS_069": {
+   "ligne": "Ligne_L_WS_DE_ICE",
+   "barre": "BUS_3",
+   "calibre": 10,
+   "circuits": [
+    "Circuit_L_WS_DE_ICE"
+   ],
+   "coupe": "réchauffage du pare-brise gauche"
+  },
+  "DIS_070": {
+   "ligne": "Ligne_PITOT_R_STALL",
+   "barre": "BUS_3",
+   "calibre": 15,
+   "circuits": [
+    "Circuit_PITOT_R_STALL"
+   ],
+   "coupe": "réchauffage du pitot droit et de la palette de décrochage"
+  },
+  "DIS_071": {
+   "ligne": "Ligne_AOA",
+   "barre": "BUS_3",
+   "calibre": 2,
+   "circuits": [
+    "Circuit_AOA"
+   ],
+   "coupe": "mesure d'incidence"
+  },
+  "DIS_072": {
+   "ligne": "Ligne_RADIO_ALTI",
+   "barre": "BUS_3",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_RADIO_ALTI"
+   ],
+   "coupe": "radioaltimètre"
+  },
+  "DIS_073": {
+   "ligne": "Ligne_DME",
+   "barre": "BUS_3",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_DME"
+   ],
+   "coupe": "DME"
+  },
+  "DIS_074": {
+   "ligne": "Ligne_FUEL_SEL",
+   "barre": "BUS_3",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_FUEL_SEL"
+   ],
+   "coupe": "changement automatique de réservoir"
+  },
+  "DIS_075": {
+   "ligne": "Ligne_AUX_BP",
+   "barre": "BUS_3",
+   "calibre": 5,
+   "circuits": [
+    "CircuitPompeCarburant"
+   ],
+   "coupe": "pompe auxiliaire"
+  },
+  "DIS_077": {
+   "ligne": "Ligne_EMER_LIGHT",
+   "barre": "BATT_BUS",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_EMER_LIGHT"
+   ],
+   "coupe": "projecteurs de secours du plafond"
+  },
+  "DIS_078": {
+   "ligne": "Ligne_GND_CLR",
+   "barre": "BATT_BUS",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_GND_CLR"
+   ],
+   "coupe": "clairance au sol (radio 1 sans le reste)"
+  },
+  "DIS_079": {
+   "ligne": "Ligne_ACCESS",
+   "barre": "BATT_BUS",
+   "calibre": 5,
+   "circuits": [
+    "CircuitCoffre",
+    "Circuit_ACCESS"
+   ],
+   "coupe": "éclairage d'accès et de coffre"
+  },
+  "DIS_080": {
+   "ligne": "Ligne_EPS",
+   "barre": "BATT_BUS",
+   "calibre": 7.5,
+   "circuits": [
+    "Circuit_EPS"
+   ],
+   "coupe": "coffret électrique : ordres SOURCE, GENERATOR et RESET"
+  },
+  "DIS_082": {
+   "ligne": "Ligne_TAXI_LIGHT",
+   "barre": "BUS_3",
+   "calibre": 3,
+   "circuits": [
+    "CircuitPhareTrain"
+   ],
+   "coupe": "phares de roulage"
+  },
+  "DIS_083": {
+   "ligne": "Ligne_LH_LDG_LIGHT",
+   "barre": "BUS_3",
+   "calibre": 3,
+   "circuits": [
+    "CircuitAtterrissage"
+   ],
+   "coupe": "phare d'atterrissage gauche"
+  },
+  "DIS_084": {
+   "ligne": "Ligne_RH_LDG_LIGHT",
+   "barre": "BUS_3",
+   "calibre": 3,
+   "circuits": [
+    "CircuitAtterrissageDroit"
+   ],
+   "coupe": "phare d'atterrissage droit"
+  },
+  "DIS_085": {
+   "ligne": "Ligne_PULSE_SYST",
+   "barre": "BUS_3",
+   "calibre": 3,
+   "circuits": [
+    "Circuit_PULSE_SYST"
+   ],
+   "coupe": "clignotement alterné des phares"
+  },
+  "DIS_009": {
+   "ligne": "Ligne_ESS_BUS_1",
+   "barre": "BusPrincipal",
+   "calibre": 40,
+   "circuits": [],
+   "coupe": "toute la barre essentielle 1",
+   "barre_protegee": "ESS_BUS_1"
+  },
+  "DIS_019": {
+   "ligne": "Ligne_ESS_BUS_2",
+   "barre": "BusPrincipal",
+   "calibre": 10,
+   "circuits": [],
+   "coupe": "toute la barre essentielle 2",
+   "barre_protegee": "ESS_BUS_2"
+  }
+ },
+ "circuits": {
+  "Circuit_AP_SERVOS": {
+   "type": "CIRCUIT_AUTOPILOT",
+   "amperes": 1.0,
+   "barre": "BUS_1",
+   "ligne": "Ligne_AP_SERVOS"
+  },
+  "CircuitVolets": {
+   "type": "CIRCUIT_FLAP_MOTOR",
+   "amperes": 8.6,
+   "barre": "BUS_1",
+   "ligne": "Ligne_FLAPS"
+  },
+  "Circuit_AIL_TRIM": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BUS_1",
+   "ligne": "Ligne_AIL_TRIM"
+  },
+  "Circuit_RUD_TRIM": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BUS_1",
+   "ligne": "Ligne_RUD_TRIM"
+  },
+  "CircuitTrain": {
+   "type": "CIRCUIT_GEAR_MOTOR",
+   "amperes": 8.6,
+   "barre": "BUS_2",
+   "ligne": "Ligne_LDG_GEAR"
+  },
+  "Circuit_MASTER": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.1,
+   "barre": "BUS_4",
+   "ligne": "Ligne_MASTER"
+  },
+  "Circuit_PFD_1": {
+   "type": "CIRCUIT_PFD",
+   "amperes": 1.6,
+   "barre": "ESS_BUS_1",
+   "ligne": "Ligne_PFD_1"
+  },
+  "Circuit_COM_1": {
+   "type": "CIRCUIT_COM",
+   "amperes": 0.8,
+   "barre": "ESS_BUS_1",
+   "ligne": "Ligne_COM_1"
+  },
+  "Circuit_GPS_NAV_1": {
+   "type": "CIRCUIT_NAV",
+   "amperes": 0.8,
+   "barre": "ESS_BUS_1",
+   "ligne": "Ligne_GPS_NAV_1"
+  },
+  "Circuit_GPS_1": {
+   "type": "CIRCUIT_GPS",
+   "amperes": 0.2,
+   "barre": "ESS_BUS_1",
+   "ligne": "Ligne_GPS_NAV_1"
+  },
+  "Circuit_ADC_1": {
+   "type": "CIRCUIT_ADC_AHRS",
+   "amperes": 0.5,
+   "barre": "ESS_BUS_1",
+   "ligne": "Ligne_ADC_1"
+  },
+  "Circuit_ENGINE_AIRFRAME_1": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.5,
+   "barre": "ESS_BUS_1",
+   "ligne": "Ligne_ENGINE_AIRFRAME_1"
+  },
+  "Circuit_ENGINE_AIRFRAME_2": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.5,
+   "barre": "ESS_BUS_1",
+   "ligne": "Ligne_ENGINE_AIRFRAME_2"
+  },
+  "Circuit_FUEL_GAGE_1": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "ESS_BUS_1",
+   "ligne": "Ligne_FUEL_GAGE_1"
+  },
+  "Circuit_FUEL_GAGE_2": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "ESS_BUS_1",
+   "ligne": "Ligne_FUEL_GAGE_2"
+  },
+  "Circuit_FADEC_CH_A": {
+   "type": "CIRCUIT_XML",
+   "amperes": 1.0,
+   "barre": "ESS_BUS_1",
+   "ligne": "Ligne_FADEC_CH_A"
+  },
+  "Circuit_PASS_MASKS": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.1,
+   "barre": "ESS_BUS_2",
+   "ligne": "Ligne_PASS_MASKS"
+  },
+  "Circuit_STBY_INSTR": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.5,
+   "barre": "ESS_BUS_2",
+   "ligne": "Ligne_STBY_INSTR"
+  },
+  "Circuit_AUDIO": {
+   "type": "CIRCUIT_AUDIO",
+   "amperes": 0.5,
+   "barre": "ESS_BUS_2",
+   "ligne": "Ligne_AUDIO"
+  },
+  "Circuit_TOUCH_CTRL_1": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.8,
+   "barre": "ESS_BUS_2",
+   "ligne": "Ligne_TOUCH_CTRL_1"
+  },
+  "Circuit_XPDR_1": {
+   "type": "CIRCUIT_XPNDR",
+   "amperes": 0.5,
+   "barre": "ESS_BUS_2",
+   "ligne": "Ligne_XPDR_1"
+  },
+  "Circuit_AHRS_1": {
+   "type": "CIRCUIT_ADC_AHRS",
+   "amperes": 0.5,
+   "barre": "ESS_BUS_2",
+   "ligne": "Ligne_AHRS_1"
+  },
+  "Circuit_LDG_SIG": {
+   "type": "CIRCUIT_GEAR_WARNING",
+   "amperes": 0.2,
+   "barre": "ESS_BUS_2",
+   "ligne": "Ligne_LDG_SIG"
+  },
+  "Circuit_CPCS_PWR1": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.3,
+   "barre": "ESS_BUS_2",
+   "ligne": "Ligne_CPCS_PWR1"
+  },
+  "Circuit_CAB_BLEED": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.5,
+   "barre": "ESS_BUS_2",
+   "ligne": "Ligne_CAB_BLEED"
+  },
+  "Circuit_AP_CTRL": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.8,
+   "barre": "BUS_1",
+   "ligne": "Ligne_AP_CTRL"
+  },
+  "Circuit_PFD_2": {
+   "type": "CIRCUIT_PFD",
+   "amperes": 1.6,
+   "barre": "BUS_1",
+   "ligne": "Ligne_PFD_2"
+  },
+  "Circuit_COM_2": {
+   "type": "CIRCUIT_COM",
+   "amperes": 0.8,
+   "barre": "BUS_1",
+   "ligne": "Ligne_COM_2"
+  },
+  "Circuit_GPS_NAV_2": {
+   "type": "CIRCUIT_NAV",
+   "amperes": 0.8,
+   "barre": "BUS_1",
+   "ligne": "Ligne_GPS_NAV_2"
+  },
+  "Circuit_GPS_2": {
+   "type": "CIRCUIT_GPS",
+   "amperes": 0.2,
+   "barre": "BUS_1",
+   "ligne": "Ligne_GPS_NAV_2"
+  },
+  "Circuit_ADC_2": {
+   "type": "CIRCUIT_ADC_AHRS",
+   "amperes": 0.5,
+   "barre": "BUS_1",
+   "ligne": "Ligne_ADC_2"
+  },
+  "Circuit_XPDR_2": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.5,
+   "barre": "BUS_1",
+   "ligne": "Ligne_XPDR_2"
+  },
+  "Circuit_VDL": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.3,
+   "barre": "BUS_1",
+   "ligne": "Ligne_VDL"
+  },
+  "Circuit_IGNITION": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.5,
+   "barre": "ESS_BUS_2",
+   "ligne": "Ligne_IGNITION"
+  },
+  "Circuit_AIRFRAME_DE_ICE": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.3,
+   "barre": "BUS_1",
+   "ligne": "Ligne_AIRFRAME_DE_ICE"
+  },
+  "Circuit_INERT_DE_ICE": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BUS_1",
+   "ligne": "Ligne_INERT_DE_ICE"
+  },
+  "Circuit_R_WS_DE_ICE": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.3,
+   "barre": "BUS_1",
+   "ligne": "Ligne_R_WS_DE_ICE"
+  },
+  "Circuit_PITOT_L": {
+   "type": "CIRCUIT_PITOT_HEAT",
+   "amperes": 4.0,
+   "barre": "BUS_1",
+   "ligne": "Ligne_PITOT_L"
+  },
+  "Circuit_TOUCH_CTRL_2": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.8,
+   "barre": "BUS_1",
+   "ligne": "Ligne_TOUCH_CTRL_2"
+  },
+  "Circuit_AHRS_2": {
+   "type": "CIRCUIT_ADC_AHRS",
+   "amperes": 0.5,
+   "barre": "BUS_1",
+   "ligne": "Ligne_AHRS_2"
+  },
+  "CircuitEclats": {
+   "type": "CIRCUIT_LIGHT_STROBE",
+   "amperes": 0.5,
+   "barre": "BUS_1",
+   "ligne": "Ligne_STROBE_LIGHT"
+  },
+  "Circuit_SHAKER": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.1,
+   "barre": "BUS_1",
+   "ligne": "Ligne_SHAKER"
+  },
+  "Circuit_HOME_SAFE": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BUS_1",
+   "ligne": "Ligne_HOME_SAFE"
+  },
+  "Circuit_ICE_DETEC": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.5,
+   "barre": "BUS_2",
+   "ligne": "Ligne_ICE_DETEC"
+  },
+  "Circuit_PROP_DE_ICE": {
+   "type": "CIRCUIT_PROP_DEICE",
+   "amperes": 9.0,
+   "barre": "BUS_2",
+   "ligne": "Ligne_PROP_DE_ICE"
+  },
+  "CircuitGivre": {
+   "type": "CIRCUIT_LIGHT_WING",
+   "amperes": 0.5,
+   "barre": "BUS_2",
+   "ligne": "Ligne_ICE_LIGHT"
+  },
+  "Circuit_FLAPS_SIG": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BUS_2",
+   "ligne": "Ligne_FLAPS_SIG"
+  },
+  "Circuit_AIR_COND": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.5,
+   "barre": "BUS_2",
+   "ligne": "Ligne_AIR_COND"
+  },
+  "Circuit_CPCS_PWR2": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.3,
+   "barre": "BUS_2",
+   "ligne": "Ligne_CPCS_PWR2"
+  },
+  "Circuit_A_C_COMP": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.3,
+   "barre": "BUS_2",
+   "ligne": "Ligne_A_C_COMP"
+  },
+  "CircuitNavigation": {
+   "type": "CIRCUIT_LIGHT_NAV",
+   "amperes": 0.5,
+   "barre": "BUS_2",
+   "ligne": "Ligne_NAV_RECOG_LIGHT"
+  },
+  "CircuitReconnaissance": {
+   "type": "CIRCUIT_LIGHT_RECOGNITION",
+   "amperes": 0.5,
+   "barre": "BUS_2",
+   "ligne": "Ligne_NAV_RECOG_LIGHT"
+  },
+  "Circuit_CABIN_DOORS": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BUS_2",
+   "ligne": "Ligne_CABIN_DOORS"
+  },
+  "Circuit_FADEC_CH_B": {
+   "type": "CIRCUIT_XML",
+   "amperes": 1.0,
+   "barre": "BUS_2",
+   "ligne": "Ligne_FADEC_CH_B"
+  },
+  "Circuit_MFD": {
+   "type": "CIRCUIT_MFD",
+   "amperes": 1.6,
+   "barre": "BUS_2",
+   "ligne": "Ligne_MFD"
+  },
+  "CircuitCabine": {
+   "type": "CIRCUIT_LIGHT_RECOGNITION",
+   "amperes": 0.7,
+   "barre": "BUS_2",
+   "ligne": "Ligne_CABIN"
+  },
+  "Circuit_CABIN": {
+   "type": "CIRCUIT_LIGHT_CABIN",
+   "amperes": 0.4,
+   "barre": "BUS_2",
+   "ligne": "Ligne_CABIN"
+  },
+  "Circuit_PLAFONNIER_G": {
+   "type": "CIRCUIT_LIGHT_CABIN",
+   "amperes": 0.2,
+   "barre": "BUS_2",
+   "ligne": "Ligne_CABIN"
+  },
+  "Circuit_PLAFONNIER_D": {
+   "type": "CIRCUIT_LIGHT_CABIN",
+   "amperes": 0.2,
+   "barre": "BUS_2",
+   "ligne": "Ligne_CABIN"
+  },
+  "Circuit_PANEL_LIGHT": {
+   "type": "CIRCUIT_LIGHT_PANEL",
+   "amperes": 0.7,
+   "barre": "BUS_2",
+   "ligne": "Ligne_PANEL_LIGHT"
+  },
+  "Circuit_PEDESTAL": {
+   "type": "CIRCUIT_LIGHT_PEDESTAL",
+   "amperes": 0.2,
+   "barre": "BUS_2",
+   "ligne": "Ligne_PANEL_LIGHT"
+  },
+  "Circuit_CB_LIGHT": {
+   "type": "CIRCUIT_LIGHT_PANEL",
+   "amperes": 0.2,
+   "barre": "BUS_2",
+   "ligne": "Ligne_PANEL_LIGHT"
+  },
+  "Circuit_TAS": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.5,
+   "barre": "BUS_2",
+   "ligne": "Ligne_TAS"
+  },
+  "Circuit_WXR": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.5,
+   "barre": "BUS_2",
+   "ligne": "Ligne_WXR"
+  },
+  "Circuit_DATA_LINK": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.3,
+   "barre": "BUS_2",
+   "ligne": "Ligne_DATA_LINK"
+  },
+  "Circuit_LDG_CONT": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BUS_2",
+   "ligne": "Ligne_LDG_CONT"
+  },
+  "Circuit_SATCOM": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.3,
+   "barre": "BUS_2",
+   "ligne": "Ligne_SATCOM"
+  },
+  "Circuit_SATCOM_HEATER": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.1,
+   "barre": "BUS_2",
+   "ligne": "Ligne_SATCOM_HEATER"
+  },
+  "Circuit_OXYGEN_PRESS": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.1,
+   "barre": "BUS_3",
+   "ligne": "Ligne_OXYGEN_PRESS"
+  },
+  "Circuit_L_WS_DE_ICE": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.3,
+   "barre": "BUS_3",
+   "ligne": "Ligne_L_WS_DE_ICE"
+  },
+  "Circuit_PITOT_R_STALL": {
+   "type": "CIRCUIT_PITOT_HEAT",
+   "amperes": 6.0,
+   "barre": "BUS_3",
+   "ligne": "Ligne_PITOT_R_STALL"
+  },
+  "Circuit_AOA": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BUS_3",
+   "ligne": "Ligne_AOA"
+  },
+  "Circuit_RADIO_ALTI": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.4,
+   "barre": "BUS_3",
+   "ligne": "Ligne_RADIO_ALTI"
+  },
+  "Circuit_DME": {
+   "type": "CIRCUIT_ADF_DME",
+   "amperes": 0.4,
+   "barre": "BUS_3",
+   "ligne": "Ligne_DME"
+  },
+  "Circuit_FUEL_SEL": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BUS_3",
+   "ligne": "Ligne_FUEL_SEL"
+  },
+  "CircuitPompeCarburant": {
+   "type": "CIRCUIT_FUEL_PUMP",
+   "amperes": 2.0,
+   "barre": "BUS_3",
+   "ligne": "Ligne_AUX_BP"
+  },
+  "Circuit_EMER_LIGHT": {
+   "type": "CIRCUIT_LIGHT_GLARESHIELD",
+   "amperes": 0.4,
+   "barre": "BATT_BUS",
+   "ligne": "Ligne_EMER_LIGHT"
+  },
+  "Circuit_GND_CLR": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.1,
+   "barre": "BATT_BUS",
+   "ligne": "Ligne_GND_CLR"
+  },
+  "CircuitCoffre": {
+   "type": "CIRCUIT_LIGHT_LOGO",
+   "amperes": 0.7,
+   "barre": "BATT_BUS",
+   "ligne": "Ligne_ACCESS"
+  },
+  "Circuit_ACCESS": {
+   "type": "CIRCUIT_LIGHT_CABIN",
+   "amperes": 0.4,
+   "barre": "BATT_BUS",
+   "ligne": "Ligne_ACCESS"
+  },
+  "Circuit_EPS": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BATT_BUS",
+   "ligne": "Ligne_EPS"
+  },
+  "CircuitPhareTrain": {
+   "type": "CIRCUIT_LIGHT_TAXI",
+   "amperes": 1.6,
+   "barre": "BUS_3",
+   "ligne": "Ligne_TAXI_LIGHT"
+  },
+  "CircuitAtterrissage": {
+   "type": "CIRCUIT_LIGHT_LANDING",
+   "amperes": 1.5,
+   "barre": "BUS_3",
+   "ligne": "Ligne_LH_LDG_LIGHT"
+  },
+  "CircuitAtterrissageDroit": {
+   "type": "CIRCUIT_LIGHT_LANDING",
+   "amperes": 1.5,
+   "barre": "BUS_3",
+   "ligne": "Ligne_RH_LDG_LIGHT"
+  },
+  "Circuit_PULSE_SYST": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.1,
+   "barre": "BUS_3",
+   "ligne": "Ligne_PULSE_SYST"
+  },
+  "Circuit_GND_FAN": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BUS_4",
+   "ligne": "Ligne_GND_FAN",
+   "hors_poste": "EXT_001"
+  },
+  "Circuit_CKPT_FAN": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.5,
+   "barre": "BUS_4",
+   "ligne": "Ligne_CKPT_FAN",
+   "hors_poste": "EXT_002"
+  },
+  "Circuit_CAB_FAN": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.5,
+   "barre": "BUS_4",
+   "ligne": "Ligne_CAB_FAN",
+   "hors_poste": "EXT_003"
+  },
+  "Circuit_COND_FAN": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BUS_4",
+   "ligne": "Ligne_COND_FAN",
+   "hors_poste": "EXT_004"
+  },
+  "Circuit_CABINET": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.1,
+   "barre": "BUS_4",
+   "ligne": "Ligne_CABINET",
+   "hors_poste": "EXT_005"
+  },
+  "Circuit_115_VAC_INVERTER": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BUS_4",
+   "ligne": "Ligne_115_VAC_INVERTER",
+   "hors_poste": "EXT_006"
+  },
+  "Circuit_USB": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.3,
+   "barre": "BUS_4",
+   "ligne": "Ligne_USB",
+   "hors_poste": "EXT_007"
+  },
+  "Circuit_SEATS_HEATERS": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.5,
+   "barre": "BUS_4",
+   "ligne": "Ligne_SEATS_HEATERS",
+   "hors_poste": "EXT_008"
+  },
+  "Circuit_DATA_HUB": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BUS_4",
+   "ligne": "Ligne_DATA_HUB",
+   "hors_poste": "EXT_009"
+  },
+  "Circuit_DIM_WINDOWS": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.2,
+   "barre": "BUS_4",
+   "ligne": "Ligne_DIM_WINDOWS",
+   "hors_poste": "EXT_010"
+  },
+  "Circuit_115_VAC_PLUG": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.1,
+   "barre": "BUS_4",
+   "ligne": "Ligne_115_VAC_PLUG",
+   "hors_poste": "EXT_011"
+  },
+  "Circuit_HEATERS_CMD": {
+   "type": "CIRCUIT_XML",
+   "amperes": 0.1,
+   "barre": "BUS_4",
+   "ligne": "Ligne_HEATERS_CMD",
+   "hors_poste": "EXT_012"
+  },
+  "CircuitPanneau": {
+   "type": "CIRCUIT_GENERAL_PANEL",
+   "conso": "ConsoLegere",
+   "barre": "BusPrincipal",
+   "ligne": "LignePanneau"
+  },
+  "CircuitDemarreur": {
+   "type": "CIRCUIT_STARTER",
+   "conso": "ConsoDemarreur",
+   "barre": "BusPrincipal",
+   "ligne": "LigneDemarreur"
+  },
+  "CircuitAvionique": {
+   "type": "CIRCUIT_AVIONICS",
+   "conso": "ConsoLegere",
+   "barre": "BusPrincipal",
+   "ligne": "LigneAvionique"
+  }
+ },
+ "lignes": {
+  "Ligne_AP_SERVOS": [
+   "BUS_1",
+   "Circuit_AP_SERVOS",
+   7.5
+  ],
+  "Ligne_FLAPS": [
+   "BUS_1",
+   "CircuitVolets",
+   20
+  ],
+  "Ligne_AIL_TRIM": [
+   "BUS_1",
+   "Circuit_AIL_TRIM",
+   3
+  ],
+  "Ligne_RUD_TRIM": [
+   "BUS_1",
+   "Circuit_RUD_TRIM",
+   3
+  ],
+  "Ligne_LDG_GEAR": [
+   "BUS_2",
+   "CircuitTrain",
+   35
+  ],
+  "Ligne_MASTER": [
+   "BUS_4",
+   "Circuit_MASTER",
+   1
+  ],
+  "Ligne_PFD_1": [
+   "ESS_BUS_1",
+   "Circuit_PFD_1",
+   5
+  ],
+  "Ligne_COM_1": [
+   "ESS_BUS_1",
+   "Circuit_COM_1",
+   7.5
+  ],
+  "Ligne_GPS_NAV_1": [
+   "ESS_BUS_1",
+   "Bus_GPS_NAV_1",
+   5
+  ],
+  "Fil_GPS_NAV_1": [
+   "Bus_GPS_NAV_1",
+   "Circuit_GPS_NAV_1",
+   null
+  ],
+  "Fil_GPS_1": [
+   "Bus_GPS_NAV_1",
+   "Circuit_GPS_1",
+   null
+  ],
+  "Ligne_ADC_1": [
+   "ESS_BUS_1",
+   "Circuit_ADC_1",
+   3
+  ],
+  "Ligne_ENGINE_AIRFRAME_1": [
+   "ESS_BUS_1",
+   "Circuit_ENGINE_AIRFRAME_1",
+   5
+  ],
+  "Ligne_ENGINE_AIRFRAME_2": [
+   "ESS_BUS_1",
+   "Circuit_ENGINE_AIRFRAME_2",
+   5
+  ],
+  "Ligne_FUEL_GAGE_1": [
+   "ESS_BUS_1",
+   "Circuit_FUEL_GAGE_1",
+   3
+  ],
+  "Ligne_FUEL_GAGE_2": [
+   "ESS_BUS_1",
+   "Circuit_FUEL_GAGE_2",
+   3
+  ],
+  "Ligne_FADEC_CH_A": [
+   "ESS_BUS_1",
+   "Circuit_FADEC_CH_A",
+   7.5
+  ],
+  "Ligne_PASS_MASKS": [
+   "ESS_BUS_2",
+   "Circuit_PASS_MASKS",
+   3
+  ],
+  "Ligne_STBY_INSTR": [
+   "ESS_BUS_2",
+   "Circuit_STBY_INSTR",
+   3
+  ],
+  "Ligne_AUDIO": [
+   "ESS_BUS_2",
+   "Circuit_AUDIO",
+   5
+  ],
+  "Ligne_TOUCH_CTRL_1": [
+   "ESS_BUS_2",
+   "Circuit_TOUCH_CTRL_1",
+   3
+  ],
+  "Ligne_XPDR_1": [
+   "ESS_BUS_2",
+   "Circuit_XPDR_1",
+   3
+  ],
+  "Ligne_AHRS_1": [
+   "ESS_BUS_2",
+   "Circuit_AHRS_1",
+   3
+  ],
+  "Ligne_LDG_SIG": [
+   "ESS_BUS_2",
+   "Circuit_LDG_SIG",
+   3
+  ],
+  "Ligne_CPCS_PWR1": [
+   "ESS_BUS_2",
+   "Circuit_CPCS_PWR1",
+   2
+  ],
+  "Ligne_CAB_BLEED": [
+   "ESS_BUS_2",
+   "Circuit_CAB_BLEED",
+   5
+  ],
+  "Ligne_AP_CTRL": [
+   "BUS_1",
+   "Circuit_AP_CTRL",
+   5
+  ],
+  "Ligne_PFD_2": [
+   "BUS_1",
+   "Circuit_PFD_2",
+   5
+  ],
+  "Ligne_COM_2": [
+   "BUS_1",
+   "Circuit_COM_2",
+   7.5
+  ],
+  "Ligne_GPS_NAV_2": [
+   "BUS_1",
+   "Bus_GPS_NAV_2",
+   5
+  ],
+  "Fil_GPS_NAV_2": [
+   "Bus_GPS_NAV_2",
+   "Circuit_GPS_NAV_2",
+   null
+  ],
+  "Fil_GPS_2": [
+   "Bus_GPS_NAV_2",
+   "Circuit_GPS_2",
+   null
+  ],
+  "Ligne_ADC_2": [
+   "BUS_1",
+   "Circuit_ADC_2",
+   3
+  ],
+  "Ligne_XPDR_2": [
+   "BUS_1",
+   "Circuit_XPDR_2",
+   3
+  ],
+  "Ligne_VDL": [
+   "BUS_1",
+   "Circuit_VDL",
+   10
+  ],
+  "Ligne_IGNITION": [
+   "ESS_BUS_2",
+   "Circuit_IGNITION",
+   7.5
+  ],
+  "Ligne_AIRFRAME_DE_ICE": [
+   "BUS_1",
+   "Circuit_AIRFRAME_DE_ICE",
+   5
+  ],
+  "Ligne_INERT_DE_ICE": [
+   "BUS_1",
+   "Circuit_INERT_DE_ICE",
+   2
+  ],
+  "Ligne_R_WS_DE_ICE": [
+   "BUS_1",
+   "Circuit_R_WS_DE_ICE",
+   10
+  ],
+  "Ligne_PITOT_L": [
+   "BUS_1",
+   "Circuit_PITOT_L",
+   10
+  ],
+  "Ligne_TOUCH_CTRL_2": [
+   "BUS_1",
+   "Circuit_TOUCH_CTRL_2",
+   3
+  ],
+  "Ligne_AHRS_2": [
+   "BUS_1",
+   "Circuit_AHRS_2",
+   3
+  ],
+  "Ligne_STROBE_LIGHT": [
+   "BUS_1",
+   "CircuitEclats",
+   7.5
+  ],
+  "Ligne_SHAKER": [
+   "BUS_1",
+   "Circuit_SHAKER",
+   2
+  ],
+  "Ligne_HOME_SAFE": [
+   "BUS_1",
+   "Circuit_HOME_SAFE",
+   5
+  ],
+  "Ligne_ICE_DETEC": [
+   "BUS_2",
+   "Circuit_ICE_DETEC",
+   15
+  ],
+  "Ligne_PROP_DE_ICE": [
+   "BUS_2",
+   "Circuit_PROP_DE_ICE",
+   15
+  ],
+  "Ligne_ICE_LIGHT": [
+   "BUS_2",
+   "CircuitGivre",
+   3
+  ],
+  "Ligne_FLAPS_SIG": [
+   "BUS_2",
+   "Circuit_FLAPS_SIG",
+   3
+  ],
+  "Ligne_AIR_COND": [
+   "BUS_2",
+   "Circuit_AIR_COND",
+   5
+  ],
+  "Ligne_CPCS_PWR2": [
+   "BUS_2",
+   "Circuit_CPCS_PWR2",
+   2
+  ],
+  "Ligne_A_C_COMP": [
+   "BUS_2",
+   "Circuit_A_C_COMP",
+   5
+  ],
+  "Ligne_NAV_RECOG_LIGHT": [
+   "BUS_2",
+   "Bus_NAV_RECOG_LIGHT",
+   3
+  ],
+  "Fil_Navigation": [
+   "Bus_NAV_RECOG_LIGHT",
+   "CircuitNavigation",
+   null
+  ],
+  "Fil_Reconnaissance": [
+   "Bus_NAV_RECOG_LIGHT",
+   "CircuitReconnaissance",
+   null
+  ],
+  "Ligne_CABIN_DOORS": [
+   "BUS_2",
+   "Circuit_CABIN_DOORS",
+   3
+  ],
+  "Ligne_FADEC_CH_B": [
+   "BUS_2",
+   "Circuit_FADEC_CH_B",
+   7.5
+  ],
+  "Ligne_MFD": [
+   "BUS_2",
+   "Circuit_MFD",
+   5
+  ],
+  "Ligne_CABIN": [
+   "BUS_2",
+   "Bus_CABIN",
+   3
+  ],
+  "Fil_Cabine": [
+   "Bus_CABIN",
+   "CircuitCabine",
+   null
+  ],
+  "Fil_CABIN": [
+   "Bus_CABIN",
+   "Circuit_CABIN",
+   null
+  ],
+  "Fil_PLAFONNIER_G": [
+   "Bus_CABIN",
+   "Circuit_PLAFONNIER_G",
+   null
+  ],
+  "Fil_PLAFONNIER_D": [
+   "Bus_CABIN",
+   "Circuit_PLAFONNIER_D",
+   null
+  ],
+  "Ligne_PANEL_LIGHT": [
+   "BUS_2",
+   "Bus_PANEL_LIGHT",
+   3
+  ],
+  "Fil_PANEL_LIGHT": [
+   "Bus_PANEL_LIGHT",
+   "Circuit_PANEL_LIGHT",
+   null
+  ],
+  "Fil_PEDESTAL": [
+   "Bus_PANEL_LIGHT",
+   "Circuit_PEDESTAL",
+   null
+  ],
+  "Fil_CB_LIGHT": [
+   "Bus_PANEL_LIGHT",
+   "Circuit_CB_LIGHT",
+   null
+  ],
+  "Ligne_TAS": [
+   "BUS_2",
+   "Circuit_TAS",
+   7.5
+  ],
+  "Ligne_WXR": [
+   "BUS_2",
+   "Circuit_WXR",
+   5
+  ],
+  "Ligne_DATA_LINK": [
+   "BUS_2",
+   "Circuit_DATA_LINK",
+   5
+  ],
+  "Ligne_LDG_CONT": [
+   "BUS_2",
+   "Circuit_LDG_CONT",
+   3
+  ],
+  "Ligne_SATCOM": [
+   "BUS_2",
+   "Circuit_SATCOM",
+   3
+  ],
+  "Ligne_SATCOM_HEATER": [
+   "BUS_2",
+   "Circuit_SATCOM_HEATER",
+   3
+  ],
+  "Ligne_OXYGEN_PRESS": [
+   "BUS_3",
+   "Circuit_OXYGEN_PRESS",
+   3
+  ],
+  "Ligne_L_WS_DE_ICE": [
+   "BUS_3",
+   "Circuit_L_WS_DE_ICE",
+   10
+  ],
+  "Ligne_PITOT_R_STALL": [
+   "BUS_3",
+   "Circuit_PITOT_R_STALL",
+   15
+  ],
+  "Ligne_AOA": [
+   "BUS_3",
+   "Circuit_AOA",
+   2
+  ],
+  "Ligne_RADIO_ALTI": [
+   "BUS_3",
+   "Circuit_RADIO_ALTI",
+   3
+  ],
+  "Ligne_DME": [
+   "BUS_3",
+   "Circuit_DME",
+   3
+  ],
+  "Ligne_FUEL_SEL": [
+   "BUS_3",
+   "Circuit_FUEL_SEL",
+   3
+  ],
+  "Ligne_AUX_BP": [
+   "BUS_3",
+   "CircuitPompeCarburant",
+   5
+  ],
+  "Ligne_EMER_LIGHT": [
+   "BATT_BUS",
+   "Circuit_EMER_LIGHT",
+   3
+  ],
+  "Ligne_GND_CLR": [
+   "BATT_BUS",
+   "Circuit_GND_CLR",
+   3
+  ],
+  "Ligne_ACCESS": [
+   "BATT_BUS",
+   "Bus_ACCESS",
+   5
+  ],
+  "Fil_Coffre": [
+   "Bus_ACCESS",
+   "CircuitCoffre",
+   null
+  ],
+  "Fil_ACCESS": [
+   "Bus_ACCESS",
+   "Circuit_ACCESS",
+   null
+  ],
+  "Ligne_EPS": [
+   "BATT_BUS",
+   "Circuit_EPS",
+   7.5
+  ],
+  "Ligne_TAXI_LIGHT": [
+   "BUS_3",
+   "CircuitPhareTrain",
+   3
+  ],
+  "Ligne_LH_LDG_LIGHT": [
+   "BUS_3",
+   "CircuitAtterrissage",
+   3
+  ],
+  "Ligne_RH_LDG_LIGHT": [
+   "BUS_3",
+   "CircuitAtterrissageDroit",
+   3
+  ],
+  "Ligne_PULSE_SYST": [
+   "BUS_3",
+   "Circuit_PULSE_SYST",
+   3
+  ],
+  "Ligne_ESS_BUS_1": [
+   "BusPrincipal",
+   "ESS_BUS_1",
+   40
+  ],
+  "Ligne_ESS_BUS_2": [
+   "BusPrincipal",
+   "ESS_BUS_2",
+   10
+  ],
+  "Ligne_GND_FAN": [
+   "BUS_4",
+   "Circuit_GND_FAN",
+   5
+  ],
+  "Ligne_CKPT_FAN": [
+   "BUS_4",
+   "Circuit_CKPT_FAN",
+   5
+  ],
+  "Ligne_CAB_FAN": [
+   "BUS_4",
+   "Circuit_CAB_FAN",
+   5
+  ],
+  "Ligne_COND_FAN": [
+   "BUS_4",
+   "Circuit_COND_FAN",
+   5
+  ],
+  "Ligne_CABINET": [
+   "BUS_4",
+   "Circuit_CABINET",
+   5
+  ],
+  "Ligne_115_VAC_INVERTER": [
+   "BUS_4",
+   "Circuit_115_VAC_INVERTER",
+   10
+  ],
+  "Ligne_USB": [
+   "BUS_4",
+   "Circuit_USB",
+   5
+  ],
+  "Ligne_SEATS_HEATERS": [
+   "BUS_4",
+   "Circuit_SEATS_HEATERS",
+   15
+  ],
+  "Ligne_DATA_HUB": [
+   "BUS_4",
+   "Circuit_DATA_HUB",
+   5
+  ],
+  "Ligne_DIM_WINDOWS": [
+   "BUS_4",
+   "Circuit_DIM_WINDOWS",
+   5
+  ],
+  "Ligne_115_VAC_PLUG": [
+   "BUS_4",
+   "Circuit_115_VAC_PLUG",
+   5
+  ],
+  "Ligne_HEATERS_CMD": [
+   "BUS_4",
+   "Circuit_HEATERS_CMD",
+   5
+  ],
+  "LignePanneau": [
+   "BusPrincipal",
+   "CircuitPanneau",
+   null
+  ],
+  "LigneDemarreur": [
+   "BusPrincipal",
+   "CircuitDemarreur",
+   null
+  ],
+  "LigneAvionique": [
+   "BusPrincipal",
+   "CircuitAvionique",
+   null
+  ],
+  "LigneBatterie": [
+   "BatteriePrincipale",
+   "BusPrincipal",
+   null
+  ],
+  "LigneBatterieDirecte": [
+   "BatterieDirecte",
+   "BATT_BUS",
+   null
+  ],
+  "LigneBattBus": [
+   "BusPrincipal",
+   "BATT_BUS",
+   null,
+   "DiodeBattBus"
+  ],
+  "LigneGeneratrice": [
+   "GeneratricePrincipale",
+   "BusPrincipal",
+   null
+  ],
+  "LigneGeneratriceSecours": [
+   "GeneratriceSecours",
+   "BusPrincipal",
+   null
+  ],
+  "LigneGroupeParc": [
+   "GroupeParc",
+   "BusPrincipal",
+   null
+  ],
+  "Ligne_TIE": [
+   "BusPrincipal",
+   "BusDeleste",
+   null
+  ],
+  "Ligne_BUS_1": [
+   "BusDeleste",
+   "BUS_1",
+   null
+  ],
+  "Ligne_BUS_2": [
+   "BusDeleste",
+   "BUS_2",
+   null
+  ],
+  "Ligne_BUS_3": [
+   "BusDeleste",
+   "BUS_3",
+   null
+  ],
+  "Ligne_BUS_4": [
+   "BusDeleste",
+   "BUS_4",
+   null
+  ],
+  "Ligne_BUS_5": [
+   "BusDeleste",
+   "BUS_5",
+   null
+  ]
+ },
+ "petites_barres": [
+  "Bus_GPS_NAV_1",
+  "Bus_GPS_NAV_2",
+  "Bus_NAV_RECOG_LIGHT",
+  "Bus_CABIN",
+  "Bus_PANEL_LIGHT",
+  "Bus_ACCESS"
+ ],
+ "rang": {
+  "LIGHT_RECOGNITION": [
+   "CircuitCabine",
+   "CircuitReconnaissance"
+  ],
+  "LIGHT_LANDING": [
+   "CircuitAtterrissage",
+   "CircuitAtterrissageDroit"
+  ],
+  "LIGHT_CABIN": [
+   "Circuit_CABIN",
+   "Circuit_ACCESS",
+   "Circuit_PLAFONNIER_G",
+   "Circuit_PLAFONNIER_D"
+  ],
+  "LIGHT_PANEL": [
+   "Circuit_PANEL_LIGHT",
+   "Circuit_CB_LIGHT"
+  ],
+  "PITOT_HEAT": [
+   "Circuit_PITOT_L",
+   "Circuit_PITOT_R_STALL"
+  ],
+  "COM": [
+   "Circuit_COM_1",
+   "Circuit_COM_2"
+  ],
+  "NAV": [
+   "Circuit_GPS_NAV_1",
+   "Circuit_GPS_NAV_2"
+  ],
+  "GPS": [
+   "Circuit_GPS_1",
+   "Circuit_GPS_2"
+  ],
+  "PFD": [
+   "Circuit_PFD_1",
+   "Circuit_PFD_2"
+  ],
+  "ADC_AHRS": [
+   "Circuit_ADC_1",
+   "Circuit_AHRS_1",
+   "Circuit_ADC_2",
+   "Circuit_AHRS_2"
+  ]
+ }
+}

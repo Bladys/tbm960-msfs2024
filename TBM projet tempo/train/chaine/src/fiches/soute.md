@@ -1,0 +1,24 @@
+# Module `soute` : puits du train et morceau de ventre (tout en FIXE, atlas S). Cible 20 000 triangles, maximum 26 000
+
+## Ce que montrent les vidéos (TBM 900, puits vu de l'arrière) et la photo officielle
+Devant la cloison pare-feu (a > −74,1), le puits est ouvert sur le compartiment moteur : on y voit les attaches de la jambe, le vérin, l'arbre des trappes, le dessous du conduit d'air. Derrière, c'est un **caisson fermé**, plafond et parois peints kaki ou crème, dont le bord avant inférieur du plafond porte un gros **bourrelet matelassé**. Le pneu rentré l'occupe.
+
+## Pièces à faire (H ; cotes `K.CAISSON`, `DEMI_SOUTE`, `A_CAISSON`, `DECOUPE_CLOISON`, `A_PUITS_AR`, `paroi_puits`, `RESSORT`)
+1. **PUITS_CAISSON** (`soute_kaki`, épaisseur 0,10, `pas de face unique`) : plafond à y −8,90, parois latérales à |x| 7,40, paroi arrière inclinée suivant `K.CAISSON`, jusqu'à la peau du ventre ; raidisseurs, rangées de rivets, **joint transversal cousu ou lacé** devant la paroi arrière, deux joints horizontaux de la paroi arrière à y −9,7 et −19,3, congés aux angles.
+2. **PUITS_CADRE** (`soute_blanc`) : cadre autour de la découpe de la cloison (`K.DECOUPE_CLOISON`), côté arrière, a −75,2 à −75,8, larges de 0,9, vis ; gros **bourrelet** kaki r 0,45 sous le bord supérieur ; deux montants verticaux blancs à rangée de fixations.
+3. **PUITS_GAINE_ORANGE** (`silicone_orange`) : grosse gaine ronde Ø 4,2 en silicone rouge orangé, bouche sombre tournée vers l'arrière et le bas, en haut à GAUCHE : autour de x 3,2 à 6,9, y −9,6 à −13,8, a −76 à −88 (hors du passage du pneu : |x| < 2,75 pour y < −9,9, et de la fourche rentrée : x 2,6 à 5,1 pour y < −15,2), collier en bande sombre à trois fixations cadmium jaune.
+4. **PUITS_PASSE_CLOISON** (`caoutchouc_noir`) : passe-cloison rond noir dans la paroi arrière, autour du tube à ressort : H (−4,40 ; −23,00), trou r 0,95, soufflet court ; plaque et vis.
+5. **PUITS_DETAILS** : tube blanc r 0,9 avec une tête de boulon six pans sur le côté, qui traverse vers la paroi arrière (haut du caisson, à droite) ; petite tige noire à rotule (−1,2 à −3 ; −14 ; −70 à −73) ; tube gris courbe à gauche ; à droite plaque verticale blanche à gros boulon cadmium jaune, tuyaux noirs le long de la paroi, colliers ; ne gêne pas les flexibles du vérin (H, x −5,2 à −7,0 ; y −14 à −19).
+6. **PUITS_SEUIL_AV** : traverse avant de l'ouverture à a −45,05 à −45,6, au-dessus de la peau (peau + 0,32 à + 1,2), blanche, vis.
+7. **VENTRE_ARRIERE** : morceau de fuselage derrière le capot, a −77,35 à −97,5, |x| ≤ 14,6 (`K.BANDE_VENTRE`), peau extérieure = `peau_ventre`, épaisseur 0,10, `ventre_noir` dehors, `soute_kaki` dedans : ouverture du puits jusqu'à a = `K.A_PUITS_AR` (−91,80), bord arrière droit et transversal, coins arrondis (r 0,8), bord replié de 0,28 in ; le long des côtés |x| = `K.paroi_puits(a)`. Joint avec la virole du capot à a −77,35 (jeu 0,04). Ce morceau sera remplacé plus tard par le fuselage : garde-le en objets séparés, nommés VENTRE_…
+   Détails : rangées de vis cruciformes parallèles à la charnière (0,45 in du bord et le long des joints) ; disque blanc percé dans un logement rond noir juste en dehors de l'arrière de la porte GAUCHE (purge), panneau à contour noir arrondi ; plus en arrière et en dehors, à gauche, le portillon de prise de parc hexagonal allongé avec loquet noir (si |x| ≤ 14,6) ; trois petits tuyaux de drain près du coin arrière extérieur de la porte gauche ; repère de vérinage (rond blanc, texte « JACK POINT ») au bras 2,985 m (a −74,3 : sur le capot, donc à laisser au module `capot` si a > −77,35).
+8. **PUITS_VISSERIE** (niv 1).
+
+## Règles
+- Pneu rentré : cylindre |x| ≤ 2,46 (6,2 in de rayon) et ≤ 2,1 (6,94 in), centre (0 ; −17,16 ; −83,89) : laisse 0,6 in autour. Bras de fourche rentré : x 2,84 à 4,67 et moyeu jusqu'à 5,0, y −15,6 à −18,7, a −75 à −85. Vérin : (−4,35 ; −19,5 ; −79,4), r 1,475, et son support sur la paroi droite. Tube à ressort : de (−2,96 ; −23,2 ; −73) à (−4,40 ; −23,0 ; −92), r 0,86 au collier.
+- Vérifie avec `corps`, `bas`, `roue`, `verin`, `direction` s'ils existent : `etats=retrait`.
+- Les parois sont vues de l'intérieur du puits et, une fois le capot ouvert ou caché, de l'extérieur : donne-leur une épaisseur.
+
+## Photos à ouvrir
+`W/train/photos/z1ljcq.jpg`, `kccrtt.jpg`, `kg2lec.jpg`, `q6gymc.jpg`, `W/train/puits_z1ljcq.jpg`, `puits_q6gymc.jpg`, `W/train/photos/puits_ar_1872_grand.jpg`, `puits_ar_1899_grand.jpg`, `puits_ar_planche.jpg`, `porte_g_ext_1820.jpg`, `e1nbhw.jpg`, `nfe0kb.jpg`, `q004v5.jpg`, `W/train/vues/gar_tout.jpg`, `gar_haut.jpg`, `W/train/g1.jpg`, `W/bas/war_well.jpg`, `W/bas/atti_well.jpg`, `W/bas/xg_up.jpg`, `xg_up2.jpg`, `xo_up.jpg`, `W/train/planche_ventre.jpg`, `W/bas/dstrip1.jpg` à `dstrip3.jpg` (ventre), `W/bas/dh_drain.jpg`.
+Comparer avec : `photos=gar_tout,gar_haut`, vues libres sous l'angle de `z1ljcq.jpg` (de l'arrière et d'en bas, vers l'avant) et de `puits_ar_1872_grand.jpg`.

@@ -1,0 +1,3 @@
+import bpy,numpy as np; T="H:/TBM 980/TBM 960/TBM projet tempo/"
+with bpy.data.libraries.load(T+"cockpit_d/zones/planche_centre/sortie/planche_centre_bas.blend") as (a,b): b.objects=[x for x in a.objects if x=="DRO_012_FIXE"]
+o=bpy.data.objects["DRO_012_FIXE"]; m=o.data; m.calc_loop_triangles(); print([l.name for l in m.uv_layers],[x.name for x in m.materials]); u=np.zeros(2*len(m.loops)); m.uv_layers[0].data.foreach_get("uv",u); u=u.reshape(-1,2); t=np.zeros(3*len(m.loop_triangles),int); m.loop_triangles.foreach_get("loops",t); np.save(T+"refonte/retours_copie6/console/repare/uv_casier.npy",u[t].reshape(-1,3,2)); print(len(t)//3)

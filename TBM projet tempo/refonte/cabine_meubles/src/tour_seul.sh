@@ -1,0 +1,4 @@
+# un tour en un seul Blender : bash refonte/cabine_meubles/src/tour_seul.sh <definition> <etapes> <dossier d'images>      suivi : refonte/essais/cabine_meubles_b/journaux/tour.log, finit par TOUR FINI
+cd "/h/TBM 980/TBM 960/TBM projet tempo"; . refonte/env.sh; export W PY_PROJET="$PY" LIMITE=14000 ATLAS=$1; EB="$RP/essais/cabine_meubles_b"; mkdir -p "$EB/journaux" "$EB/projet/texture"
+case $2 in *p*) bash refonte/outils/essai_module.sh cabine_meubles_b cabine_meubles G $1 d; cd "/h/TBM 980/TBM 960/TBM projet tempo"; for n in TBM960_CABINE_MEUBLES TBM960_ETIQUETTES; do rm -f "$EB/projet/texture/${n}_"{ALBD,COMP,NORM}.png; done;; esac      # textures communes en liens, les miennes seront ecrites a neuf
+F=$("$PY" -X utf8 -B refonte/cabine_meubles/src/tour.py "$@" | tr -d '\r'); bl "$R/sieges/enchaine.py" "$F" > "$EB/journaux/tour.log" 2>&1; echo "sorti $(date +%H:%M:%S)" >> "$EB/journaux/tour.log"

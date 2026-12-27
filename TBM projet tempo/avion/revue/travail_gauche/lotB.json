@@ -1,0 +1,12 @@
+[
+ {"nom": "g03_porte_pilote", "centre": [26, 4, -128], "dir": [1, 0.05, 0.05], "large": 56},
+ {"nom": "g05_bande_porte_cabine", "centre": [26, 2, -205], "dir": [1, 0.0, 0.0], "large": 56},
+ {"nom": "g08_racine_derive", "centre": [14, 22, -310], "dir": [1, 0.15, -0.05], "large": 70},
+ {"nom": "v03_ventre_ar", "centre": [0, -20, -245], "dir": [0.25, -1, -0.05], "large": 80, "soleil": [0.4, -0.8, 0.4]},
+ {"nom": "v04_ventre_queue", "centre": [0, -5, -320], "dir": [0.35, -1, -0.05], "large": 100, "soleil": [0.4, -0.8, 0.4]},
+ {"nom": "t02_toit_av", "centre": [0, 34, -160], "dir": [0.35, 1, 0.1], "large": 70},
+ {"nom": "g04_hublots_av", "centre": [26, 18, -165], "dir": [1, 0.1, 0.0], "large": 56},
+ {"nom": "g02_coffre", "centre": [24, 0, -88], "dir": [1, 0.0, 0.05], "large": 40},
+ {"nom": "g06_poignee_cabine", "centre": [26, 2, -222], "dir": [1, 0.0, 0.05], "large": 30},
+ {"nom": "g09_queue_bande", "centre": [10, 8, -345], "dir": [1, 0.05, -0.1], "large": 60}
+]

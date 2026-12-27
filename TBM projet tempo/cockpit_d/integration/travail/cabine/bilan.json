@@ -1,0 +1,323 @@
+[
+ {
+  "niveau": 0,
+  "avant": 586036,
+  "apres": 534225,
+  "noeuds": {
+   "CABINE_MESH TBM960_CABINE": [
+    107862,
+    61361,
+    912
+   ],
+   "CABINE_PLAFONNIERS": [
+    792,
+    288,
+    0
+   ],
+   "FUSELAGE_MESH (inscriptions)": [
+    7006,
+    2624,
+    0
+   ],
+   "PORTE_PILOTE_MESH TBM960_CABINE (buse de la bouche d'air)": [
+    14846,
+    14422,
+    0
+   ]
+  },
+  "pieces": [
+   [
+    "(neuve)",
+    0,
+    33176
+   ],
+   [
+    "CABINE_ACCOUDOIR_DROIT",
+    756,
+    0
+   ],
+   [
+    "CABINE_ARCHE",
+    428,
+    462
+   ],
+   [
+    "CABINE_ARMOIRES",
+    0,
+    1400
+   ],
+   [
+    "CABINE_BOUCHES_AIR",
+    1888,
+    3040
+   ],
+   [
+    "CABINE_CADRES_ECRANS",
+    2540,
+    0
+   ],
+   [
+    "CABINE_CASQUETTE",
+    1698,
+    0
+   ],
+   [
+    "CABINE_COFFRET_PLAFOND",
+    1920,
+    0
+   ],
+   [
+    "CABINE_COMMANDES",
+    4024,
+    0
+   ],
+   [
+    "CABINE_DISJONCTEURS",
+    172,
+    0
+   ],
+   [
+    "CABINE_DISJONCTEURS_POUSSOIRS",
+    1514,
+    0
+   ],
+   [
+    "CABINE_ECRANS",
+    140,
+    0
+   ],
+   [
+    "CABINE_EXTINCTEUR",
+    680,
+    0
+   ],
+   [
+    "CABINE_GARNI_HAUT_D",
+    1143,
+    3533
+   ],
+   [
+    "CABINE_GARNI_HAUT_G",
+    767,
+    2885
+   ],
+   [
+    "CABINE_HARNAIS",
+    2136,
+    0
+   ],
+   [
+    "CABINE_MASQUES_EQUIPAGE",
+    6148,
+    0
+   ],
+   [
+    "CABINE_MUR_BAS_D",
+    130,
+    1758
+   ],
+   [
+    "CABINE_MUR_BAS_G",
+    130,
+    1330
+   ],
+   [
+    "CABINE_PALONNIERS",
+    632,
+    0
+   ],
+   [
+    "CABINE_PARE_SOLEIL_BRAS",
+    1024,
+    0
+   ],
+   [
+    "CABINE_PAROIS_POSTE",
+    1928,
+    0
+   ],
+   [
+    "CABINE_PIEDS_PILOTES",
+    1856,
+    0
+   ],
+   [
+    "CABINE_PLAFOND",
+    928,
+    448
+   ],
+   [
+    "CABINE_PLANCHE",
+    1482,
+    0
+   ],
+   [
+    "CABINE_PLANCHER",
+    26,
+    1012
+   ],
+   [
+    "CABINE_PYLONE",
+    798,
+    0
+   ],
+   [
+    "CABINE_RAILS",
+    144,
+    498
+   ],
+   [
+    "CABINE_SIEGES_PILOTES",
+    7640,
+    0
+   ],
+   [
+    "CABINE_SURPIQURES_PILOTES",
+    912,
+    0
+   ],
+   [
+    "CABINE_TABLETTES",
+    16,
+    856
+   ],
+   [
+    "CABINE_TRAPPE_TRAIN",
+    40,
+    0
+   ],
+   [
+    "CABINE_VIS",
+    1140,
+    0
+   ],
+   [
+    "VITRE_DROITE_AERATEUR",
+    212,
+    0
+   ],
+   [
+    "VITRE_DROITE_CADRE_INT",
+    1518,
+    0
+   ],
+   [
+    "VITRE_HUBLOT_CADRE_FUS",
+    0,
+    3740
+   ],
+   [
+    "VITRE_PB_CADRE_INT",
+    2000,
+    0
+   ],
+   [
+    "VITRE_PB_MONTANT_INT",
+    276,
+    0
+   ],
+   [
+    "PP_HABILLAGE_CLAIR",
+    0,
+    2636
+   ],
+   [
+    "PP_HABILLAGE_GRIS",
+    0,
+    1610
+   ],
+   [
+    "VITRE_PB_DEGIVRAGE",
+    0,
+    692
+   ]
+  ],
+  "modeles": {
+   "TBM960_FUSELAGE": []
+  }
+ },
+ {
+  "niveau": 1,
+  "avant": 88329,
+  "apres": 80711,
+  "noeuds": {
+   "CABINE_MESH TBM960_CABINE": [
+    19175,
+    12061,
+    312
+   ],
+   "CABINE_PLAFONNIERS": [
+    792,
+    288,
+    0
+   ]
+  },
+  "pieces": [],
+  "modeles": {
+   "TBM960_FUSELAGE": []
+  }
+ },
+ {
+  "niveau": 2,
+  "avant": 25933,
+  "apres": 24791,
+  "noeuds": {
+   "CABINE_MESH TBM960_CABINE": [
+    3770,
+    2792,
+    162
+   ],
+   "CABINE_PLAFONNIERS": [
+    268,
+    104,
+    0
+   ]
+  },
+  "pieces": [],
+  "modeles": {
+   "TBM960_FUSELAGE": []
+  }
+ },
+ {
+  "niveau": 3,
+  "avant": 11573,
+  "apres": 11273,
+  "noeuds": {
+   "CABINE_MESH TBM960_CABINE": [
+    1558,
+    1302,
+    164
+   ],
+   "CABINE_PLAFONNIERS": [
+    78,
+    34,
+    0
+   ]
+  },
+  "pieces": [],
+  "modeles": {
+   "TBM960_FUSELAGE": []
+  }
+ },
+ {
+  "niveau": 4,
+  "avant": 6224,
+  "apres": 6103,
+  "noeuds": {
+   "CABINE_MESH TBM960_CABINE": [
+    696,
+    595,
+    104
+   ],
+   "CABINE_PLAFONNIERS": [
+    36,
+    16,
+    0
+   ]
+  },
+  "pieces": [],
+  "modeles": {
+   "TBM960_FUSELAGE": []
+  }
+ }
+]

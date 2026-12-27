@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{831aa038-9a7d-4c8d-a7b7-c09d38f3dcec}" version="1.1">
+	<LODS>
+		<LOD minSize="60.0" ModelFile="TBM960_HELICE_LOD0.gltf"/>
+		<LOD minSize="25.0" ModelFile="TBM960_HELICE_LOD1.gltf"/>
+		<LOD minSize="8.0" ModelFile="TBM960_HELICE_LOD2.gltf"/>
+		<LOD minSize="2.0" ModelFile="TBM960_HELICE_LOD3.gltf"/>
+		<LOD minSize="0.0" ModelFile="TBM960_HELICE_LOD4.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Au-dessus de 20 tr/min, la version d'un seul maillage et d'un seul matériau (flou de rotation) remplace la version détaillée au cône séparé -->
+		<Component ID="HELICE_VERSIONS">
+			<UseTemplate Name="ASOBO_ET_ENGINE_Propeller_Model_Swap_RPM_Template">
+				<ENG_ID>1</ENG_ID>
+				<RPM_THRESHOLD>20</RPM_THRESHOLD>
+				<NODE_VISIBLE_AT_HIGH_RPM>PROP_ROTATION</NODE_VISIBLE_AT_HIGH_RPM>
+				<NODE_VISIBLE_AT_LOW_RPM>PROP_DETAIL</NODE_VISIBLE_AT_LOW_RPM>
+			</UseTemplate>
+		</Component>
+		<!-- Calage des pales : image = 90 moins l'angle à la station 30 in. Drapeau 86,1° = image 3,9 ; petit pas 19,5° = 70,5 ; inversion -9,3° = 99,3.
+		     Pendant les phases de drapeau, l'angle de l'automatisme HELICE_REGIME l'emporte s'il est plus grand que celui du simulateur -->
+		<Component ID="HELICE_CALAGE">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>PROPELLER_PITCH</ANIM_NAME>
+				<ANIM_CODE>90 (A:PROP BETA:1, degrees) (L:1:TBM960_BETA, number) 11 &gt; (L:1:TBM960_BETA, number) 100 + * 100 - max - dnor</ANIM_CODE>
+				<ANIM_LENGTH>360</ANIM_LENGTH>
+				<ANIM_LAG>100</ANIM_LAG>
+				<ANIM_WRAP>True</ANIM_WRAP>
+			</UseTemplate>
+		</Component>
+		<!-- Départ, régime et arrêt de l'hélice, d'après des films du TBM 960 : pales en drapeau moteur arrêté ; carburant 6,8 s après l'appui sur le démarreur, comme sur la bande de démarrage ; sortie du drapeau en 16 à 17 s
+		     dès que le générateur de gaz passe 46,5 pour cent ; retour au drapeau en 2,8 s à la coupure. L:1:TBM960_DEPART vaut 1 de l'allumage au ralenti : la bande de démarrage s'en sert. L:1:TBM960_GND_FEATHER_DEMANDE mis à 1 : drapeau au sol, moteur au ralenti (futur bouton du poste).
+		     Il faut always_execute_model_behavior=1 dans attached_objects.cfg, et beta_forced_prop_pitch_rate=0 dans engines.cfg. Sans cet automatisme, le moteur démarre quand même.
+		     Le TBM 960 n'a pas de manette d'hélice : celle du jeu reste toujours en avant, un axe mal placé ne met plus les pales en drapeau ; la touche de drapeau du jeu vaut un appui sur GND FEATHER.
+		     Pas de mixture non plus : elle reste en avant ; au sol, moteur en marche, la commande « mixture coupée » du jeu ferme le robinet de carburant, puis la mixture revient en avant pour le départ suivant.
+		     En vol, la manette ne descend pas sous le ralenti et les pales restent au petit pas de vol (20,5) ou au-dessus : l'inversion demandée trop tôt attend que les roues touchent.
+		     Au sol, une manette laissée entre 0 et -6 pour cent (axe mal calé) revient au ralenti au bout d'une seconde : l'inversion commence plus bas, comme derrière la gâchette du vrai avion -->
+		<Component ID="HELICE_REGIME">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>30</UPDATE_FREQUENCY>
+				<UPDATE_CODE>
+					(E:SIMULATION TIME, second) (L:1:TBM960_HELICE_HEURE, number) - abs 5 &gt; if{ 0 (&gt;L:1:TBM960_BETA, number) }
+					(E:SIMULATION TIME, second) sp0 l0 (L:1:TBM960_HELICE_HEURE, number) - 0 max 0.25 min sp1 l0 (&gt;L:1:TBM960_HELICE_HEURE, number) (A:GENERAL ENG COMBUSTION:1, Bool) sp2 (A:TURB ENG N1:1, percent) sp3
+					(L:1:TBM960_BETA, number) 1 &lt; if{ 86.1 (&gt;L:1:TBM960_BETA, number) 0 (&gt;L:1:TBM960_HORS_DRAPEAU, number) 0 (&gt;L:1:TBM960_HELICE_AGE, number) }
+					(L:1:TBM960_HELICE_AGE, number) l1 + 99 min (&gt;L:1:TBM960_HELICE_AGE, number)
+					(L:1:TBM960_HELICE_AGE, number) 5 &lt; l2 and if{ 11 (&gt;L:1:TBM960_BETA, number) 1 (&gt;L:1:TBM960_HORS_DRAPEAU, number) }
+					(A:GENERAL ENG STARTER ACTIVE:1, Bool) if{ (L:1:TBM960_DEMARREUR_T, number) l1 + 99 min (&gt;L:1:TBM960_DEMARREUR_T, number) } els{ 0 (&gt;L:1:TBM960_DEMARREUR_T, number) }
+					(A:GENERAL ENG STARTER ACTIVE:1, Bool) (L:1:TBM960_DEMARREUR_T, number) 6.75 &lt; and l3 17 &lt; and (A:FUELSYSTEM VALVE SWITCH:1, Bool) and if{ 1 (&gt;K:FUELSYSTEM_VALVE_CLOSE) }
+					(A:GENERAL ENG STARTER ACTIVE:1, Bool) (L:1:TBM960_DEMARREUR_T, number) 6.75 &gt;= l3 17 &gt;= or and l3 8 &gt; and (A:FUELSYSTEM VALVE SWITCH:1, Bool) ! and if{ 1 (&gt;K:FUELSYSTEM_VALVE_OPEN) }
+					l2 l3 46.5 &gt; and if{ 1 (&gt;L:1:TBM960_HORS_DRAPEAU, number) }
+					(A:GENERAL ENG STARTER ACTIVE:1, Bool) l2 and if{ 1 (&gt;L:1:TBM960_DEPART, number) }
+					l2 ! (A:PROP RPM:1, rpm) 1110 &gt; or if{ 0 (&gt;L:1:TBM960_DEPART, number) }
+					l2 ! l3 52 &lt; and if{ 0 (&gt;L:1:TBM960_HORS_DRAPEAU, number) }
+					(A:SIM ON GROUND, Bool) l2 and (A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) abs 2 &lt; and if{ (L:1:TBM960_RALENTI_T, number) l1 + 99 min (&gt;L:1:TBM960_RALENTI_T, number) } els{ 0 (&gt;L:1:TBM960_RALENTI_T, number) }
+					(A:GENERAL ENG PROPELLER LEVER POSITION:1, percent) 99 &lt; if{ 100 (&gt;A:GENERAL ENG PROPELLER LEVER POSITION:1, percent) }
+					(A:GENERAL ENG MIXTURE LEVER POSITION:1, percent) sp8 (A:SIM ON GROUND, Bool) l2 and l8 1 &lt; and (L:1:TBM960_HELICE_AGE, number) 5 &gt; and sp9
+					l9 (A:FUELSYSTEM VALVE SWITCH:1, Bool) and if{ 1 (&gt;K:FUELSYSTEM_VALVE_CLOSE) }
+					l9 ! l8 99 &lt; and if{ 100 (&gt;A:GENERAL ENG MIXTURE LEVER POSITION:1, percent) }
+					(A:PROP FEATHER SWITCH:1, Bool) (L:1:TBM960_DRAPEAU_VU, number) ! and if{ (L:1:TBM960_GND_FEATHER_DEMANDE, number) ! (&gt;L:1:TBM960_GND_FEATHER_DEMANDE, number) 1 (&gt;L:1:TBM960_DRAPEAU_VU, number) 1 (&gt;K:TOGGLE_FEATHER_SWITCH_1) }
+					(A:PROP FEATHER SWITCH:1, Bool) ! if{ 0 (&gt;L:1:TBM960_DRAPEAU_VU, number) }
+					(L:1:TBM960_GND_FEATHER_DEMANDE, number) (L:1:TBM960_RALENTI_T, number) 5 &gt;= and (&gt;L:1:TBM960_GND_FEATHER, number)
+					(A:SIM ON GROUND, Bool) sp5 (A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) sp6
+					l6 0.5 &gt; if{ 0 (&gt;L:1:TBM960_INVERSION_DEMANDE, number) }
+					l5 ! l6 -0.2 &lt; and if{ l6 (&gt;L:1:TBM960_INVERSION_DEMANDE, number) 0 (&gt;A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) }
+					l5 (L:1:TBM960_INVERSION_DEMANDE, number) 0 &lt; and if{ (L:1:TBM960_INVERSION_DEMANDE, number) -6 &lt; if{ (L:1:TBM960_INVERSION_DEMANDE, number) (&gt;A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) } 0 (&gt;L:1:TBM960_INVERSION_DEMANDE, number) }
+					l5 l6 -0.2 &lt; and l6 -6 &gt; and if{ (L:1:TBM960_CRAN_T, number) l1 + (&gt;L:1:TBM960_CRAN_T, number) } els{ 0 (&gt;L:1:TBM960_CRAN_T, number) }
+					(L:1:TBM960_CRAN_T, number) 1 &gt; if{ 0 (&gt;A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) 0 (&gt;L:1:TBM960_CRAN_T, number) }
+					(L:1:TBM960_BETA, number) sp4 (L:1:TBM960_HORS_DRAPEAU, number) (L:1:TBM960_GND_FEATHER, number) ! and
+					if{ l4 l4 80 &gt; if{ 2.7 } els{ l4 60 &gt; if{ 5.5 } els{ l4 44 &gt; if{ 4.5 } els{ l4 35 &gt; if{ 2.3 } els{ 8 } } } } l1 * - 11 max (&gt;L:1:TBM960_BETA, number) }
+					els{ l4 (A:PROP BETA:1, degrees) max 27 l1 * + 86.1 min (&gt;L:1:TBM960_BETA, number) }
+					l5 ! l2 and (A:PROP BETA:1, degrees) 19.9 &lt; and (L:1:TBM960_BETA, number) 11 &lt;= and sp7
+					l7 if{ 20.5 } els{ (L:1:TBM960_BETA, number) } (&gt;A:PROP BETA FORCED POSITION:1, degrees)
+					l7 (L:1:TBM960_BETA, number) 11 &gt; or (&gt;A:PROP BETA FORCED ACTIVE:1, Bool)
+				</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

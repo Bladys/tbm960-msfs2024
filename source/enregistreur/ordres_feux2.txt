@@ -1,0 +1,12 @@
+etat des feux | - | 0 | 0 | LIGHT ON STATES;number | -1 | .1 | .2
+reconnaissance au sol, circuit 14 | - | 0 | 0 | CIRCUIT SWITCH ON:14;Bool | 1 | .1 | .5
+reconnaissance au sol, LIGHT RECOGNITION:2 | - | 0 | 0 | LIGHT RECOGNITION:2;Bool | 1 | .1 | .5
+cabine, circuit 11 | - | 0 | 0 | CIRCUIT SWITCH ON:11;Bool | 0 | .1 | .5
+porte 0 (cabine) ouverte | TOGGLE_AIRCRAFT_EXIT | 1 | 0 | INTERACTIVE POINT OPEN:0;percent over 100 | 1 | .1 | 12
+eclairage de cabine, circuit 11 | - | 0 | 0 | CIRCUIT SWITCH ON:11;Bool | 1 | .1 | 2
+eclairage de cabine, LIGHT RECOGNITION:1 | - | 0 | 0 | LIGHT RECOGNITION:1;Bool | 1 | .1 | .5
+etat des feux | - | 0 | 0 | LIGHT ON STATES;number | -1 | .1 | .2
+point 1 | - | 0 | 0 | INTERACTIVE POINT OPEN:1;percent over 100 | 0 | .1 | .2
+point 2 | - | 0 | 0 | INTERACTIVE POINT OPEN:2;percent over 100 | 0 | .1 | .2
+point 3 | - | 0 | 0 | INTERACTIVE POINT OPEN:3;percent over 100 | 0 | .1 | .2
+point 4 | - | 0 | 0 | INTERACTIVE POINT OPEN:4;percent over 100 | 0 | .1 | .2

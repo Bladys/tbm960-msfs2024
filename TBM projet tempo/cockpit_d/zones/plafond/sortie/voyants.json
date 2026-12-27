@@ -1,0 +1,86 @@
+[
+ {
+  "noeud": "SUP_001_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "retroeclairage du panneau : s'allume avec le reglage INT LIGHTS / PANEL"
+ },
+ {
+  "noeud": "SUP_009_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "retroeclairage du panneau : s'allume avec le reglage INT LIGHTS / PANEL"
+ },
+ {
+  "noeud": "SUP_010_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "retroeclairage du panneau : s'allume avec le reglage INT LIGHTS / PANEL"
+ },
+ {
+  "noeud": "SUP_019_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "retroeclairage du panneau : s'allume avec le reglage INT LIGHTS / PANEL"
+ },
+ {
+  "noeud": "SUP_016_LUM_BLEU",
+  "couleur": "BLEU",
+  "cellule": "BLEU",
+  "allume": "IGNITION en AUTO"
+ },
+ {
+  "noeud": "SUP_016_LUM_VERT",
+  "couleur": "VERT",
+  "cellule": "VERT",
+  "allume": "IGNITION en ON"
+ },
+ {
+  "noeud": "SUP_018_LUM_BLEU",
+  "couleur": "BLEU",
+  "cellule": "BLEU",
+  "allume": "FUEL SEL en AUTO"
+ },
+ {
+  "noeud": "SUP_018_LUM_VERT",
+  "couleur": "VERT",
+  "cellule": "VERT",
+  "allume": "FUEL SEL en MAN"
+ },
+ {
+  "noeud": "SUP_023_LUM",
+  "couleur": "ROUGE",
+  "cellule": "ROUGE",
+  "allume": "clignote quand la balise de detresse emet (TEST ou ON)"
+ },
+ {
+  "noeud": "SUP_028_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "plafonnier du poste gauche : appui sur la lampe"
+ },
+ {
+  "noeud": "SUP_029_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "plafonnier du poste droit : appui sur la lampe"
+ },
+ {
+  "noeud": "SUP_024_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "projecteur de secours, intensite reglee par la molette SUP_027"
+ },
+ {
+  "noeud": "SUP_025_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "projecteur de secours, intensite reglee par la molette SUP_027"
+ },
+ {
+  "noeud": "DRO_010_LUM",
+  "couleur": "BLANC",
+  "cellule": "BLANC",
+  "allume": "reglette des disjoncteurs : poussoir CB LIGHT de la planche"
+ }
+]

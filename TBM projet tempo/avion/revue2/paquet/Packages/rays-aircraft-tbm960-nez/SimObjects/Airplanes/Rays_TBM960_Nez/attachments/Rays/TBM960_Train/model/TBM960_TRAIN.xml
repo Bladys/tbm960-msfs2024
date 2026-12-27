@@ -1,0 +1,12 @@
+<ModelInfo>
+	<LODS>
+		<LOD minSize="60.0" ModelFile="TBM960_TRAIN_LOD0.gltf"/>
+		<LOD minSize="28.0" ModelFile="TBM960_TRAIN_LOD1.gltf"/>
+		<LOD minSize="8.0" ModelFile="TBM960_TRAIN_LOD2.gltf"/>
+		<LOD minSize="2.5" ModelFile="TBM960_TRAIN_LOD3.gltf"/>
+		<LOD minSize="0.0" ModelFile="TBM960_TRAIN_LOD4.gltf"/>
+	</LODS>
+	<Behaviors Compiled="True" Version="2" Revision="1">
+		<IncludeBase RelativeFile="TBM960_TRAIN.behavior.xml"/>
+	</Behaviors>
+</ModelInfo>

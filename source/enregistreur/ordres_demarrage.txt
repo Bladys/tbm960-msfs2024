@@ -1,0 +1,21 @@
+# arret, puis demarrage a la main, avec la temperature de turbine
+Arret : robinet ferme | FUELSYSTEM_VALVE_CLOSE | 1 | 0 | FUELSYSTEM VALVE SWITCH:1;Bool | 0 | .1 | 3
+Arret : moteur eteint | - | 0 | 0 | GENERAL ENG COMBUSTION:1;Bool | 0 | .1 | 25
+Arret : Ng sous 10 % | - | 0 | 0 | TURB ENG N1:1;percent | 0 | 10 | 90
+Avant demarrage : allumage AUTO, bougies au repos | - | 0 | 0 | TURB ENG IS IGNITING:1;Bool | 0 | .1 | 1
+Avant demarrage : generatrice, tension | - | 0 | 0 | ELECTRICAL GENERATOR ACTIVE:1;Bool | 0 | .1 | 1
+Demarrage : pompe en marche | FUELSYSTEM_PUMP_SET | 1 | 1 | FUELSYSTEM PUMP SWITCH:1;Bool | 1 | .1 | 3
+Demarrage : allumage AUTO | TURBINE_IGNITION_SWITCH_SET1 | 1 | 0 | TURB ENG IGNITION SWITCH EX1:1;Enum | 1 | .1 | 3
+Demarrage : demarreur | STARTER1_SET | 1 | 0 | GENERAL ENG STARTER ACTIVE:1;Bool | 1 | .1 | 5
+Demarrage : les bougies s'allument avec le demarreur | - | 0 | 0 | TURB ENG IS IGNITING:1;Bool | 1 | .1 | 2
+Demarrage : robinet ouvert par le module d'helice | - | 0 | 0 | FUELSYSTEM VALVE SWITCH:1;Bool | 1 | .1 | 30
+Demarrage : moteur allume | - | 0 | 0 | GENERAL ENG COMBUSTION:1;Bool | 1 | .1 | 60
+Demarrage : ralenti atteint | - | 0 | 0 | TURB ENG N1:1;percent | 58.5 | 1.5 | 90
+Demarrage : demarreur coupe | - | 0 | 0 | GENERAL ENG STARTER ACTIVE:1;Bool | 0 | .1 | 30
+suivi temperature 1 | - | 0 | 0 | TURB ENG ITT:1;Celsius | 425 | 25 | 6
+suivi temperature 2 | - | 0 | 0 | TURB ENG ITT:1;Celsius | 425 | 25 | 6
+suivi temperature 3 | - | 0 | 0 | TURB ENG ITT:1;Celsius | 425 | 25 | 6
+Demarrage : pompe arretee | FUELSYSTEM_PUMP_SET | 1 | 0 | FUELSYSTEM PUMP SWITCH:1;Bool | 0 | .1 | 3
+Demarrage : la generatrice produit | - | 0 | 0 | ELECTRICAL GENERATOR ACTIVE:1;Bool | 1 | .1 | 20
+Moteur toujours en marche, pompe arretee | - | 0 | 0 | GENERAL ENG COMBUSTION:1;Bool | 1 | .1 | 5
+Moteur en marche : bougies au repos | - | 0 | 0 | TURB ENG IS IGNITING:1;Bool | 0 | .1 | 2

@@ -1,0 +1,2 @@
+heure UTC 19 h (15 h locale) | ZULU_HOURS_SET | 19 | 0 | LOCAL TIME;hours | 15 | 1.2 | 3
+moment de la journee | - | 0 | 0 | TIME OF DAY;Enum | 1 | 0.1 | 1

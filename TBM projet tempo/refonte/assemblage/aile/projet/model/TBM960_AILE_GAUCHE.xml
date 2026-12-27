@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{e3741ef3-6e5a-4e9a-a054-1f0ec6998753}" version="1.1">
+	<LODS>
+		<LOD minSize="140" ModelFile="TBM960_AILE_GAUCHE_LOD0.gltf"/>
+		<LOD minSize="45" ModelFile="TBM960_AILE_GAUCHE_LOD1.gltf"/>
+		<LOD minSize="15" ModelFile="TBM960_AILE_GAUCHE_LOD2.gltf"/>
+		<LOD minSize="4.5" ModelFile="TBM960_AILE_GAUCHE_LOD3.gltf"/>
+		<LOD minSize="0" ModelFile="TBM960_AILE_GAUCHE_LOD4.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Réglages communs des interactions, à charger avant les gabarits de clic -->
+		<Component ID="CONFIG">
+			<Parameters Type="Override">
+				<UseParametersFn Name="ASOBO_Configure_Global_Parameters"/>
+			</Parameters>
+		</Component>
+		<!-- Volet : une seule animation pour le volet, ses chariots, ses galets, ses deux vérins à vis et les bielles -->
+		<Component ID="VOLET_G">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>VOLET_G</ANIM_NAME>
+				<ANIM_CODE>(A:TRAILING EDGE FLAPS LEFT ANGLE, degrees) 34 / 100 * 0 max 100 min</ANIM_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Aileron, spoiler, tambours et bielles ; la variable est positive pour un virage à droite -->
+		<Component ID="AILERON_G">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>AILERON_G</ANIM_NAME>
+				<ANIM_CODE>50 (A:AILERON LEFT DEFLECTION PCT, percent) 2 / - 0 max 100 min</ANIM_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Feux de reconnaissance des deux bouts d'aile : le vrai avion les allume de lui-même au sol, manuel 7.9.18 ; un premier ordre met le circuit d'accord au chargement (variable _PRET) -->
+		<Component ID="FEUX_RECONNAISSANCE">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>2</UPDATE_FREQUENCY>
+				<UPDATE_CODE>(A:SIM ON GROUND, Bool) sp0 l0 (L:1:TBM960_FEU_SOL, Bool) != (L:1:TBM960_FEU_SOL_PRET, Bool) ! or if{ 1 (&gt;L:1:TBM960_FEU_SOL_PRET, Bool) l0 (&gt;L:1:TBM960_FEU_SOL, Bool) 'CircuitReconnaissance'_n l0 (&gt;K:2:RECOGNITION_LIGHTS_SET) }</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Compensateur de l'aileron gauche : il va à l'opposé de l'aileron -->
+		<Component ID="COMPENSATEUR_AILERON">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>COMPENSATEUR_AILERON_G</ANIM_NAME>
+				<ANIM_CODE>(A:AILERON TRIM PCT, percent) 2 / 50 + 0 max 100 min</ANIM_CODE>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

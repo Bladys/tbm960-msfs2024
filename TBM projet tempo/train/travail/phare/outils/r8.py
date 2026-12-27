@@ -1,0 +1,1 @@
+L=[('(-1.690, 1.985), (-.760, 2.020), (-.660, 2.130)], 236, 304, 7, f)      # selle cachée derrière le collier [E]','(-1.690, 1.985), (-.760, 2.020), (-.660, 2.130)], 248, 289, 6, f)      # selle entre les deux équerres, cachée derrière le collier [E]')]

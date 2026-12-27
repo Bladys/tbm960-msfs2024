@@ -1,0 +1,10 @@
+p="reprise/nappe_corps.py"; s=open(p,encoding="utf-8").read()
+def ch(a,b,n=1):
+    global s; assert s.count(a)==n,(s.count(a),a[:70]); s=s.replace(a,b)
+ch("def nappe(c):\n","def nappe(c, off=None):\n")
+ch("for L in DI: y = lit_iso(D, jf, L); ok = ~np.isnan(y) & (tf < 95.2)","off_ = np.zeros(len(tf)) if off is None else np.interp(tf, *off)\n    for L in DI: y = lit_iso(D - off_[:, None], jf, L); ok = ~np.isnan(y) & (tf < 95.2) & (tf > 30.9)")
+ch("mu = fo - gE * (4.5 / IN)","mu = fo - gE * ((4.5 + 5 * am[it:, None]) / IN)")
+ch("fo = E_ - nE_ * (PROF *","fo = E_ - nE_ * (.6 * PROF *")
+ch("    d = dd; n = nn; noir","    if off is None or len(off) == 2 and OFF_TOURS[0] > 0:      # le bord replie s'ecarte ou se rapproche de la paroi : on recale pour que le joint fini fasse 1,5 mm\n        OFF_TOURS[0] -= 1; de = dist0(E_, M)[0]; q = ti[it:]; g_ = (q > 36) & (q < 94.5); o_ = np.interp(q, q[g_], gaussian_filter1d(1.5 - de[g_], 1.2, mode='nearest')); o_ = o_ + (0 if off is None else np.interp(q, *off)); print('joint avant recalage, mm : ', np.percentile(de[g_], [0, 10, 50, 90, 100]).round(2)); return nappe(c, (q, np.clip(o_, -1.6, 1.6)))\n    de = dist0(E_, M)[0]; print('JOINT FINI mm, t > 36 : min 10 50 90 max', np.percentile(de[(ti[it:] > 36) & (ti[it:] < 94.5)], [0, 10, 50, 90, 100]).round(2)); OFF_TOURS[0] = 2\n    d = dd; n = nn; noir")
+ch("TA, TG = 33., 40.","OFF_TOURS = [2]\nTA, TG = 33., 40.")
+open(p,"w",encoding="utf-8").write(s)

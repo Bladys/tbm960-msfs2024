@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Noeud vide auquel s'accrochent les pieces [D] page SimObject Model XML and CFG Setup. interior.xml : meme modele, sans comportements -->
+<ModelInfo>
+	<LODS>
+		<LOD ModelFile="TBM960_ORIGINE.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Ni cache ni poste de pilotage dans cet avion : si l'etat de depart pose des caches (1 moteur, 2 pitot, 3 statique, 5 antennes, 6 et 7 autres),
+		     ils sont retires ici. L'etat 0, les cales, n'est pas touche : elles sont modelisees et se retirent d'un clic. Un cache moteur laisse en place empecherait le demarrage [D] page Preflight, forum officiel fils 11258, 18315 et 18620 -->
+		<Component ID="DEPART_PROTECTIONS">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>1</UPDATE_FREQUENCY>
+				<UPDATE_CODE>
+					(A:COVER ON:1, Bool) if{ 0 (&gt;A:COVER ON:1, Bool) }
+					(A:COVER ON:2, Bool) if{ 0 (&gt;A:COVER ON:2, Bool) }
+					(A:COVER ON:3, Bool) if{ 0 (&gt;A:COVER ON:3, Bool) }
+					(A:COVER ON:5, Bool) if{ 0 (&gt;A:COVER ON:5, Bool) }
+					(A:COVER ON:6, Bool) if{ 0 (&gt;A:COVER ON:6, Bool) }
+					(A:COVER ON:7, Bool) if{ 0 (&gt;A:COVER ON:7, Bool) }
+				</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Demarreur commande alors que la batterie est coupee : la batterie est mise en marche. Le reste du temps, le joueur en garde la maitrise -->
+		<Component ID="DEPART_BATTERIE">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>2</UPDATE_FREQUENCY>
+				<UPDATE_CODE>(A:GENERAL ENG STARTER:1, Bool) (A:ELECTRICAL MASTER BATTERY:1, Bool) ! and if{ 1 (&gt;K:MASTER_BATTERY_ON) }</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Hélice en inversion au sol : poussière, neige ou eau soulevées autour de la roue avant, selon le sol -->
+		<Component ID="INVERSION_SOL">
+			<UseTemplate Name="ASOBO_ET_FX_LANDING_REVERSEENGINE_DUST">
+				<FX_CONTACT_POINT_ID>'RoueAvant'_n</FX_CONTACT_POINT_ID>
+				<FX_CODE>(A:SIM ON GROUND, Bool) (A:PROP BETA:1, degrees) 0 &lt; and (A:PROP RPM:1, rpm) 1200 &gt; and</FX_CODE>
+				<FX_GRAPH_PARAM_0>engineIndex, 1</FX_GRAPH_PARAM_0>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_ET_FX_LANDING_REVERSEENGINE_SNOW">
+				<FX_CONTACT_POINT_ID>'RoueAvant'_n</FX_CONTACT_POINT_ID>
+				<FX_CODE>(A:SIM ON GROUND, Bool) (A:PROP BETA:1, degrees) 0 &lt; and (A:PROP RPM:1, rpm) 1200 &gt; and (A:SURFACE CONDITION, enum) 1 != and</FX_CODE>
+				<FX_GRAPH_PARAM_0>engineIndex, 1</FX_GRAPH_PARAM_0>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_ET_FX_LANDING_REVERSEENGINE_TARMAC_WET">
+				<FX_CONTACT_POINT_ID>'RoueAvant'_n</FX_CONTACT_POINT_ID>
+				<FX_CODE>(A:SIM ON GROUND, Bool) (A:PROP BETA:1, degrees) 0 &lt; and (A:PROP RPM:1, rpm) 1200 &gt; and (A:SURFACE CONDITION, enum) 1 == and</FX_CODE>
+				<FX_GRAPH_PARAM_0>engineIndex, 1</FX_GRAPH_PARAM_0>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

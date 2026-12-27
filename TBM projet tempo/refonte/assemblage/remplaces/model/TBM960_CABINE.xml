@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{d59c6b14-d8ef-467a-9937-5285ddf54193}" version="1.1">
+	<LODS>
+		<LOD minSize="20.8" ModelFile="TBM960_CABINE_LOD0.gltf"/>
+		<LOD minSize="11.3" ModelFile="TBM960_CABINE_LOD1.gltf"/>
+		<LOD minSize="4.5" ModelFile="TBM960_CABINE_LOD2.gltf"/>
+		<LOD minSize="1.4" ModelFile="TBM960_CABINE_LOD3.gltf"/>
+		<LOD minSize="0" ModelFile="TBM960_CABINE_LOD4.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+	</CompileBehaviors>
+</ModelInfo>

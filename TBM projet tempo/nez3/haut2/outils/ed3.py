@@ -1,0 +1,13 @@
+exec(open("C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/nez3/haut2/outils/ed1.py",encoding="utf-8").read().split("# ---- cotes")[0])
+t,c=lit("pieces_train_verin.py")
+t=rem(t,"def platine(c=1):","def platine(cote=1):")
+t=rem(t,"    c = -1 : palier droit, sans console","    cote = -1 : palier droit, sans console")
+t=rem(t,"(-.62, -.16, .16)], 26) if c > 0 else enveloppe","(-.62, -.16, .16)], 26) if cote > 0 else enveloppe")
+t=rem(t,"    if c < 0: return corps\n","    if cote < 0: return corps\n")
+ecrit("pieces_train_verin.py",t,c)
+t,c=lit("pieces_train_direction.py")
+t=rem(t,'''    """Bielle 17000 : du bras exterieur du levier en V au levier-relais ; la rotule avant suit la bielle."""''',
+'''    """Bielle 17000 : du bras exterieur du levier en V au levier-relais ; la rotule avant suit la bielle. Le boulon avant est monte tete en bas [E] : ecrou en bas, il toucherait la peau du capot au-dela de 20 deg de braquage."""''')
+t=rem(t,'''contre_ecrou(1.57, .625, .22, .345, .285, "cadmium_jaune", 20) + axe_chape(E_U, .30)).T(M)''','''contre_ecrou(1.57, .625, .22, .345, .285, "cadmium_jaune", 20) + axe_chape(E_U, .30).T(rot("Z", 180 if a is A else 0))).T(M)''')
+ecrit("pieces_train_direction.py",t,c)
+print("ok")

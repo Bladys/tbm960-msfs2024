@@ -1,0 +1,552 @@
+[
+ {
+  "quand": "avant",
+  "module": "TBM960_FUSELAGE",
+  "niveau": 0,
+  "triangles": 586036,
+  "sommets": 577076,
+  "lots": 106,
+  "matieres": 17,
+  "seuil": 155.1,
+  "rayon": 5.242231989940301,
+  "rayon_seul": 5.584345434478064,
+  "plancher": {
+   "ultra": 106.3510624,
+   "haut": 150.3870616,
+   "moyen": 212.6329552
+  },
+  "jusqua": {
+   "ultra": 10.079792366907542,
+   "haut": 10.079792366907542,
+   "moyen": 8.180348287367119
+  }
+ },
+ {
+  "quand": "avant",
+  "module": "TBM960_FUSELAGE",
+  "niveau": 1,
+  "triangles": 88329,
+  "sommets": 111607,
+  "lots": 100,
+  "matieres": 17,
+  "seuil": 45.9,
+  "rayon": 5.242231989940301,
+  "rayon_seul": 5.584345434478064,
+  "plancher": {
+   "ultra": 31.56464222222222,
+   "haut": 44.6428,
+   "moyen": 63.14396666666667
+  },
+  "jusqua": {
+   "ultra": 29.560328391065344,
+   "haut": 29.560328391065344,
+   "moyen": 21.787189845207266
+  }
+ },
+ {
+  "quand": "avant",
+  "module": "TBM960_FUSELAGE",
+  "niveau": 2,
+  "triangles": 25933,
+  "sommets": 39368,
+  "lots": 62,
+  "matieres": 16,
+  "seuil": 16.2,
+  "rayon": 5.242231989940301,
+  "rayon_seul": 5.584345434478064,
+  "plancher": {
+   "ultra": 11.154266666666667,
+   "haut": 15.7472,
+   "moyen": 22.277306666666668
+  },
+  "jusqua": {
+   "ultra": 82.59325859765126,
+   "haut": 82.59325859765126,
+   "moyen": 60.16930260319849
+  }
+ },
+ {
+  "quand": "avant",
+  "module": "TBM960_FUSELAGE",
+  "niveau": 3,
+  "triangles": 11573,
+  "sommets": 17087,
+  "lots": 40,
+  "matieres": 16,
+  "seuil": 7.0,
+  "rayon": 5.242231989940301,
+  "rayon_seul": 5.584345434478064,
+  "plancher": {
+   "ultra": 4.832708,
+   "haut": 6.8348,
+   "moyen": 9.665416
+  },
+  "jusqua": {
+   "ultra": 190.83101448600962,
+   "haut": 190.83101448600962,
+   "moyen": 138.253122221518
+  }
+ },
+ {
+  "quand": "avant",
+  "module": "TBM960_FUSELAGE",
+  "niveau": 4,
+  "triangles": 6224,
+  "sommets": 8545,
+  "lots": 13,
+  "matieres": 13,
+  "seuil": 0.0,
+  "rayon": 5.242231989940301,
+  "rayon_seul": 5.584345434478064,
+  "plancher": {
+   "ultra": 2.40678,
+   "haut": 3.418,
+   "moyen": 4.81356
+  },
+  "jusqua": {
+   "ultra": null,
+   "haut": null,
+   "moyen": null
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_FUSELAGE",
+  "niveau": 0,
+  "triangles": 166550,
+  "sommets": 141589,
+  "lots": 18,
+  "matieres": 9,
+  "seuil": 40.1,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.9047570480807208,
+  "plancher": {
+   "ultra": 40.02622888888889,
+   "haut": 56.6356,
+   "moyen": 80.13376666666667
+  },
+  "jusqua": {
+   "ultra": 35.90961139486307,
+   "haut": 25.72927969774731,
+   "moyen": 18.608706787310254
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_FUSELAGE",
+  "niveau": 1,
+  "triangles": 79943,
+  "sommets": 81014,
+  "lots": 18,
+  "matieres": 9,
+  "seuil": 23.0,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.9047570480807208,
+  "plancher": {
+   "ultra": 22.930617777777776,
+   "haut": 32.4056,
+   "moyen": 45.80793333333334
+  },
+  "jusqua": {
+   "ultra": 62.097556758311136,
+   "haut": 44.2491956489357,
+   "moyen": 31.55076595755457
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_FUSELAGE",
+  "niveau": 2,
+  "triangles": 29977,
+  "sommets": 31782,
+  "lots": 12,
+  "matieres": 9,
+  "seuil": 9.1,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.9047570480807208,
+  "plancher": {
+   "ultra": 9.0049,
+   "haut": 12.7128,
+   "moyen": 18.00386
+  },
+  "jusqua": {
+   "ultra": 156.41366091099437,
+   "haut": 112.03097168958232,
+   "moyen": 79.20554470009942
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_FUSELAGE",
+  "niveau": 3,
+  "triangles": 8327,
+  "sommets": 9397,
+  "lots": 9,
+  "matieres": 8,
+  "seuil": 2.7,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.9047570480807208,
+  "plancher": {
+   "ultra": 2.648748,
+   "haut": 3.7588,
+   "moyen": 5.297496
+  },
+  "jusqua": {
+   "ultra": 526.865473562294,
+   "haut": 378.4749745771297,
+   "moyen": 268.5730123798644
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_FUSELAGE",
+  "niveau": 4,
+  "triangles": 481,
+  "sommets": 488,
+  "lots": 3,
+  "matieres": 2,
+  "seuil": 0.0,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.9047570480807208,
+  "plancher": {
+   "ultra": 0.13663999999999998,
+   "haut": 0.1952,
+   "moyen": 0.27327999999999997
+  },
+  "jusqua": {
+   "ultra": null,
+   "haut": null,
+   "moyen": null
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_EMPENNAGE",
+  "niveau": 0,
+  "triangles": 66531,
+  "sommets": 61099,
+  "lots": 16,
+  "matieres": 5,
+  "seuil": 17.4,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.6161673643851513,
+  "plancher": {
+   "ultra": 17.31016222222222,
+   "haut": 24.4396,
+   "moyen": 34.52276666666666
+  },
+  "jusqua": {
+   "ultra": 81.9409053706622,
+   "haut": 58.47023651455242,
+   "moyen": 41.580147679797264
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_EMPENNAGE",
+  "niveau": 1,
+  "triangles": 31950,
+  "sommets": 33696,
+  "lots": 16,
+  "matieres": 5,
+  "seuil": 9.6,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.6161673643851513,
+  "plancher": {
+   "ultra": 9.5472,
+   "haut": 13.4784,
+   "moyen": 19.08208
+  },
+  "jusqua": {
+   "ultra": 148.27778505992498,
+   "haut": 105.68367531083712,
+   "moyen": 74.75299868012755
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_EMPENNAGE",
+  "niveau": 2,
+  "triangles": 11990,
+  "sommets": 12319,
+  "lots": 14,
+  "matieres": 5,
+  "seuil": 3.5,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.6161673643851513,
+  "plancher": {
+   "ultra": 3.4785959999999996,
+   "haut": 4.9276,
+   "moyen": 6.957191999999999
+  },
+  "jusqua": {
+   "ultra": 406.45461264227674,
+   "haut": 288.7253445493354,
+   "moyen": 204.5347235640378
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_EMPENNAGE",
+  "niveau": 3,
+  "triangles": 3322,
+  "sommets": 3678,
+  "lots": 14,
+  "matieres": 5,
+  "seuil": 1.1,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.6161673643851513,
+  "plancher": {
+   "ultra": 1.0298399999999999,
+   "haut": 1.4712,
+   "moyen": 2.0596799999999997
+  },
+  "jusqua": {
+   "ultra": 1293.154667312649,
+   "haut": 966.8845813061258,
+   "moyen": 690.6429018677318
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_EMPENNAGE",
+  "niveau": 4,
+  "triangles": 453,
+  "sommets": 424,
+  "lots": 4,
+  "matieres": 3,
+  "seuil": 0.0,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.6161673643851513,
+  "plancher": {
+   "ultra": 0.11871999999999998,
+   "haut": 0.1696,
+   "moyen": 0.23743999999999996
+  },
+  "jusqua": {
+   "ultra": null,
+   "haut": null,
+   "moyen": null
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_PORTES",
+  "niveau": 0,
+  "triangles": 189377,
+  "sommets": 202383,
+  "lots": 75,
+  "matieres": 10,
+  "seuil": 57.3,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.1520101585166413,
+  "plancher": {
+   "ultra": 57.224389,
+   "haut": 80.9532,
+   "moyen": 114.496395
+  },
+  "jusqua": {
+   "ultra": 25.44507802755344,
+   "haut": 18.43738575531869,
+   "moyen": 13.6209629918225
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_PORTES",
+  "niveau": 1,
+  "triangles": 79952,
+  "sommets": 96962,
+  "lots": 74,
+  "matieres": 10,
+  "seuil": 27.5,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.1520101585166413,
+  "plancher": {
+   "ultra": 27.43149777777778,
+   "haut": 38.784800000000004,
+   "moyen": 54.84513333333334
+  },
+  "jusqua": {
+   "ultra": 52.02627612522529,
+   "haut": 37.098336256086256,
+   "moyen": 26.53026299816534
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_PORTES",
+  "niveau": 2,
+  "triangles": 34109,
+  "sommets": 42922,
+  "lots": 48,
+  "matieres": 10,
+  "seuil": 12.2,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.1520101585166413,
+  "plancher": {
+   "ultra": 12.161233333333334,
+   "haut": 17.1688,
+   "moyen": 24.27939333333333
+  },
+  "jusqua": {
+   "ultra": 116.72848082598138,
+   "haut": 83.0392540940479,
+   "moyen": 58.8525423394911
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_PORTES",
+  "niveau": 3,
+  "triangles": 9495,
+  "sommets": 11730,
+  "lots": 26,
+  "matieres": 9,
+  "seuil": 3.4,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.1520101585166413,
+  "plancher": {
+   "ultra": 3.31132,
+   "haut": 4.692,
+   "moyen": 6.62264
+  },
+  "jusqua": {
+   "ultra": 418.4069357093485,
+   "haut": 303.2178535848077,
+   "moyen": 214.8595665358382
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_PORTES",
+  "niveau": 4,
+  "triangles": 493,
+  "sommets": 430,
+  "lots": 4,
+  "matieres": 3,
+  "seuil": 0.0,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 3.1520101585166413,
+  "plancher": {
+   "ultra": 0.1204,
+   "haut": 0.172,
+   "moyen": 0.2408
+  },
+  "jusqua": {
+   "ultra": null,
+   "haut": null,
+   "moyen": null
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_CABINE",
+  "niveau": 0,
+  "triangles": 78490,
+  "sommets": 73143,
+  "lots": 3,
+  "matieres": 3,
+  "seuil": 20.8,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 2.43251165946342,
+  "plancher": {
+   "ultra": 20.709246666666665,
+   "haut": 29.2572,
+   "moyen": 41.3477
+  },
+  "jusqua": {
+   "ultra": 68.61497279227261,
+   "haut": 48.93869236015878,
+   "moyen": 34.852613118974055
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_CABINE",
+  "niveau": 1,
+  "triangles": 37675,
+  "sommets": 39818,
+  "lots": 3,
+  "matieres": 3,
+  "seuil": 11.3,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 2.43251165946342,
+  "plancher": {
+   "ultra": 11.281766666666666,
+   "haut": 15.9272,
+   "moyen": 22.530806666666667
+  },
+  "jusqua": {
+   "ultra": 126.00494460771114,
+   "haut": 89.48433239920479,
+   "moyen": 63.380356753185495
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_CABINE",
+  "niveau": 2,
+  "triangles": 14128,
+  "sommets": 15833,
+  "lots": 3,
+  "matieres": 3,
+  "seuil": 4.5,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 2.43251165946342,
+  "plancher": {
+   "ultra": 4.476572,
+   "haut": 6.3332,
+   "moyen": 8.953144
+  },
+  "jusqua": {
+   "ultra": 316.15085030442884,
+   "haut": 224.67259324676618,
+   "moyen": 158.97602796186507
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_CABINE",
+  "niveau": 3,
+  "triangles": 3923,
+  "sommets": 4643,
+  "lots": 2,
+  "matieres": 2,
+  "seuil": 1.4,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 2.43251165946342,
+  "plancher": {
+   "ultra": 1.30004,
+   "haut": 1.8572,
+   "moyen": 2.60008
+  },
+  "jusqua": {
+   "ultra": 1016.0559679798122,
+   "haut": 765.9351059728967,
+   "moyen": 547.1104634567389
+  }
+ },
+ {
+  "quand": "apres",
+  "module": "TBM960_CABINE",
+  "niveau": 4,
+  "triangles": 327,
+  "sommets": 494,
+  "lots": 3,
+  "matieres": 2,
+  "seuil": 0.0,
+  "rayon": 5.584345402276014,
+  "rayon_seul": 2.43251165946342,
+  "plancher": {
+   "ultra": 0.13831999999999997,
+   "haut": 0.1976,
+   "moyen": 0.27663999999999994
+  },
+  "jusqua": {
+   "ultra": null,
+   "haut": null,
+   "moyen": null
+  }
+ }
+]

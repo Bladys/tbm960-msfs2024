@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TBM 960 : listes de controle du G3000. Ecrit par outils/ecrit_listes.py, ne pas modifier ici.
+     Redaction abregee a nous, d'apres les faits du manuel (pages citees). Pour le simulateur seulement : ce n'est pas la liste officielle. -->
+<Checklist default-group-index="0" default-list-index="0">
+	<Group name="Normal Procedures" tab-label="Normal">
+		<List uid="cockpit" name="Cockpit Preparation">
+			<!-- manuel : p286, p287 -->
+			<Item type="actionable"><LabelText>Doors</LabelText><ActionText>LOCKED</ActionText></Item>
+			<Item type="actionable"><LabelText>Emergency exit pin</LabelText><ActionText>OUT</ActionText></Item>
+			<Item type="actionable"><LabelText>Oxygen, crew masks</LabelText><ActionText>ON, TESTED</ActionText></Item>
+			<Item type="actionable"><LabelText>Crash lever</LabelText><ActionText>DOWN</ActionText></Item>
+			<Item type="actionable"><LabelText>Engine mode</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Throttle</LabelText><ActionText>IDLE</ActionText></Item>
+			<Item type="actionable"><LabelText>Parking brake</LabelText><ActionText>SET</ActionText></Item>
+			<Item type="actionable"><LabelText>Gear lever</LabelText><ActionText>DOWN</ActionText></Item>
+			<Item type="actionable"><LabelText>Bleed, fan</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel tank selector</LabelText><ActionText>LEFT OR RIGHT</ActionText></Item>
+			<Item type="actionable"><LabelText>Static source, ram air</LabelText><ActionText>PUSHED IN</ActionText></Item>
+			<Item type="actionable"><LabelText>ESS bus tie</LabelText><ActionText>NORM</ActionText></Item>
+			<Item type="actionable"><LabelText>Circuit breakers</LabelText><ActionText>IN</ActionText></Item>
+		</List>
+		<List uid="before-start" name="Before Start">
+			<!-- manuel : p288 -->
+			<Item type="actionable"><LabelText>Crash lever</LabelText><ActionText>UP</ActionText></Item>
+			<Item type="actionable"><LabelText>Source</LabelText><ActionText>BATT OR GPU</ActionText></Item>
+			<Item type="actionable"><LabelText>Generator</LabelText><ActionText>MAIN</ActionText></Item>
+			<Item type="actionable"><LabelText>Test button</LabelText><ActionText>PRESS</ActionText></Item>
+			<Item type="actionable"><LabelText>Voltage</LabelText><ActionText>ABOVE 24.5 V</ActionText></Item>
+			<Item type="note" indent="1" text-color="silver"><Text>About 28 V is expected with ground power.</Text></Item>
+			<Item type="actionable"><LabelText>Pitot heat, separator, bleed</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Ground feather</LabelText><ActionText>OFF, GUARDED</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel selection</LabelText><ActionText>MAN</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel on board</LabelText><ActionText>CHECKED</ActionText></Item>
+			<Item type="actionable"><LabelText>Flaps</LabelText><ActionText>UP</ActionText></Item>
+			<Item type="actionable"><LabelText>CAS messages</LabelText><ActionText>REVIEWED</ActionText></Item>
+		</List>
+		<List uid="start" name="Engine Start">
+			<!-- manuel : p289, p290 -->
+			<Item type="actionable"><LabelText>Throttle</LabelText><ActionText>IDLE</ActionText></Item>
+			<Item type="actionable"><LabelText>Ignition</LabelText><ActionText>AUTO</ActionText></Item>
+			<Item type="actionable"><LabelText>Engine mode</LabelText><ActionText>RUN</ActionText></Item>
+			<Item type="actionable"><LabelText>Auxiliary pump</LabelText><ActionText>AUTO, RUNNING</ActionText></Item>
+			<Item type="actionable"><LabelText>Propeller area</LabelText><ActionText>CLEAR</ActionText></Item>
+			<Item type="actionable"><LabelText>Starter</LabelText><ActionText>ON FOR 2 S</ActionText></Item>
+			<Item type="actionable"><LabelText>ITT, Ng, oil pressure</LabelText><ActionText>RISING</ActionText></Item>
+			<Item type="note" indent="1" text-color="yellow"><Text>ITT above 850 &#xb0;C: hold the starter switch on ABORT for 2 seconds.</Text></Item>
+			<Item type="actionable"><LabelText>Starter above 45 % Ng</LabelText><ActionText>OFF BY ITSELF</ActionText></Item>
+			<Item type="link"><Target>aborted-start</Target><Text>Start stopped: Aborted Start</Text></Item>
+		</List>
+		<List uid="after-start" name="After Start">
+			<!-- manuel : p292, p293 -->
+			<Item type="title"><Text>With ground power</Text></Item>
+			<Item type="actionable"><LabelText>Source</LabelText><ActionText>BATT</ActionText></Item>
+			<Item type="actionable"><LabelText>Ground feather</LabelText><ActionText>ON</ActionText></Item>
+			<Item type="actionable"><LabelText>Ground unit below 400 rpm</LabelText><ActionText>UNPLUGGED</ActionText></Item>
+			<Item type="actionable"><LabelText>Ground feather</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="title"><Text>All starts</Text></Item>
+			<Item type="actionable"><LabelText>Idle warm-up</LabelText><ActionText>2 MINUTES</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel selection</LabelText><ActionText>AUTO, SHIFT TESTED</ActionText></Item>
+			<Item type="actionable"><LabelText>Autopilot, trims</LabelText><ActionText>ON, TESTED</ActionText></Item>
+			<Item type="actionable"><LabelText>Standby generator</LabelText><ActionText>TESTED</ActionText></Item>
+			<Item type="note" indent="1" text-color="silver"><Text>Test it when the main load is below 80 A.</Text></Item>
+			<Item type="actionable"><LabelText>Generator</LabelText><ActionText>MAIN</ActionText></Item>
+			<Item type="actionable"><LabelText>Bleed</LabelText><ActionText>AUTO</ActionText></Item>
+			<Item type="actionable"><LabelText>Fan, cabin temperature</LabelText><ActionText>SET</ActionText></Item>
+		</List>
+		<List uid="taxi" name="Taxi">
+			<!-- manuel : p294 -->
+			<Item type="actionable"><LabelText>Standby instrument</LabelText><ActionText>AGREES</ActionText></Item>
+			<Item type="actionable"><LabelText>De-ice systems</LabelText><ActionText>TESTED, AUTO</ActionText></Item>
+			<Item type="actionable"><LabelText>Inertial separator</LabelText><ActionText>ON</ActionText></Item>
+			<Item type="actionable"><LabelText>Flight controls</LabelText><ActionText>FREE</ActionText></Item>
+			<Item type="actionable"><LabelText>Flight plan, landing field</LabelText><ActionText>SET</ActionText></Item>
+			<Item type="actionable"><LabelText>Taxi lights</LabelText><ActionText>ON</ActionText></Item>
+		</List>
+		<List uid="before-takeoff" name="Before Takeoff">
+			<!-- manuel : p295, p296 -->
+			<Item type="actionable"><LabelText>Landing, NAV, strobe lights</LabelText><ActionText>ON</ActionText></Item>
+			<Item type="actionable"><LabelText>Pitot and stall heat</LabelText><ActionText>ON</ActionText></Item>
+			<Item type="actionable"><LabelText>Trims</LabelText><ActionText>TAKEOFF BAND</ActionText></Item>
+			<Item type="actionable"><LabelText>Flaps</LabelText><ActionText>TO</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel balance</LabelText><ActionText>WITHIN 15 GAL</ActionText></Item>
+			<Item type="actionable"><LabelText>Battery charge</LabelText><ActionText>BELOW 50 A</ActionText></Item>
+			<Item type="actionable"><LabelText>Bleed</LabelText><ActionText>AUTO</ActionText></Item>
+			<Item type="actionable"><LabelText>Altimeters, selected altitude</LabelText><ActionText>SET</ActionText></Item>
+			<Item type="actionable"><LabelText>Takeoff distance, VR</LabelText><ActionText>CHECKED</ActionText></Item>
+			<Item type="note" indent="1" text-color="silver"><Text>Both are worked out on the TOLD pages.</Text></Item>
+			<Item type="actionable"><LabelText>Inertial separator</LabelText><ActionText>AS NEEDED</ActionText></Item>
+			<Item type="note" indent="1" text-color="silver"><Text>Separator on: less torque may be available.</Text></Item>
+			<Item type="actionable"><LabelText>CAS messages</LabelText><ActionText>REVIEWED</ActionText></Item>
+		</List>
+		<List uid="takeoff" name="Takeoff and Climb">
+			<!-- manuel : p297 a p300 -->
+			<Item type="actionable"><LabelText>Throttle</LabelText><ActionText>FULL FORWARD</ActionText></Item>
+			<Item type="actionable"><LabelText>Torque</LabelText><ActionText>CHECKED</ActionText></Item>
+			<Item type="actionable"><LabelText>At VR</LabelText><ActionText>10&#xb0; NOSE UP</ActionText></Item>
+			<Item type="actionable"><LabelText>Positive climb, below 150 kt</LabelText><ActionText>GEAR UP</ActionText></Item>
+			<Item type="actionable"><LabelText>Above 115 kt</LabelText><ActionText>FLAPS UP</ActionText></Item>
+			<Item type="actionable"><LabelText>Autothrottle</LabelText><ActionText>AS NEEDED</ActionText></Item>
+			<Item type="note" indent="1" text-color="yellow"><Text>Not armed for takeoff: engage it only above 1,000 ft over the ground.</Text></Item>
+			<Item type="actionable"><LabelText>Separator, de-ice</LabelText><ActionText>AS NEEDED</ActionText></Item>
+			<Item type="actionable"><LabelText>Cabin pressure</LabelText><ActionText>CHECKED</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel, volts, amps</LabelText><ActionText>CHECKED</ActionText></Item>
+		</List>
+		<List uid="cruise" name="Cruise">
+			<!-- manuel : p301 -->
+			<Item type="actionable"><LabelText>Torque, ITT, Ng</LabelText><ActionText>IN THE GREEN</ActionText></Item>
+			<Item type="actionable"><LabelText>Cabin pressure</LabelText><ActionText>CHECKED</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel balance, volts, amps</LabelText><ActionText>CHECKED</ActionText></Item>
+			<Item type="actionable"><LabelText>Separator, de-ice</LabelText><ActionText>AS NEEDED</ActionText></Item>
+			<Item type="actionable"><LabelText>Top of descent</LabelText><ActionText>PLANNED</ActionText></Item>
+		</List>
+		<List uid="approach" name="Descent and Approach">
+			<!-- manuel : p302, p303 -->
+			<Item type="actionable"><LabelText>Landing field elevation</LabelText><ActionText>CHECKED</ActionText></Item>
+			<Item type="actionable"><LabelText>Altimeters, minimums</LabelText><ActionText>SET</ActionText></Item>
+			<Item type="actionable"><LabelText>Radios, approach</LabelText><ActionText>SET</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel balance, volts, amps</LabelText><ActionText>CHECKED</ActionText></Item>
+			<Item type="actionable"><LabelText>Separator</LabelText><ActionText>ON</ActionText></Item>
+			<Item type="actionable"><LabelText>De-ice</LabelText><ActionText>AS NEEDED</ActionText></Item>
+			<Item type="actionable"><LabelText>Landing lights below FL 100</LabelText><ActionText>ON</ActionText></Item>
+		</List>
+		<List uid="landing" name="Landing">
+			<!-- manuel : p304, p305 -->
+			<Item type="actionable"><LabelText>Below 178 kt</LabelText><ActionText>GEAR DOWN, 3 GREEN</ActionText></Item>
+			<Item type="actionable"><LabelText>Below 178 kt</LabelText><ActionText>FLAPS TO</ActionText></Item>
+			<Item type="actionable"><LabelText>Below 122 kt</LabelText><ActionText>FLAPS LDG</ActionText></Item>
+			<Item type="actionable"><LabelText>Final speed</LabelText><ActionText>85 KT</ActionText></Item>
+			<Item type="actionable"><LabelText>Around 500 ft: AP, YD, AT</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="link"><Target>go-around</Target><Text>Runway not free: Go-Around</Text></Item>
+		</List>
+		<List uid="go-around" name="Go-Around">
+			<!-- manuel : p370, p371 -->
+			<Item type="actionable"><LabelText>Go-around button</LabelText><ActionText>PRESS</ActionText></Item>
+			<Item type="actionable"><LabelText>Throttle</LabelText><ActionText>FULL FORWARD</ActionText></Item>
+			<Item type="actionable"><LabelText>Attitude</LabelText><ActionText>10&#xb0; NOSE UP</ActionText></Item>
+			<Item type="actionable"><LabelText>Flaps</LabelText><ActionText>TO</ActionText></Item>
+			<Item type="actionable"><LabelText>Climbing, 90 kt or more</LabelText><ActionText>GEAR UP</ActionText></Item>
+			<Item type="actionable"><LabelText>115 kt or more</LabelText><ActionText>FLAPS UP</ActionText></Item>
+		</List>
+		<List uid="after-landing" name="After Landing">
+			<!-- manuel : p306 -->
+			<Item type="actionable"><LabelText>Strobe</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Taxi lights</LabelText><ActionText>ON</ActionText></Item>
+			<Item type="actionable"><LabelText>De-ice</LabelText><ActionText>AUTO</ActionText></Item>
+			<Item type="actionable"><LabelText>Trims</LabelText><ActionText>TAKEOFF BAND</ActionText></Item>
+			<Item type="actionable"><LabelText>Flaps</LabelText><ActionText>UP</ActionText></Item>
+			<Item type="actionable"><LabelText>Weather radar</LabelText><ActionText>STANDBY</ActionText></Item>
+		</List>
+		<List uid="shutdown" name="Shutdown">
+			<!-- manuel : p307, p308 -->
+			<Item type="actionable"><LabelText>Parking brake</LabelText><ActionText>SET</ActionText></Item>
+			<Item type="actionable"><LabelText>Outside lights</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Oxygen</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel selection</LabelText><ActionText>MAN</ActionText></Item>
+			<Item type="actionable"><LabelText>Autopilot, trims</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Bleed, fan</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Throttle</LabelText><ActionText>IDLE, 2 MINUTES</ActionText></Item>
+			<Item type="actionable"><LabelText>Engine mode</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="note" indent="1" text-color="silver"><Text>Let the automatic dry motoring finish, if it runs.</Text></Item>
+			<Item type="actionable"><LabelText>Fuel tank selector</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Inertial separator</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Auxiliary pump</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Generator</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="note" indent="1" text-color="silver"><Text>The separator needs about 40 seconds to close.</Text></Item>
+			<Item type="actionable"><LabelText>Source</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Crash lever</LabelText><ActionText>DOWN</ActionText></Item>
+			<Item type="actionable"><LabelText>Standby instrument</LabelText><ActionText>OFF</ActionText></Item>
+		</List>
+	</Group>
+	<Group name="Abnormal Procedures" tab-label="Abnormal">
+		<List uid="aborted-start" name="Aborted Start">
+			<!-- manuel : p289, p291 -->
+			<Item type="actionable"><LabelText>Starter</LabelText><ActionText>ABORT FOR 2 S</ActionText></Item>
+			<Item type="actionable"><LabelText>Cause</LabelText><ActionText>FOUND</ActionText></Item>
+			<Item type="note" indent="1" text-color="silver"><Text>Try again only after a weak battery, a closed fuel selector, or a cause outside the engine.</Text></Item>
+			<Item type="actionable"><LabelText>Wait before 2nd, 3rd, 4th try</LabelText><ActionText>1, 5, 30 MIN</ActionText></Item>
+			<Item type="title"><Text>Clearing the engine</Text></Item>
+			<Item type="actionable"><LabelText>Engine mode</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Auxiliary pump</LabelText><ActionText>NOT RUNNING</ActionText></Item>
+			<Item type="actionable"><LabelText>Engine crank page</LabelText><ActionText>ON</ActionText></Item>
+			<Item type="actionable"><LabelText>Starter</LabelText><ActionText>HOLD, 30 S AT MOST</ActionText></Item>
+			<Item type="actionable"><LabelText>Engine crank page</LabelText><ActionText>OFF</ActionText></Item>
+		</List>
+		<List uid="itt-high" name="High ITT">
+			<!-- manuel : p190 -->
+			<Item type="actionable"><LabelText>Autothrottle</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Throttle</LabelText><ActionText>BACK TO GREEN</ActionText></Item>
+			<Item type="note" indent="1" text-color="silver"><Text>The limit is 850 &#xb0;C for 20 seconds.</Text></Item>
+		</List>
+		<List uid="main-generator" name="Main Generator Lost">
+			<!-- manuel : p230 -->
+			<Item type="actionable"><LabelText>Generator</LabelText><ActionText>MAIN</ActionText></Item>
+			<Item type="actionable"><LabelText>Main generator reset</LabelText><ActionText>PRESS</ActionText></Item>
+			<Item type="title"><Text>Still lost</Text></Item>
+			<Item type="actionable"><LabelText>Equipment you can do without</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Generator</LabelText><ActionText>ST-BY</ActionText></Item>
+			<Item type="actionable"><LabelText>Standby generator reset</LabelText><ActionText>PRESS IF NEEDED</ActionText></Item>
+			<Item type="actionable"><LabelText>Standby load</LabelText><ActionText>BELOW 100 A</ActionText></Item>
+		</List>
+		<List uid="low-voltage" name="Low Voltage">
+			<!-- manuel : p231 -->
+			<Item type="actionable"><LabelText>Volts, battery amps</LabelText><ActionText>CHECKED</ActionText></Item>
+			<Item type="title"><Text>Below 26 V</Text></Item>
+			<Item type="actionable"><LabelText>Equipment you can do without</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Generator</LabelText><ActionText>ST-BY</ActionText></Item>
+			<Item type="actionable"><LabelText>Standby generator reset</LabelText><ActionText>PRESS IF NEEDED</ActionText></Item>
+			<Item type="actionable"><LabelText>Standby load</LabelText><ActionText>BELOW 100 A</ActionText></Item>
+		</List>
+		<List uid="gear" name="Gear Not Safe">
+			<!-- manuel : p210 a p213 -->
+			<Item type="actionable"><LabelText>Speed</LabelText><ActionText>BELOW 150 KT</ActionText></Item>
+			<Item type="actionable"><LabelText>Gear lever</LabelText><ActionText>DOWN</ActionText></Item>
+			<Item type="actionable"><LabelText>LDG GEAR breaker</LabelText><ActionText>PULL</ActionText></Item>
+			<Item type="actionable"><LabelText>Bypass selector under the floor</LabelText><ActionText>PULL, LOCK</ActionText></Item>
+			<Item type="actionable"><LabelText>Hand pump</LabelText><ActionText>UNTIL IT HARDENS</ActionText></Item>
+			<Item type="note" indent="1" text-color="silver"><Text>Up to 110 strokes.</Text></Item>
+			<Item type="actionable"><LabelText>Three green lights</LabelText><ActionText>CHECKED</ActionText></Item>
+			<Item type="note" indent="1" text-color="yellow"><Text>Stay out of icing with the gear down.</Text></Item>
+		</List>
+		<List uid="separator" name="Separator Fault">
+			<!-- manuel : p244 -->
+			<Item type="actionable"><LabelText>Icing conditions</LabelText><ActionText>LEAVE NOW</ActionText></Item>
+			<Item type="note" indent="1" text-color="silver"><Text>The message comes when the door has not finished moving after 50 seconds.</Text></Item>
+		</List>
+		<List uid="fuel-pressure" name="Fuel Pressure Low">
+			<!-- manuel : p144, p145 -->
+			<Item type="actionable"><LabelText>Fuel remaining</LabelText><ActionText>CHECKED</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel tank selector</LabelText><ActionText>OTHER TANK</ActionText></Item>
+			<Item type="actionable"><LabelText>Auxiliary pump</LabelText><ActionText>AUTO</ActionText></Item>
+			<Item type="title"><Text>Still low</Text></Item>
+			<Item type="actionable"><LabelText>Auxiliary pump</LabelText><ActionText>ON</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel tank selector</LabelText><ActionText>FULLEST TANK</ActionText></Item>
+			<Item type="actionable"><LabelText>Throttle</LabelText><ActionText>SMOOTH, LOW POWER</ActionText></Item>
+			<Item type="actionable"><LabelText>Altitude</LabelText><ActionText>BELOW 18,000 FT</ActionText></Item>
+			<Item type="actionable"><LabelText>Landing</LabelText><ActionText>AS SOON AS POSSIBLE</ActionText></Item>
+		</List>
+	</Group>
+	<Group name="Emergency Procedures" tab-label="Emergency">
+		<List uid="failure-low" name="Engine Failure, Low">
+			<!-- manuel : p109, p110 -->
+			<Item type="actionable"><LabelText>Speed</LabelText><ActionText>100 KT OR MORE</ActionText></Item>
+			<Item type="actionable"><LabelText>Landing area</LabelText><ActionText>AHEAD</ActionText></Item>
+			<Item type="actionable"><LabelText>Flaps</LabelText><ActionText>TO</ActionText></Item>
+			<Item type="actionable"><LabelText>Throttle</LabelText><ActionText>IDLE</ActionText></Item>
+			<Item type="actionable"><LabelText>Engine mode</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel tank selector</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Gear</LabelText><ActionText>DOWN IF TIME ALLOWS</ActionText></Item>
+			<Item type="actionable"><LabelText>Flaps, before touchdown</LabelText><ActionText>LDG</ActionText></Item>
+			<Item type="actionable"><LabelText>Crash lever</LabelText><ActionText>DOWN</ActionText></Item>
+		</List>
+		<List uid="failure-flight" name="Engine Failure, In Flight">
+			<!-- manuel : p111, p138 -->
+			<Item type="actionable"><LabelText>Oxygen above 10,000 ft</LabelText><ActionText>ON</ActionText></Item>
+			<Item type="actionable"><LabelText>Throttle</LabelText><ActionText>IDLE</ActionText></Item>
+			<Item type="actionable"><LabelText>Engine mode</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel tank selector</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Flaps, gear</LabelText><ActionText>UP</ActionText></Item>
+			<Item type="actionable"><LabelText>Glide</LabelText><ActionText>120 KT</ActionText></Item>
+			<Item type="link"><Target>air-start</Target><Text>No fire: Air Start</Text></Item>
+			<Item type="link"><Target>forced-landing</Target><Text>No restart: Forced Landing</Text></Item>
+		</List>
+		<List uid="air-start" name="Air Start">
+			<!-- manuel : p126 a p128 -->
+			<Item type="actionable"><LabelText>Altitude</LabelText><ActionText>BELOW 20,000 FT</ActionText></Item>
+			<Item type="actionable"><LabelText>Source</LabelText><ActionText>BATT</ActionText></Item>
+			<Item type="actionable"><LabelText>Generator</LabelText><ActionText>MAIN</ActionText></Item>
+			<Item type="note" indent="1" text-color="silver"><Text>The starter cannot run on ST-BY.</Text></Item>
+			<Item type="actionable"><LabelText>ESS bus tie</LabelText><ActionText>NORM</ActionText></Item>
+			<Item type="actionable"><LabelText>Bleed, fan</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Electrical load</LabelText><ActionText>REDUCED</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel tank selector</LabelText><ActionText>LEFT OR RIGHT</ActionText></Item>
+			<Item type="actionable"><LabelText>Throttle</LabelText><ActionText>IDLE</ActionText></Item>
+			<Item type="actionable"><LabelText>Engine mode</LabelText><ActionText>OFF, THEN RUN</ActionText></Item>
+			<Item type="actionable"><LabelText>Auxiliary pump</LabelText><ActionText>AUTO, RUNNING</ActionText></Item>
+			<Item type="actionable"><LabelText>Starter</LabelText><ActionText>ON FOR 2 S</ActionText></Item>
+			<Item type="actionable"><LabelText>ITT, Ng</LabelText><ActionText>WATCH</ActionText></Item>
+			<Item type="note" indent="1" text-color="yellow"><Text>ITT is not protected in an air start.</Text></Item>
+			<Item type="actionable"><LabelText>Starter above 45 % Ng</LabelText><ActionText>OFF BY ITSELF</ActionText></Item>
+			<Item type="actionable"><LabelText>Throttle, bleed</LabelText><ActionText>AS NEEDED</ActionText></Item>
+			<Item type="actionable"><LabelText>Landing</LabelText><ActionText>AS SOON AS POSSIBLE</ActionText></Item>
+		</List>
+		<List uid="fire" name="Engine Fire">
+			<!-- manuel : p130, p132 -->
+			<Item type="actionable"><LabelText>Oxygen above 10,000 ft</LabelText><ActionText>ON</ActionText></Item>
+			<Item type="actionable"><LabelText>Throttle</LabelText><ActionText>IDLE</ActionText></Item>
+			<Item type="actionable"><LabelText>Engine mode</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel tank selector</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Auxiliary pump</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Bleed, fan</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="note" indent="1" text-color="yellow"><Text>No restart after a fire.</Text></Item>
+			<Item type="link"><Target>emergency-descent</Target><Text>Emergency Descent</Text></Item>
+			<Item type="link"><Target>forced-landing</Target><Text>Forced Landing</Text></Item>
+			<Item type="title"><Text>On the ground</Text></Item>
+			<Item type="actionable"><LabelText>Crash lever</LabelText><ActionText>DOWN</ActionText></Item>
+			<Item type="actionable"><LabelText>Everybody</LabelText><ActionText>OUT</ActionText></Item>
+		</List>
+		<List uid="smoke" name="Smoke in the Cabin">
+			<!-- manuel : p133 a p135 -->
+			<Item type="actionable"><LabelText>Masks, goggles</LabelText><ActionText>ON</ActionText></Item>
+			<Item type="actionable"><LabelText>Faulty equipment</LabelText><ActionText>BREAKER OUT</ActionText></Item>
+			<Item type="actionable"><LabelText>Fan</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Equipment you can do without</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="title"><Text>Clearing the smoke</Text></Item>
+			<Item type="actionable"><LabelText>Bleed</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Dump</LabelText><ActionText>PRESS</ActionText></Item>
+			<Item type="actionable"><LabelText>Ram air, cabin pressure gone</LabelText><ActionText>PULL</ActionText></Item>
+			<Item type="note" indent="1" text-color="silver"><Text>More smoke: push the ram air knob back in.</Text></Item>
+			<Item type="actionable"><LabelText>Landing</LabelText><ActionText>AS SOON AS POSSIBLE</ActionText></Item>
+		</List>
+		<List uid="emergency-descent" name="Emergency Descent">
+			<!-- manuel : p137 -->
+			<Item type="actionable"><LabelText>Masks</LabelText><ActionText>ON</ActionText></Item>
+			<Item type="actionable"><LabelText>Throttle</LabelText><ActionText>IDLE</ActionText></Item>
+			<Item type="actionable"><LabelText>Attitude</LabelText><ActionText>10 TO 20&#xb0; DOWN</ActionText></Item>
+			<Item type="title"><Text>Smooth air</Text></Item>
+			<Item type="actionable"><LabelText>Flaps, gear</LabelText><ActionText>UP</ActionText></Item>
+			<Item type="actionable"><LabelText>Speed</LabelText><ActionText>266 KT AT MOST</ActionText></Item>
+			<Item type="title"><Text>Rough air or damage</Text></Item>
+			<Item type="actionable"><LabelText>Speed</LabelText><ActionText>BELOW 178 KT</ActionText></Item>
+			<Item type="actionable"><LabelText>Gear</LabelText><ActionText>DOWN</ActionText></Item>
+		</List>
+		<List uid="cabin-altitude" name="Cabin Altitude">
+			<!-- manuel : p152 a p154 -->
+			<Item type="actionable"><LabelText>Masks</LabelText><ActionText>ON</ActionText></Item>
+			<Item type="actionable"><LabelText>Bleed</LabelText><ActionText>AUTO</ActionText></Item>
+			<Item type="actionable"><LabelText>Dump</LabelText><ActionText>NORM</ActionText></Item>
+			<Item type="actionable"><LabelText>Ram air</LabelText><ActionText>PUSHED IN</ActionText></Item>
+			<Item type="actionable"><LabelText>CPCS and CAB BLEED breakers</LabelText><ActionText>IN</ActionText></Item>
+			<Item type="actionable"><LabelText>Descend until the cabin is</LabelText><ActionText>BELOW 10,000 FT</ActionText></Item>
+			<Item type="link"><Target>emergency-descent</Target><Text>Emergency Descent</Text></Item>
+		</List>
+		<List uid="forced-landing" name="Forced Landing">
+			<!-- manuel : p140, p141 -->
+			<Item type="actionable"><LabelText>Throttle</LabelText><ActionText>IDLE</ActionText></Item>
+			<Item type="actionable"><LabelText>Engine mode</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Fuel tank selector</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Auxiliary pump, bleed, fan</LabelText><ActionText>OFF</ActionText></Item>
+			<Item type="actionable"><LabelText>Dump</LabelText><ActionText>PRESS</ActionText></Item>
+			<Item type="actionable"><LabelText>Glide</LabelText><ActionText>120 KT</ActionText></Item>
+			<Item type="actionable"><LabelText>ESS bus tie</LabelText><ActionText>NORM</ActionText></Item>
+			<Item type="actionable"><LabelText>Gear on firm ground</LabelText><ActionText>DOWN</ActionText></Item>
+			<Item type="actionable"><LabelText>Gear on water or rough ground</LabelText><ActionText>UP</ActionText></Item>
+			<Item type="actionable"><LabelText>Flaps, field made</LabelText><ActionText>LDG</ActionText></Item>
+			<Item type="actionable"><LabelText>Final speed</LabelText><ActionText>85 KT</ActionText></Item>
+			<Item type="actionable"><LabelText>Crash lever</LabelText><ActionText>DOWN</ActionText></Item>
+		</List>
+		<List uid="no-power" name="All Electrical Power Lost">
+			<!-- manuel : p151 -->
+			<Item type="actionable"><LabelText>Standby instrument</LabelText><ActionText>IN USE</ActionText></Item>
+			<Item type="note" indent="1" text-color="silver"><Text>Its own battery lasts one hour.</Text></Item>
+			<Item type="actionable"><LabelText>Landing</LabelText><ActionText>AS SOON AS POSSIBLE</ActionText></Item>
+		</List>
+	</Group>
+</Checklist>

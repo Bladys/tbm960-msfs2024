@@ -1,0 +1,20 @@
+porte 0 (cabine) refermee | TOGGLE_AIRCRAFT_EXIT | 1 | 0 | INTERACTIVE POINT OPEN:0;percent over 100 | 0 | .1 | 14
+roulage eteint | TAXI_LIGHTS_SET | 0 | 1 | LIGHT TAXI:1;Bool | 0 | .1 | 2
+navigation eteinte | NAV_LIGHTS_SET | 0 | 1 | LIGHT NAV:1;Bool | 0 | .1 | 2
+atterrissage | LANDING_LIGHTS_SET | 1 | 1 | LIGHT LANDING:1;Bool | 1 | .1 | 2
+atterrissage eteint | LANDING_LIGHTS_SET | 0 | 1 | LIGHT LANDING:1;Bool | 0 | .1 | 2
+eclats | STROBES_SET | 1 | 1 | LIGHT STROBE:1;Bool | 1 | .1 | 2
+eclats eteints | STROBES_SET | 0 | 1 | LIGHT STROBE:1;Bool | 0 | .1 | 2
+generatrice coupee | ALTERNATOR_OFF | 1 | 0 | ELECTRICAL GENERATOR SWITCH:1;Bool | 0 | .1 | 2
+charge de la batterie apres coupure | - | 0 | 0 | ELECTRICAL BATTERY LOAD:1;amperes | 999 | .1 | 2
+courant de la generatrice | - | 0 | 0 | ELECTRICAL GENALT BUS AMPS:1;amperes | 999 | .1 | .3
+tension de la generatrice | - | 0 | 0 | ELECTRICAL GENALT BUS VOLTAGE:1;volts | 999 | .1 | .3
+charge de la generatrice | - | 0 | 0 | ELECTRICAL GENALT LOAD:1;percent | 999 | .1 | .3
+generatrice en marche | - | 0 | 0 | GENERAL ENG GENERATOR ACTIVE:1;Bool | 999 | .1 | .3
+generatrice, interrupteur ancien | - | 0 | 0 | GENERAL ENG GENERATOR SWITCH:1;Bool | 999 | .1 | .3
+tension de la barre | - | 0 | 0 | ELECTRICAL MAIN BUS VOLTAGE:1;volts | 999 | .1 | .3
+generatrice remise | ALTERNATOR_ON | 1 | 0 | ELECTRICAL GENERATOR SWITCH:1;Bool | 1 | .1 | 2
+charge de la batterie, generatrice en marche | - | 0 | 0 | ELECTRICAL BATTERY LOAD:1;amperes | 999 | .1 | 2
+courant de la generatrice | - | 0 | 0 | ELECTRICAL GENALT BUS AMPS:1;amperes | 999 | .1 | .3
+tension de la generatrice | - | 0 | 0 | ELECTRICAL GENALT BUS VOLTAGE:1;volts | 999 | .1 | .3
+tension de la barre | - | 0 | 0 | ELECTRICAL MAIN BUS VOLTAGE:1;volts | 999 | .1 | .3

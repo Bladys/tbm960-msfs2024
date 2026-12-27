@@ -1,0 +1,197 @@
+<ModelBehaviors Compiled="True" Version="2" Revision="1">
+	<Components Count="5">
+		<Component ID="CONFIG">
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="CAPOT_MOTEUR_GAUCHE">
+			<Components Count="1"/>
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="PORTE_G_MESH" Node="PORTE_G_MESH" OwnerID="1">
+			<UpdateCodes Count="1"/>
+			<InputEvents Count="1"/>
+			<PartIDs Count="1">
+				<PORTE_G_MESH/>
+			</PartIDs>
+		</Component>
+		<Component ID="CAPOT_MOTEUR_DROIT">
+			<Components Count="1"/>
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="PORTE_D_MESH" Node="PORTE_D_MESH" OwnerID="3">
+			<UpdateCodes Count="1"/>
+			<InputEvents Count="1"/>
+			<PartIDs Count="1">
+				<PORTE_D_MESH/>
+			</PartIDs>
+		</Component>
+	</Components>
+	<Mouserects Count="2">
+		<MouseRect OwnerID="2" Lock="False" HighlightNodeId="PORTE_G_MESH" LockFlagsTemporary="LeftSingle">
+			<Callback Type="CallbackCode">
+				<IMCodeInstances>
+					<IMDefault StringID="14663795138831840310"/>
+					<IMDrag StringID="3237733218081965343"/>
+				</IMCodeInstances>
+				<DragData/>
+			</Callback>
+			<IMCursorsInstances>
+				<IMDefault>
+					<Cursor>Hand</Cursor>
+				</IMDefault>
+				<IMDrag>
+					<Cursor>Hand</Cursor>
+				</IMDrag>
+			</IMCursorsInstances>
+			<IMMouseFlagsInstances>
+				<IMDefault>WheelUp+Unlock+Lock+WheelDown</IMDefault>
+				<IMDrag>WheelUp+Unlock+Lock+WheelDown</IMDrag>
+			</IMMouseFlagsInstances>
+			<IMTooltipsInstances>
+				<IMDefault>
+					<Animated>
+						<AnimCursor Max="0.000000">1.000000</AnimCursor>
+					</Animated>
+				</IMDefault>
+				<IMDrag>
+					<TTTitle>Capot moteur gauche</TTTitle>
+					<TooltipEntries>
+						<TooltipEntry>UNKNOWN_CAPOT_MOTEUR_GAUCHE</TooltipEntry>
+					</TooltipEntries>
+				</IMDrag>
+			</IMTooltipsInstances>
+		</MouseRect>
+		<MouseRect OwnerID="4" Lock="False" HighlightNodeId="PORTE_D_MESH" LockFlagsTemporary="LeftSingle">
+			<Callback Type="CallbackCode">
+				<IMCodeInstances>
+					<IMDefault StringID="1475527994071324633"/>
+					<IMDrag StringID="840725943827796658"/>
+				</IMCodeInstances>
+				<DragData/>
+			</Callback>
+			<IMCursorsInstances>
+				<IMDefault>
+					<Cursor>Hand</Cursor>
+				</IMDefault>
+				<IMDrag>
+					<Cursor>Hand</Cursor>
+				</IMDrag>
+			</IMCursorsInstances>
+			<IMMouseFlagsInstances>
+				<IMDefault>WheelUp+Unlock+Lock+WheelDown</IMDefault>
+				<IMDrag>WheelUp+Unlock+Lock+WheelDown</IMDrag>
+			</IMMouseFlagsInstances>
+			<IMTooltipsInstances>
+				<IMDefault>
+					<Animated>
+						<AnimCursor Max="0.000000">1.000000</AnimCursor>
+					</Animated>
+				</IMDefault>
+				<IMDrag>
+					<TTTitle>Capot moteur droit</TTTitle>
+					<TooltipEntries>
+						<TooltipEntry>UNKNOWN_CAPOT_MOTEUR_DROIT</TooltipEntry>
+					</TooltipEntries>
+				</IMDrag>
+			</IMTooltipsInstances>
+		</MouseRect>
+	</Mouserects>
+	<Animations Count="2">
+		<Animation OwnerID="1" Name="CAPOT_PORTE_G" Guid="{2CD88380-EF00-860B-40E0-0B0A00518397}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="10423532902194535768"/>
+			</Parameter>
+		</Animation>
+		<Animation OwnerID="3" Name="CAPOT_PORTE_D" Guid="{4881CD00-1000-B855-00CF-EEFA004AAF51}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="11637654261112189450"/>
+			</Parameter>
+		</Animation>
+	</Animations>
+	<UpdateCodes Count="2">
+		<Update OwnerID="2" StringID="9932824572786211944" Frequency="30.000000"/>
+		<Update OwnerID="4" StringID="386942943119326683" Frequency="30.000000"/>
+	</UpdateCodes>
+	<InputEvents>
+		<Instances Count="2">
+			<InputEvent OwnerID="2" ID="UNKNOWN_CAPOT_MOTEUR_GAUCHE">
+				<Tooltip Inop="False">
+					<TTDescription>COCKPIT.TOOLTIPSV3.ACTION.OPEN_CLOSE</TTDescription>
+					<TTValue/>
+					<Interaction>PRIMARY_DOWN</Interaction>
+					<Icon>PUSH</Icon>
+					<TTInteraction>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteraction>
+					<InteractionLockable>LOCK</InteractionLockable>
+					<IconLockable>PUSH</IconLockable>
+					<TTInteractionLockable>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteractionLockable>
+				</Tooltip>
+				<Value/>
+				<Inc>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Inc>
+				<Dec>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Dec>
+				<Set>
+					<Code StringID="14753347243914094687"/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Set>
+			</InputEvent>
+			<InputEvent OwnerID="4" ID="UNKNOWN_CAPOT_MOTEUR_DROIT">
+				<Tooltip Inop="False">
+					<TTDescription>COCKPIT.TOOLTIPSV3.ACTION.OPEN_CLOSE</TTDescription>
+					<TTValue/>
+					<Interaction>PRIMARY_DOWN</Interaction>
+					<Icon>PUSH</Icon>
+					<TTInteraction>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteraction>
+					<InteractionLockable>LOCK</InteractionLockable>
+					<IconLockable>PUSH</IconLockable>
+					<TTInteractionLockable>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteractionLockable>
+				</Tooltip>
+				<Value/>
+				<Inc>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Inc>
+				<Dec>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Dec>
+				<Set>
+					<Code StringID="8851907680819475969"/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Set>
+			</InputEvent>
+		</Instances>
+		<Bindings/>
+	</InputEvents>
+	<Strings Count="11">
+		<8851907680819475969>p0 if{ (L:1:TBM960_CAPOT_DROIT_OUVERT) ! s0 if{ (A:SIM ON GROUND, Bool) (A:GENERAL ENG COMBUSTION:1, Bool) ! and if{ l0 (&gt;L:1:TBM960_CAPOT_DROIT_OUVERT) } } els{ 1 if{ l0 (&gt;L:1:TBM960_CAPOT_DROIT_OUVERT) } } }</8851907680819475969>
+		<11637654261112189450>(L:1:TBM960_CAPOT_DROIT_POSITION) 100 *</11637654261112189450>
+		<3237733218081965343>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_CAPOT_MOTEUR_GAUCHE_Set) g0 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_CAPOT_MOTEUR_GAUCHE_Set) g0 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_CAPOT_MOTEUR_GAUCHE_Inc) g0 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_CAPOT_MOTEUR_GAUCHE_Dec) g0 } :0</3237733218081965343>
+		<10992749366997106479>p0</10992749366997106479>
+		<14663795138831840310>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_CAPOT_MOTEUR_GAUCHE_Set) g1 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_CAPOT_MOTEUR_GAUCHE_Set) g1 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_CAPOT_MOTEUR_GAUCHE_Inc) g1 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_CAPOT_MOTEUR_GAUCHE_Dec) g1 } :1</14663795138831840310>
+		<10423532902194535768>(L:1:TBM960_CAPOT_GAUCHE_POSITION) 100 *</10423532902194535768>
+		<14753347243914094687>p0 if{ (L:1:TBM960_CAPOT_GAUCHE_OUVERT) ! s0 if{ (A:SIM ON GROUND, Bool) (A:GENERAL ENG COMBUSTION:1, Bool) ! and if{ l0 (&gt;L:1:TBM960_CAPOT_GAUCHE_OUVERT) } } els{ (L:1:Anim_Oil_Cap_Position_Progression) 0.001 &lt; if{ l0 (&gt;L:1:TBM960_CAPOT_GAUCHE_OUVERT) } } }</14753347243914094687>
+		<9932824572786211944>(L:1:TBM960_CAPOT_GAUCHE_POSITION) (L:1:TBM960_CAPOT_GAUCHE_OUVERT) (L:1:TBM960_CAPOT_GAUCHE_POSITION) - 0.3 (A:ANIMATION DELTA TIME, seconds) * min -0.3 (A:ANIMATION DELTA TIME, seconds) * max + (&gt;L:1:TBM960_CAPOT_GAUCHE_POSITION)</9932824572786211944>
+		<840725943827796658>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_CAPOT_MOTEUR_DROIT_Set) g0 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_CAPOT_MOTEUR_DROIT_Set) g0 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_CAPOT_MOTEUR_DROIT_Inc) g0 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_CAPOT_MOTEUR_DROIT_Dec) g0 } :0</840725943827796658>
+		<1475527994071324633>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_CAPOT_MOTEUR_DROIT_Set) g1 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_CAPOT_MOTEUR_DROIT_Set) g1 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_CAPOT_MOTEUR_DROIT_Inc) g1 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_CAPOT_MOTEUR_DROIT_Dec) g1 } :1</1475527994071324633>
+		<386942943119326683>(L:1:TBM960_CAPOT_DROIT_POSITION) (L:1:TBM960_CAPOT_DROIT_OUVERT) (L:1:TBM960_CAPOT_DROIT_POSITION) - 0.3 (A:ANIMATION DELTA TIME, seconds) * min -0.3 (A:ANIMATION DELTA TIME, seconds) * max + (&gt;L:1:TBM960_CAPOT_DROIT_POSITION)</386942943119326683>
+	</Strings>
+</ModelBehaviors>

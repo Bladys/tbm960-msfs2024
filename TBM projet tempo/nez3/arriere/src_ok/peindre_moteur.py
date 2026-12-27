@@ -1,0 +1,200 @@
+# -*- coding: utf-8 -*-
+"""Textures finales MSFS 2024 du moteur, de son entourage et du capot, a partir des cartes cuites par cuire_moteur.py.
+python peindre_moteur.py <dossier de travail> <dossier texture> [lettres MNIKGW]     (numpy, pillow, scipy)
+
+Trois images par jeu : ALBD (sRGB), COMP (rouge occlusion, vert rugosite, bleu metal), NORM (DirectX), chacune avec son .png.xml.
+Le capot recoit la livree du demonstrateur, tracee en pouces d'apres la photo officielle ; variante texture.BLANC_NEUTRE."""
+import sys, os, ast, math
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage as ND
+
+Image.MAX_IMAGE_PIXELS = None
+if __name__ == "__main__":
+    T, SORTIE = sys.argv[1], sys.argv[2]; LETTRES = sys.argv[3] if len(sys.argv) > 3 else "MNIKGW"
+    BLANC = os.path.join(os.path.dirname(os.path.abspath(SORTIE)), os.path.basename(os.path.normpath(SORTIE)) + ".BLANC_NEUTRE")
+JEUX = dict(M=("moteur", "TBM960_MOTEUR"), N=("entourage", "TBM960_ALENTOUR"), I=("capot_int", "TBM960_CAPOT_INT"), K=("capot", "TBM960_CAPOT"))
+XML = dict(ALBD="<BitmapSlot>MTL_BITMAP_DECAL0</BitmapSlot>", COMP="<BitmapSlot>MTL_BITMAP_METAL_ROUGH_AO</BitmapSlot><ForceNoAlpha>true</ForceNoAlpha>", NORM="<BitmapSlot>MTL_BITMAP_NORMAL</BitmapSlot>")
+
+
+def srgb(x):
+    x = np.clip(x, 0, 1); return np.where(x <= .0031308, x * 12.92, 1.055 * x ** (1 / 2.4) - .055)
+
+
+def lineaire(x):
+    x = np.asarray(x, np.float32); return np.where(x <= .04045, x / 12.92, ((x + .055) / 1.055) ** 2.4)
+
+
+def bruit(h, w, py, px, octaves=4, graine=0, gain=.55):
+    """Bruit lisse centre reduit ; py, px : taille du plus grand motif en pixels."""
+    rng = np.random.default_rng(graine); out = np.zeros((h, w), np.float32); a = 1.0
+    for _ in range(octaves):
+        g = rng.random((int(h / py) + 4, int(w / px) + 4), dtype=np.float32)
+        z = np.asarray(Image.fromarray(g).resize((int(g.shape[1] * px) + 1, int(g.shape[0] * py) + 1), Image.BICUBIC), np.float32)
+        out += a * z[int(py):int(py) + h, int(px):int(px) + w]; a *= gain; py = max(1.0, py / 2); px = max(1.0, px / 2)
+    return (out - out.mean()) / out.std()
+
+
+# ------------------------------------------------------------------ fichiers : ligne 0 en haut, comme dans les images
+def cote(nom, fichier="pieces_capot.py"):
+    """Lit une liste de cotes dans un script de geometrie, sans le charger : il demande Blender."""
+    for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), fichier), encoding="utf-8"):
+        if l.startswith(nom + " = "):
+            return ast.literal_eval(l[len(nom) + 3:].split("#")[0].strip())
+    raise KeyError(nom)
+
+
+def lis(nom, mode="RGB"):
+    return np.asarray(Image.open(os.path.join(T, nom + ".png")).convert(mode), np.float32) / 255
+
+
+def comble(nom):
+    """Pixel cuit le plus proche de chaque pixel vide. Le fond noir entre les ilots prend la teinte de son voisin : les versions reduites
+    de l'image (mip-maps), vues de loin, ne noircissent pas les bords des pieces."""
+    vide = lis(nom + "_couleur").sum(2) == 0; print("   fond comble : %.0f %% de l'image" % (100 * vide.mean())); return tuple(ND.distance_transform_edt(vide, return_distances=False, return_indices=True))
+
+
+def ecris(a, nom, sorte, dossier, fond=None):
+    a = a if fond is None else a[fond]; os.makedirs(dossier, exist_ok=True); f = os.path.join(dossier, "%s_%s.png" % (nom, sorte))
+    Image.fromarray(np.clip(a * 255 + .5, 0, 255).astype(np.uint8)).save(f, optimize=False, compress_level=6)
+    open(f + ".xml", "w", encoding="utf-8", newline="\n").write("<BitmapConfiguration>%s</BitmapConfiguration>" % XML[sorte]); print("  ", os.path.basename(f), a.shape, "%.1f Mo" % (os.path.getsize(f) / 1e6), flush=True)
+
+
+def normale(nom):
+    """Normale cuite, remise a la norme 1 et jamais retournee vers l'interieur (faces en contact dans l'arrondi des aretes)."""
+    n = lis(nom + "_normale") * 2 - 1; ko = n[..., 2] < .25; n[..., 2] = np.maximum(n[..., 2], .25); n[n[..., 2] <= .25, :2] *= .6
+    vrai_ko = ko & (lis(nom + "_normale")[..., 2] < .45); n[vrai_ko] = (0, 0, 1); print("   normales retournees remises a plat : %d pixels" % vrai_ko.sum()); return n / np.linalg.norm(n, axis=-1, keepdims=True) * .5 + .5
+
+
+def comp(ao, orm):
+    return np.dstack([.12 + .88 * ao, orm[..., 1], orm[..., 2]])
+
+
+# ================================================================== livree du demonstrateur, relevee sur la photo officielle : (s, y) en pouces
+ROUGE_HAUT = [(-1.0, 1.78), (4.3, 2.58), (6.0, 2.87), (8.0, 3.14), (18.5, 4.38), (30.0, 5.72), (32.5, 6.02), (34.0, 6.20), (36.0, 6.41), (38.0, 6.58), (40.0, 6.73), (42.0, 6.86), (44.0, 6.96), (46.0, 7.05), (48.0, 7.13), (50.0, 7.17), (52.0, 7.16), (54.0, 7.07), (55.0, 6.97), (56.0, 6.85), (57.0, 6.70), (58.0, 6.51), (59.0, 6.27), (60.0, 5.99), (61.2, 5.62)]
+ROUGE_BAS = [(-1.0, -1.03), (4.3, -.33), (6.0, -.10), (8.0, .16), (18.0, 1.48), (25.0, 2.40), (32.5, 3.34), (34.0, 3.52), (36.0, 3.74), (38.0, 3.95), (40.0, 4.14), (42.0, 4.33), (44.0, 4.51), (46.0, 4.69), (48.0, 4.86), (51.0, 5.08), (55.0, 5.31), (58.0, 5.47), (61.2, 5.61), (64.0, 5.72)]
+BLANC_ARGENT = [(17.6, 4.0), (20.3, 1.35), (22.2, .15), (24.1, -1.25), (26.1, -2.72), (27.0, -3.40), (29.0, -4.98), (31.0, -6.32), (33.0, -7.42), (35.0, -8.35), (37.0, -9.16), (39.0, -9.92), (41.0, -10.61), (43.0, -11.24), (44.5, -11.68), (46.0, -12.09), (48.0, -12.63), (50.0, -13.12), (52.0, -13.56), (55.0, -14.15), (74.0, -18.0)]
+CRETE = [(-2.0, -11.05), (6.0, -10.97), (7.5, -10.83), (8.9, -10.66), (10.5, -10.72), (12.0, -10.99), (14.0, -11.46), (16.0, -11.95), (18.0, -12.42), (20.0, -12.87), (24.0, -13.74), (26.0, -14.16), (28.0, -14.54), (30.0, -14.87), (32.0, -15.12), (34.0, -15.25), (37.0, -15.29), (40.0, -15.21), (42.0, -15.08), (44.0, -14.91), (46.0, -14.70), (48.0, -14.45), (50.0, -14.15), (52.0, -13.84), (54.0, -13.54), (56.0, -13.23), (58.0, -12.91), (60.0, -12.59), (62.0, -12.26), (64.0, -11.92), (66.0, -11.57), (69.3, -11.02), (74.0, -10.46)]
+COIN_ROUGE = [(40.0, -11.90), (44.0, -11.27), (46.0, -10.94), (48.0, -10.62), (50.0, -10.31), (52.0, -9.99), (54.0, -9.67), (56.0, -9.36), (58.0, -9.07), (60.0, -8.79), (62.0, -8.53), (64.0, -8.28), (66.0, -8.03), (69.3, -7.59), (74.0, -6.67)]
+DIAG_HAUT = [(63.0, 5.25), (65.27, 5.22), (66.96, 5.01), (68.32, 4.76), (69.68, 4.40), (71.9, 3.65), (73.78, 2.85), (75.83, 1.85), (78.22, .61)]      # (s, y) : bord du haut de la trainee claire qui part de l'arriere de la porte et passe sur le fuselage ; memes points que decoration.py
+DIAG_BAS = [(5.2, 62.75), (4.0, 65.15), (2.3, 67.45), (.3, 70.35), (-1.4, 73.45), (-5.4, 80.45)]
+FILET = .25                                          # filet argent sous la bande rouge, filet gris le long du ventre noir
+PEINTURE = dict(blanc=((.800, .800, .790), .075, 0), argent=((.500, .515, .530), .190, .75), rouge=((.420, .012, .018), .075, 0), noir=((.0080, .0080, .0090), .050, 0), gris=((.330, .340, .350), .150, .3), jaune=((.760, .540, .020), .160, 0))
+
+
+def ligne(P, s):
+    """Courbe lisse (cubique monotone) passant par les points releves, et sa pente."""
+    from scipy.interpolate import PchipInterpolator
+    f = PchipInterpolator([p[0] for p in P], [p[1] for p in P], extrapolate=False); q = np.clip(s, P[0][0], P[-1][0]); return f(q).astype(np.float32), np.nan_to_num(f.derivative()(q)).astype(np.float32)
+
+
+def au_dessus(P, s, y, d=0.0):
+    """Distance signee en pouces, positive au dessus de la ligne."""
+    f, p = ligne(P, s); return (y - f - d) / np.sqrt(1 + p * p)
+
+
+def chiffres():
+    """Marquage 960, dessine en trait epais d'apres la photo : masque et echelle (pixels par pouce)."""
+    q = 120; e = .41; W, H = 2.67, 2.33; r = .65; pas = 3.22; M = Image.new("L", (int(11 * q), int(3.2 * q)), 0); d = ImageDraw.Draw(M); a, b, h = e / 2, W - e / 2, H - e / 2; m = 1.15
+
+    def coin(cx, cy, t0, t1):
+        return [(cx + (r - e / 2) * np.cos(t), cy + (r - e / 2) * np.sin(t)) for t in np.radians(np.linspace(t0, t1, 9))]
+    r_ = r - e / 2
+    six = [(b + e / 2, h)] + coin(a + r_, h - r_, 90, 180) + coin(a + r_, a + r_, 180, 270) + coin(b - r_, a + r_, 270, 360) + coin(b - r_, m - r_, 0, 90) + [(a, m)]
+    zero = coin(a + r_, h - r_, 90, 180) + coin(a + r_, a + r_, 180, 270) + coin(b - r_, a + r_, 270, 360) + coin(b - r_, h - r_, 0, 90); zero = zero + zero[:2]
+    for k, L in enumerate(([(W - x, H - y) for x, y in six], six, zero)):
+        P = [((.3 + k * pas + x) * q, (3.2 - .3 - y) * q) for x, y in L]; d.line(P, fill=255, width=round(e * q), joint="curve")
+    return np.asarray(M, np.float32) / 255, q
+
+
+def marquage(x, s, y):
+    """Couverture du 960, cale sur la photo du cote gauche [P] ; cote droit par symetrie [E] : meme place, toujours lisible."""
+    M, q = chiffres(); out = np.zeros_like(s); L = 9.5; ds = np.where(x > 0, s - 51.72, 61.50 - s); pente = np.where(x > 0, .080, -.080); v = y - np.where(x > 0, 2.286, 3.068) - pente * ds; u = ds - .287 * v; k = (u > -.3) & (u < L + 1) & (v > -.3) & (v < 2.8)
+    out[k] = ND.map_coordinates(ND.gaussian_filter(M, q / 25.5 * .35), [(3.2 - .3 - v[k]) * q, (.3 + u[k]) * q], order=1); return out
+
+
+def peint_capot():
+    nom, sortie = JEUX["K"]; c, orm, ao = lineaire(lis(nom + "_couleur")), lis(nom + "_orm"), lis(nom + "_ao", "L"); n = c.shape[0]
+    pos = np.load(os.path.join(T, "capot_position.npy"))[::-1]; vide = pos.min(2) < -99; pos = pos[tuple(ND.distance_transform_edt(vide, return_distances=False, return_indices=True))]      # fentes entre panneaux : position du pixel cuit le plus proche
+    x, s, y = pos[..., 0].copy(), pos[..., 1] - 3.85, pos[..., 2].copy(); del pos
+    ordre = open(os.path.join(T, "finitions_ordre.txt"), encoding="utf-8").read().split("\n"); num = np.round((np.asarray(Image.open(os.path.join(T, nom + "_finition.png")).convert("RGB"))[..., 0].astype(np.float32) - .5) / 2).astype(int) - 1
+    est = lambda f: num == ordre.index(f); g_n, g_f = bruit(n, n, 300, 300, 4, 1), bruit(n, n, 5, 5, 2, 2)
+
+    # largeur d'un pixel en pouces, mesuree dans la carte des positions
+    pp = 1 / 25.5; gx = [np.abs(np.diff(a, axis=1, append=a[:, -1:])) for a in (x, s, y)]; px = np.clip(np.sqrt(sum(a * a for a in gx)), .35 * pp, 1.15 * pp); del gx
+    cov = lambda d: np.clip(d / px + .5, 0, 1)
+    peau = est("capot_ext")
+
+    # echappements : teinte de chaleur pres de la bride, qui s'efface vers la sortie
+    e = est("echappement"); ax = np.abs(x); vague = bruit(n, n, 160, 160, 4, 5); t = ax + .55 * vague
+    br = np.exp(-(np.maximum(t - 8.6, 0) / 3.1) ** 2) * .62; bl = np.exp(-((t - 13.6) / 1.5) ** 2) * .30; pa = np.exp(-((t - 17.0) / 2.6) ** 2) * .22
+    for f_, k in (((.47, .300, .150), br), ((.360, .370, .520), bl), ((.640, .520, .330), pa)):
+        k = (k * e)[..., None]; c = c * (1 - k) + np.array(f_, np.float32) * k * (1 + .06 * vague[..., None])
+    orm[..., 1] = np.where(e, orm[..., 1] + .10 * br + .02 * bl, orm[..., 1])
+    # paroi interieure du tube : un peu moins noire pres de la sortie, et eclairee par le ciel seulement a travers elle (facteur de forme d'un cylindre ouvert)
+    i_ = est("echappement_int"); k = (i_ * np.clip((s - 19.5) / 6.0, 0, 1) * (.62 + .10 * vague))[..., None]; c = c * (1 - k) + np.array((.050, .048, .045), np.float32) * k
+    X = np.zeros_like(ax)
+    for c_, g_ in ((1, 26.0), (-1, 20.0)):
+        ca, sa = math.cos(math.radians(g_)), math.sin(math.radians(g_)); q = np.array(cote("COUPE_ECH")[c_]); w_ = q[:, 0] * ca - q[:, 1] * sa; o_ = np.argsort(w_); z_ = q[:, 0] * sa + q[:, 1] * ca
+        X = np.where(x * c_ > 0, np.maximum(np.interp(ax * ca - s * sa, w_[o_], z_[o_]) - ax * sa - s * ca, 0) / 7.0, X)
+    ao = np.where(i_, ao * np.clip(2 * ((X * X + .5) / np.sqrt(X * X + 1) - X), 0, 1), ao)      # X : profondeur sur diametre
+    # retour interieur de la levre : s'assombrit vers le fond, comme le reflet de la bouche
+    l = est("levre_interieure"); c = np.where(l[..., None], c * (1 - .45 * np.clip((s - 2.3) / 1.7, 0, 1))[..., None], c)
+    nor = normale(nom); fond = comble(nom)
+    nor[peau | e | est("echappement_int")] = (.5, .5, 1); ao = np.where(peau, np.minimum(ao / .9, 1), ao); f_ = ND.grey_closing(ao, size=(13, 13)); ao = np.where(peau & (ao > .5) & (f_ > .95), np.maximum(ao, f_), ao); del f_      # trait fin et sombre laisse par le pli du ventre, absent des photos : ferme
+    ao = ao      # peau : les arrondis d'arete, plus fins qu'un pixel, feraient des crans le long des joints ; la geometrie montre deja ces joints
+
+    def sort(couches, dossier, avec_normale):
+        cc, oo = c.copy(), orm.copy(); pc = np.zeros((n, n, 3), np.float32); pr = np.zeros((n, n), np.float32); pm = np.zeros((n, n), np.float32)
+        for k, (nom_p, m) in enumerate(couches):
+            col, r, me = PEINTURE[nom_p]; m = np.ones((n, n), np.float32) if m is None else m; var = 1 + (.006 * g_f + .004 * g_n if nom_p == "argent" else .004 * g_n)
+            pc = pc * (1 - m[..., None]) + np.array(col, np.float32) * (m * var)[..., None]; pr = pr * (1 - m) + r * m; pm = pm * (1 - m) + me * m
+        cc[peau] = pc[peau]; oo[..., 1] = np.where(peau, np.clip(pr + .004 * g_n + .003 * g_f, .05, .9), oo[..., 1]); oo[..., 2] = np.where(peau, pm, oo[..., 2])
+        ecris(srgb(cc), sortie, "ALBD", dossier, fond); ecris(comp(ao, oo), sortie, "COMP", dossier, fond)
+        if avec_normale:
+            ecris(nor, sortie, "NORM", dossier)
+
+    crete = au_dessus(CRETE, s, y); ba = au_dessus(BLANC_ARGENT, s, y); rb, rh = au_dessus(ROUGE_BAS, s, y), au_dessus(ROUGE_HAUT, s, y); coin = au_dessus(COIN_ROUGE, s, y)
+    bande = np.where((s < 61.2), cov(np.minimum(rb, -rh)), 0); blanc = cov(np.minimum(-rb - FILET, -ba)); rouge_ar = cov(np.minimum(-coin, ba - .30)) * (s > 40); bord = cov(np.minimum(np.minimum(ba, .30 - ba), -coin + .1)) * (s > 43.0)
+    def cote_diag(L_):                                                                                   # distance signee, positive vers l'arriere, a une ligne s = f(y)
+        q = sorted(L_); f_ = lambda t: np.interp(t, [a for a, _ in q], [b for _, b in q]); p_ = (f_(y + .4) - f_(y - .4)) / .8; return (s - f_(y)) / np.sqrt(1 + p_ * p_)
+    diag = cov(np.minimum(cote_diag(DIAG_BAS), -au_dessus(DIAG_HAUT, s, y))) * ((y < 5.3) & (s > 62.7) & (y > -5.4)); arriere = np.clip((s - 53.0) / 1.0, 0, 1)      # le filet du ventre, gris le long du blanc, devient blanc entre le rouge et le noir
+    u, w = np.abs(s - 70.28), y - 3.92; fleche = cov(np.maximum(np.minimum(np.minimum(.125 - u, w), .27 - w), np.minimum(w - .23, (.51 - w) * .77 - u)))      # fleche jaune (video, 15:46)
+    sort([("argent", None), ("blanc", blanc), ("rouge", bande), ("rouge", rouge_ar), ("gris", bord), ("gris", cov(FILET * .5 - np.abs(crete + FILET * .5))), ("blanc", cov(FILET * .5 - np.abs(crete + FILET * .5)) * arriere), ("blanc", diag), ("noir", cov(-crete - FILET)), ("rouge", marquage(x, s, y)), ("jaune", fleche)], SORTIE, True)
+    sort([("blanc", None)], BLANC, False)
+    open(os.path.join(BLANC, "texture.cfg"), "w", encoding="utf-8", newline="\n").write("[fltsim]\nfallback.1=..\\%s\n" % os.path.basename(os.path.normpath(SORTIE)))
+
+
+def peint_simple(L):
+    nom, sortie = JEUX[L]; fond = comble(nom); ecris(lis(nom + "_couleur"), sortie, "ALBD", SORTIE, fond); ecris(comp(lis(nom + "_ao", "L"), lis(nom + "_orm")), sortie, "COMP", SORTIE, fond); ecris(normale(nom), sortie, "NORM", SORTIE, fond if L == "I" else None)
+
+
+def tamis(n=512, mailles=16):
+    """Tamis de l'entree d'air : fils tisses, image repetable, transparence dans l'albedo (decoupe MASK)."""
+    p = n / mailles; r = .105 * p; X, Y = np.meshgrid(np.arange(n) + .5, np.arange(n) + .5); dx, dy = (X % p) - p / 2, (Y % p) - p / 2; i, j = np.floor(X / p).astype(int), np.floor(Y / p).astype(int); s = np.where((i + j) % 2 == 0, 1.0, -1.0)
+    zv = np.where(np.abs(dx) < r, np.sqrt(np.maximum(0, 1 - (dx / r) ** 2)) + .55 * s * np.cos(np.pi * dy / p), -9); zh = np.where(np.abs(dy) < r, np.sqrt(np.maximum(0, 1 - (dy / r) ** 2)) - .55 * s * np.cos(np.pi * dx / p), -9)
+    v = zv >= zh; nx = np.where(v, np.clip(dx / r, -1, 1), 0); ny_ = np.where(v, 0, np.clip(dy / r, -1, 1)); vide = np.maximum(zv, zh) < -5; al = np.clip(np.maximum(r - np.abs(dx), r - np.abs(dy)) + .5, 0, 1); z = np.maximum(zv, zh); z = np.where(vide, 0, z); f = .62 + .38 * np.clip((z + .2) / 1.7, 0, 1)
+    a = srgb(np.stack([.45 * f, .45 * f, .44 * f], -1).astype(np.float32)); N = np.stack([nx * .85, ny_ * .85, np.sqrt(np.maximum(.05, 1 - .72 * (nx ** 2 + ny_ ** 2)))], -1); N = np.where(vide[..., None], (0, 0, 1), N); N /= np.linalg.norm(N, axis=-1, keepdims=True)
+    ecris(np.dstack([a, al]), "TBM960_TAMIS", "ALBD", SORTIE); ecris(np.dstack([f, np.full((n, n), .30), np.ones((n, n))]), "TBM960_TAMIS", "COMP", SORTIE); ecris(N * .5 + .5, "TBM960_TAMIS", "NORM", SORTIE)
+
+
+def gaufre(n=512, rangs=12):
+    """Feuille d'inox gaufree du caisson [V] : rangs continus de coussins bombes, alignes d'un rang a l'autre et separes par un sillon fin. Pas mesure par transformee de Fourier
+    sur les vues 877, 874, 906 et 854 : .168 in en hauteur, .166 in dans l'axe. Image repetable de 12 x 12 coussins (2,0 x 2,016 in) ; ligne 0 en haut."""
+    p = n / rangs; X, Y = np.meshgrid(np.arange(n) + .5, np.arange(n) + .5); g = np.random.RandomState(5); w = 2 * np.pi / n
+    x = X / p + .030 * np.sin(w * (2 * Y + X) + 1.1) + .022 * np.sin(w * (5 * Y - 2 * X) + 4.0); y = Y / p + .035 * np.sin(w * (2 * X + Y) + .4) + .025 * np.sin(w * (5 * X - 3 * Y) + 2.0); i, j = np.floor(x).astype(int) % rangs, np.floor(y).astype(int) % rangs; u, v = x - np.floor(x) - .5, y - np.floor(y) - .5
+    a = 1 + .22 * (g.rand(rangs, rangs)[j, i] - .5); q = u + .10 * (g.rand(rangs, rangs)[j, i] - .5) * (1 - (2 * u) ** 2)
+    H = (np.sqrt(.605 - v ** 2) - .5958) / .182 * a * (1 - .36 * np.exp(-((.5 - np.abs(q)) / .17) ** 2)) - .10 * np.exp(-((.5 - np.abs(v)) / .035) ** 2)                 # rang en arc de cercle (pente 40 degres au sillon), creux entre deux coussins
+    f = lambda k, g: sum(np.sin(2 * np.pi * (a * X + b * Y) / n + c) * d for a, b, c, d in zip(*np.random.RandomState(g).randint(-k, k + 1, (2, 14)), np.random.RandomState(g + 1).uniform(0, 6.28, 14), np.random.RandomState(g + 2).uniform(.3, 1, 14))) / 5
+    h = H * p * .182 + f(2, 7) * p * .10 + f(40, 11) * p * .0035; gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / 2; gy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / 2; N = np.stack([-gx, -gy, np.ones_like(h)], -1); N /= np.linalg.norm(N, axis=-1, keepdims=True)      # DirectX, ligne 0 en haut : le dessous d'un bossage a le vert haut, comme au tamis
+    c = np.clip(H, 0, 1); t = 1 + .035 * f(5, 21) + .06 * (c - .6); a = srgb(np.clip(np.stack([.560 * t, .550 * t, .530 * t], -1), 0, 1).astype(np.float32)); ao = np.clip(.62 + .42 * c ** .7, 0, 1)
+    ecris(a, "TBM960_GAUFRE", "ALBD", SORTIE); ecris(np.dstack([ao, np.clip(.27 + .03 * f(6, 33) - .04 * c, .15, .5), np.ones((n, n))]), "TBM960_GAUFRE", "COMP", SORTIE); ecris(N * .5 + .5, "TBM960_GAUFRE", "NORM", SORTIE)
+
+
+if __name__ == "__main__":
+    for L in LETTRES:
+        print("jeu", L, flush=True)
+        tamis() if L == "G" else gaufre() if L == "W" else peint_capot() if L == "K" else peint_simple(L)
+    print("peinture terminee")

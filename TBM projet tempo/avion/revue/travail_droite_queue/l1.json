@@ -1,0 +1,15 @@
+{"projet":"C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/avion/revue/projet","sortie":"C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/avion/revue/travail_droite_queue","largeur":1700,"ech":40,
+"vues":[
+{"nom":"d01_av","centre":[-20,8,-95],"dir":[-1,0.1,0.15],"large":60,"soleil":[-0.75,0.6,0.35]},
+{"nom":"d02_cockpit","centre":[-24,12,-135],"dir":[-1,0.1,0.1],"large":60,"soleil":[-0.75,0.6,0.35]},
+{"nom":"d03_issue","centre":[-24,12,-182],"dir":[-1,0.1,0.0],"large":60,"soleil":[-0.75,0.6,0.35]},
+{"nom":"d04_hub_ar","centre":[-24,12,-232],"dir":[-1,0.1,0.0],"large":60,"soleil":[-0.75,0.6,0.35]},
+{"nom":"d05_soute","centre":[-22,8,-285],"dir":[-1,0.1,0.0],"large":60,"soleil":[-0.75,0.6,0.35]},
+{"nom":"d06_karman_av","centre":[-24,-18,-150],"dir":[-1,0.12,0.2],"large":70,"soleil":[-0.75,0.5,0.45]},
+{"nom":"d07_karman_ar","centre":[-22,-18,-215],"dir":[-1,0.12,-0.2],"large":70,"soleil":[-0.75,0.5,0.1]},
+{"nom":"d08_oxy_ouvert","centre":[-20,-18,-215],"dir":[-0.95,0.15,-0.2],"large":34,"soleil":[-0.75,0.5,0.1],"etat":{"PORTE_OXYGENE":100}},
+{"nom":"q01_derive_g","centre":[0,60,-360],"dir":[1,0.05,0.0],"large":110,"ratio":0.95,"soleil":[0.75,0.6,0.25]},
+{"nom":"q02_derive_d","centre":[0,60,-360],"dir":[-1,0.05,0.0],"large":110,"ratio":0.95,"soleil":[-0.75,0.6,0.25]},
+{"nom":"q03_hstab_dessus","centre":[0,30,-372],"dir":[0.02,1,-0.05],"large":210,"ratio":0.45,"soleil":[0.4,0.9,0.2]},
+{"nom":"q04_hstab_dessous","centre":[0,30,-372],"dir":[0.02,-1,-0.05],"large":210,"ratio":0.45,"soleil":[0.4,-0.9,0.2],"sol":0}
+]}

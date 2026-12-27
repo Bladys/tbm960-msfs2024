@@ -1,0 +1,653 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{831aa038-9a7d-4c8d-a7b7-c09d38f3dcec}" version="1.1">
+	<LODS>
+		<LOD minSize="60.0" ModelFile="TBM960_HELICE_LOD0.gltf"/>
+		<LOD minSize="25.0" ModelFile="TBM960_HELICE_LOD1.gltf"/>
+		<LOD minSize="8.0" ModelFile="TBM960_HELICE_LOD2.gltf"/>
+		<LOD minSize="2.0" ModelFile="TBM960_HELICE_LOD3.gltf"/>
+		<LOD minSize="0.0" ModelFile="TBM960_HELICE_LOD4.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Au-dessus de 20 tr/min, la version d'un seul maillage et d'un seul matériau (flou de rotation) remplace la version détaillée au cône séparé -->
+		<Component ID="HELICE_VERSIONS">
+			<UseTemplate Name="ASOBO_ET_ENGINE_Propeller_Model_Swap_RPM_Template">
+				<ENG_ID>1</ENG_ID>
+				<RPM_THRESHOLD>20</RPM_THRESHOLD>
+				<NODE_VISIBLE_AT_HIGH_RPM>PROP_ROTATION</NODE_VISIBLE_AT_HIGH_RPM>
+				<NODE_VISIBLE_AT_LOW_RPM>PROP_DETAIL</NODE_VISIBLE_AT_LOW_RPM>
+			</UseTemplate>
+		</Component>
+		<!-- Calage des pales : image = 90 moins l'angle à la station 30 in. Drapeau 86,1° = image 3,9 ; petit pas 19,5° = 70,5 ; inversion -9,3° = 99,3.
+		     Pendant les phases de drapeau, l'angle de l'automatisme HELICE_REGIME l'emporte s'il est plus grand que celui du simulateur -->
+		<Component ID="HELICE_CALAGE">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>PROPELLER_PITCH</ANIM_NAME>
+				<ANIM_CODE>90 (A:PROP BETA:1, degrees) (L:1:TBM960_BETA, number) 11 &gt; (L:1:TBM960_BETA, number) 100 + * 100 - max - dnor</ANIM_CODE>
+				<ANIM_LENGTH>360</ANIM_LENGTH>
+				<ANIM_LAG>100</ANIM_LAG>
+				<ANIM_WRAP>True</ANIM_WRAP>
+			</UseTemplate>
+		</Component>
+		<!-- Départ, régime et arrêt de l'hélice, d'après des films du TBM 960 : pales en drapeau moteur arrêté ; carburant 6,8 s après l'appui sur le démarreur, comme sur la bande de démarrage ; sortie du drapeau en 16 à 17 s
+		     dès que le générateur de gaz passe 46,5 pour cent ; retour au drapeau en 2,8 s à la coupure. L:1:TBM960_DEPART vaut 1 de l'allumage au ralenti : la bande de démarrage s'en sert. L:1:TBM960_GND_FEATHER_DEMANDE mis à 1 : drapeau au sol, moteur au ralenti (futur bouton du poste).
+		     Il faut always_execute_model_behavior=1 dans attached_objects.cfg, et beta_forced_prop_pitch_rate=0 dans engines.cfg. Sans cet automatisme, le moteur démarre quand même.
+		     Le TBM 960 n'a pas de manette d'hélice : celle du jeu reste toujours en avant, un axe mal placé ne met plus les pales en drapeau ; la touche de drapeau du jeu vaut un appui sur GND FEATHER.
+		     Pas de mixture non plus : elle reste en avant ; au sol, moteur en marche, la commande « mixture coupée » du jeu ferme le robinet de carburant, puis la mixture revient en avant pour le départ suivant.
+		     En vol, la manette ne descend pas sous le ralenti et les pales restent au petit pas de vol (20,5) ou au-dessus : l'inversion demandée trop tôt attend que les roues touchent.
+		     Au sol, une manette laissée entre 0 et -6 pour cent (axe mal calé) revient au ralenti au bout d'une seconde : l'inversion commence plus bas, comme derrière la gâchette du vrai avion -->
+		<Component ID="HELICE_REGIME">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>30</UPDATE_FREQUENCY>
+				<UPDATE_CODE>
+					(E:SIMULATION TIME, second) (L:1:TBM960_HELICE_HEURE, number) - abs 5 &gt; if{ 0 (&gt;L:1:TBM960_BETA, number) }
+					(E:SIMULATION TIME, second) sp0 l0 (L:1:TBM960_HELICE_HEURE, number) - 0 max 0.25 min sp1 l0 (&gt;L:1:TBM960_HELICE_HEURE, number) (A:GENERAL ENG COMBUSTION:1, Bool) sp2 (A:TURB ENG N1:1, percent) sp3
+					(L:1:TBM960_BETA, number) 1 &lt; if{ 86.1 (&gt;L:1:TBM960_BETA, number) 0 (&gt;L:1:TBM960_HORS_DRAPEAU, number) 0 (&gt;L:1:TBM960_HELICE_AGE, number) }
+					(L:1:TBM960_HELICE_AGE, number) l1 + 99 min (&gt;L:1:TBM960_HELICE_AGE, number)
+					(L:1:TBM960_HELICE_AGE, number) 5 &lt; l2 and if{ 11 (&gt;L:1:TBM960_BETA, number) 1 (&gt;L:1:TBM960_HORS_DRAPEAU, number) }
+					(A:GENERAL ENG STARTER ACTIVE:1, Bool) if{ (L:1:TBM960_DEMARREUR_T, number) l1 + 99 min (&gt;L:1:TBM960_DEMARREUR_T, number) } els{ 0 (&gt;L:1:TBM960_DEMARREUR_T, number) }
+					(A:GENERAL ENG STARTER ACTIVE:1, Bool) (L:1:TBM960_DEMARREUR_T, number) 6.75 &lt; and l3 17 &lt; and (A:FUELSYSTEM VALVE SWITCH:1, Bool) and if{ 1 (&gt;K:FUELSYSTEM_VALVE_CLOSE) }
+					(A:GENERAL ENG STARTER ACTIVE:1, Bool) (L:1:TBM960_DEMARREUR_T, number) 6.75 &gt;= l3 17 &gt;= or and l3 8 &gt; and (A:FUELSYSTEM VALVE SWITCH:1, Bool) ! and (L:1:TBM960_VENTIL_T, number) 0 == and (L:1:TBM960_VENTIL_MANUELLE, number) ! and (L:1:TBM960_U_BOUGIES, number) 100 &lt; and if{ 1 (&gt;K:FUELSYSTEM_VALVE_OPEN) }
+					l2 l3 46.5 &gt; and if{ 1 (&gt;L:1:TBM960_HORS_DRAPEAU, number) }
+					(A:GENERAL ENG STARTER ACTIVE:1, Bool) l2 and if{ 1 (&gt;L:1:TBM960_DEPART, number) }
+					l2 ! (A:PROP RPM:1, rpm) 1110 &gt; or if{ 0 (&gt;L:1:TBM960_DEPART, number) }
+					l2 ! l3 52 &lt; and if{ 0 (&gt;L:1:TBM960_HORS_DRAPEAU, number) }
+					(A:SIM ON GROUND, Bool) l2 and (A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) abs 2 &lt; and if{ (L:1:TBM960_RALENTI_T, number) l1 + 99 min (&gt;L:1:TBM960_RALENTI_T, number) } els{ 0 (&gt;L:1:TBM960_RALENTI_T, number) }
+					(A:GENERAL ENG PROPELLER LEVER POSITION:1, percent) 99 &lt; if{ 100 (&gt;A:GENERAL ENG PROPELLER LEVER POSITION:1, percent) }
+					(A:GENERAL ENG MIXTURE LEVER POSITION:1, percent) sp8 (A:SIM ON GROUND, Bool) l2 and l8 1 &lt; and (L:1:TBM960_HELICE_AGE, number) 5 &gt; and sp9
+					l9 (A:FUELSYSTEM VALVE SWITCH:1, Bool) and if{ 1 (&gt;K:FUELSYSTEM_VALVE_CLOSE) }
+					l9 ! l8 99 &lt; and if{ 100 (&gt;A:GENERAL ENG MIXTURE LEVER POSITION:1, percent) }
+					(A:PROP FEATHER SWITCH:1, Bool) (L:1:TBM960_DRAPEAU_VU, number) ! and if{ (L:1:TBM960_GND_FEATHER_DEMANDE, number) ! (&gt;L:1:TBM960_GND_FEATHER_DEMANDE, number) 1 (&gt;L:1:TBM960_DRAPEAU_VU, number) 1 (&gt;K:TOGGLE_FEATHER_SWITCH_1) }
+					(A:PROP FEATHER SWITCH:1, Bool) ! if{ 0 (&gt;L:1:TBM960_DRAPEAU_VU, number) }
+					(L:1:TBM960_GND_FEATHER_DEMANDE, number) (L:1:TBM960_RALENTI_T, number) 5 &gt;= and (&gt;L:1:TBM960_GND_FEATHER, number)
+					(A:SIM ON GROUND, Bool) sp5 (A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) sp6
+					l6 0.5 &gt; if{ 0 (&gt;L:1:TBM960_INVERSION_DEMANDE, number) }
+					l5 ! l6 -0.2 &lt; and if{ l6 (&gt;L:1:TBM960_INVERSION_DEMANDE, number) 0 (&gt;A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) }
+					l5 (L:1:TBM960_INVERSION_DEMANDE, number) 0 &lt; and if{ (L:1:TBM960_INVERSION_DEMANDE, number) -6 &lt; if{ (L:1:TBM960_INVERSION_DEMANDE, number) (&gt;A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) } 0 (&gt;L:1:TBM960_INVERSION_DEMANDE, number) }
+					l5 l6 -0.2 &lt; and l6 -6 &gt; and if{ (L:1:TBM960_CRAN_T, number) l1 + (&gt;L:1:TBM960_CRAN_T, number) } els{ 0 (&gt;L:1:TBM960_CRAN_T, number) }
+					(L:1:TBM960_CRAN_T, number) 1 &gt; if{ 0 (&gt;A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) 0 (&gt;L:1:TBM960_CRAN_T, number) }
+					(L:1:TBM960_BETA, number) sp4 (L:1:TBM960_HORS_DRAPEAU, number) (L:1:TBM960_GND_FEATHER, number) ! and
+					if{ l4 l4 80 &gt; if{ 2.7 } els{ l4 60 &gt; if{ 5.5 } els{ l4 44 &gt; if{ 4.5 } els{ l4 35 &gt; if{ 2.3 } els{ 8 } } } } l1 * - 11 max (&gt;L:1:TBM960_BETA, number) }
+					els{ l4 (A:PROP BETA:1, degrees) max 27 l1 * + 86.1 min (&gt;L:1:TBM960_BETA, number) }
+					l5 ! l2 and (A:PROP BETA:1, degrees) 19.9 &lt; and (L:1:TBM960_BETA, number) 11 &lt;= and sp7
+					l7 if{ 20.5 } els{ (L:1:TBM960_BETA, number) } (&gt;A:PROP BETA FORCED POSITION:1, degrees)
+					l7 (L:1:TBM960_BETA, number) 11 &gt; or (&gt;A:PROP BETA FORCED ACTIVE:1, Bool)
+				</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- SYSTEMES : debut. Ecrit par systemes/assemble.py d'apres systemes/source.py, ne pas corriger ici -->
+		<!-- Valeurs du moteur pour les écrans et la tablette : température de turbine calée sur les films, Ng, couple, huile, durées de dépassement -->
+		<Component ID="SYS_MOTEUR">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>30</UPDATE_FREQUENCY>
+				<UPDATE_CODE>
+					(E:SIMULATION TIME, second) (L:1:TBM960_SYS_T1, number) - 0 max 0.25 min sp0
+					(E:SIMULATION TIME, second) (&gt;L:1:TBM960_SYS_T1, number)
+					1 0.2 (A:AIRSPEED MACH, mach) * (A:AIRSPEED MACH, mach) * + sp1
+					(A:AMBIENT TEMPERATURE, celsius) 273.15 + l1 * 288.15 / sp2
+					(A:AMBIENT PRESSURE, millibars) 1013.25 / l1 3.5 pow * sp3
+					(A:ENG TORQUE:1, foot pounds) 24.42 / sp4
+					l4 (A:PROP RPM:1, rpm) * 1925 / 0 max l3 l2 sqrt * / sp5
+					0.3 (L:1:TBM960_U_COMPR, number) * 0.35 (L:1:TBM960_U_CHAUD, number) * + sp6
+					l5 sp7 512 l7 0 max 8 min 0 - 2.875 * + l7 8 max 16 min 8 - 5.625 * + l7 16 max 25 min 16 - 1.333333333 * + l7 25 max 40 min 25 - 1.4 * + l7 40 max 55 min 40 - 1.133333333 * + l7 55 max 68 min 55 - 0.461538462 * + l7 68 max 80 min 68 - 1.166666667 * + l7 80 max 90 min 80 - 2.2 * + l7 90 max 100 min 90 - 2.8 * + l7 100 max 136 min 100 - 1.333333333 * + l7 136 max 251 min 136 - 1.652173913 * + l7 251 max 274 min 251 - 2.565217391 * + l7 274 max 287 min 274 - 0.846153846 * + 273.15 + l2 * 273.15 - l6 1 0.25 l5 130 / + min * + sp8
+					(A:TURB ENG N1:1, percent) sp9
+					(L:1:TBM960_SYS_INIT, number) 1 &lt; if{
+						1 (&gt;L:1:TBM960_SYS_INIT, number)
+						(A:GENERAL ENG COMBUSTION:1, Bool) (&gt;L:1:TBM960_SYS_ITT_FEU, number)
+						l9 (&gt;L:1:TBM960_SYS_N1, number)
+						(A:GENERAL ENG COMBUSTION:1, Bool) 0 != if{
+							l9 50 &lt; (&gt;L:1:TBM960_SYS_ITT_DEP, number)
+							l9 50 &gt;= if{ l8 } els{ l9 sp7 60 l7 8 max 15 min 8 - 24.285714286 * + l7 15 max 20.3 min 15 - 25.849056604 * + l7 20.3 max 25 min 20.3 - 38.510638298 * + l7 25 max 30.4 min 25 - 16.851851852 * + l7 30.4 max 35.6 min 30.4 - -2.692307692 * + l7 35.6 max 42.5 min 35.6 - -1.15942029 * + l7 42.5 max 48.3 min 42.5 - -0.862068966 * + l7 48.3 max 57 min 48.3 - -1.379310345 * + } (&gt;L:1:TBM960_ITT_C, number)
+						} els{
+							(A:AMBIENT TEMPERATURE, celsius) (&gt;L:1:TBM960_ITT_C, number)
+						}
+					}
+					l0 0 &gt; if{
+						(A:GENERAL ENG COMBUSTION:1, Bool) 0 != if{
+							(L:1:TBM960_SYS_ITT_FEU, number) ! if{
+								1 (&gt;L:1:TBM960_SYS_ITT_DEP, number)
+								0 (&gt;L:1:TBM960_SYS_ITT_RESTE, number)
+								0.2 0 (L:1:TBM960_ITT_C, number) (A:AMBIENT TEMPERATURE, celsius) - max * (&gt;L:1:TBM960_SYS_ITT_CHAUD, number)
+							}
+							(L:1:TBM960_SYS_ITT_DEP, number) 0 != (A:TURB ENG CORRECTED N1:1, percent) 57 &gt;= and if{
+								0 (&gt;L:1:TBM960_SYS_ITT_DEP, number)
+								0 (L:1:TBM960_ITT_C, number) l8 - max (&gt;L:1:TBM960_SYS_ITT_RESTE, number)
+							}
+							(L:1:TBM960_SYS_NG_ACC, number) l9 (L:1:TBM960_SYS_N1, number) - l0 / (L:1:TBM960_SYS_NG_ACC, number) - 1 l0 neg 0.4 / exp - * + (&gt;L:1:TBM960_SYS_NG_ACC, number)
+							(L:1:TBM960_SYS_ITT_RESTE, number) l0 neg 14 / exp * (&gt;L:1:TBM960_SYS_ITT_RESTE, number)
+							(L:1:TBM960_SYS_ITT_DEP, number) 0 != if{
+								l9 sp7 60 l7 8 max 15 min 8 - 24.285714286 * + l7 15 max 20.3 min 15 - 25.849056604 * + l7 20.3 max 25 min 20.3 - 38.510638298 * + l7 25 max 30.4 min 25 - 16.851851852 * + l7 30.4 max 35.6 min 30.4 - -2.692307692 * + l7 35.6 max 42.5 min 35.6 - -1.15942029 * + l7 42.5 max 48.3 min 42.5 - -0.862068966 * + l7 48.3 max 57 min 48.3 - -1.379310345 * + (L:1:TBM960_SYS_ITT_CHAUD, number) 0.028 (L:1:TBM960_U_BATT, number) * (L:1:TBM960_U_BATT, number) * 1 (A:EXTERNAL POWER ON:1, Bool) - * + l6 + 1 0 l9 12 - max 14 / min * + sp10
+							} els{
+								l8 (L:1:TBM960_SYS_ITT_RESTE, number) + 110 0 10 (L:1:TBM960_SYS_NG_ACC, number) * max min + sp10
+							}
+							(L:1:TBM960_ITT_C, number) l10 (L:1:TBM960_ITT_C, number) - 1 l0 neg l10 (L:1:TBM960_ITT_C, number) &gt; if{ 0.8 } els{ 1.2 } / exp - * + (&gt;L:1:TBM960_ITT_C, number)
+						} els{
+							(L:1:TBM960_SYS_ITT_FEU, number) 0 != if{
+								0.366 (L:1:TBM960_ITT_C, number) (A:AMBIENT TEMPERATURE, celsius) - * (&gt;L:1:TBM960_SYS_ITT_LENT, number)
+								(L:1:TBM960_ITT_C, number) (A:AMBIENT TEMPERATURE, celsius) - (L:1:TBM960_SYS_ITT_LENT, number) - (&gt;L:1:TBM960_SYS_ITT_VIF, number)
+							}
+							(L:1:TBM960_SYS_ITT_VIF, number) l0 neg l9 3 &gt; if{ 3 } els{ 1.5 } / exp * (&gt;L:1:TBM960_SYS_ITT_VIF, number)
+							(L:1:TBM960_SYS_ITT_LENT, number) l0 neg (L:1:TBM960_VENTIL_T, number) 0 &lt;= if{ 95 } els{ 12 } / exp * (&gt;L:1:TBM960_SYS_ITT_LENT, number)
+							(A:AMBIENT TEMPERATURE, celsius) (L:1:TBM960_SYS_ITT_VIF, number) + (L:1:TBM960_SYS_ITT_LENT, number) + (&gt;L:1:TBM960_ITT_C, number)
+							l9 (L:1:TBM960_SYS_N1, number) - l0 / (L:1:TBM960_SYS_NG_ACC, number) - 0.1 * (L:1:TBM960_SYS_NG_ACC, number) + (&gt;L:1:TBM960_SYS_NG_ACC, number)
+						}
+						(A:GENERAL ENG COMBUSTION:1, Bool) (&gt;L:1:TBM960_SYS_ITT_FEU, number)
+						l9 (&gt;L:1:TBM960_SYS_N1, number)
+					}
+					(A:GENERAL ENG COMBUSTION:1, Bool) 0 != l9 57 &gt; and if{ 1 0 l4 5 - 10 / max min 1 0 (A:PROP RPM:1, rpm) 1200 - 500 / max min * } els{ 0 } sp11
+					l5 100 &gt; if{ 96.8 l5 1 max 100 / ln 8.6 / exp * } els{ l5 100 / sp7 58.6 l7 0.0041 max 0.019 min 0.0041 - 832.214765101 * + l7 0.019 max 0.08 min 0.019 - 157.37704918 * + l7 0.08 max 0.183 min 0.08 - 41.747572816 * + l7 0.183 max 0.39 min 0.183 - 19.323671498 * + l7 0.39 max 0.595 min 0.39 - 14.634146341 * + l7 0.595 max 0.805 min 0.595 - 11.904761905 * + l7 0.805 max 1.01 min 0.805 - 11.707317073 * + l7 1.01 max 1.1 min 1.01 - 11.111111111 * + } sp12
+					l9 l12 l2 sqrt * 1 0.00015 (L:1:TBM960_U_COMPR, number) * + * l9 - l11 * + (&gt;L:1:TBM960_NG_PCT, number)
+					l4 (&gt;L:1:TBM960_TRQ_PCT, number)
+					(A:PROP RPM:1, rpm) (&gt;L:1:TBM960_NP_TR, number)
+					(A:GENERAL ENG OIL PRESSURE:1, psi) (L:1:TBM960_U_HUILE, number) sp7 1 l7 6 max 7.5 min 6 - -0.3 * + l7 7.5 max 9 min 7.5 - -0.333333333 * + * (&gt;L:1:TBM960_HUILE_PSI, number)
+					(A:GENERAL ENG OIL TEMPERATURE:1, celsius) 5 0 (L:1:TBM960_U_HUILE, number) 3 - max * + (&gt;L:1:TBM960_HUILE_C, number)
+					(L:1:TBM960_ITT_C, number) 850 &gt; if{ (L:1:TBM960_ITT_T850, number) l0 + } els{ 0 } (&gt;L:1:TBM960_ITT_T850, number)
+					(L:1:TBM960_ITT_C, number) 900 &gt; if{ (L:1:TBM960_ITT_T900, number) l0 + } els{ 0 } (&gt;L:1:TBM960_ITT_T900, number)
+					(L:1:TBM960_NG_PCT, number) 104 &gt; if{ (L:1:TBM960_NG_T104, number) l0 + } els{ 0 } (&gt;L:1:TBM960_NG_T104, number)
+					l4 103 &gt; if{ (L:1:TBM960_TRQ_T103, number) l0 + } els{ 0 } (&gt;L:1:TBM960_TRQ_T103, number)
+					(A:PROP RPM:1, rpm) 2030 &gt; if{ (L:1:TBM960_NP_T2030, number) l0 + } els{ 0 } (&gt;L:1:TBM960_NP_T2030, number)
+				</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Séquences du FADEC : autotest, départ, interruptions automatiques et leur ventilation de 30 s, ventilation manuelle, attentes du démarreur -->
+		<Component ID="SYS_SEQUENCE">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>10</UPDATE_FREQUENCY>
+				<UPDATE_CODE>
+					(E:SIMULATION TIME, second) (L:1:TBM960_SYS_T2, number) - 0 max 0.5 min sp0
+					(E:SIMULATION TIME, second) (&gt;L:1:TBM960_SYS_T2, number)
+					(L:1:TBM960_FADEC_VOIE, number) 1 &lt; if{
+						1 (&gt;L:1:TBM960_FADEC_VOIE, number)
+					}
+					(L:1:TBM960_FADEC_ETAT, number) sp1
+					(A:GENERAL ENG COMBUSTION:1, Bool) 0 != (A:TURB ENG CORRECTED N1:1, percent) 57 &gt;= and sp2
+					(A:ELECTRICAL BUS VOLTAGE:1, volts) (L:1:TBM960_FADEC_ETAT, number) 0 &gt; if{ 10 } els{ 18 } &gt; (A:TURB ENG N1:1, percent) 45 &gt; or sp3
+					l3 ! if{
+						l1 3 == l1 5 == or l1 7 == or if{
+							0 (&gt;K:STARTER1_SET)
+							1 (&gt;K:FUELSYSTEM_VALVE_CLOSE)
+						}
+						0 sp1
+						0 (&gt;L:1:TBM960_SYS_AUTOTEST, number)
+						0 (&gt;L:1:TBM960_VENTIL_T, number)
+						0 (&gt;L:1:TBM960_VENTIL_MANUELLE, number)
+					} els{
+						l1 0 == if{
+							1 sp1
+						}
+					}
+					l2 0 != if{
+						4 sp1
+					}
+					l1 1 == if{
+						(L:1:TBM960_SYS_AUTOTEST, number) l0 + (&gt;L:1:TBM960_SYS_AUTOTEST, number)
+						(L:1:TBM960_SYS_AUTOTEST, number) 3 &gt;= if{
+							2 sp1
+						}
+					}
+					(L:1:TBM960_DEM_ATTENTE, number) 0 &gt; (A:GENERAL ENG STARTER ACTIVE:1, Bool) ! and if{
+						0 (L:1:TBM960_DEM_ATTENTE, number) l0 - max (&gt;L:1:TBM960_DEM_ATTENTE, number)
+					}
+					(A:GENERAL ENG STARTER ACTIVE:1, Bool) 0 != l1 3 == or l1 5 == or if{
+						0 (&gt;L:1:TBM960_SYS_REPOS, number)
+					} els{
+						(L:1:TBM960_SYS_REPOS, number) l0 + (&gt;L:1:TBM960_SYS_REPOS, number)
+						(L:1:TBM960_SYS_REPOS, number) 1800 &gt; if{
+							0 (&gt;L:1:TBM960_DEM_NB, number)
+						}
+					}
+					l1 6 == (A:GENERAL ENG STARTER ACTIVE:1, Bool) 0 != and if{ (L:1:TBM960_SYS_REPRISE_T, number) l0 + } els{ 0 } (&gt;L:1:TBM960_SYS_REPRISE_T, number)
+					l1 6 == (L:1:TBM960_VENTIL_MANUELLE, number) 0 != (L:1:TBM960_SYS_REPRISE_T, number) 0.5 &gt; or and if{
+						2 sp1
+					}
+					l1 2 &lt;= (L:1:TBM960_VENTIL_MANUELLE, number) 0 != and if{
+						7 sp1
+						30 (&gt;L:1:TBM960_VENTIL_T, number)
+						0 (&gt;L:1:TBM960_DEM_T, number)
+						0 (&gt;L:1:TBM960_FADEC_CAUSE, number)
+					}
+					l3 0 != l1 2 &lt;= and (A:GENERAL ENG STARTER ACTIVE:1, Bool) 0 != and (L:1:TBM960_VENTIL_T, number) 0 &lt;= and if{
+						3 sp1
+						0 (&gt;L:1:TBM960_DEM_T, number)
+						0 (&gt;L:1:TBM960_SYS_FEU_T, number)
+						0 (&gt;L:1:TBM960_SYS_PLAT_T, number)
+						0 (&gt;L:1:TBM960_FADEC_CAUSE, number)
+						0 (&gt;L:1:TBM960_ABANDON_DEMANDE, number)
+						3 (L:1:TBM960_FADEC_VOIE, number) - (&gt;L:1:TBM960_FADEC_VOIE, number)
+						4 (L:1:TBM960_DEM_NB, number) 1 + min (&gt;L:1:TBM960_DEM_NB, number)
+						1 (&gt;L:1:TBM960_SYS_DEP_COMPTE, number)
+						(L:1:TBM960_DEM_ATTENTE, number) 0 &gt; (&gt;L:1:TBM960_SYS_DEP_ATTENTE, number)
+					}
+					0 sp4
+					l1 3 == if{
+						(L:1:TBM960_DEM_T, number) l0 + (&gt;L:1:TBM960_DEM_T, number)
+						(A:GENERAL ENG COMBUSTION:1, Bool) ! (L:1:TBM960_DEMARREUR_T, number) 6.75 &gt; and if{
+							(L:1:TBM960_SYS_FEU_T, number) l0 + (&gt;L:1:TBM960_SYS_FEU_T, number)
+						}
+						(A:GENERAL ENG COMBUSTION:1, Bool) 0 != (A:TURB ENG N1:1, percent) 46 &lt; and (L:1:TBM960_SYS_NG_ACC, number) 0.2 &lt; and if{
+							(L:1:TBM960_SYS_PLAT_T, number) l0 + (&gt;L:1:TBM960_SYS_PLAT_T, number)
+						} els{
+							0 (&gt;L:1:TBM960_SYS_PLAT_T, number)
+						}
+						(L:1:TBM960_DEMARREUR_T, number) 80 &gt; if{ 5 } els{ l4 } sp4
+						(A:SIM ON GROUND, Bool) 0 != if{
+							(L:1:TBM960_SYS_PLAT_T, number) 4 &gt; if{ 2 } els{ l4 } sp4
+							(L:1:TBM960_SYS_FEU_T, number) 13 &gt; if{ 1 } els{ l4 } sp4
+							(L:1:TBM960_ITT_C, number) 945 &gt; if{ 3 } els{ l4 } sp4
+						}
+						(L:1:TBM960_ABANDON_DEMANDE, number) 0 != if{ 4 } els{ l4 } sp4
+						l4 0 &gt; if{
+							5 sp1
+							l4 (&gt;L:1:TBM960_FADEC_CAUSE, number)
+							30 0 80 (L:1:TBM960_DEMARREUR_T, number) - max min (&gt;L:1:TBM960_VENTIL_T, number)
+							1 (&gt;K:FUELSYSTEM_VALVE_CLOSE)
+						} els{
+							(A:GENERAL ENG STARTER ACTIVE:1, Bool) ! (A:GENERAL ENG COMBUSTION:1, Bool) ! and (A:TURB ENG N1:1, percent) 14 &lt; and if{
+								6 sp1
+							}
+						}
+					}
+					l1 5 == l1 7 == or if{
+						(L:1:TBM960_DEM_T, number) l0 + (&gt;L:1:TBM960_DEM_T, number)
+						0 (L:1:TBM960_VENTIL_T, number) l0 - max (&gt;L:1:TBM960_VENTIL_T, number)
+						(A:GENERAL ENG STARTER ACTIVE:1, Bool) 0 != if{ 0 } els{ (L:1:TBM960_SYS_COUPE_T, number) l0 + } (&gt;L:1:TBM960_SYS_COUPE_T, number)
+						(A:FUELSYSTEM VALVE SWITCH:1, Bool) 0 != if{
+							1 (&gt;K:FUELSYSTEM_VALVE_CLOSE)
+						}
+						(A:GENERAL ENG STARTER ACTIVE:1, Bool) ! (L:1:TBM960_SYS_COUPE_T, number) 0.4 &gt; and (L:1:TBM960_SYS_COUPE_T, number) 1 &lt; and (L:1:TBM960_ARRET_POSTE, number) ! and if{
+							1 (&gt;K:STARTER1_SET)
+						}
+						(L:1:TBM960_VENTIL_T, number) 0 &lt;= (L:1:TBM960_SYS_COUPE_T, number) 3 &gt; or (L:1:TBM960_ARRET_POSTE, number) 0 != or if{
+							0 (&gt;L:1:TBM960_VENTIL_T, number)
+							0 (&gt;L:1:TBM960_VENTIL_MANUELLE, number)
+							(A:GENERAL ENG STARTER ACTIVE:1, Bool) 0 != if{
+								0 (&gt;K:STARTER1_SET)
+							}
+							6 sp1
+						}
+					}
+					l1 4 == (A:GENERAL ENG COMBUSTION:1, Bool) ! and if{
+						6 sp1
+					}
+					l1 6 == (A:TURB ENG N1:1, percent) 12 &lt; and (A:GENERAL ENG STARTER ACTIVE:1, Bool) ! and if{
+						2 sp1
+					}
+					(L:1:TBM960_FADEC_ETAT, number) 3 == (L:1:TBM960_FADEC_ETAT, number) 5 == or (L:1:TBM960_FADEC_ETAT, number) 7 == or l1 3 != and l1 5 != and l1 7 != and if{
+						(L:1:TBM960_DEM_NB, number) 1 &lt;= if{ 60 } els{ (L:1:TBM960_DEM_NB, number) 2 == if{ 300 } els{ 1800 } } (&gt;L:1:TBM960_DEM_ATTENTE, number)
+					}
+					0 (&gt;L:1:TBM960_ABANDON_DEMANDE, number)
+					l1 (&gt;L:1:TBM960_FADEC_ETAT, number)
+				</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Loi de puissance du FADEC : il commande lui-même le régime du générateur de gaz (Ng), selon la manette, l'air et les limites -->
+		<Component ID="SYS_LOI">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>30</UPDATE_FREQUENCY>
+				<UPDATE_CODE>
+					(E:SIMULATION TIME, second) (L:1:TBM960_SYS_T3, number) - 0 max 0.25 min sp0
+					(E:SIMULATION TIME, second) (&gt;L:1:TBM960_SYS_T3, number)
+					1 0.2 (A:AIRSPEED MACH, mach) * (A:AIRSPEED MACH, mach) * + sp1
+					(A:AMBIENT TEMPERATURE, celsius) 273.15 + l1 * 288.15 / sp2
+					(A:AMBIENT PRESSURE, millibars) 1013.25 / l1 3.5 pow * sp3
+					1 0.4 1 0 l3 0.66 - 0.06 / max min * + sp4
+					(A:ENG ANTI ICE:1, Bool) 0 != if{
+						(A:AMBIENT PRESSURE, millibars) 1013.25 / 0.190263 pow sp5
+						(A:AMBIENT TEMPERATURE, celsius) 273.15 + 288.15 l5 * - sp6
+						0 1 l6 30 - abs 7 / - max 0.035 1.27 1 l5 - * - * sp7
+						100 8.9556 10.3884 l2 * - 2.7937 l2 * l2 * + * l3 1.2128 pow * l2 sqrt * 1 0.0281 (A:AIRSPEED MACH, mach) * + * 1 l6 sp8 1 l8 0 max 10 min 0 - -0.0035 * + l8 10 max 20 min 10 - -0.0005 * + l8 20 max 30 min 20 - -0.0045 * + l8 30 max 37 min 30 - -0.013571429 * + l8 37 max 45 min 37 - -0.01375 * + l7 + 1 - (A:SIM ON GROUND, Bool) * + * sp9
+					} els{
+						100 4.6815 1.9738 l2 * + 4.8939 l2 * l2 * - * l3 1.2096 pow * l2 sqrt * 1 0.2915 (A:AIRSPEED MACH, mach) * + * l4 * sp9
+					}
+					100 20 l9 1 0.0007 (L:1:TBM960_U_COMPR, number) * - 0.0004 (L:1:TBM960_U_CHAUD, number) * - * max min sp9
+					l9 (&gt;L:1:TBM960_TRQ_DISPO, number)
+					(L:1:TBM960_FADEC_ETAT, number) 4 == (A:GENERAL ENG COMBUSTION:1, Bool) 0 != and (L:1:TBM960_SYS_HORS, number) ! and if{
+						(A:SIM ON GROUND, Bool) 0 != if{ 0 } els{ 1 } sp10
+						(L:1:TBM960_SYS_LOI, number) l0 2.5 / l0 neg 2.5 / l10 (L:1:TBM960_SYS_LOI, number) - max min + (&gt;L:1:TBM960_SYS_LOI, number)
+						1 (A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) 100 / min sp11
+						(A:TURB ENG CORRECTED N1:1, percent) 20 &gt; if{ 1.15 0.8 (A:TURB ENG N1:1, percent) (A:TURB ENG CORRECTED N1:1, percent) / max min } els{ 1 } sp12
+						58.6 l12 * sp13
+						l10 0 != if{ l13 70 max } els{ l13 } sp14
+						l11 -0.002 &lt; if{
+							l13 83.5 9 l2 1 - * - l12 * l13 - 1 l11 neg 0.25 / min * + sp15
+							0 (&gt;L:1:TBM960_SYS_TRIM, number)
+						} els{
+							0 l11 max sp11
+							l11 0.9 l11 * 0 1 l11 0.45 / - max * - sp16
+							l16 l11 l16 - (L:1:TBM960_SYS_LOI, number) * + l9 100 / min sp17
+							l17 100 * (A:ENG TORQUE:1, foot pounds) 24.42 / - sp18
+							l17 (A:AMBIENT DENSITY, slugs per cubic feet) sp8 0.6 l8 0.000587 max 0.000857 min 0.000587 - 1185.185185185 * + l8 0.000857 max 0.000889 min 0.000857 - 1250 * + l8 0.000889 max 0.000922 min 0.000889 - 909.090909091 * + l8 0.000922 max 0.000957 min 0.000922 - 285.714285714 * + / sp8 58.6 l8 0.0041 max 0.019 min 0.0041 - 832.214765101 * + l8 0.019 max 0.08 min 0.019 - 157.37704918 * + l8 0.08 max 0.183 min 0.08 - 41.747572816 * + l8 0.183 max 0.39 min 0.183 - 19.323671498 * + l8 0.39 max 0.595 min 0.39 - 14.634146341 * + l8 0.595 max 0.805 min 0.595 - 11.904761905 * + l8 0.805 max 1.01 min 0.805 - 11.707317073 * + l8 1.01 max 1.1 min 1.01 - 11.111111111 * + l12 * (L:1:TBM960_SYS_TRIM, number) + sp15
+							l11 0.1 &gt; (A:PROP RPM:1, rpm) 1850 &gt; and l18 abs 8 &lt; and (L:1:TBM960_SYS_ORDRE, number) (A:TURB ENG N1:1, percent) - abs 0.6 &lt; and l15 (L:1:TBM960_SYS_ORDRE, number) - abs 0.6 &lt; and (L:1:TBM960_SYS_PROT, number) 0 &lt;= and if{
+								4 -4 (L:1:TBM960_SYS_TRIM, number) 0.035 l18 * l0 * + max min (&gt;L:1:TBM960_SYS_TRIM, number)
+							} els{
+								l11 0.05 &lt; if{
+									(L:1:TBM960_SYS_TRIM, number) l0 neg 2 / exp * (&gt;L:1:TBM960_SYS_TRIM, number)
+								}
+							}
+							(L:1:TBM960_PROT_TRQ, number) 0 != (L:1:TBM960_PROT_NG, number) 0 != or (L:1:TBM960_PROT_NP, number) 0 != or if{
+								12 (L:1:TBM960_SYS_PROT, number) 4 l0 * + min (&gt;L:1:TBM960_SYS_PROT, number)
+							} els{
+								0 (L:1:TBM960_SYS_PROT, number) 1 l0 * - max (&gt;L:1:TBM960_SYS_PROT, number)
+							}
+							l14 l15 104 (A:TURB ENG N1:1, percent) 103.8 + (L:1:TBM960_NG_PCT, number) - min min (L:1:TBM960_SYS_PROT, number) - max sp15
+						}
+						(L:1:TBM960_SYS_ORDRE, number) 40 &lt; (L:1:TBM960_SYS_ACTIF, number) ! or if{
+							(A:TURB ENG N1:1, percent) (&gt;L:1:TBM960_SYS_ORDRE, number)
+						}
+						(L:1:TBM960_SYS_ORDRE, number) sp8 4.5 l8 57 max 64 min 57 - 0.357142857 * + l8 64 max 72 min 64 - 0.25 * + l8 72 max 86 min 72 - -0.071428571 * + l8 86 max 97 min 86 - -0.272727273 * + l0 * sp19
+						(L:1:TBM960_SYS_ORDRE, number) l19 (L:1:TBM960_SYS_ORDRE, number) 72 &lt; if{ 7 } els{ 13 } neg l0 * l15 (L:1:TBM960_SYS_ORDRE, number) - 1 3 l0 * min * max min + (&gt;L:1:TBM960_SYS_ORDRE, number)
+						(L:1:TBM960_SYS_DNG, number) (A:TURB ENG N1:1, percent) (L:1:TBM960_SYS_N1P, number) - l0 0.01 max / (L:1:TBM960_SYS_DNG, number) - 1 8 l0 * min * + (&gt;L:1:TBM960_SYS_DNG, number)
+						(A:TURB ENG N1:1, percent) (&gt;L:1:TBM960_SYS_N1P, number)
+						(L:1:TBM960_SYS_ORDRE, number) l11 -0.002 &lt; if{ 0.66 12 -12 (L:1:TBM960_SYS_DNG, number) max min * } els{ 0 } - (&gt;A:TURB ENG COMMANDED N1:1, percent)
+						1 (&gt;A:TURB ENG COMMANDED N1 OVERRIDE ACTIVE:1, Bool)
+						1 (&gt;L:1:TBM960_SYS_ACTIF, number)
+					} els{
+						(L:1:TBM960_SYS_ACTIF, number) 0 != if{
+							0 (&gt;A:TURB ENG COMMANDED N1 OVERRIDE ACTIVE:1, Bool)
+							0 (&gt;L:1:TBM960_SYS_ACTIF, number)
+						}
+						0 (&gt;L:1:TBM960_SYS_TRIM, number)
+						0 (&gt;L:1:TBM960_SYS_PROT, number)
+					}
+					(A:ENG TORQUE:1, foot pounds) 24.42 / (L:1:TBM960_PROT_TRQ, number) 0 != if{ 101.5 } els{ 103 } &gt; (&gt;L:1:TBM960_PROT_TRQ, number)
+					(L:1:TBM960_NG_PCT, number) (L:1:TBM960_PROT_NG, number) 0 != if{ 103.5 } els{ 104 } &gt; (&gt;L:1:TBM960_PROT_NG, number)
+					(A:PROP RPM:1, rpm) (L:1:TBM960_PROT_NP, number) 0 != if{ 1980 } els{ 2030 } &gt; (&gt;L:1:TBM960_PROT_NP, number)
+					(L:1:TBM960_INVERSION_DEMANDE, number) -6 &lt; (&gt;L:1:TBM960_PROT_PAS, number)
+				</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Messages du moteur et mémoire des dépassements, aux seuils du manuel -->
+		<Component ID="SYS_MESSAGES">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>5</UPDATE_FREQUENCY>
+				<UPDATE_CODE>
+					(L:1:TBM960_SYS_T4, number) 0 &gt; if{ (E:SIMULATION TIME, second) (L:1:TBM960_SYS_T4, number) - 0 max 4 min } els{ 0 } sp0
+					(E:SIMULATION TIME, second) (&gt;L:1:TBM960_SYS_T4, number)
+					(A:GENERAL ENG COMBUSTION:1, Bool) 0 != (A:TURB ENG N1:1, percent) 50 &gt; and sp1
+					(L:1:TBM960_FADEC_ETAT, number) 3 == sp2
+					(L:1:TBM960_ITT_C, number) sp3
+					l2 0 != if{
+						l3 1000 &gt; (L:1:TBM960_ITT_T900, number) 5 &gt; or (L:1:TBM960_ITT_T850, number) 20 &gt; or (L:1:TBM960_CAS_ITT, number) 3 == l3 850 &gt; and or if{ 3 } els{ l3 850 &gt; if{ 2 } els{ 0 } } (&gt;L:1:TBM960_CAS_ITT, number)
+					} els{
+						l3 900 &gt; (L:1:TBM960_ITT_T850, number) 20 &gt; or (L:1:TBM960_CAS_ITT, number) 3 == l3 850 &gt; and or if{ 3 } els{ l3 850 &gt; if{ 2 } els{ 0 } } (&gt;L:1:TBM960_CAS_ITT, number)
+					}
+					(L:1:TBM960_NG_PCT, number) 104.3 &gt; (L:1:TBM960_NG_T104, number) 20 &gt; or (L:1:TBM960_CAS_NG, number) 3 == (L:1:TBM960_NG_PCT, number) 104 &gt; and or if{ 3 } els{ (L:1:TBM960_NG_PCT, number) 104 &gt; if{ 2 } els{ 0 } } (&gt;L:1:TBM960_CAS_NG, number)
+					(A:PROP RPM:1, rpm) 2100 &gt;= (L:1:TBM960_NP_T2030, number) 20 &gt; or (L:1:TBM960_CAS_PROP, number) 3 == (A:PROP RPM:1, rpm) 2030 &gt; and or if{ 3 } els{ (A:PROP RPM:1, rpm) 2030 &gt; if{ 2 } els{ 0 } } (&gt;L:1:TBM960_CAS_PROP, number)
+					(L:1:TBM960_HUILE_PSI, number) sp4
+					l4 135 &gt; if{ (L:1:TBM960_SYS_P135, number) l0 + } els{ 0 } (&gt;L:1:TBM960_SYS_P135, number)
+					l1 0 != l4 60 &lt; and if{ (L:1:TBM960_SYS_P60, number) l0 + } els{ 0 } (&gt;L:1:TBM960_SYS_P60, number)
+					l1 0 != l4 100 &lt; and (L:1:TBM960_NG_PCT, number) 72 &gt; and if{ (L:1:TBM960_SYS_P100, number) l0 + } els{ 0 } (&gt;L:1:TBM960_SYS_P100, number)
+					(L:1:TBM960_HUILE_C, number) 104 &gt; if{ (L:1:TBM960_SYS_H104, number) l0 + } els{ 0 } (&gt;L:1:TBM960_SYS_H104, number)
+					l4 175 &gt; (L:1:TBM960_SYS_P135, number) 20 &gt; or l1 0 != l4 40 &lt; and or (L:1:TBM960_SYS_P60, number) 20 &gt; or (L:1:TBM960_SYS_P100, number) 20 &gt; or (L:1:TBM960_CAS_HUILE_P, number) 3 == l4 135 &gt; l1 0 != l4 100 &lt; and or and or if{ 3 } els{ l4 135 &gt; l1 0 != l4 100 &lt; and l2 ! and or if{ 2 } els{ 0 } } (&gt;L:1:TBM960_CAS_HUILE_P, number)
+					(L:1:TBM960_HUILE_C, number) 110 &gt; (L:1:TBM960_SYS_H104, number) 600 &gt; or (L:1:TBM960_HUILE_C, number) -40 &lt; or (L:1:TBM960_CAS_HUILE_T, number) 3 == (L:1:TBM960_HUILE_C, number) 104 &gt; l1 0 != (L:1:TBM960_HUILE_C, number) 15 &lt; and or and or if{ 3 } els{ (L:1:TBM960_HUILE_C, number) 104 &gt; l1 0 != (L:1:TBM960_HUILE_C, number) 15 &lt; and or if{ 2 } els{ 0 } } (&gt;L:1:TBM960_CAS_HUILE_T, number)
+					(L:1:TBM960_PROT_TRQ, number) 0 != (L:1:TBM960_PROT_NG, number) 0 != or (L:1:TBM960_PROT_NP, number) 0 != or if{ (L:1:TBM960_SYS_PROT_T, number) l0 + } els{ 0 } (&gt;L:1:TBM960_SYS_PROT_T, number)
+					(L:1:TBM960_SYS_PROT_T, number) 0.4 &gt; if{ 2 } els{ 0 } (&gt;L:1:TBM960_CAS_ENGPROT, number)
+					(L:1:TBM960_FADEC_ETAT, number) 5 == if{ 1 } els{ 0 } (&gt;L:1:TBM960_CAS_ABORT, number)
+					(L:1:TBM960_GND_FEATHER, number) 0 != l1 ! or sp5
+					(L:1:TBM960_GND_FEATHER_DEMANDE, number) 0 != (A:ELECTRICAL BUS VOLTAGE:1, volts) 18 &gt; and (L:1:TBM960_BETA, number) 80 &lt; l1 ! or and if{ (L:1:TBM960_SYS_FEATH_T, number) l0 + } els{ 0 } (&gt;L:1:TBM960_SYS_FEATH_T, number)
+					(L:1:TBM960_SYS_FEATH_T, number) 10 &gt; if{ 2 } els{ 0 } (&gt;L:1:TBM960_CAS_FEATHER_MISM, number)
+					(L:1:TBM960_GND_FEATHER, number) 0 != l1 0 != and (L:1:TBM960_BETA, number) 84 &gt; and if{ 1 } els{ 0 } (&gt;L:1:TBM960_CAS_FEATHER_SEC, number)
+					(A:ELECTRICAL BUS VOLTAGE:1, volts) 18 &gt; if{ (L:1:TBM960_U_FILTRE, number) 100 &gt;= if{ 3 } els{ (L:1:TBM960_U_FILTRE, number) 85 &gt;= if{ 2 } els{ 0 } } } els{ 0 } (&gt;L:1:TBM960_CAS_FILTRE, number)
+					(L:1:TBM960_U_CHAUD, number) 95 &gt;= (L:1:TBM960_SYS_SEC_T, number) 5 &gt; or (A:ELECTRICAL BUS VOLTAGE:1, volts) 18 &gt; and if{ 2 } els{ 0 } (&gt;L:1:TBM960_CAS_CHIP, number)
+					0 sp6
+					l1 0 != if{
+						(L:1:TBM960_TRQ_PCT, number) 118 &gt; (L:1:TBM960_TRQ_T103, number) 20 &gt; or if{
+							(L:1:TBM960_DEP_TRQ_MAX, number) (L:1:TBM960_TRQ_PCT, number) max (&gt;L:1:TBM960_DEP_TRQ_MAX, number)
+							(L:1:TBM960_DEP_TRQ_S, number) l0 + (&gt;L:1:TBM960_DEP_TRQ_S, number)
+							l6 1 + sp6
+						}
+						(L:1:TBM960_CAS_NG, number) 3 == if{
+							(L:1:TBM960_DEP_NG_MAX, number) (L:1:TBM960_NG_PCT, number) max (&gt;L:1:TBM960_DEP_NG_MAX, number)
+							(L:1:TBM960_DEP_NG_S, number) l0 + (&gt;L:1:TBM960_DEP_NG_S, number)
+							l6 1 + sp6
+						}
+						(L:1:TBM960_CAS_PROP, number) 3 == if{
+							(L:1:TBM960_DEP_NP_MAX, number) (A:PROP RPM:1, rpm) max (&gt;L:1:TBM960_DEP_NP_MAX, number)
+							(L:1:TBM960_DEP_NP_S, number) l0 + (&gt;L:1:TBM960_DEP_NP_S, number)
+							l6 1 + sp6
+						}
+					}
+					(A:GENERAL ENG COMBUSTION:1, Bool) 0 != (L:1:TBM960_CAS_ITT, number) 3 == and if{
+						(L:1:TBM960_DEP_ITT_MAX, number) l3 max (&gt;L:1:TBM960_DEP_ITT_MAX, number)
+						(L:1:TBM960_DEP_ITT_S, number) l0 + (&gt;L:1:TBM960_DEP_ITT_S, number)
+						l6 1 + sp6
+					}
+					(A:AIRSPEED INDICATED, knots) 268 &gt; (A:SIM ON GROUND, Bool) ! and if{
+						(L:1:TBM960_DEP_VMO_MAX, number) (A:AIRSPEED INDICATED, knots) max (&gt;L:1:TBM960_DEP_VMO_MAX, number)
+						(L:1:TBM960_DEP_VMO_S, number) l0 + (&gt;L:1:TBM960_DEP_VMO_S, number)
+						l6 1 + sp6
+					}
+					l6 0 &gt; (L:1:TBM960_SYS_DEP_AVANT, number) 0 &lt;= and if{
+						(L:1:TBM960_DEP_NB, number) 1 + (&gt;L:1:TBM960_DEP_NB, number)
+					}
+					l6 0 &gt; if{ 5 } els{ (L:1:TBM960_SYS_DEP_AVANT, number) l0 - } (&gt;L:1:TBM960_SYS_DEP_AVANT, number)
+					(L:1:TBM960_DEP_NB, number) 0 &gt; (A:SIM ON GROUND, Bool) 0 != and (A:TURB ENG N1:1, percent) 10 &lt; and (A:ELECTRICAL BUS VOLTAGE:1, volts) 18 &gt; and if{ 2 } els{ 0 } (&gt;L:1:TBM960_CAS_EXCEED, number)
+				</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Usure : huile, pneus, freins, batterie, démarreur, bougies, filtre, compresseur, partie chaude, hélice -->
+		<Component ID="SYS_USURE">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>5</UPDATE_FREQUENCY>
+				<UPDATE_CODE>
+					(L:1:TBM960_SYS_T5, number) 0 &gt; if{ (E:SIMULATION TIME, second) (L:1:TBM960_SYS_T5, number) - 0 max 4 min } els{ 0 } sp0
+					(E:SIMULATION TIME, second) (&gt;L:1:TBM960_SYS_T5, number)
+					l0 3600 / sp1
+					(L:1:TBM960_U_ACTIF, number) 0 != if{ 1 (L:1:TBM960_U_VITESSE, number) max } els{ 0 } sp2
+					(A:GENERAL ENG COMBUSTION:1, Bool) 0 != (A:TURB ENG N1:1, percent) 50 &gt; and sp3
+					(A:SIM ON GROUND, Bool) ! if{
+						(L:1:TBM960_U_H_CELL, number) l1 + (&gt;L:1:TBM960_U_H_CELL, number)
+						(L:1:TBM960_SYS_VOL_T, number) l0 + (&gt;L:1:TBM960_SYS_VOL_T, number)
+					}
+					l3 0 != if{
+						(L:1:TBM960_U_H_MOT, number) l1 + (&gt;L:1:TBM960_U_H_MOT, number)
+						(L:1:TBM960_TRQ_PCT, number) 100 / sp4
+						9 (L:1:TBM960_U_HUILE, number) l2 l1 * 0.05 0.0004 (L:1:TBM960_U_CHAUD, number) * + * + min (&gt;L:1:TBM960_U_HUILE, number)
+						100 (L:1:TBM960_U_COMPR, number) l2 l1 * 0.33 (A:SIM ON GROUND, Bool) 0 != (A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) -5 &lt; and (A:AIRSPEED INDICATED, knots) 40 &lt; and if{ 60 } els{ 0 } + * + min (&gt;L:1:TBM960_U_COMPR, number)
+						(L:1:TBM960_ITT_C, number) 640 &gt; if{ 0.057 (L:1:TBM960_ITT_C, number) 760 - 45 / exp * } els{ 0.004 } sp5
+						100 (L:1:TBM960_U_CHAUD, number) l2 l1 * 5 l5 min * + l2 l0 * (L:1:TBM960_ITT_C, number) 900 &gt; if{ 0.5 } els{ (L:1:TBM960_ITT_C, number) 855 &gt; if{ 0.03 } els{ 0 } } * + min (&gt;L:1:TBM960_U_CHAUD, number)
+						100 (L:1:TBM960_U_HELICE, number) l2 l1 * 0.033 (A:SIM ON GROUND, Bool) 0 != (A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) -5 &lt; l4 0.5 &gt; or and (A:AIRSPEED INDICATED, knots) 40 &lt; and if{ 8 } els{ 0 } + * + min (&gt;L:1:TBM960_U_HELICE, number)
+						100 (L:1:TBM960_U_FILTRE, number) l2 l1 * 0.25 * + min (&gt;L:1:TBM960_U_FILTRE, number)
+						100 (L:1:TBM960_U_HYDRAU, number) l2 l1 * + min (&gt;L:1:TBM960_U_HYDRAU, number)
+						(A:TURB ENG IGNITION SWITCH EX1:1, Enum) 2 == if{
+							100 (L:1:TBM960_U_BOUGIES, number) l2 l1 * + min (&gt;L:1:TBM960_U_BOUGIES, number)
+						}
+					}
+					(L:1:TBM960_FADEC_ETAT, number) 3 == (A:GENERAL ENG COMBUSTION:1, Bool) 0 != and (L:1:TBM960_ITT_C, number) 900 &gt; and if{
+						100 (L:1:TBM960_U_CHAUD, number) l2 l0 * (L:1:TBM960_ITT_C, number) 1000 &gt; if{ 5 } els{ 0.4 } * + min (&gt;L:1:TBM960_U_CHAUD, number)
+					}
+					(L:1:TBM960_SYS_DEP_COMPTE, number) 0 != if{
+						0 (&gt;L:1:TBM960_SYS_DEP_COMPTE, number)
+						(L:1:TBM960_U_DEPARTS, number) 1 + (&gt;L:1:TBM960_U_DEPARTS, number)
+						100 (L:1:TBM960_U_DEMAR, number) l2 0.06 (L:1:TBM960_SYS_DEP_ATTENTE, number) 0 != if{ 3 } els{ 0 } + * + min (&gt;L:1:TBM960_U_DEMAR, number)
+						100 (L:1:TBM960_U_BOUGIES, number) l2 0.1 * + min (&gt;L:1:TBM960_U_BOUGIES, number)
+						100 (L:1:TBM960_U_BATT, number) l2 (A:EXTERNAL POWER ON:1, Bool) 0 != if{ 0.02 } els{ 0.1 } * + min (&gt;L:1:TBM960_U_BATT, number)
+					}
+					(A:SIM ON GROUND, Bool) 0 != if{
+						(L:1:TBM960_SYS_VOL_T, number) 8 &gt; if{
+							(A:PLANE TOUCHDOWN NORMAL VELOCITY, feet per second) abs 60 * sp6
+							l6 360 &gt; sp7
+							(L:1:TBM960_U_ATTER, number) 1 + (&gt;L:1:TBM960_U_ATTER, number)
+							(L:1:TBM960_U_DURS, number) l7 + (&gt;L:1:TBM960_U_DURS, number)
+							l6 (&gt;L:1:TBM960_SYS_TOUCHE, number)
+							0.4 0.000004 l6 * l6 * + sp8
+							100 (L:1:TBM960_U_PNEU_G, number) l2 l8 * + min (&gt;L:1:TBM960_U_PNEU_G, number)
+							100 (L:1:TBM960_U_PNEU_D, number) l2 l8 * + min (&gt;L:1:TBM960_U_PNEU_D, number)
+							100 (L:1:TBM960_U_PNEU_N, number) l2 0.25 l8 0.2 * + * + min (&gt;L:1:TBM960_U_PNEU_N, number)
+						}
+						0 (&gt;L:1:TBM960_SYS_VOL_T, number)
+						(A:GROUND VELOCITY, knots) sp9
+						l9 3 &gt; if{
+							l9 5.4 * sp10
+							100 (L:1:TBM960_U_PNEU_G, number) l2 l0 * 0.00002 l9 * (A:LEFT WHEEL RPM, rpm) l10 0.4 * &lt; (A:BRAKE LEFT POSITION EX1, percent) 20 &gt; and if{ 1.5 } els{ 0 } + * + min (&gt;L:1:TBM960_U_PNEU_G, number)
+							100 (L:1:TBM960_U_PNEU_D, number) l2 l0 * 0.00002 l9 * (A:RIGHT WHEEL RPM, rpm) l10 0.4 * &lt; (A:BRAKE RIGHT POSITION EX1, percent) 20 &gt; and if{ 1.5 } els{ 0 } + * + min (&gt;L:1:TBM960_U_PNEU_D, number)
+							100 (L:1:TBM960_U_PNEU_N, number) l2 l0 * 0.00002 * l9 * + min (&gt;L:1:TBM960_U_PNEU_N, number)
+							100 (L:1:TBM960_U_FREIN_G, number) l2 l0 * 0.000009 * l9 * (A:BRAKE LEFT POSITION EX1, percent) * + min (&gt;L:1:TBM960_U_FREIN_G, number)
+							100 (L:1:TBM960_U_FREIN_D, number) l2 l0 * 0.000009 * l9 * (A:BRAKE RIGHT POSITION EX1, percent) * + min (&gt;L:1:TBM960_U_FREIN_D, number)
+						}
+					}
+					(A:BRAKE LEFT TEMPERATURE, celsius) (&gt;L:1:TBM960_FREIN_G_C, number)
+					(A:BRAKE RIGHT TEMPERATURE, celsius) (&gt;L:1:TBM960_FREIN_D_C, number)
+					l3 0 != l2 0 &gt; and (L:1:TBM960_HUILE_PSI, number) 40 &lt; and (L:1:TBM960_U_HUILE, number) 6 &gt; and if{
+						(L:1:TBM960_SYS_SEC_T, number) l0 + (&gt;L:1:TBM960_SYS_SEC_T, number)
+						100 (L:1:TBM960_U_CHAUD, number) 0.6 l0 * + min (&gt;L:1:TBM960_U_CHAUD, number)
+						(L:1:TBM960_SYS_SEC_T, number) 120 &gt; (A:FUELSYSTEM VALVE SWITCH:1, Bool) 0 != and if{
+							1 (&gt;K:FUELSYSTEM_VALVE_CLOSE)
+						}
+					} els{
+						0 (&gt;L:1:TBM960_SYS_SEC_T, number)
+					}
+				</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Entretien demandé par la tablette : au sol, arrêté, moteur coupé -->
+		<Component ID="SYS_ENTRETIEN">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>4</UPDATE_FREQUENCY>
+				<UPDATE_CODE>
+					(L:1:TBM960_ENTRETIEN_ORDRE, number) sp0
+					l0 0 &gt; if{
+						l0 sp1
+						(A:SIM ON GROUND, Bool) ! (A:GROUND VELOCITY, knots) 0.5 &gt; or if{
+							-1 sp1
+						} els{
+							(A:GENERAL ENG COMBUSTION:1, Bool) 0 != (A:TURB ENG N1:1, percent) 5 &gt; or if{
+								-2 sp1
+							}
+						}
+						l1 0 &gt; if{
+							l0 13 == l0 99 == or sp2
+							l0 1 == l2 0 != or if{
+								0 (&gt;L:1:TBM960_U_HUILE, number)
+							}
+							l0 2 == l2 0 != or if{
+								0 (&gt;L:1:TBM960_U_PNEU_N, number)
+								0 (&gt;L:1:TBM960_U_PNEU_G, number)
+								0 (&gt;L:1:TBM960_U_PNEU_D, number)
+							}
+							l0 3 == l2 0 != or if{
+								0 (&gt;L:1:TBM960_U_FREIN_G, number)
+								0 (&gt;L:1:TBM960_U_FREIN_D, number)
+							}
+							l0 4 == l2 0 != or if{
+								0 (&gt;L:1:TBM960_U_BATT, number)
+							}
+							l0 5 == l2 0 != or if{
+								0 (&gt;L:1:TBM960_U_DEMAR, number)
+							}
+							l0 6 == l2 0 != or if{
+								0 (&gt;L:1:TBM960_U_BOUGIES, number)
+							}
+							l0 7 == l2 0 != or if{
+								0 (&gt;L:1:TBM960_U_FILTRE, number)
+							}
+							l0 8 == l2 0 != or if{
+								0 (&gt;L:1:TBM960_U_HYDRAU, number)
+							}
+							l0 9 == l2 0 != or if{
+								0 (&gt;L:1:TBM960_U_COMPR, number)
+							}
+							l0 10 == l2 0 != or if{
+								0 (&gt;L:1:TBM960_U_CHAUD, number)
+							}
+							l0 11 == l2 0 != or if{
+								0 (&gt;L:1:TBM960_U_HELICE, number)
+							}
+							l0 12 == l2 0 != or if{
+								0 (&gt;L:1:TBM960_DEP_NB, number)
+								0 (&gt;L:1:TBM960_DEP_TRQ_MAX, number)
+								0 (&gt;L:1:TBM960_DEP_TRQ_S, number)
+								0 (&gt;L:1:TBM960_DEP_NG_MAX, number)
+								0 (&gt;L:1:TBM960_DEP_NG_S, number)
+								0 (&gt;L:1:TBM960_DEP_ITT_MAX, number)
+								0 (&gt;L:1:TBM960_DEP_ITT_S, number)
+								0 (&gt;L:1:TBM960_DEP_NP_MAX, number)
+								0 (&gt;L:1:TBM960_DEP_NP_S, number)
+								0 (&gt;L:1:TBM960_DEP_VMO_MAX, number)
+								0 (&gt;L:1:TBM960_DEP_VMO_S, number)
+							}
+							l0 99 == if{
+								0 (&gt;L:1:TBM960_U_H_CELL, number)
+								0 (&gt;L:1:TBM960_U_H_MOT, number)
+								0 (&gt;L:1:TBM960_U_DEPARTS, number)
+								0 (&gt;L:1:TBM960_U_ATTER, number)
+								0 (&gt;L:1:TBM960_U_DURS, number)
+							}
+						}
+						l1 (&gt;L:1:TBM960_ENTRETIEN_REPONSE, number)
+						0 (&gt;L:1:TBM960_ENTRETIEN_ORDRE, number)
+					}
+				</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Vibrations : balourd, résonance du bâti moteur (régime estimé), passage des pales, approche du décrochage, roulage -->
+		<Component ID="SYS_VIBRATIONS">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>30</UPDATE_FREQUENCY>
+				<UPDATE_CODE>
+					(E:SIMULATION TIME, second) (L:1:TBM960_SYS_T7, number) - 0 max 0.25 min sp0
+					(E:SIMULATION TIME, second) (&gt;L:1:TBM960_SYS_T7, number)
+					(A:PROP RPM:1, rpm) sp1
+					l1 1925 / sp2
+					100 0 (L:1:TBM960_SYS_GIVRE_H, number) l0 (A:STRUCTURAL ICE PCT, percent) 5 &gt; (A:PROP DEICE SWITCH:1, Bool) ! and (A:ELECTRICAL BUS VOLTAGE:1, volts) 18 &lt; and if{ 0.6 } els{ -4 } * + max min (&gt;L:1:TBM960_SYS_GIVRE_H, number)
+					5 0.25 (L:1:TBM960_U_HELICE, number) * + 0.5 (L:1:TBM960_SYS_GIVRE_H, number) * + sp3
+					100 l3 l2 * l2 * min sp4
+					l1 640 / sp5
+					l5 l5 * sp6
+					l6 1 l6 - 1 l6 - * 0.0256 l6 * + sqrt / sp7
+					l1 200 &gt; if{ 100 0 l3 1.6 * l7 1.15 - * max min } els{ 0 } sp8
+					l4 (&gt;L:1:TBM960_VIB_HELICE, number)
+					l8 (&gt;L:1:TBM960_VIB_RESON, number)
+					100 0 0.06 (L:1:TBM960_TRQ_PCT, number) * l2 * (A:GENERAL ENG THROTTLE LEVER POSITION:1, percent) -5 &lt; l1 1000 &gt; and if{ 4 } els{ 0 } + max min (&gt;L:1:TBM960_VIB_PALES, number)
+					(A:INCIDENCE ALPHA, degrees) 4 (A:STALL ALPHA, degrees) max / sp9
+					(A:SIM ON GROUND, Bool) ! (A:AIRSPEED INDICATED, knots) 35 &gt; and if{ 100 0 l9 0.86 - 520 * max min } els{ 0 } (&gt;L:1:TBM960_VIB_DECRO, number)
+					(A:SURFACE TYPE, Enum) 0 == (A:SURFACE TYPE, Enum) 4 == or (A:SURFACE TYPE, Enum) 9 == or (A:SURFACE TYPE, Enum) 10 == or (A:SURFACE TYPE, Enum) 16 &gt;= (A:SURFACE TYPE, Enum) 20 &lt;= and or (A:SURFACE TYPE, Enum) 23 == or if{ 1 } els{ 2.6 } sp10
+					(L:1:TBM960_U_PNEU_N, number) (L:1:TBM960_U_PNEU_G, number) + (L:1:TBM960_U_PNEU_D, number) + 300 / sp11
+					(A:SIM ON GROUND, Bool) 0 != if{ 100 l10 0.22 0.5 l11 * l11 * + * (A:GROUND VELOCITY, knots) * 1 0.6 (A:GROUND VELOCITY, knots) 38 - neg (A:GROUND VELOCITY, knots) 38 - * 60 / exp * + * min } els{ 0 } (&gt;L:1:TBM960_VIB_SOL, number)
+					0 (A:AIRSPEED INDICATED, knots) 266 - max 2.5 * sp12
+					(A:SIM ON GROUND, Bool) 0 != if{ 0 } els{ 0.00035 (A:AIRSPEED INDICATED, knots) * (A:AIRSPEED INDICATED, knots) * (A:GEAR LEFT POSITION, percent) 100 / (A:TRAILING EDGE FLAPS LEFT ANGLE, degrees) 34 / + * } sp13
+					l4 l4 * l8 l8 * + (L:1:TBM960_VIB_PALES, number) (L:1:TBM960_VIB_PALES, number) * + (L:1:TBM960_VIB_DECRO, number) (L:1:TBM960_VIB_DECRO, number) * + (L:1:TBM960_VIB_SOL, number) (L:1:TBM960_VIB_SOL, number) * + l12 l12 * + l13 l13 * + sp14
+					100 l14 sqrt min sp15
+					(L:1:TBM960_VIB_NIV, number) l15 (L:1:TBM960_VIB_NIV, number) - 1 l0 neg 0.15 / exp - * + (&gt;L:1:TBM960_VIB_NIV, number)
+					(L:1:TBM960_VIB_DECRO, number) l4 l8 max &gt; if{ 9 } els{ l1 60 / } (&gt;L:1:TBM960_VIB_HZ, number)
+					(L:1:TBM960_SYS_PHASE, number) l0 13 (L:1:TBM960_VIB_HZ, number) 3 &gt; if{ (L:1:TBM960_VIB_HZ, number) } els{ 3 } min * 6.28318 * + (&gt;L:1:TBM960_SYS_PHASE, number)
+					(L:1:TBM960_SYS_PHASE, number) 628.318 &gt; if{
+						(L:1:TBM960_SYS_PHASE, number) 628.318 - (&gt;L:1:TBM960_SYS_PHASE, number)
+					}
+					0.018 (L:1:TBM960_VIB_NIV, number) * sp16
+					l16 0.6 * (L:1:TBM960_SYS_PHASE, number) 1.31 * sin 0.5 (L:1:TBM960_SYS_PHASE, number) 0.53 * 1 + sin * + * (&gt;L:1:TBM960_VIB_X, number)
+					l16 (L:1:TBM960_SYS_PHASE, number) sin 0.6 rand 0.5 - * + * (&gt;L:1:TBM960_VIB_Y, number)
+				</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Efforts estimés aux commandes, en livres, pour la tablette -->
+		<Component ID="SYS_EFFORTS">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>15</UPDATE_FREQUENCY>
+				<UPDATE_CODE>
+					1 (A:DYNAMIC PRESSURE, psf) 8.5 / min sp0
+					(A:YOKE Y POSITION, position) 4 71 l0 * + * (&gt;L:1:TBM960_EFFORT_PROF, number)
+					(A:YOKE X POSITION, position) 2.5 47.5 1 (A:DYNAMIC PRESSURE, psf) 24.5 / min * + * (&gt;L:1:TBM960_EFFORT_GAUCH, number)
+					(A:RUDDER PEDAL POSITION, position) 10 140 1 (A:DYNAMIC PRESSURE, psf) 24.5 / min * + * (&gt;L:1:TBM960_EFFORT_DIR, number)
+				</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Tenue à l'arrêt : freins serrés à fond sur piste dure et sèche, l'avion reste en place à pleine puissance, même léger -->
+		<Component ID="SYS_TENUE">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>30</UPDATE_FREQUENCY>
+				<UPDATE_CODE>
+					(A:SURFACE TYPE, Enum) 0 == (A:SURFACE TYPE, Enum) 4 == or (A:SURFACE TYPE, Enum) 9 == or (A:SURFACE TYPE, Enum) 10 == or (A:SURFACE TYPE, Enum) 16 &gt;= (A:SURFACE TYPE, Enum) 20 &lt;= and or (A:SURFACE TYPE, Enum) 23 == or sp0
+					(A:BRAKE PARKING POSITION, Bool) 0 != (A:BRAKE LEFT POSITION EX1, percent) (A:BRAKE RIGHT POSITION EX1, percent) min 90 &gt; or sp1
+					(A:IS USER SIM, Bool) 0 != (A:SIM ON GROUND, Bool) 0 != and l0 0 != and (A:SURFACE CONDITION, Enum) 0 == and l1 0 != and (A:GROUND VELOCITY, knots) 0.6 &lt; and (A:PROP THRUST:1, pounds) 800 &gt; and (&gt;L:1:TBM960_SYS_TENUE, number)
+					(L:1:TBM960_SYS_TENUE, number) 0 != if{
+						0 (&gt;A:VELOCITY BODY Z, feet per second)
+					}
+				</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- SYSTEMES : fin -->
+	</CompileBehaviors>
+</ModelInfo>

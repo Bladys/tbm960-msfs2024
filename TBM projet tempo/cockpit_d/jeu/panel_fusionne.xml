@@ -1,0 +1,332 @@
+<PlaneHTMLConfig>
+	<AvionicsType>G3000</AvionicsType>
+	<PersistentUserSettings disable="false">
+		<AircraftKey>RAYS_TBM960</AircraftKey>
+	</PersistentUserSettings>
+	<Sensors adc-count="2" ahrs-count="2">
+		<Adc index="1" airspeed-indicator="1">
+			<Electric>
+				<Simvar name="CIRCUIT ON:'Circuit_ADC_1'_n" unit="Boolean"/>
+			</Electric>
+		</Adc>
+		<Adc index="2" airspeed-indicator="2">
+			<Electric>
+				<Simvar name="CIRCUIT ON:'Circuit_ADC_2'_n" unit="Boolean"/>
+			</Electric>
+		</Adc>
+		<Ahrs index="1" attitude-indicator="1" direction-indicator="1">
+			<Electric>
+				<Simvar name="CIRCUIT ON:'Circuit_AHRS_1'_n" unit="Boolean"/>
+			</Electric>
+		</Ahrs>
+		<Ahrs index="2" attitude-indicator="2" direction-indicator="2">
+			<Electric>
+				<Simvar name="CIRCUIT ON:'Circuit_AHRS_2'_n" unit="Boolean"/>
+			</Electric>
+		</Ahrs>
+		<Aoa>
+			<Electric>
+				<Simvar name="CIRCUIT ON:'Circuit_AOA'_n" unit="Boolean"/>
+			</Electric>
+		</Aoa>
+		<MarkerBeacon>
+			<Electric>
+				<Simvar name="CIRCUIT ON:'Circuit_AUDIO'_n" unit="Boolean"/>
+			</Electric>
+		</MarkerBeacon>
+		<RadarAltimeter>
+			<Electric>
+				<Simvar name="CIRCUIT ON:'Circuit_RADIO_ALTI'_n" unit="Boolean"/>
+			</Electric>
+		</RadarAltimeter>
+		<WeatherRadar horiz-scan-width="90" colors="extended">
+			<Electric>
+				<Simvar name="CIRCUIT ON:'Circuit_WXR'_n" unit="Boolean"/>
+			</Electric>
+		</WeatherRadar>
+	</Sensors>
+	<IauDefs count="2">
+		<Iau index="1">
+			<Gps>
+				<Electric>
+					<Simvar name="CIRCUIT ON:'Circuit_GPS_1'_n" unit="Boolean"/>
+				</Electric>
+			</Gps>
+		</Iau>
+		<Iau index="2">
+			<Gps>
+				<Electric>
+					<Simvar name="CIRCUIT ON:'Circuit_GPS_2'_n" unit="Boolean"/>
+				</Electric>
+			</Gps>
+		</Iau>
+	</IauDefs>
+	<GduDefs>
+		<Pfd index="1" default-adc="1" default-ahrs="1" altimeter-source="1" baro-preselect="false">
+			<FmsPosition gps-receivers="1,2"/>
+		</Pfd>
+		<Pfd index="2" default-adc="2" default-ahrs="2" altimeter-source="2" baro-preselect="false">
+			<FmsPosition gps-receivers="2,1"/>
+		</Pfd>
+	</GduDefs>
+	<Radios dme-count="1" adf-count="0"/>
+	<Fms nav-source-label="GPS">
+		<FlightPath max-bank="25" low-bank="12"/>
+		<Approach rnp-ar="false">
+			<Visual final-dist="3.5" strght-dist="2.5"/>
+		</Approach>
+	</Fms>
+	<VNAV advanced="true">
+		<FmsSpeeds>
+			<GeneralLimits>
+				<Ias>
+					<Minimum>80</Minimum>
+					<Maximum>266</Maximum>
+				</Ias>
+				<Mach>
+					<Minimum>0.20</Minimum>
+					<Maximum>0.74</Maximum>
+				</Mach>
+			</GeneralLimits>
+			<AirframeLimits>
+				<Ias>266</Ias>
+			</AirframeLimits>
+			<ConfigurationSpeeds>
+				<Flaps name="Flaps TO" extension="5" min="90" max="178" default="170"/>
+				<Gear name="Gear" extension="10" min="90" max="178" default="170"/>
+				<Flaps name="Flaps LDG" extension="20" min="80" max="122" default="110"/>
+			</ConfigurationSpeeds>
+			<Schedules>
+				<ClimbSchedule name="" default="true">
+					<Ias>124</Ias>
+					<Mach>0.40</Mach>
+				</ClimbSchedule>
+				<ClimbSchedule name="">
+					<Ias>170</Ias>
+					<Mach>0.40</Mach>
+				</ClimbSchedule>
+				<CruiseSchedule name="RCR" default="true"/>
+				<CruiseSchedule name="MXCR"/>
+				<CruiseSchedule name="LRCR"/>
+				<DescentSchedule name="" default="true">
+					<Ias>230</Ias>
+					<Mach>0.60</Mach>
+					<Fpa>-3</Fpa>
+				</DescentSchedule>
+			</Schedules>
+		</FmsSpeeds>
+	</VNAV>
+	<Autopilot hdg-sync-mode="true">
+		<GlobalPitch max-nose-up-pitch="20" max-nose-down-pitch="15"/>
+		<ROL min-bank="6" max-bank="25"/>
+		<HDG max-bank="25"/>
+		<VOR max-bank="25"/>
+		<LOC max-bank="25"/>
+		<FMS max-bank="25"/>
+		<LowBank max-bank="15"/>
+		<AltSel min-alt="-1000" max-alt="31000"/>
+	</Autopilot>
+	<Autothrottle>False</Autothrottle>
+	<Esp/>
+	<VSpeeds>
+		<Group type="General">
+			<VSpeed name="glide" label="Glide">120</VSpeed>
+		</Group>
+		<Group type="Takeoff" max-ias="200" hide-when-appr-config="true">
+			<VSpeed name="r" label="VR">90</VSpeed>
+			<VSpeed name="x" label="VX">100</VSpeed>
+			<VSpeed name="y" label="VY">124</VSpeed>
+		</Group>
+		<Group type="Landing">
+			<VSpeed name="app" label="VAPP">85</VSpeed>
+		</Group>
+	</VSpeeds>
+	<Traffic type="TAS" ads-b="true">
+		<Electric>
+			<Simvar name="CIRCUIT ON:'Circuit_TAS'_n" unit="Boolean"/>
+		</Electric>
+	</Traffic>
+	<Terrain type="taws-b">
+		<Modules>
+			<TouchdownCallouts inhibit-500-gs-gp="false">
+				<Callout configurable="false" enabled="true">500</Callout>
+			</TouchdownCallouts>
+		</Modules>
+		<PfdAnnunc omit-test-annunc="false" omit-status-annunc="false" omit-inhibit-annunc="false"/>
+	</Terrain>
+	<Map traffic-range-label-radial="135" traffic-range-inner-ring-show="false"/>
+	<Charts/>
+	<Message include-cas="false"/>
+	<Performance>
+		<Weights>
+			<BasicEmpty unit="lb">4784</BasicEmpty>
+			<MaxZeroFuel unit="lb">6252</MaxZeroFuel>
+			<MaxRamp unit="lb">7650</MaxRamp>
+			<MaxTakeoff unit="lb">7615</MaxTakeoff>
+			<MaxLanding unit="lb">7110</MaxLanding>
+			<MaxPax>5</MaxPax>
+		</Weights>
+		<Airframe>TBM 960</Airframe>
+		<WeightBalance weight-unit="lb" arm-unit="in" arm-label="CG" lemac="172.93" temac="232.38" empty-weight="4623.6" empty-arm="183.9">
+			<LoadStations min-arm="100" max-arm="320">
+				<Station id="fwd-baggage" type="cargo" name="FWD Baggage" arm="128.0" max-load-weight="110"/>
+				<Station id="pilot" type="operating" name="Pilot" arm="178.5" max-load-weight="400"/>
+				<Station id="copilot" type="passenger" name="Front Pax" arm="178.5" max-load-weight="400"/>
+				<Station id="inter-l" type="passenger" name="Inter Left" arm="224.8" max-load-weight="400" empty-weight="34" max-empty-weight="60" enabled-editable="true"/>
+				<Station id="inter-r" type="passenger" name="Inter Right" arm="224.8" max-load-weight="400" empty-weight="34" max-empty-weight="60" enabled-editable="true"/>
+				<Station id="rear-l" type="passenger" name="Rear Left" arm="267.1" max-load-weight="400" empty-weight="46.2" max-empty-weight="60" enabled-editable="true"/>
+				<Station id="rear-r" type="passenger" name="Rear Right" arm="267.1" max-load-weight="400" empty-weight="46.2" max-empty-weight="60" enabled-editable="true"/>
+				<Station id="rear-cargo" type="cargo" name="Rear Cargo" arm="267.1" max-load-weight="176" enabled="false" enabled-editable="true"/>
+				<Station id="aft-baggage" type="cargo" name="AFT Baggage" arm="303.0" max-load-weight="220"/>
+			</LoadStations>
+			<FuelStation>
+				<Arm>189.8</Arm>
+			</FuelStation>
+			<Envelopes default-index="0">
+				<Envelope name="Normal" min-weight="3800" max-weight="7650" use-mac="true">
+					<MinimumArm>[[14, 3800], [14, 4409], [18, 6250], [20.85, 6579], [23.8, 7024], [23.8, 7394], [34.4, 7615], [34.4, 7650]]</MinimumArm>
+					<MaximumArm>[[35.5, 3800], [35.5, 6986], [35, 7394], [34.7, 7615], [34.7, 7650]]</MaximumArm>
+					<GraphScale min-weight="3800" max-weight="7800" min-arm="12" max-arm="38"/>
+				</Envelope>
+			</Envelopes>
+		</WeightBalance>
+		<TOLD>
+			<Takeoff>
+				<Flaps default="TO">
+					<Option extension="10">TO</Option>
+				</Flaps>
+				<AntiIce/>
+			</Takeoff>
+			<Landing>
+				<Flaps default="LDG">
+					<Option extension="34">LDG</Option>
+				</Flaps>
+			</Landing>
+		</TOLD>
+	</Performance>
+	<Checklist>
+		<File>coui://html_ui/Pages/VCockpit/Instruments/Rays/TBM960C/G3000/TBM960_Checklist.xml</File>
+	</Checklist>
+	<Horizon symbol-color="yellow" director-cue="both" roll-arc="true" roll-pointer="ground" advanced-svt="true">
+		<RollLimit>
+			<LeftRoll>
+				<Bus>tbm960_esp_roulis_gauche</Bus>
+			</LeftRoll>
+			<RightRoll>
+				<Bus>tbm960_esp_roulis_droite</Bus>
+			</RightRoll>
+		</RollLimit>
+	</Horizon>
+	<AuralAlerts voice="female">
+		<Alert uuid="tbm960-oxygene" queue="g3000-aural-primary" priority="900" continuous="false" requeue="true">
+			<Sequence>aural_use_oxygen_mask_f</Sequence>
+			<CAS uuid="tbm960-USE_OXYGEN_MASK" type="warning" acknowledged="false"/>
+		</Alert>
+	</AuralAlerts>
+	<PfdLayout id="pfd-tbm" softkeys="true" use-banners="true">
+		<BottomInfo>
+			<CellA left="speed" right="temperature"/>
+		</BottomInfo>
+	</PfdLayout>
+	<AirspeedIndicator id="vitesse-tbm">
+		<Scale min="20" max="400" window="60" major-tick-interval="10" minor-tick-factor="2"/>
+		<ColorRanges>
+			<ColorRange width="Full" color="Red">
+				<Minimum>
+					<Speed type="Ias">20</Speed>
+				</Minimum>
+				<Maximum>
+					<Speed type="Ias">65</Speed>
+				</Maximum>
+			</ColorRange>
+			<ColorRange width="Full" color="White">
+				<Minimum>
+					<Speed type="Ias">65</Speed>
+				</Minimum>
+				<Maximum>
+					<Speed type="Ias">81</Speed>
+				</Maximum>
+			</ColorRange>
+			<ColorRange width="Full" color="Green">
+				<Minimum>
+					<Speed type="Ias">81</Speed>
+				</Minimum>
+				<Maximum>
+					<Speed type="Ias">266</Speed>
+				</Maximum>
+			</ColorRange>
+			<ColorRange width="Half" color="White">
+				<Minimum>
+					<Speed type="Ias">81</Speed>
+				</Minimum>
+				<Maximum>
+					<Speed type="Ias">122</Speed>
+				</Maximum>
+			</ColorRange>
+			<ColorRange width="Full" color="BarberPole">
+				<Minimum>
+					<Speed type="Ias">266</Speed>
+				</Minimum>
+				<Maximum>
+					<Speed type="Ias">400</Speed>
+				</Maximum>
+			</ColorRange>
+		</ColorRanges>
+		<BottomDisplay mode="Mach" mach-threshold="0.3"/>
+		<TrendVector lookahead="6"/>
+		<VSpeedBugs>
+			<Bug name="glide" label="G"/>
+			<Bug name="r" label="R"/>
+			<Bug name="x" label="X"/>
+			<Bug name="y" label="Y"/>
+			<Bug name="app" label="AP"/>
+		</VSpeedBugs>
+		<VSpeedAnnunc enabled="true"/>
+		<SpeedAlerts>
+			<Overspeed>
+				<Speed type="Ias">266</Speed>
+			</Overspeed>
+			<Underspeed>
+				<Speed type="Aoa">0.9</Speed>
+			</Underspeed>
+		</SpeedAlerts>
+	</AirspeedIndicator>
+	<Altimeter id="altitude-tbm">
+		<Scale min="-2000" max="60000" window="1000" major-tick-interval="100" minor-tick-factor="5"/>
+		<TrendVector lookahead="6"/>
+	</Altimeter>
+	<Vsi id="vario-tbm">
+		<Scale max="4000" major-tick-interval="2000" minor-tick-factor="2"/>
+	</Vsi>
+	<AoaIndicator id="incidence-tbm" advanced="false" readout="false">
+		<ReferenceTick>
+			<Number>0.6</Number>
+		</ReferenceTick>
+		<Warning>
+			<Number>0.9</Number>
+		</Warning>
+	</AoaIndicator>
+	<NavStatusBox id="nav-tbm" field-1="DIS" field-2="BRG"/>
+	<Instrument>
+		<Name>WTG3000_GTC_2</Name>
+		<Electric>
+			<Simvar name="CIRCUIT ON:'Circuit_PFD_1'_n" unit="Boolean"/>
+			<Simvar name="CIRCUIT ON:'Circuit_PFD_2'_n" unit="Boolean"/>
+			<Simvar name="CIRCUIT ON:'Circuit_MFD'_n" unit="Boolean"/>
+			<Simvar name="CIRCUIT ON:'Circuit_TOUCH_CTRL_1'_n" unit="Boolean"/>
+			<Simvar name="CIRCUIT ON:'Circuit_TOUCH_CTRL_2'_n" unit="Boolean"/>
+		</Electric>
+		<PfdLayout inherit="pfd-tbm" instrument-side="left"/>
+		<AirspeedIndicator inherit="vitesse-tbm"/>
+		<Altimeter inherit="altitude-tbm"/>
+		<Vsi inherit="vario-tbm"/>
+		<AoaIndicator inherit="incidence-tbm"/>
+		<NavStatusBox inherit="nav-tbm"/>
+		<PfdSoftKey include-cas-controls="false"/>
+		<Plugin>coui://html_ui/Pages/VCockpit/Instruments/Rays/TBM960C/G3000/TBM960_GTC.js</Plugin>
+		<PfdLayout inherit="pfd-tbm" instrument-side="right"/>
+		<StartupScreen airplane="TBM 960"/>
+		<GtcConfig orientation="horizontal" control-setup="all" default-control-mode="navcom" pfd-control-index="1" pane-control-side="left"/>
+		<GtcConfig orientation="horizontal" control-setup="all" default-control-mode="mfd" pfd-control-index="2" pane-control-side="right"/>
+	</Instrument>
+</PlaneHTMLConfig>

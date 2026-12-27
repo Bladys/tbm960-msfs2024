@@ -1,0 +1,3 @@
+# coupe le moteur, attend l'arret, puis mesure un depart image par image ; $1 = fichier, $2... = scenario en plus (ex. a:5 "V:L:1:TBM960_DEMARREUR_T;number=9.5")
+S="$1"; shift
+./Suivi.exe "$S" ${DUREE:-34} "TURB ENG N1:1;percent" "PROP RPM:1;rpm" "GENERAL ENG COMBUSTION:1;Bool" "GENERAL ENG STARTER ACTIVE:1;Bool" "FUELSYSTEM VALVE SWITCH:1;Bool" "FUELSYSTEM VALVE OPEN:1;percent" "TURB ENG FUEL FLOW PPH:1;pounds per hour" "TURB ENG ITT:1;Celsius" "TURB ENG IS IGNITING:1;Bool" "GENERAL ENG FUEL PRESSURE:1;psi" "PROP BETA:1;degrees" "GENERAL ENG MIXTURE LEVER POSITION:1;percent" "L:1:TBM960_DEMARREUR_T;number" "$@" | tr -d '\r'

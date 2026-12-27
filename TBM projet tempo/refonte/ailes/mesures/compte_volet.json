@@ -1,0 +1,86 @@
+[
+{
+"nom": "TOLE_VOLET",
+"atlas": "H",
+"tri": 36,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "VOLET_BANDE_NEZ",
+"atlas": "Y",
+"tri": 276,
+"avant": 948,
+"vus_avant": 570
+},
+{
+"nom": "VOLET_BOSSAGES",
+"atlas": "Y",
+"tri": 542,
+"avant": 926,
+"vus_avant": 502
+},
+{
+"nom": "VOLET_CORPS",
+"atlas": "Y",
+"tri": 4520,
+"avant": 6060,
+"vus_avant": 5565
+},
+{
+"nom": "VOLET_DOUBLURE_C",
+"atlas": "Y",
+"tri": 176,
+"avant": 176,
+"vus_avant": 82
+},
+{
+"nom": "VOLET_FONDS",
+"atlas": "Y",
+"tri": 116,
+"avant": 116,
+"vus_avant": 83
+},
+{
+"nom": "VOLET_JOINTS",
+"atlas": "Y",
+"tri": 68,
+"avant": 68,
+"vus_avant": 54
+},
+{
+"nom": "VOLET_MECHE",
+"atlas": "Y",
+"tri": 380,
+"avant": 428,
+"vus_avant": 370
+},
+{
+"nom": "VOLET_PLAQUE_E",
+"atlas": "Y",
+"tri": 284,
+"avant": 284,
+"vus_avant": 273
+},
+{
+"nom": "VOLET_PLAQUE_I",
+"atlas": "Y",
+"tri": 220,
+"avant": 220,
+"vus_avant": 87
+},
+{
+"nom": "VOLET_VIS_E",
+"atlas": "Y",
+"tri": 114,
+"avant": 248,
+"vus_avant": 248
+},
+{
+"nom": "VOLET_VIS_I",
+"atlas": "Y",
+"tri": 114,
+"avant": 248,
+"vus_avant": 245
+}
+]

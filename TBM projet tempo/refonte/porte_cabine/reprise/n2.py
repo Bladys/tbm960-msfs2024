@@ -1,0 +1,15 @@
+np.set_printoptions(precision=2,suppress=True,linewidth=200)
+VI=__import__("pieces_fus_vitrage")
+k,C=VI.bord_interieur("F3"); W=P.T._dehors(C); l=VI.largeur_conge("F3",W); R=C+l[:,None]*W
+for nom,q,d in (("verre",C,-2.2),("bord du conge",R,-2.6),("+.7",R+.7*W,-2.6)): p=k.point(q,d); print(nom,"y %.2f..%.2f a %.2f..%.2f x %.2f..%.2f"%(p[:,1].min(),p[:,1].max(),p[:,2].min(),p[:,2].max(),p[:,0].min(),p[:,0].max()), "bas a a=",p[p[:,1].argmin()])
+print("sens contour", np.sign(np.sum(C[:,0]*np.roll(C[:,1],-1)-np.roll(C[:,0],-1)*C[:,1])), len(C))
+q=P.poignee_int()
+for n,o in (("embase",q[0]),("levier",q[1])): print(n,o.v.min(0),o.v.max(0))
+P.etiquettes()
+for d in P.DECORS: print(d["nom"],np.round(d["o"],2),d["l"],d["h"])
+c=P.C+P.E_GARNI[:,None]*P.W; p=P.K.point(c,-2.6); print("garniture haute y",p[:,1].min(),p[:,1].max(),"a",p[:,2].min(),p[:,2].max())
+for y in (12,14,16,18,20,22,24,26): m=np.abs(p[:,1]-y)<.8; print(y,p[m,2].min(),p[m,2].max())
+from finitions import F as FI
+c0=np.array((.188,.054,.040))
+print(sorted((float(np.linalg.norm(np.cbrt(np.array(v[0]))-np.cbrt(c0))),n,v[0],v[2]) for n,v in FI.items())[:10])
+for n in ("garniture_grise","rouge_brique","anodise_gris","gris_boitier","noir_satin","peinture_noire","acier_phosphate","z_moule_paroi"): print(n,FI[n][:3])

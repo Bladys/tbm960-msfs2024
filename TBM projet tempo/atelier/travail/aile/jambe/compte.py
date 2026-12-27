@@ -1,0 +1,2 @@
+import numpy as np
+z=np.load('C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/atelier/travail/aile/jambe/jambe.npz',allow_pickle=True); O=z['O']; n=np.bincount(O); L=sorted(zip(n,z['noms']),reverse=True); print(', '.join('%s %d'%(str(b).replace('JAMBE_',''),a) for a,b in L)); f=sum(a for a,b in L if str(b) in('JAMBE_FUT','JAMBE_FOURCHE','JAMBE_COMPAS_HAUT','JAMBE_COMPAS_BAS')); print('total',sum(n),'forges',f,'reste',sum(n)-f)

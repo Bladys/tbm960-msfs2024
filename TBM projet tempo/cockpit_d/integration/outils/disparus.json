@@ -1,0 +1,5 @@
+{
+ "POR_010": "bouton de déverrouillage de la garniture d'essai de la coque : la porte pilote est celle de l'avion (PP_BOUTON), la définitive vient de refonte/porte_pilote",
+ "POR_011*": "levier intérieur de la même garniture : l'avion a le sien (PP_LEVIER_INT), qui bouge avec sa porte",
+ "POR_012*": "repères de verrouillage de la même garniture : l'avion a les siens (PP_VOYANTS)"
+}

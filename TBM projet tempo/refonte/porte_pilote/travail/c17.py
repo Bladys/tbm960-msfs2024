@@ -1,0 +1,10 @@
+exec(open("H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte_pilote/travail/charge.py").read())
+trous_(); D0="H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte_pilote/travail/"
+z=np.load(D0+"haut.npz"); R=np.asarray(VERS_BLENDER)[:3,:3]; V=z["V"]/IN@R; N=(z["N"]@R).reshape(-1,3,3); F_=z["F"]; T=V[F_]; G=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]); ar=np.linalg.norm(G,axis=1)/2; G/=np.maximum(ar*2,1e-12)[:,None]; ce=T.mean(1)
+r=REL(ce); an=np.degrees(np.arccos(np.clip((N*G[:,None]).sum(2),-1,1))).max(1); q=paroi(r)
+k=(ce[:,2]<-140.4)&(ce[:,1]>12)&(r[2]<-1.0)&(r[2]>-3.6)&(np.abs(f_haut(ce,1))<.03)
+s=np.nonzero(k&(an>14))[0]; s=s[np.argsort(-an[s]*np.sqrt(ar[s]))][:30]; print("=====",k.sum(),len(s))
+for x in s: print(ce[x].round(2).tolist(),"ang %.0f aire %.3f d %.2f paroi %.3f face %s"%(an[x],ar[x],r[2,x],q[x],G[x].round(2).tolist()))
+print("=====2")
+W3=np.array([(i,j,6-i-j) for i in range(7) for j in range(7-i)])/6.; S=np.einsum("nk,fkd->fnd",W3,T); fs=f_haut(S.reshape(-1,3),1).reshape(len(T),-1); mx=fs.max(1); big=np.argsort(-mx)
+for x in big[:26]: print(ce[x].round(2).tolist(),"sort de %.3f"%mx[x],"en",S[x][fs[x].argmax()].round(2).tolist(),"aire %.2f"%ar[x],"face",G[x].round(2).tolist())

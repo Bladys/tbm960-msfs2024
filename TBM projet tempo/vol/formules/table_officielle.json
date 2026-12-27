@@ -1,0 +1,1103 @@
+{
+ "_lisez_moi": "Valeurs officielles [O] du PIM TBM 960 edition 0, atmosphere standard, vent nul, piste seche et horizontale. Masses en livres, vitesses en noeuds, distances et altitudes en pieds, vario en ft/min. Chaque liste peut etre completee ; perf.py compare toutes les lignes presentes.",
+ "etalonnage_KIAS_KCAS": {
+  "source": "PIM tableau 5.3.1 ; premier point lisse : tableau 5.6.1",
+  "lisse": [
+   [
+    81,
+    83
+   ],
+   [
+    125,
+    128
+   ],
+   [
+    150,
+    154
+   ],
+   [
+    175,
+    179
+   ],
+   [
+    200,
+    205
+   ],
+   [
+    225,
+    230
+   ],
+   [
+    250,
+    255
+   ],
+   [
+    266,
+    271
+   ]
+  ],
+  "TO": [
+   [
+    70,
+    69
+   ],
+   [
+    80,
+    80
+   ],
+   [
+    90,
+    90
+   ],
+   [
+    100,
+    101
+   ],
+   [
+    120,
+    121
+   ],
+   [
+    140,
+    141
+   ],
+   [
+    160,
+    162
+   ]
+  ],
+  "LDG": [
+   [
+    60,
+    58
+   ],
+   [
+    70,
+    68
+   ],
+   [
+    80,
+    78
+   ],
+   [
+    90,
+    88
+   ],
+   [
+    100,
+    98
+   ],
+   [
+    110,
+    108
+   ],
+   [
+    120,
+    118
+   ]
+  ]
+ },
+ "decrochage": [
+  {
+   "masse": 4850,
+   "altitude": 0,
+   "config": "lisse",
+   "kias": 65,
+   "source": "PIM 5.6.1"
+  },
+  {
+   "masse": 4850,
+   "altitude": 0,
+   "config": "TO",
+   "kias": 62,
+   "source": "PIM 5.6.1"
+  },
+  {
+   "masse": 4850,
+   "altitude": 0,
+   "config": "LDG",
+   "kias": 53,
+   "source": "PIM 5.6.1"
+  },
+  {
+   "masse": 5512,
+   "altitude": 0,
+   "config": "lisse",
+   "kias": 70,
+   "source": "PIM 5.6.1"
+  },
+  {
+   "masse": 5512,
+   "altitude": 0,
+   "config": "TO",
+   "kias": 66,
+   "source": "PIM 5.6.1"
+  },
+  {
+   "masse": 5512,
+   "altitude": 0,
+   "config": "LDG",
+   "kias": 57,
+   "source": "PIM 5.6.1"
+  },
+  {
+   "masse": 6579,
+   "altitude": 0,
+   "config": "lisse",
+   "kias": 75,
+   "source": "PIM 5.6.1"
+  },
+  {
+   "masse": 6579,
+   "altitude": 0,
+   "config": "TO",
+   "kias": 71,
+   "source": "PIM 5.6.1"
+  },
+  {
+   "masse": 6579,
+   "altitude": 0,
+   "config": "LDG",
+   "kias": 61,
+   "source": "PIM 5.6.1"
+  },
+  {
+   "masse": 7615,
+   "altitude": 0,
+   "config": "lisse",
+   "kias": 81,
+   "source": "PIM 5.6.1"
+  },
+  {
+   "masse": 7615,
+   "altitude": 0,
+   "config": "TO",
+   "kias": 77,
+   "source": "PIM 5.6.1"
+  },
+  {
+   "masse": 7615,
+   "altitude": 0,
+   "config": "LDG",
+   "kias": 65,
+   "source": "PIM 5.6.1"
+  }
+ ],
+ "montee": [
+  {
+   "masse": 5794,
+   "altitude": 0,
+   "kias": 124,
+   "config": "lisse",
+   "train": 0,
+   "vario": 2855,
+   "source": "PIM 5.10.1"
+  },
+  {
+   "masse": 5794,
+   "altitude": 4000,
+   "kias": 124,
+   "config": "lisse",
+   "train": 0,
+   "vario": 2805,
+   "source": "PIM 5.10.1"
+  },
+  {
+   "masse": 5794,
+   "altitude": 8000,
+   "kias": 124,
+   "config": "lisse",
+   "train": 0,
+   "vario": 2735,
+   "source": "PIM 5.10.1"
+  },
+  {
+   "masse": 6594,
+   "altitude": 0,
+   "kias": 124,
+   "config": "lisse",
+   "train": 0,
+   "vario": 2410,
+   "source": "PIM 5.10.1"
+  },
+  {
+   "masse": 6594,
+   "altitude": 4000,
+   "kias": 124,
+   "config": "lisse",
+   "train": 0,
+   "vario": 2360,
+   "source": "PIM 5.10.1"
+  },
+  {
+   "masse": 6594,
+   "altitude": 8000,
+   "kias": 124,
+   "config": "lisse",
+   "train": 0,
+   "vario": 2290,
+   "source": "PIM 5.10.1"
+  },
+  {
+   "masse": 7394,
+   "altitude": 0,
+   "kias": 124,
+   "config": "lisse",
+   "train": 0,
+   "vario": 2050,
+   "source": "PIM 5.10.1"
+  },
+  {
+   "masse": 7394,
+   "altitude": 4000,
+   "kias": 124,
+   "config": "lisse",
+   "train": 0,
+   "vario": 1995,
+   "source": "PIM 5.10.1"
+  },
+  {
+   "masse": 7394,
+   "altitude": 8000,
+   "kias": 124,
+   "config": "lisse",
+   "train": 0,
+   "vario": 1935,
+   "source": "PIM 5.10.1"
+  },
+  {
+   "masse": 7615,
+   "altitude": 0,
+   "kias": 124,
+   "config": "lisse",
+   "train": 0,
+   "vario": 1970,
+   "source": "PIM 5.10.1"
+  },
+  {
+   "masse": 7615,
+   "altitude": 4000,
+   "kias": 124,
+   "config": "lisse",
+   "train": 0,
+   "vario": 1925,
+   "source": "PIM 5.10.1"
+  },
+  {
+   "masse": 7615,
+   "altitude": 8000,
+   "kias": 124,
+   "config": "lisse",
+   "train": 0,
+   "vario": 1870,
+   "source": "PIM 5.10.1"
+  },
+  {
+   "masse": 5794,
+   "altitude": 0,
+   "kias": 170,
+   "config": "lisse",
+   "train": 0,
+   "vario": 2365,
+   "source": "PIM 5.10.2"
+  },
+  {
+   "masse": 5794,
+   "altitude": 4000,
+   "kias": 170,
+   "config": "lisse",
+   "train": 0,
+   "vario": 2280,
+   "source": "PIM 5.10.2"
+  },
+  {
+   "masse": 5794,
+   "altitude": 8000,
+   "kias": 170,
+   "config": "lisse",
+   "train": 0,
+   "vario": 2190,
+   "source": "PIM 5.10.2"
+  },
+  {
+   "masse": 6594,
+   "altitude": 0,
+   "kias": 170,
+   "config": "lisse",
+   "train": 0,
+   "vario": 2025,
+   "source": "PIM 5.10.2"
+  },
+  {
+   "masse": 6594,
+   "altitude": 4000,
+   "kias": 170,
+   "config": "lisse",
+   "train": 0,
+   "vario": 1950,
+   "source": "PIM 5.10.2"
+  },
+  {
+   "masse": 6594,
+   "altitude": 8000,
+   "kias": 170,
+   "config": "lisse",
+   "train": 0,
+   "vario": 1870,
+   "source": "PIM 5.10.2"
+  },
+  {
+   "masse": 7394,
+   "altitude": 0,
+   "kias": 170,
+   "config": "lisse",
+   "train": 0,
+   "vario": 1755,
+   "source": "PIM 5.10.2"
+  },
+  {
+   "masse": 7394,
+   "altitude": 4000,
+   "kias": 170,
+   "config": "lisse",
+   "train": 0,
+   "vario": 1685,
+   "source": "PIM 5.10.2"
+  },
+  {
+   "masse": 7394,
+   "altitude": 8000,
+   "kias": 170,
+   "config": "lisse",
+   "train": 0,
+   "vario": 1605,
+   "source": "PIM 5.10.2"
+  },
+  {
+   "masse": 7615,
+   "altitude": 0,
+   "kias": 170,
+   "config": "lisse",
+   "train": 0,
+   "vario": 1705,
+   "source": "PIM 5.10.2"
+  },
+  {
+   "masse": 7615,
+   "altitude": 4000,
+   "kias": 170,
+   "config": "lisse",
+   "train": 0,
+   "vario": 1635,
+   "source": "PIM 5.10.2"
+  },
+  {
+   "masse": 7615,
+   "altitude": 8000,
+   "kias": 170,
+   "config": "lisse",
+   "train": 0,
+   "vario": 1555,
+   "source": "PIM 5.10.2"
+  },
+  {
+   "masse": 6594,
+   "altitude": 0,
+   "kias": 90,
+   "config": "LDG",
+   "train": 1,
+   "vario": 1565,
+   "source": "PIM 5.10.10"
+  },
+  {
+   "masse": 6594,
+   "altitude": 4000,
+   "kias": 90,
+   "config": "LDG",
+   "train": 1,
+   "vario": 1500,
+   "source": "PIM 5.10.10"
+  },
+  {
+   "masse": 6594,
+   "altitude": 8000,
+   "kias": 90,
+   "config": "LDG",
+   "train": 1,
+   "vario": 1430,
+   "source": "PIM 5.10.10"
+  },
+  {
+   "masse": 7394,
+   "altitude": 0,
+   "kias": 95,
+   "config": "LDG",
+   "train": 1,
+   "vario": 1275,
+   "source": "PIM 5.10.10"
+  },
+  {
+   "masse": 7394,
+   "altitude": 4000,
+   "kias": 95,
+   "config": "LDG",
+   "train": 1,
+   "vario": 1210,
+   "source": "PIM 5.10.10"
+  },
+  {
+   "masse": 7394,
+   "altitude": 8000,
+   "kias": 95,
+   "config": "LDG",
+   "train": 1,
+   "vario": 1135,
+   "source": "PIM 5.10.10"
+  },
+  {
+   "masse": 7615,
+   "altitude": 0,
+   "kias": 95,
+   "config": "LDG",
+   "train": 1,
+   "vario": 1205,
+   "source": "PIM 5.10.10"
+  },
+  {
+   "masse": 7615,
+   "altitude": 4000,
+   "kias": 95,
+   "config": "LDG",
+   "train": 1,
+   "vario": 1140,
+   "source": "PIM 5.10.10"
+  },
+  {
+   "masse": 7615,
+   "altitude": 8000,
+   "kias": 95,
+   "config": "LDG",
+   "train": 1,
+   "vario": 1060,
+   "source": "PIM 5.10.10"
+  },
+  {
+   "masse": 6594,
+   "altitude": 0,
+   "kias": 110,
+   "config": "TO",
+   "train": 0,
+   "vario": 2250,
+   "source": "PIM 5.10.11"
+  },
+  {
+   "masse": 6594,
+   "altitude": 4000,
+   "kias": 110,
+   "config": "TO",
+   "train": 0,
+   "vario": 2215,
+   "source": "PIM 5.10.11"
+  },
+  {
+   "masse": 6594,
+   "altitude": 8000,
+   "kias": 110,
+   "config": "TO",
+   "train": 0,
+   "vario": 2165,
+   "source": "PIM 5.10.11"
+  },
+  {
+   "masse": 7394,
+   "altitude": 0,
+   "kias": 115,
+   "config": "TO",
+   "train": 0,
+   "vario": 1940,
+   "source": "PIM 5.10.11"
+  },
+  {
+   "masse": 7394,
+   "altitude": 4000,
+   "kias": 115,
+   "config": "TO",
+   "train": 0,
+   "vario": 1900,
+   "source": "PIM 5.10.11"
+  },
+  {
+   "masse": 7394,
+   "altitude": 8000,
+   "kias": 115,
+   "config": "TO",
+   "train": 0,
+   "vario": 1850,
+   "source": "PIM 5.10.11"
+  },
+  {
+   "masse": 7615,
+   "altitude": 0,
+   "kias": 115,
+   "config": "TO",
+   "train": 0,
+   "vario": 1865,
+   "source": "PIM 5.10.11"
+  },
+  {
+   "masse": 7615,
+   "altitude": 4000,
+   "kias": 115,
+   "config": "TO",
+   "train": 0,
+   "vario": 1825,
+   "source": "PIM 5.10.11"
+  },
+  {
+   "masse": 7615,
+   "altitude": 8000,
+   "kias": 115,
+   "config": "TO",
+   "train": 0,
+   "vario": 1775,
+   "source": "PIM 5.10.11"
+  }
+ ],
+ "temps_montee": [
+  {
+   "masse": 7394,
+   "altitude": 10000,
+   "kias": 124,
+   "secondes": 315,
+   "nm": 11.0,
+   "usg": 7.0,
+   "source": "PIM 5.10.5"
+  },
+  {
+   "masse": 7394,
+   "altitude": 20000,
+   "kias": 124,
+   "secondes": 645,
+   "nm": 26.0,
+   "usg": 13.7,
+   "source": "PIM 5.10.5"
+  },
+  {
+   "masse": 7394,
+   "altitude": 28000,
+   "kias": 124,
+   "secondes": 960,
+   "nm": 41.0,
+   "usg": 19.4,
+   "source": "PIM 5.10.5"
+  },
+  {
+   "masse": 7394,
+   "altitude": 31000,
+   "kias": 124,
+   "secondes": 1125,
+   "nm": 51.0,
+   "usg": 21.9,
+   "source": "PIM 5.10.5"
+  },
+  {
+   "masse": 7394,
+   "altitude": 10000,
+   "kias": 170,
+   "secondes": 360,
+   "nm": 18.0,
+   "usg": 8.1,
+   "source": "PIM 5.10.8"
+  },
+  {
+   "masse": 7394,
+   "altitude": 20000,
+   "kias": 170,
+   "secondes": 765,
+   "nm": 42.0,
+   "usg": 16.4,
+   "source": "PIM 5.10.8"
+  },
+  {
+   "masse": 7394,
+   "altitude": 28000,
+   "kias": 170,
+   "secondes": 1125,
+   "nm": 66.0,
+   "usg": 22.9,
+   "source": "PIM 5.10.8"
+  },
+  {
+   "masse": 7394,
+   "altitude": 31000,
+   "kias": 170,
+   "secondes": 1290,
+   "nm": 77.0,
+   "usg": 25.5,
+   "source": "PIM 5.10.8"
+  }
+ ],
+ "croisiere_max": [
+  {
+   "masse": 5500,
+   "altitude": 0,
+   "ktas": 242,
+   "kias": 237,
+   "couple": 100,
+   "usg_h": 88.5,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 7100,
+   "altitude": 0,
+   "ktas": 241,
+   "kias": 236,
+   "couple": 100,
+   "usg_h": 88.5,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 5500,
+   "altitude": 5000,
+   "ktas": 255,
+   "kias": 232,
+   "couple": 100,
+   "usg_h": 81.4,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 7100,
+   "altitude": 5000,
+   "ktas": 253,
+   "kias": 231,
+   "couple": 100,
+   "usg_h": 81.4,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 5500,
+   "altitude": 10000,
+   "ktas": 268,
+   "kias": 227,
+   "couple": 100,
+   "usg_h": 75.6,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 7100,
+   "altitude": 10000,
+   "ktas": 267,
+   "kias": 226,
+   "couple": 100,
+   "usg_h": 75.6,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 5500,
+   "altitude": 15000,
+   "ktas": 283,
+   "kias": 222,
+   "couple": 100,
+   "usg_h": 72.5,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 7100,
+   "altitude": 15000,
+   "ktas": 282,
+   "kias": 221,
+   "couple": 100,
+   "usg_h": 72.5,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 5500,
+   "altitude": 20000,
+   "ktas": 300,
+   "kias": 217,
+   "couple": 100,
+   "usg_h": 68.9,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 7100,
+   "altitude": 20000,
+   "ktas": 297,
+   "kias": 215,
+   "couple": 100,
+   "usg_h": 68.9,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 5500,
+   "altitude": 25000,
+   "ktas": 318,
+   "kias": 212,
+   "couple": 100,
+   "usg_h": 66.8,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 7100,
+   "altitude": 25000,
+   "ktas": 315,
+   "kias": 210,
+   "couple": 100,
+   "usg_h": 66.8,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 5500,
+   "altitude": 27000,
+   "ktas": 326,
+   "kias": 210,
+   "couple": 100,
+   "usg_h": 66.5,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 7100,
+   "altitude": 27000,
+   "ktas": 322,
+   "kias": 208,
+   "couple": 100,
+   "usg_h": 66.5,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 5500,
+   "altitude": 28000,
+   "ktas": 330,
+   "kias": 210,
+   "couple": 98,
+   "usg_h": 64.9,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 7100,
+   "altitude": 28000,
+   "ktas": 326,
+   "kias": 207,
+   "couple": 98,
+   "usg_h": 64.9,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 5500,
+   "altitude": 29000,
+   "ktas": 330,
+   "kias": 206,
+   "couple": 94,
+   "usg_h": 62.8,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 7100,
+   "altitude": 29000,
+   "ktas": 325,
+   "kias": 203,
+   "couple": 94,
+   "usg_h": 62.8,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 5500,
+   "altitude": 30000,
+   "ktas": 329,
+   "kias": 202,
+   "couple": 91,
+   "usg_h": 60.7,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 7100,
+   "altitude": 30000,
+   "ktas": 324,
+   "kias": 199,
+   "couple": 91,
+   "usg_h": 60.7,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 5500,
+   "altitude": 31000,
+   "ktas": 329,
+   "kias": 198,
+   "couple": 87,
+   "usg_h": 58.3,
+   "source": "PIM 5.11.5"
+  },
+  {
+   "masse": 7100,
+   "altitude": 31000,
+   "ktas": 323,
+   "kias": 194,
+   "couple": 87,
+   "usg_h": 58.3,
+   "source": "PIM 5.11.5"
+  }
+ ],
+ "croisiere_eco": [
+  {
+   "masse": 7100,
+   "altitude": 0,
+   "ktas": 186,
+   "kias": 182,
+   "couple": 44,
+   "usg_h": 58.7,
+   "source": "PIM 5.11.49"
+  },
+  {
+   "masse": 7100,
+   "altitude": 10000,
+   "ktas": 199,
+   "kias": 168,
+   "couple": 41,
+   "usg_h": 46.8,
+   "source": "PIM 5.11.49"
+  },
+  {
+   "masse": 7100,
+   "altitude": 20000,
+   "ktas": 220,
+   "kias": 158,
+   "couple": 41,
+   "usg_h": 39.4,
+   "source": "PIM 5.11.49"
+  },
+  {
+   "masse": 7100,
+   "altitude": 28000,
+   "ktas": 243,
+   "kias": 152,
+   "couple": 46,
+   "usg_h": 36.8,
+   "source": "PIM 5.11.49"
+  },
+  {
+   "masse": 7100,
+   "altitude": 31000,
+   "ktas": 252,
+   "kias": 150,
+   "couple": 47,
+   "usg_h": 35.9,
+   "source": "PIM 5.11.49"
+  }
+ ],
+ "palier": [
+  {
+   "masse": 5900,
+   "altitude": 5000,
+   "kias": 120,
+   "config": "lisse",
+   "train": 0,
+   "couple": 25,
+   "source": "PIM 5.13.1 : environ 25 % de couple pour attendre a 120 KIAS ; masse et altitude moyennes du tableau"
+  }
+ ],
+ "plane": [
+  {
+   "masse": 6579,
+   "altitude": 15000,
+   "kias": 120,
+   "finesse": 13.7,
+   "source": "PIM figure 3.6.1, lue sur le graphique : 70 NM depuis 31000 ft, helice en drapeau ; masse non precisee, prise a 6579 lb"
+  }
+ ],
+ "decollage": [
+  {
+   "masse": 5512,
+   "altitude": 0,
+   "config": "TO",
+   "vr": 77,
+   "v50": 91,
+   "roulage": 850,
+   "d50": 1380,
+   "source": "PIM 5.9.1"
+  },
+  {
+   "masse": 5512,
+   "altitude": 4000,
+   "config": "TO",
+   "vr": 77,
+   "v50": 91,
+   "roulage": 1065,
+   "d50": 1675,
+   "source": "PIM 5.9.1"
+  },
+  {
+   "masse": 5512,
+   "altitude": 8000,
+   "config": "TO",
+   "vr": 77,
+   "v50": 91,
+   "roulage": 1335,
+   "d50": 2040,
+   "source": "PIM 5.9.1"
+  },
+  {
+   "masse": 6579,
+   "altitude": 0,
+   "config": "TO",
+   "vr": 85,
+   "v50": 94,
+   "roulage": 1260,
+   "d50": 1820,
+   "source": "PIM 5.9.3"
+  },
+  {
+   "masse": 6579,
+   "altitude": 4000,
+   "config": "TO",
+   "vr": 85,
+   "v50": 94,
+   "roulage": 1580,
+   "d50": 2225,
+   "source": "PIM 5.9.3"
+  },
+  {
+   "masse": 6579,
+   "altitude": 8000,
+   "config": "TO",
+   "vr": 85,
+   "v50": 94,
+   "roulage": 1990,
+   "d50": 2715,
+   "source": "PIM 5.9.3"
+  },
+  {
+   "masse": 7394,
+   "altitude": 0,
+   "config": "TO",
+   "vr": 90,
+   "v50": 99,
+   "roulage": 1720,
+   "d50": 2440,
+   "source": "PIM 5.9.5"
+  },
+  {
+   "masse": 7394,
+   "altitude": 4000,
+   "config": "TO",
+   "vr": 90,
+   "v50": 99,
+   "roulage": 2165,
+   "d50": 2990,
+   "source": "PIM 5.9.5"
+  },
+  {
+   "masse": 7394,
+   "altitude": 8000,
+   "config": "TO",
+   "vr": 90,
+   "v50": 99,
+   "roulage": 2700,
+   "d50": 3645,
+   "source": "PIM 5.9.5"
+  },
+  {
+   "masse": 7615,
+   "altitude": 0,
+   "config": "TO",
+   "vr": 90,
+   "v50": 99,
+   "roulage": 1805,
+   "d50": 2535,
+   "source": "PIM 5.9.7"
+  },
+  {
+   "masse": 7615,
+   "altitude": 4000,
+   "config": "TO",
+   "vr": 90,
+   "v50": 99,
+   "roulage": 2255,
+   "d50": 3110,
+   "source": "PIM 5.9.7"
+  },
+  {
+   "masse": 7615,
+   "altitude": 8000,
+   "config": "TO",
+   "vr": 90,
+   "v50": 99,
+   "roulage": 2835,
+   "d50": 3795,
+   "source": "PIM 5.9.7"
+  }
+ ],
+ "atterrissage": [
+  {
+   "masse": 7110,
+   "altitude": 0,
+   "config": "LDG",
+   "vapp": 85,
+   "vtd": 78,
+   "roulage": 1840,
+   "d50": 2430,
+   "source": "PIM 5.14.1"
+  },
+  {
+   "masse": 7110,
+   "altitude": 8000,
+   "config": "LDG",
+   "vapp": 85,
+   "vtd": 78,
+   "roulage": 2495,
+   "d50": 3180,
+   "source": "PIM 5.14.1"
+  },
+  {
+   "masse": 6250,
+   "altitude": 0,
+   "config": "LDG",
+   "vapp": 80,
+   "vtd": 65,
+   "roulage": 1215,
+   "d50": 2135,
+   "source": "PIM 5.14.2"
+  },
+  {
+   "masse": 5071,
+   "altitude": 0,
+   "config": "LDG",
+   "vapp": 80,
+   "vtd": 60,
+   "roulage": 1030,
+   "d50": 2135,
+   "source": "PIM 5.14.3"
+  }
+ ],
+ "virage_au_sol": [
+  {
+   "braquage": 19,
+   "diametre_saumons_m": 24.0,
+   "rayon_roue_ext_m": 7.88,
+   "rayon_roue_int_m": 4.0,
+   "source": "PIM figure 7.5.3 : palonnier a fond, sans frein",
+   "frein_differentiel": 0
+  },
+  {
+   "braquage": 28,
+   "diametre_saumons_m": 20.5,
+   "rayon_roue_ext_m": 6.13,
+   "rayon_roue_int_m": 2.55,
+   "source": "PIM figure 7.5.4 : palonnier a fond et freinage differentiel",
+   "frein_differentiel": 1
+  }
+ ],
+ "divers": {
+  "avertisseur_decrochage_marge_min_kt": 5,
+  "_avertisseur": "PIM 7.15.1 : l alarme et le vibreur commencent au plus tard 5 kt au-dessus du decrochage, toutes configurations, donc avec au moins 5 kt d avance",
+  "ralenti_sol": "PIM 4.4.38 : le ralenti sol ne suffit pas pour rouler",
+  "assiette_au_sol_horizon_deg": 2,
+  "_assiette": "PIM 4.4.43 : environ +2 degres lus a l'horizon au centrage moyen",
+  "puissance_ch": 895,
+  "couple_max_lbft": 2442,
+  "tr_min_helice": 1925,
+  "facteurs_charge_lisse": [
+   -1.5,
+   3.8
+  ]
+ }
+}

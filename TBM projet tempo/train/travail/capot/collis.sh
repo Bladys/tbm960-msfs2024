@@ -1,0 +1,5 @@
+# collis.sh <moteur.blend> <prefixe> [capot moteur] : joint le moteur et les modules du train (voisins/), puis cherche les contacts du capot et du moteur
+export BLENDER_SYSTEM_SCRIPTS="" PYTHONDONTWRITEBYTECODE=1 PYTHONIOENCODING=utf-8; W="C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad"; T="$W/train/travail/capot"; B52="/c/Program Files/Blender Foundation/Blender 5.2/blender.exe"; O="--background --factory-startup --disable-autoexec -noaudio --offline-mode --python-exit-code 7"
+L=""; for m in corps bas roue phare trappes verin direction soute; do L="$L $T/voisins/$m.blend"; done
+"$B52" $O --python "$W/train/src/joindre.py" -- "$T/sortie/$2.blend" "$1" $L < /dev/null 2>&1 | grep "objets\|Error"
+for m in ${3:-capot moteur}; do "$B52" $O --python "$W/train/src/collisions_train.py" -- "$T/sortie/$2.blend" module=$m capot=1 fixes=1 min=${MIN:-.04} etats=${ETATS:-tout} < /dev/null 2>&1 | grep "CONTACT\|RESULTAT\|Error" > "$T/sortie/$2_$m.txt"; echo "== $m"; cut -c1-230 "$T/sortie/$2_$m.txt"; done

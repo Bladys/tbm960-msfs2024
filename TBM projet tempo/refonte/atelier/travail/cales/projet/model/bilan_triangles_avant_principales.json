@@ -1,0 +1,50 @@
+[
+ {
+  "modele": "TBM960_CALES_AVANT",
+  "niveau": 0,
+  "CALES_DE_ROUE_MESH": 22222
+ },
+ {
+  "modele": "TBM960_CALES_AVANT",
+  "niveau": 1,
+  "CALES_DE_ROUE_MESH": 4328
+ },
+ {
+  "modele": "TBM960_CALES_AVANT",
+  "niveau": 2,
+  "CALES_DE_ROUE_MESH": 852
+ },
+ {
+  "modele": "TBM960_CALES_AVANT",
+  "niveau": 3,
+  "CALES_DE_ROUE_MESH": 32
+ },
+ {
+  "modele": "TBM960_CALES_AVANT",
+  "niveau": 4
+ },
+ {
+  "modele": "TBM960_CALES_PRINCIPALES",
+  "niveau": 0,
+  "CALES_DE_ROUE_MESH": 22238
+ },
+ {
+  "modele": "TBM960_CALES_PRINCIPALES",
+  "niveau": 1,
+  "CALES_DE_ROUE_MESH": 4328
+ },
+ {
+  "modele": "TBM960_CALES_PRINCIPALES",
+  "niveau": 2,
+  "CALES_DE_ROUE_MESH": 852
+ },
+ {
+  "modele": "TBM960_CALES_PRINCIPALES",
+  "niveau": 3,
+  "CALES_DE_ROUE_MESH": 34
+ },
+ {
+  "modele": "TBM960_CALES_PRINCIPALES",
+  "niveau": 4
+ }
+]

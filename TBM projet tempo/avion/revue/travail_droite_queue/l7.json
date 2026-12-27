@@ -1,0 +1,9 @@
+{"projet":"C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/avion/revue/projet","sortie":"C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/avion/revue/travail_droite_queue","largeur":1500,"ech":28,"vues":[
+{"nom":"y01_capot_d","centre":[-18,4,-58],"dir":[-1,0.02,0.05],"large":50,"soleil":[-0.75,0.6,0.35]},
+{"nom":"y02_panneau_bas_d","centre":[-20,-14,-88],"dir":[-1,-0.02,0.1],"large":40,"soleil":[-0.75,0.4,0.35]},
+{"nom":"y03_hublot_d","centre":[-25,15,-205],"dir":[-1,0.12,0.15],"large":22,"soleil":[-0.75,0.6,0.35]},
+{"nom":"y04_prof30_empl_dessous","centre":[8,18,-384],"dir":[0.5,-0.75,-0.55],"large":34,"soleil":[0.4,-0.6,-0.5],"sol":0,"etat":{"PROFONDEUR":30}},
+{"nom":"y05_prof-10_empl_dessus","centre":[8,24,-384],"dir":[0.5,0.75,-0.55],"large":34,"soleil":[0.4,0.8,-0.4],"etat":{"PROFONDEUR":-10}},
+{"nom":"y06_prof30_fente_dessus","centre":[50,28,-383],"dir":[0.2,0.8,0.5],"large":34,"soleil":[0.3,0.8,0.4],"etat":{"PROFONDEUR":30}},
+{"nom":"y07_corne_int_g","centre":[90,30,-364],"dir":[0.1,0.45,0.85],"large":22,"soleil":[0.5,0.7,0.6],"etat":{"PROFONDEUR":30}}
+]}

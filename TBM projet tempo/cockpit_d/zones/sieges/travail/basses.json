@@ -1,0 +1,356 @@
+{
+"assise": [
+{
+"nom": "assise_centre",
+"genre": "centre",
+"ilot": "assise_centre",
+"densite": 1.0
+},
+{
+"nom": "assise_bourrelet",
+"genre": "bourrelet",
+"ilot": "assise_bourrelet",
+"densite": 1.0
+},
+{
+"nom": "assise_ruban",
+"genre": "ruban",
+"ilot": "assise_ruban",
+"densite": 1.4
+},
+{
+"nom": "assise_flanc",
+"genre": "flanc",
+"ilot": "assise_flanc",
+"densite": 0.76
+},
+{
+"nom": "assise_centre_bec",
+"genre": "centre",
+"ilot": "assise_centre_bec",
+"densite": 0.82
+},
+{
+"nom": "assise_bourrelet_bec",
+"genre": "bourrelet",
+"ilot": "assise_bourrelet_bec",
+"densite": 0.82
+},
+{
+"nom": "assise_ruban_bec",
+"genre": "ruban",
+"ilot": "assise_ruban_bec",
+"densite": 1.148
+},
+{
+"nom": "assise_flanc_bec",
+"genre": "flanc",
+"ilot": "assise_flanc_bec",
+"densite": 0.6232
+},
+{
+"nom": "assise_dessous",
+"genre": "cache",
+"ilot": "assise_dessous",
+"densite": 0.15
+},
+{
+"nom": "assise_bavette",
+"genre": "coque",
+"ilot": "assise_bavette",
+"densite": 0.35
+},
+{
+"nom": "assise_bec",
+"genre": "cache",
+"ilot": "assise_bec",
+"densite": 0.25
+},
+{
+"nom": "assise_arriere",
+"genre": "cache",
+"ilot": "assise_arriere",
+"densite": 0.25
+}
+],
+"dossier": [
+{
+"nom": "dossier_centre",
+"genre": "centre",
+"ilot": "dossier_centre",
+"densite": 1.0
+},
+{
+"nom": "dossier_bourrelet",
+"genre": "bourrelet",
+"ilot": "dossier_bourrelet",
+"densite": 1.0
+},
+{
+"nom": "dossier_ruban",
+"genre": "ruban",
+"ilot": "dossier_ruban",
+"densite": 1.4
+},
+{
+"nom": "dossier_flanc",
+"genre": "flanc",
+"ilot": "dossier_flanc",
+"densite": 0.76
+},
+{
+"nom": "dossier_coque",
+"genre": "coque",
+"ilot": "dossier_coque",
+"densite": 0.28
+},
+{
+"nom": "dossier_coque_bord",
+"genre": "coque",
+"ilot": "dossier_coque_bord",
+"densite": 0.7
+},
+{
+"nom": "dossier_haut",
+"genre": "coque",
+"ilot": "dossier_haut",
+"densite": 0.7
+},
+{
+"nom": "dossier_bas",
+"genre": "cache",
+"ilot": "dossier_bas",
+"densite": 0.25
+}
+],
+"tete": [
+{
+"nom": "tete_bande",
+"genre": "tete",
+"ilot": "tete_bande",
+"densite": 0.82
+},
+{
+"nom": "tete_joue",
+"genre": "joue",
+"ilot": "tete_joue",
+"densite": 0.8
+},
+{
+"nom": "tete_entaille",
+"genre": "entaille",
+"ilot": "tete_entaille",
+"densite": 0.5
+},
+{
+"nom": "tete_entaille_d",
+"genre": "cache",
+"ilot": "tete_entaille_d",
+"densite": 0.25
+},
+{
+"nom": "tete_entaille_g",
+"genre": "cache",
+"ilot": "tete_entaille_g",
+"densite": 0.25
+}
+],
+"bras": [
+{
+"nom": "bras_bande",
+"genre": "bras",
+"ilot": "bras_bande",
+"densite": 0.9
+},
+{
+"nom": "bras_joue",
+"genre": "bras_joue",
+"ilot": "bras_joue",
+"densite": 0.9
+}
+],
+"sangles": [
+{
+"nom": "ventrale_e_face",
+"genre": "sangle",
+"ilot": "ventrale_e_face",
+"densite": 0.85
+},
+{
+"nom": "ventrale_e_dos",
+"genre": "sangle",
+"ilot": "ventrale_e_face",
+"densite": 0.85
+},
+{
+"nom": "ventrale_e_chant1",
+"genre": "cache",
+"ilot": "ventrale_e_chant1",
+"densite": 0.6
+},
+{
+"nom": "ventrale_e_chant0",
+"genre": "cache",
+"ilot": "ventrale_e_chant0",
+"densite": 0.6
+},
+{
+"nom": "ventrale_e_b0",
+"genre": "cache",
+"ilot": "ventrale_e_b0",
+"densite": 0.25
+},
+{
+"nom": "ventrale_e_b1",
+"genre": "cache",
+"ilot": "ventrale_e_b1",
+"densite": 0.25
+},
+{
+"nom": "ventrale_a_face",
+"genre": "sangle",
+"ilot": "ventrale_a_face",
+"densite": 0.85
+},
+{
+"nom": "ventrale_a_dos",
+"genre": "sangle",
+"ilot": "ventrale_a_face",
+"densite": 0.85
+},
+{
+"nom": "ventrale_a_chant1",
+"genre": "cache",
+"ilot": "ventrale_a_chant1",
+"densite": 0.6
+},
+{
+"nom": "ventrale_a_chant0",
+"genre": "cache",
+"ilot": "ventrale_a_chant0",
+"densite": 0.6
+},
+{
+"nom": "ventrale_a_b0",
+"genre": "cache",
+"ilot": "ventrale_a_b0",
+"densite": 0.25
+},
+{
+"nom": "ventrale_a_b1",
+"genre": "cache",
+"ilot": "ventrale_a_b1",
+"densite": 0.25
+},
+{
+"nom": "positionneur_face",
+"genre": "sangle",
+"ilot": "positionneur_face",
+"densite": 0.85
+},
+{
+"nom": "positionneur_dos",
+"genre": "sangle",
+"ilot": "positionneur_face",
+"densite": 0.85
+},
+{
+"nom": "positionneur_chant1",
+"genre": "cache",
+"ilot": "positionneur_chant1",
+"densite": 0.6
+},
+{
+"nom": "positionneur_chant0",
+"genre": "cache",
+"ilot": "positionneur_chant0",
+"densite": 0.6
+},
+{
+"nom": "positionneur_b0",
+"genre": "cache",
+"ilot": "positionneur_b0",
+"densite": 0.25
+},
+{
+"nom": "positionneur_b1",
+"genre": "cache",
+"ilot": "positionneur_b1",
+"densite": 0.25
+}
+],
+"harnais": [
+{
+"nom": "harnais_e_face",
+"genre": "sangle",
+"ilot": "harnais_face",
+"densite": 0.85
+},
+{
+"nom": "harnais_e_dos",
+"genre": "sangle",
+"ilot": "harnais_face",
+"densite": 0.85
+},
+{
+"nom": "harnais_e_chant1",
+"genre": "cache",
+"ilot": "harnais_e_chant1",
+"densite": 0.6
+},
+{
+"nom": "harnais_e_chant0",
+"genre": "cache",
+"ilot": "harnais_e_chant0",
+"densite": 0.6
+},
+{
+"nom": "harnais_e_b0",
+"genre": "cache",
+"ilot": "harnais_e_b0",
+"densite": 0.25
+},
+{
+"nom": "harnais_e_b1",
+"genre": "cache",
+"ilot": "harnais_e_b1",
+"densite": 0.25
+},
+{
+"nom": "harnais_a_face",
+"genre": "sangle",
+"ilot": "harnais_face",
+"densite": 0.85
+},
+{
+"nom": "harnais_a_dos",
+"genre": "sangle",
+"ilot": "harnais_face",
+"densite": 0.85
+},
+{
+"nom": "harnais_a_chant1",
+"genre": "cache",
+"ilot": "harnais_a_chant1",
+"densite": 0.6
+},
+{
+"nom": "harnais_a_chant0",
+"genre": "cache",
+"ilot": "harnais_a_chant0",
+"densite": 0.6
+},
+{
+"nom": "harnais_a_b0",
+"genre": "cache",
+"ilot": "harnais_a_b0",
+"densite": 0.25
+},
+{
+"nom": "harnais_a_b1",
+"genre": "cache",
+"ilot": "harnais_a_b1",
+"densite": 0.25
+}
+]
+}

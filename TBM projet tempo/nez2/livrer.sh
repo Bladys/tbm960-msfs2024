@@ -1,0 +1,13 @@
+# livraison de l'etape « nez et train » dans le projet. usage : livrer.sh <etapes>   s sauvegarde, p fichiers du projet, i integration, r sources, m mode d'emploi, v visionneur, g images, k paquet (reglages et fichiers)
+. "/c/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/essai_env.sh"; set -e; J="$SP/nez2/projet"; D="$P"; E=$1
+case $E in *s*) S="$SP/sauvegarde_nez"; [ -e "$S" ] && { echo "sauvegarde deja faite"; } || { mkdir -p "$S/paquet"; for f in "$D"/*.blend "$D"/*.html "$D"/*.md; do cp -p "$f" "$S/"; done; for d in model texture texture.BLANC_NEUTRE texture.CONE_POLI rendus source integration; do cp -rp "$D/$d" "$S/"; done; cp -rp "$D/paquet/PackageSources" "$D/paquet/PackageDefinitions" "$D/paquet/TBM960_NEZ.xml" "$D/paquet/compiler.ps1" "$S/paquet/"; du -sh "$S" | cut -f1; };; esac
+case $E in *p*) for f in "$J"/*.blend; do cp -p "$f" "$D/"; done; for d in model texture texture.BLANC_NEUTRE texture.CONE_POLI; do mkdir -p "$D/$d"; cp -p "$J/$d"/* "$D/$d/"; done
+  # fichiers de modele et de texture qui n'existent plus dans la nouvelle version : signales, jamais effaces ici
+  for d in model texture texture.BLANC_NEUTRE texture.CONE_POLI; do diff <(ls "$J/$d") <(ls "$D/$d") | grep '^>' | sed "s|^>|en trop dans $d :|" || true; done; echo PROJET ok;; esac
+case $E in *i*) cp -p "$SP/nez2/integration"/* "$D/integration/"; echo INTEGRATION ok;; esac
+case $E in *r*) for f in "$SP/nez2/src"/*.py "$SP/nez2/src"/*.json "$SP/nez2/src"/*.html; do n=$(basename "$f"); case $n in voir_train.py) ;; *) cp -p "$f" "$D/source/$n";; esac; done; ls "$D/source" | wc -l; echo SOURCES ok;; esac
+case $E in *m*) "$PY" -X utf8 -B "$W/final/remplit_notice.py" "$W/nez2/projet" "$W/nez2/LISEZMOI_etape.md" "$W/nez2/LISEZMOI_livre.md"; grep -n "@@" "$SP/nez2/LISEZMOI_livre.md" && { echo "mode d'emploi incomplet"; exit 1; } || cp "$SP/nez2/LISEZMOI_livre.md" "$D/LISEZMOI.md"; echo MODE_EMPLOI ok;; esac
+case $E in *v*) cp -p "$J/VISIONNEUR_TBM960_HELICE.html" "$D/"; echo VISIONNEUR ok;; esac
+case $E in *g*) mkdir -p "$D/rendus"; for f in "$SP/nez2/images_livrees"/*.png; do cp -p "$f" "$D/rendus/"; done; ls "$D/rendus" | wc -l; echo IMAGES ok;; esac
+case $E in *k*) R="$D/paquet/PackageSources/SimObjects/Airplanes/Rays_TBM960_Nez"; "$PY" -X utf8 "$W/train/patch_paquet.py" "$(cygpath -m "$R")"; "$PY" -X utf8 "$(cygpath -m "$D/source/paquet.py")" "$(cygpath -m "$D")" | grep -v "^ok" ; "$PY" -X utf8 "$W/paquet/brouillon/cameras_verification/verifier_cfg.py" "$(cygpath -m "$R/common")" | tail -3; cp -p "$SP/etage/paquet/compiler.ps1" "$D/paquet/compiler.ps1"; echo PAQUET ok;; esac
+cd "$P"

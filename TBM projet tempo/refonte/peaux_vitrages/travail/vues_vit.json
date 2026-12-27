@@ -1,0 +1,8 @@
+{
+ "v_coin_pb": {"cam": {"centre": [24.3, 15.4, -107.5], "dir": [1, 0.45, 0.75], "large": 14, "focale": 50}, "taille": "1400x900"},
+ "v_haut_pb": {"cam": {"centre": [16, 30, -128], "dir": [0.7, 0.9, 0.7], "large": 16, "focale": 50}, "taille": "1400x900"},
+ "v_hublot": {"cam": {"centre": [23.5, 20.4, -184], "dir": [1, 0.15, 0.3], "large": 22, "focale": 50}, "taille": "1400x900"},
+ "v_hublot_pres": {"cam": {"centre": [23.9, 25.6, -180.5], "dir": [1, 0.5, 0.35], "large": 7, "focale": 50}, "taille": "1400x900"},
+ "v_droite": {"cam": {"centre": [-22, 21, -138], "dir": [-1, 0.25, 0.45], "large": 34, "focale": 50}, "taille": "1400x900"},
+ "v_pb": {"cam": {"oeil": [58, 34, -48], "vise": [8, 23, -118], "focale": 35}, "taille": "1500x900"}
+}

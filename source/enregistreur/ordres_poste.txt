@@ -1,0 +1,62 @@
+# moteur tournant au ralenti, avion arrete, frein de parc serre
+Generatrice coupee par ALTERNATOR_OFF | ALTERNATOR_OFF | 1 | 0 | ELECTRICAL GENERATOR SWITCH:1;Bool | 0 | .1 | 3
+Generatrice remise par ALTERNATOR_ON | ALTERNATOR_ON | 1 | 0 | ELECTRICAL GENERATOR SWITCH:1;Bool | 1 | .1 | 3
+Generatrice coupee par ALTERNATOR_SET | ALTERNATOR_SET | 0 | 1 | ELECTRICAL GENERATOR SWITCH:1;Bool | 0 | .1 | 3
+Generatrice remise par ALTERNATOR_SET | ALTERNATOR_SET | 1 | 1 | ELECTRICAL GENERATOR SWITCH:1;Bool | 1 | .1 | 3
+Generatrice coupee par TOGGLE_MASTER_ALTERNATOR | TOGGLE_MASTER_ALTERNATOR | 1 | 0 | ELECTRICAL GENERATOR SWITCH:1;Bool | 0 | .1 | 3
+Generatrice coupee : ne debite plus | - | 0 | 0 | ELECTRICAL GENERATOR AMPS:1;amperes | 0 | .05 | 3
+Generatrice remise par TOGGLE_MASTER_ALTERNATOR | TOGGLE_MASTER_ALTERNATOR | 1 | 0 | ELECTRICAL GENERATOR SWITCH:1;Bool | 1 | .1 | 3
+Generatrice remise : debite | - | 0 | 0 | ELECTRICAL GENERATOR AMPS:1;amperes | 4 | 3.5 | 3
+Batterie coupee | MASTER_BATTERY_OFF | 1 | 0 | ELECTRICAL MASTER BATTERY:1;Bool | 0 | .1 | 3
+Batterie mise | MASTER_BATTERY_ON | 1 | 0 | ELECTRICAL MASTER BATTERY:1;Bool | 1 | .1 | 3
+Avionique coupee par AVIONICS_MASTER_SET | AVIONICS_MASTER_SET | 0 | 0 | AVIONICS MASTER SWITCH:1;Bool | 0 | .1 | 3
+Avionique mise par AVIONICS_MASTER_SET | AVIONICS_MASTER_SET | 1 | 0 | AVIONICS MASTER SWITCH:1;Bool | 1 | .1 | 3
+Phare de roulage allume | TAXI_LIGHTS_SET | 1 | 1 | LIGHT TAXI:1;Bool | 1 | .1 | 3
+Phare de roulage eteint | TAXI_LIGHTS_SET | 0 | 1 | LIGHT TAXI:1;Bool | 0 | .1 | 3
+Phare d'atterrissage allume | LANDING_LIGHTS_SET | 1 | 1 | LIGHT LANDING:1;Bool | 1 | .1 | 3
+Phare d'atterrissage eteint | LANDING_LIGHTS_SET | 0 | 1 | LIGHT LANDING:1;Bool | 0 | .1 | 3
+Feux de navigation allumes | NAV_LIGHTS_SET | 1 | 1 | LIGHT NAV:1;Bool | 1 | .1 | 3
+Feux de navigation eteints | NAV_LIGHTS_SET | 0 | 1 | LIGHT NAV:1;Bool | 0 | .1 | 3
+Eclats allumes | STROBES_SET | 1 | 1 | LIGHT STROBE:1;Bool | 1 | .1 | 3
+Eclats eteints | STROBES_SET | 0 | 1 | LIGHT STROBE:1;Bool | 0 | .1 | 3
+Lumiere de cabine allumee | RECOGNITION_LIGHTS_SET | 1 | 1 | LIGHT RECOGNITION:1;Bool | 1 | .1 | 3
+Lumiere de cabine eteinte | RECOGNITION_LIGHTS_SET | 0 | 1 | LIGHT RECOGNITION:1;Bool | 0 | .1 | 3
+Eclairage d'acces allume | LOGO_LIGHTS_SET | 1 | 1 | LIGHT LOGO:1;Bool | 1 | .1 | 3
+Eclairage d'acces eteint | LOGO_LIGHTS_SET | 0 | 1 | LIGHT LOGO:1;Bool | 0 | .1 | 3
+Selecteur de carburant a gauche | FUELSYSTEM_JUNCTION_SET | 1 | 2 | FUELSYSTEM JUNCTION SETTING:1;number | 2 | .1 | 3
+Selecteur de carburant a droite | FUELSYSTEM_JUNCTION_SET | 1 | 3 | FUELSYSTEM JUNCTION SETTING:1;number | 3 | .1 | 3
+Selecteur de carburant a gauche | FUELSYSTEM_JUNCTION_SET | 1 | 2 | FUELSYSTEM JUNCTION SETTING:1;number | 2 | .1 | 3
+Pompe auxiliaire en marche | FUELSYSTEM_PUMP_SET | 1 | 1 | FUELSYSTEM PUMP SWITCH:1;Bool | 1 | .1 | 3
+Pompe auxiliaire : tourne | - | 0 | 0 | FUELSYSTEM PUMP ACTIVE:1;Bool | 1 | .1 | 3
+Pompe auxiliaire arretee | FUELSYSTEM_PUMP_SET | 1 | 0 | FUELSYSTEM PUMP SWITCH:1;Bool | 0 | .1 | 3
+Compensateur de profondeur | ELEVATOR_TRIM_SET | 3000 | 0 | ELEVATOR TRIM PCT;position 16k | 3000 | 200 | 3
+Compensateur de profondeur au neutre | ELEVATOR_TRIM_SET | 0 | 0 | ELEVATOR TRIM PCT;position 16k | 0 | 200 | 3
+Compensateur de direction | RUDDER_TRIM_SET_EX1 | 3000 | 0 | RUDDER TRIM PCT;position 16k | 3000 | 200 | 3
+Compensateur de direction au neutre | RUDDER_TRIM_SET_EX1 | 0 | 0 | RUDDER TRIM PCT;position 16k | 0 | 200 | 3
+Compensateur d'ailerons | AILERON_TRIM_SET_EX1 | 3000 | 0 | AILERON TRIM PCT;position 16k | 3000 | 200 | 3
+Compensateur d'ailerons au neutre | AILERON_TRIM_SET_EX1 | 0 | 0 | AILERON TRIM PCT;position 16k | 0 | 200 | 3
+Volets TO | FLAPS_SET | 8192 | 0 | FLAPS HANDLE INDEX;number | 1 | .1 | 3
+Volets LDG | FLAPS_SET | 16383 | 0 | FLAPS HANDLE INDEX;number | 2 | .1 | 3
+Volets LDG : 34 degres | - | 0 | 0 | TRAILING EDGE FLAPS LEFT ANGLE;degrees | 34 | .3 | 25
+Volets rentres | FLAPS_SET | 0 | 0 | FLAPS HANDLE INDEX;number | 0 | .1 | 3
+Volets rentres : 0 degre | - | 0 | 0 | TRAILING EDGE FLAPS LEFT ANGLE;degrees | 0 | .3 | 25
+Freins de parc desserre | PARKING_BRAKE_SET | 0 | 0 | BRAKE PARKING POSITION;Bool | 0 | .1 | 3
+Freins de parc serre | PARKING_BRAKE_SET | 1 | 0 | BRAKE PARKING POSITION;Bool | 1 | .1 | 3
+# arret puis demarrage a la main, comme avec les commandes du plafond
+Arret : robinet ferme | FUELSYSTEM_VALVE_CLOSE | 1 | 0 | FUELSYSTEM VALVE SWITCH:1;Bool | 0 | .1 | 3
+Arret : moteur eteint | - | 0 | 0 | GENERAL ENG COMBUSTION:1;Bool | 0 | .1 | 25
+Arret : Ng sous 10 % | - | 0 | 0 | TURB ENG N1:1;percent | 0 | 10 | 90
+Avant demarrage : allumage AUTO, bougies au repos | - | 0 | 0 | TURB ENG IS IGNITING:1;Bool | 0 | .1 | 1
+Avant demarrage : generatrice, tension | - | 0 | 0 | ELECTRICAL GENERATOR ACTIVE:1;Bool | 0 | .1 | 1
+Demarrage : pompe en marche | FUELSYSTEM_PUMP_SET | 1 | 1 | FUELSYSTEM PUMP SWITCH:1;Bool | 1 | .1 | 3
+Demarrage : allumage AUTO | TURBINE_IGNITION_SWITCH_SET1 | 1 | 0 | TURB ENG IGNITION SWITCH EX1:1;Enum | 1 | .1 | 3
+Demarrage : demarreur | STARTER1_SET | 1 | 0 | GENERAL ENG STARTER ACTIVE:1;Bool | 1 | .1 | 5
+Demarrage : les bougies s'allument avec le demarreur | - | 0 | 0 | TURB ENG IS IGNITING:1;Bool | 1 | .1 | 2
+Demarrage : robinet ouvert par le module d'helice | - | 0 | 0 | FUELSYSTEM VALVE SWITCH:1;Bool | 1 | .1 | 30
+Demarrage : moteur allume | - | 0 | 0 | GENERAL ENG COMBUSTION:1;Bool | 1 | .1 | 60
+Demarrage : ralenti atteint | - | 0 | 0 | TURB ENG N1:1;percent | 58.5 | 1.5 | 90
+Demarrage : demarreur coupe | - | 0 | 0 | GENERAL ENG STARTER ACTIVE:1;Bool | 0 | .1 | 30
+Demarrage : pompe arretee | FUELSYSTEM_PUMP_SET | 1 | 0 | FUELSYSTEM PUMP SWITCH:1;Bool | 0 | .1 | 3
+Demarrage : la generatrice produit | - | 0 | 0 | ELECTRICAL GENERATOR ACTIVE:1;Bool | 1 | .1 | 20
+Moteur toujours en marche, pompe arretee | - | 0 | 0 | GENERAL ENG COMBUSTION:1;Bool | 1 | .1 | 5
+Moteur en marche : bougies au repos | - | 0 | 0 | TURB ENG IS IGNITING:1;Bool | 0 | .1 | 2

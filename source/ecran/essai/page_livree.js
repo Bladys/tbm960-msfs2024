@@ -1,0 +1,2 @@
+/* genere par source/construire.py */
+window.PAGE_LIVREE = "<script type=\"text/html\" id=\"TBM960_ECRAN\">\n\t<div id=\"Mainframe\">\n\t\t<div id=\"Electricity\" state=\"off\">\n\t\t\t<div id=\"Ecran\"><\/div>\n\t\t<\/div>\n\t<\/div>\n<\/script>\n<link rel=\"stylesheet\" href=\"TBM960_Ecran.css\" />\n<script type=\"text/html\" import-script=\"/Pages/VCockpit/Instruments/Rays/TBM960/Ecran/TBM960_Ecran.js\"><\/script>\n";

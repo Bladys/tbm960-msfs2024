@@ -1,0 +1,233 @@
+[
+{
+"nom": "SAUMON_BORD",
+"atlas": "W",
+"tri": 632,
+"avant": 632,
+"vus_avant": 540
+},
+{
+"nom": "SAUMON_BORD_FUITE",
+"atlas": "W",
+"tri": 64,
+"avant": 64,
+"vus_avant": 59
+},
+{
+"nom": "SAUMON_CADRE",
+"atlas": "W",
+"tri": 1479,
+"avant": 1356,
+"vus_avant": 1356
+},
+{
+"nom": "SAUMON_CLOISON",
+"atlas": "X",
+"tri": 156,
+"avant": 156,
+"vus_avant": 72
+},
+{
+"nom": "SAUMON_CLOISON_JONC",
+"atlas": "X",
+"tri": 212,
+"avant": 404,
+"vus_avant": 404
+},
+{
+"nom": "SAUMON_CLOISON_TROUS",
+"atlas": "X",
+"tri": 240,
+"avant": 240,
+"vus_avant": 240
+},
+{
+"nom": "SAUMON_COMPARTIMENT",
+"atlas": "X",
+"tri": 1090,
+"avant": 1090,
+"vus_avant": 978
+},
+{
+"nom": "SAUMON_FEU_CARTES",
+"atlas": "X",
+"tri": 192,
+"avant": 192,
+"vus_avant": 174
+},
+{
+"nom": "SAUMON_FEU_CORPS",
+"atlas": "X",
+"tri": 286,
+"avant": 286,
+"vus_avant": 203
+},
+{
+"nom": "SAUMON_FEU_DIODES",
+"atlas": "X",
+"tri": 1152,
+"avant": 1152,
+"vus_avant": 1140
+},
+{
+"nom": "SAUMON_FEU_GAINE",
+"atlas": "X",
+"tri": 56,
+"avant": 56,
+"vus_avant": 13
+},
+{
+"nom": "SAUMON_FEU_VIS",
+"atlas": "X",
+"tri": 156,
+"avant": 156,
+"vus_avant": 156
+},
+{
+"nom": "SAUMON_GLACE",
+"atlas": "V",
+"tri": 764,
+"avant": 764,
+"vus_avant": 0
+},
+{
+"nom": "SAUMON_JOINTS",
+"atlas": "X",
+"tri": 458,
+"avant": 380,
+"vus_avant": 379
+},
+{
+"nom": "SAUMON_LUMIERE_ECLAT",
+"atlas": "L",
+"tri": 96,
+"avant": 96,
+"vus_avant": 0
+},
+{
+"nom": "SAUMON_LUMIERE_NAV_ROUGE",
+"atlas": "L",
+"tri": 24,
+"avant": 24,
+"vus_avant": 0
+},
+{
+"nom": "SAUMON_LUMIERE_NAV_VERTE",
+"atlas": "L",
+"tri": 24,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "SAUMON_LUMIERE_PHARE",
+"atlas": "L",
+"tri": 72,
+"avant": 72,
+"vus_avant": 0
+},
+{
+"nom": "SAUMON_LUMIERE_RECONNAISSANCE",
+"atlas": "L",
+"tri": 24,
+"avant": 24,
+"vus_avant": 0
+},
+{
+"nom": "SAUMON_LUMIERE_ROULAGE",
+"atlas": "L",
+"tri": 36,
+"avant": 36,
+"vus_avant": 0
+},
+{
+"nom": "SAUMON_MECHE_SOCLE_BAS",
+"atlas": "W",
+"tri": 54,
+"avant": 54,
+"vus_avant": 54
+},
+{
+"nom": "SAUMON_MECHE_SOCLE_HAUT",
+"atlas": "W",
+"tri": 54,
+"avant": 54,
+"vus_avant": 54
+},
+{
+"nom": "SAUMON_MECHE_VIS",
+"atlas": "W",
+"tri": 184,
+"avant": 184,
+"vus_avant": 184
+},
+{
+"nom": "SAUMON_MECHES",
+"atlas": "X",
+"tri": 280,
+"avant": 280,
+"vus_avant": 276
+},
+{
+"nom": "SAUMON_NERVURE",
+"atlas": "X",
+"tri": 293,
+"avant": 293,
+"vus_avant": 161
+},
+{
+"nom": "SAUMON_PHARE_BOITIER",
+"atlas": "X",
+"tri": 475,
+"avant": 475,
+"vus_avant": 400
+},
+{
+"nom": "SAUMON_PHARE_LENTILLES",
+"atlas": "X",
+"tri": 2114,
+"avant": 1610,
+"vus_avant": 1609
+},
+{
+"nom": "SAUMON_PHARE_VIS",
+"atlas": "X",
+"tri": 312,
+"avant": 312,
+"vus_avant": 295
+},
+{
+"nom": "SAUMON_SOMMET",
+"atlas": "W",
+"tri": 232,
+"avant": 232,
+"vus_avant": 232
+},
+{
+"nom": "SAUMON_VIS_COUPELLES",
+"atlas": "X",
+"tri": 1498,
+"avant": 1708,
+"vus_avant": 1708
+},
+{
+"nom": "SAUMON_VIS_JOINT",
+"atlas": "X",
+"tri": 1222,
+"avant": 1280,
+"vus_avant": 1273
+},
+{
+"nom": "SAUMON_WINGLET",
+"atlas": "W",
+"tri": 3525,
+"avant": 3102,
+"vus_avant": 3033
+},
+{
+"nom": "TOLE_WINGLET",
+"atlas": "H",
+"tri": 130,
+"avant": 0,
+"vus_avant": 0
+}
+]

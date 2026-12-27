@@ -1,0 +1,9 @@
+[
+{"n":"y30_plaque_grise","c":[0,-19,-119],"dir":[1,0,0],"l":18,"quoi":[[660,500],[500,850],[800,300]]},
+{"n":"y31_joint_capot_blanc","c":[0,-5,-68],"dir":[1,0,0],"l":14,"livree":"texture.BLANC_NEUTRE","quoi":[[300,420],[300,440],[300,400]]},
+{"n":"y32_charniere_porte","c":[0,30,-217],"dir":[0.55,1,0],"l":16,"haut":[1,0,0]},
+{"n":"y33_pied_derive_dessus","c":[0,31,-292],"dir":[0.5,1,-0.35],"l":44,"haut":[0,1,0]},
+{"n":"y34_ventre_ar_blanc","c":[0,-10,-300],"dir":[0.5,-1,0],"l":90,"livree":"texture.BLANC_NEUTRE","haut":[0,1,0]},
+{"n":"y35_plaque_blanc","c":[0,17.5,-352.2],"dir":[1,0,0],"l":7,"livree":"texture.BLANC_NEUTRE"},
+{"n":"y36_statique_blanc","c":[0,8.5,-309.5],"dir":[1,0,0],"l":7,"livree":"texture.BLANC_NEUTRE"}
+]

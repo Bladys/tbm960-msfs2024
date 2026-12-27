@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{7513a6c7-faa9-4465-a2cb-0ccca8ebd05c}" version="1.1">
+	<LODS>
+		<LOD minSize="30.0" ModelFile="TBM960_CALES_PRINCIPALES_LOD0.gltf"/>
+		<LOD minSize="11.0" ModelFile="TBM960_CALES_PRINCIPALES_LOD1.gltf"/>
+		<LOD minSize="4.0" ModelFile="TBM960_CALES_PRINCIPALES_LOD2.gltf"/>
+		<LOD minSize="1.2000000476837158" ModelFile="TBM960_CALES_PRINCIPALES_LOD3.gltf"/>
+		<LOD minSize="0.0" ModelFile="TBM960_CALES_PRINCIPALES_LOD4.gltf"/>
+	</LODS>
+</ModelInfo>

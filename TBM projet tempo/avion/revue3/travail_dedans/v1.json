@@ -1,0 +1,5 @@
+{"ech": 28, "deux_faces": ["TBM960_TAMIS"], "vues": [
+ {"nom":"P1_pilote_pano","pano":1,"oeil":[11,25,-135],"vers":[0,0,1],"larg":3800,"expo":0.6},
+ {"nom":"P2_cabine_pano","pano":1,"oeil":[0,12,-200],"vers":[0,0,-1],"larg":3800,"expo":0.6},
+ {"nom":"P3_droite_pano","pano":1,"oeil":[-11,25,-135],"vers":[0,0,1],"larg":3800,"expo":0.6}
+]}

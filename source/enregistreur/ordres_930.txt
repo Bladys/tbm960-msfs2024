@@ -1,0 +1,5 @@
+batterie | MASTER_BATTERY_ON | 0 | 0 | ELECTRICAL MASTER BATTERY:1;Bool | 1 | 0.1 | 2
+generatrice | ALTERNATOR_ON | 0 | 0 | GENERAL ENG MASTER ALTERNATOR:1;Bool | 1 | 0.1 | 2
+avionique 1 | AVIONICS_MASTER_1_ON | 0 | 0 | AVIONICS MASTER SWITCH:1;Bool | 1 | 0.1 | 2
+avionique 2 | AVIONICS_MASTER_2_ON | 0 | 0 | AVIONICS MASTER SWITCH:2;Bool | 1 | 0.1 | 2
+tension | - | 0 | 0 | ELECTRICAL MAIN BUS VOLTAGE;volts | 28 | 5 | 1

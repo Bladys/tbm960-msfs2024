@@ -1,0 +1,20 @@
+{
+ "TBM960_CALES_AVANT": {
+  "noeuds": {},
+  "feux": [],
+  "cote": "",
+  "animations": []
+ },
+ "TBM960_CALES_GAUCHE": {
+  "noeuds": {},
+  "feux": [],
+  "cote": "",
+  "animations": []
+ },
+ "TBM960_CALES_DROITE": {
+  "noeuds": {},
+  "feux": [],
+  "cote": "",
+  "animations": []
+ }
+}

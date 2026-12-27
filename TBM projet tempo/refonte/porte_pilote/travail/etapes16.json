@@ -1,0 +1,42 @@
+[
+ {
+  "nom": "construit",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/construire_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote",
+   "modules=porte_pilote,vitrage",
+   "nom=fus1.blend"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/journaux/construit.log",
+  "stop": 1
+ },
+ {
+  "nom": "compte",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/outils/compte.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/fus1.blend",
+   "porte_pilote"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/compte16.txt"
+ },
+ {
+  "nom": "controle",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/controle_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/fus1.blend",
+   "porte_pilote"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/controle16.log"
+ },
+ {
+  "nom": "collisions",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/collisions_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/fus1.blend",
+   "module=porte_pilote",
+   "min=.04",
+   "etats=pilote"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/collisions16.log"
+ }
+]

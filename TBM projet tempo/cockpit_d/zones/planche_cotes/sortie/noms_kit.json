@@ -1,0 +1,48 @@
+{
+ "source": "faits_avionique.md ch. 3.6",
+ "gabarits": {
+  "GTC": "WT_G3000_GTC_Template, ORIENTATION=Horizontal, DISPLAY_POS=L (gauche) ou R (droite)",
+  "BARO": "WT_G3000_Knob_Baro_Template, 36 crans par tour"
+ },
+ "kit_vers_noeud": {
+  "AS3000_TSC_1": "CEN_032_VERRE",
+  "AS580_KNOB_01_L": "CEN_033",
+  "AS580_KNOB_01_SMALL_L": "CEN_033_PETIT",
+  "AS580_Push_KNOB_01_SMALL_L": "CEN_033_PETIT",
+  "AS580_KNOB_02_L": "CEN_035",
+  "AS580_Push_KNOB_02_L": "CEN_035",
+  "AS580_Push_01_L": "CEN_034_01",
+  "AS580_Push_02_L": "CEN_034_02",
+  "AS580_Push_03_L": "CEN_034_03",
+  "AS3000_TSC_2": "CEN_036_VERRE",
+  "AS580_KNOB_01_R": "CEN_037",
+  "AS580_KNOB_01_SMALL_R": "CEN_037_PETIT",
+  "AS580_Push_KNOB_01_SMALL_R": "CEN_037_PETIT",
+  "AS580_KNOB_02_R": "CEN_039",
+  "AS580_Push_KNOB_02_R": "CEN_039",
+  "AS580_Push_01_R": "CEN_038_01",
+  "AS580_Push_02_R": "CEN_038_02",
+  "AS580_Push_03_R": "CEN_038_03",
+  "AUTOPILOT_Knob_Baro_1": "GAU_002",
+  "AUTOPILOT_Knob_Baro_1_push": "GAU_002",
+  "AUTOPILOT_Knob_Baro_2": "DRO_005",
+  "AUTOPILOT_Knob_Baro_2_push": "DRO_005"
+ },
+ "ecrans": {
+  "CEN_032_VERRE": {
+   "page": "WTG3000_GTC.html?Index=1",
+   "taille": [
+    1280,
+    768
+   ]
+  },
+  "CEN_036_VERRE": {
+   "page": "WTG3000_GTC.html?Index=2",
+   "taille": [
+    1280,
+    768
+   ]
+  }
+ },
+ "remarque": "Un meme noeud sert a la rotation et a l'appui : ses deux mouvements sont dans mouvements.json."
+}

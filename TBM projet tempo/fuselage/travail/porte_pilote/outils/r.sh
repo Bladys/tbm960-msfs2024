@@ -1,0 +1,7 @@
+# bash r.sh <args de vues_pp> ; bash r.sh c <PP> [modules] : construit
+SP="/c/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad"; W="C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad"; M=porte_pilote
+B52="/c/Program Files/Blender Foundation/Blender 5.2/blender.exe"; export PP_CACHE=1 BLENDER_SYSTEM_SCRIPTS="" PYTHONDONTWRITEBYTECODE=1 PYTHONIOENCODING=utf-8; O="--background --factory-startup --disable-autoexec -noaudio --offline-mode --python-exit-code 7"
+if [ "$1" = c ]; then [ -n "$2" ] && [ "$2" != tout ] && export PP="$2"; timeout 580 "$B52" $O --python "$W/fuselage/src/construire_fus.py" -- "$W/fuselage/travail/$M" brut modules=${3:-$M} nom=${4:-$M}.blend < /dev/null 2>&1 | grep -v -E "Deprecation|use_nodes|^$|Blender|Info:"
+elif [ "$1" = k ]; then "$B52" $O --python "$W/fuselage/src/controle_fus.py" -- "$W/fuselage/travail/$M/${2:-$M}.blend" $M < /dev/null 2>&1 | grep -E "DEFAUT|module|RESULTAT|Error|error"
+elif [ "$1" = x ]; then "$B52" $O --python "$W/fuselage/src/collisions_fus.py" -- "$W/fuselage/travail/$M/${2:-$M}.blend" module=$M min=${4:-.04} etats=${3:-pilote} < /dev/null 2>&1 | grep -E "CONTACT|RESULTAT|Error|error"
+else F="$1"; shift; "$B52" $O --python "$W/fuselage/travail/$M/outils/vues_pp.py" -- "$W/fuselage/travail/$M/$F.blend" "$W/fuselage/travail/$M/vues" "$@" < /dev/null 2>&1 | grep -E "RENDU|Error|error|file d'attente|Traceback|line"; fi

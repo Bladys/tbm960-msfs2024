@@ -1,0 +1,14 @@
+# fabrication complete dans l'atelier prive.   bash chaine.sh [etape ...]   etapes : modules vues reunion cuisson relief peinture export controle
+cd "/h/TBM 980/TBM 960/TBM projet tempo"; . refonte/env.sh; W="H:/TBM 980/TBM 960/TBM projet tempo"; AT="$W/refonte/porte6/atelier_mobilier"; F="$AT/fus"; SF="$AT/src/fuselage"; RR="$W/refonte"; MO=refonte/porte6/src/mobilier; J="$F/journaux"; export ATLAS=${ATLAS:-4096} PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1; set -o pipefail
+py() { "$PY" -X utf8 -B "$@"; }; dit() { echo "== $1 $(date +%H:%M:%S)"; }; rate() { echo "ECHEC $1"; exit 1; }
+[ $# = 0 ] && set -- modules vues reunion cuisson relief peinture export controle
+for e in "$@"; do dit $e; case $e in
+modules) cp $MO/*.py "$SF/"; py "$SF/dessiner_fus.py" "$F" > "$J/dessins.log" 2>&1 || rate dessins; py "$RR/outils/construire_tout.py" "$SF" "$F" places=2 seulement=1 modules=sieges,cabine_meubles,escalier 2>&1 | tail -5 | cut -c1-200 || rate modules;;
+vues) LIMITE=9000 bl "$RR/outils/faces_vues.py" "$F/modules" "$F/vues_neuf.npz" fils=6 repart="$F/vues.npz" > "$J/vues.log" 2>&1; tail -4 "$J/vues.log" | cut -c1-240; [ -s "$F/vues_neuf.npz" ] || rate vues;;
+reunion) V="$F/vues_neuf.npz"; [ -s "$V" ] || V="$F/vues.npz"; cp -p "$F/fus1.blend" "$F/.repere"; bl "$SF/construire_fus.py" "$F" pieces="$F/modules" vues="$V" > "$J/reunion.log" 2>&1; tail -6 "$J/reunion.log" | cut -c1-240; [ "$F/fus1.blend" -nt "$F/.repere" ] || rate reunion;;
+cuisson) for l in ${LETTRES:-S G T}; do LIMITE=9000 bl "$SF/cuire_fus.py" "$F" $l > "$J/cuit_$l.log" 2>&1; grep -q "^cuisson finie" "$J/cuit_$l.log" || rate "cuisson $l"; echo "$l cuit $(date +%H:%M:%S)"; done;;
+relief) case "${LETTRES:-S G T}" in *S*) rm -f "$F"/sieges_*_cuite.png; py "$SF/relief_sieges.py" "$F" 2>&1 | tail -2 | cut -c1-200;; esac; rm -f "$F"/meubles_*_cuite.png; SF_RELIEF="$SF" py "$RR/cabine_meubles/src/relief_meubles.py" "$F" 2>&1 | tail -2 | cut -c1-200;;
+peinture) cp $MO/textures/*.png "$F/projet/texture/"; cp -n "$W"/cockpit_d/integration/final/projet/texture/TBM960_{BANDES,TOLE,DETAIL_*,CARBONE}_*.png* "$F/projet/texture/"; py "$SF/peindre_fus.py" "$F" "$F/projet/texture" SGT 2>&1 | tail -3 | cut -c1-200; py "$SF/etiquettes_fus.py" "$F" "$F/projet/texture" 2>&1 | tail -1 | cut -c1-200; cp -n "$W"/cockpit_d/integration/final/projet/texture/*.png* "$F/projet/texture/";;
+export) bl "$SF/finaliser_fus.py" "$F" "$F/projet" > "$J/final.log" 2>&1; tail -2 "$J/final.log" | cut -c1-200; bl "$SF/exporter_fus.py" "$F/projet" "$F/cache" > "$J/export.log" 2>&1; tail -2 "$J/export.log" | cut -c1-200; py "$SF/verifier_export_fus.py" "$F/projet/model" 2>&1 | tail -4 | cut -c1-240;;
+controle) for m in sieges cabine_meubles escalier; do bl "$SF/controle_fus.py" "$F/fus1.blend" $m > "$J/controle_$m.log" 2>&1; tail -4 "$J/controle_$m.log" | cut -c1-240; done;;
+esac; done; dit fin

@@ -1,0 +1,2 @@
+[{"nom":"w03_porte_pilote","rot":{"PORTE_PILOTE":1.0},"oeil":[50,18,-124],"vers":[-1,-0.38,-0.1],"champ":72,"W":1300,"H":1050},
+ {"nom":"w04_seuil_pilote","rot":{"PORTE_PILOTE":1.0},"oeil":[44,4,-118],"vers":[-20,-17,-4],"champ":44,"W":1100,"H":850}]

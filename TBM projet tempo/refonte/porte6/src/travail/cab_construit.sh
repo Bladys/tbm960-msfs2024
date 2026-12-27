@@ -1,0 +1,5 @@
+# construit les modules dans l'atelier prive et les sort en npz.   bash cab_construit.sh [cabine_parois cale_meubles]
+cd "/h/TBM 980/TBM 960/TBM projet tempo"; . refonte/env.sh; B="H:/TBM 980/TBM 960/TBM projet tempo/refonte/porte6"; AT="$B/atelier_cabine"; L=refonte/porte6/atelier_cabine; cp refonte/porte6/src/mobilier/pieces_fus_cabine_meubles.py $L/src/fuselage/
+export PYTHONDONTWRITEBYTECODE=1; [ $# = 0 ] && set -- cabine_parois
+for m in "$@"; do rm -f $L/modules/mod_$m.blend; bl "$AT/src/fuselage/construire_fus.py" "$AT" module=$m "dans=$AT/modules" > $L/c_$m.log 2>&1; grep -E "Error|error|line [0-9]+|triangles|NaN" $L/c_$m.log | tail -8 | cut -c1-300; [ -s $L/modules/mod_$m.blend ] && bl "$B/src/mobilier/outils/mod2npz.py" "$AT/modules/mod_$m.blend" "$AT/forme_$m.npz" "$AT/src/fuselage" | tail -2; done
+mkdir -p refonte/porte6/sortie; cp $L/modules/mod_cabine_parois.blend refonte/porte6/sortie/cabine_essai.blend; cp $L/modules/mod_cabine_parois.json refonte/porte6/sortie/cabine_essai.json

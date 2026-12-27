@@ -1,0 +1,163 @@
+{
+ "Rays TBM 960 Complet": {
+  "au repos": {
+   "masse lb": 6760.033,
+   "centrage %": 31.97229,
+   "tangage deg (+ = nez haut)": -0.4417911,
+   "roulis deg": -0.2565351,
+   "enfoncement avant %": 71.916335,
+   "enfoncement gauche %": 52.369225,
+   "enfoncement droit %": 52.559675000000006,
+   "MOI tangage slug.ft2": 15703.56,
+   "MOI roulis": 10172.57,
+   "MOI lacet": 19268.37,
+   "traction ralenti lb": 198.33005,
+   "tremblement tangage deg": 0.006218099604799083,
+   "tremblement cap deg": 0.0
+  },
+  "ralenti, freins laches": {
+   "se met a rouler": "non",
+   "vitesse apres 20 s kt": 0.0002563092,
+   "acceleration debut g": -1.005973152523585e-06,
+   "derive laterale ft": 0.0004487096
+  },
+  "palonnier a fond, kt : 5 droite": {
+   "vitesse kt": 3.580096,
+   "taux de virage deg/s": 17.24204,
+   "rayon au centre de gravite m": 6.120221988284862,
+   "angle roue avant deg": 26.99835,
+   "acceleration laterale g": 0.05651701114038998,
+   "roulis deg (+ = vers l'exterieur)": 0.5241968,
+   "glisse laterale ft/s (+ = vers l'interieur)": 0.1975705,
+   "roue avant braquee en s": 0.2234954833984375,
+   "retard du virage s (63 %)": 0.6623992919921875,
+   "depassement %": 75.21940559237773
+  },
+  "sortie de virage 5 droite": {
+   "retour au droit s": 0.6540985107421875,
+   "balancement roulis Hz": 2.584023342007728,
+   "amortissement": NaN
+  },
+  "palonnier a fond, kt : 10 droite": {
+   "vitesse kt": 6.0217339999999995,
+   "taux de virage deg/s": 29.84319,
+   "rayon au centre de gravite m": 5.947541405915069,
+   "angle roue avant deg": 26.87621,
+   "acceleration laterale g": 0.1645366599786183,
+   "roulis deg (+ = vers l'exterieur)": 0.7900712,
+   "glisse laterale ft/s (+ = vers l'interieur)": 0.1127567,
+   "roue avant braquee en s": 1.8852005004882812,
+   "retard du virage s (63 %)": 1.4757003784179688,
+   "depassement %": 7.016240556053144
+  },
+  "sortie de virage 10 droite": {
+   "retour au droit s": 0.756805419921875,
+   "balancement roulis Hz": 0.6175126496998935,
+   "amortissement": NaN
+  },
+  "palonnier a fond, kt : 10 gauche": {
+   "vitesse kt": 5.9878095,
+   "taux de virage deg/s": 28.82662,
+   "rayon au centre de gravite m": 6.122593168369254,
+   "angle roue avant deg": 26.920845,
+   "acceleration laterale g": 0.15803655859651639,
+   "roulis deg (+ = vers l'exterieur)": 0.71554485,
+   "glisse laterale ft/s (+ = vers l'interieur)": 0.1048386,
+   "roue avant braquee en s": 2.0629043579101562,
+   "retard du virage s (63 %)": 1.7097015380859375,
+   "depassement %": 2.9498775784327247
+  },
+  "sortie de virage 10 gauche": {
+   "retour au droit s": 0.952301025390625,
+   "balancement roulis Hz": 3.4035834848091406,
+   "amortissement": NaN
+  },
+  "palonnier a fond, kt : 15 droite": {
+   "vitesse kt": 12.4445,
+   "taux de virage deg/s": 17.817435,
+   "rayon au centre de gravite m": 20.587016835786926,
+   "angle roue avant deg": 18.71345,
+   "acceleration laterale g": 0.20301050005095794,
+   "roulis deg (+ = vers l'exterieur)": 0.29047325,
+   "glisse laterale ft/s (+ = vers l'interieur)": -0.1951578,
+   "roue avant braquee en s": 0.46710205078125,
+   "retard du virage s (63 %)": 0.8274002075195312,
+   "depassement %": 14.713256986766066
+  },
+  "contre virage 15": {
+   "taux de virage maxi deg/s": 21.09289,
+   "roulis maxi deg": 0.4519068,
+   "glisse laterale maxi ft/s": 0.7532358,
+   "acceleration laterale maxi g": 0.23116927322038686
+  },
+  "sortie de virage 15 droite": {
+   "retour au droit s": 0.6201019287109375,
+   "balancement roulis Hz": 2.0618530753500077,
+   "amortissement": NaN
+  },
+  "palonnier a fond, kt : 20 droite": {
+   "vitesse kt": 16.84361,
+   "taux de virage deg/s": 16.50266,
+   "rayon au centre de gravite m": 30.08447075377544,
+   "angle roue avant deg": 13.12288,
+   "acceleration laterale g": 0.25449836407933724,
+   "roulis deg (+ = vers l'exterieur)": 0.3566062,
+   "glisse laterale ft/s (+ = vers l'interieur)": -0.5612435,
+   "roue avant braquee en s": 0.95159912109375,
+   "retard du virage s (63 %)": 0.7630996704101562,
+   "depassement %": 14.00786297481742
+  },
+  "contre virage 20": {
+   "taux de virage maxi deg/s": 19.25799,
+   "roulis maxi deg": 0.5694305,
+   "glisse laterale maxi ft/s": 1.161083,
+   "acceleration laterale maxi g": 0.28682713667692594
+  },
+  "sortie de virage 20 droite": {
+   "retour au droit s": 0.7999038696289062,
+   "balancement roulis Hz": 2.404990825688073,
+   "amortissement": NaN
+  },
+  "palonnier a fond, kt : 30 droite": {
+   "vitesse kt": 24.44549,
+   "taux de virage deg/s": 12.90901,
+   "rayon au centre de gravite m": 55.81706037353276,
+   "angle roue avant deg": 5.939637,
+   "acceleration laterale g": 0.28892661530178915,
+   "roulis deg (+ = vers l'exterieur)": 0.4156305,
+   "glisse laterale ft/s (+ = vers l'interieur)": -0.9384314,
+   "roue avant braquee en s": 0.1569976806640625,
+   "retard du virage s (63 %)": 0.61199951171875,
+   "depassement %": 10.132612802995734
+  },
+  "contre virage 30": {
+   "taux de virage maxi deg/s": 16.10533,
+   "roulis maxi deg": 0.7749616,
+   "glisse laterale maxi ft/s": 1.43328,
+   "acceleration laterale maxi g": 0.3303687844603052
+  },
+  "sortie de virage 30 droite": {
+   "retour au droit s": 0.909698486328125,
+   "balancement roulis Hz": 5.555310672204798,
+   "amortissement": NaN
+  },
+  "palonnier et frein, 5 kt, droite": {
+   "vitesse kt": 3.327929,
+   "taux de virage deg/s": 22.53298,
+   "rayon au centre de gravite m": 4.353279701032618,
+   "angle roue avant deg": 26.99835,
+   "acceleration laterale g": 0.06865758910971391,
+   "roulis deg (+ = vers l'exterieur)": 0.5256338,
+   "glisse laterale ft/s (+ = vers l'interieur)": 0.008063203,
+   "roue avant braquee en s": 0.21380615234375,
+   "retard du virage s (63 %)": 0.458099365234375,
+   "depassement %": 18.192844444010525
+  },
+  "ailerons a droite 30": {
+   "vitesse kt": 28.68128,
+   "cap change de deg (+ = droite)": 0.43959999999999866,
+   "glisse laterale maxi ft/s": 0.02612683,
+   "roulis deg (+ = gauche)": -0.13782659999999997
+  }
+ }
+}

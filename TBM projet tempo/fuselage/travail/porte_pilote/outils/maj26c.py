@@ -1,0 +1,12 @@
+def ouvre(n): return open("blocs/" + n, encoding="utf-8").read()
+def ferme(n, t): open("blocs/" + n, "w", encoding="utf-8", newline="\n").write(t)
+def rem(t, a, b, n=1):
+    assert t.count(a) == n, (t.count(a), a[:100]); return t.replace(a, b)
+t = ouvre("50_relief.py")
+t = rem(t, "np.sqrt(np.maximum(a * a + b * b - 2 * a * b * co, 0) / si) - R_CRETE, np.maximum(P_[1], P_[2])); return np.maximum(P_[0], ar)", "np.sqrt(np.maximum(a * a + b * b - 2 * a * b * co, 0) / si) - R_CRETE, np.maximum(P_[1], P_[2]))\n    ba = np.where(d > -2.6, P_[1], P_[2]); return np.maximum(P_[0], np.where(ba >= np.maximum(P_[1], P_[2]) - 1e-9, ar, ba))          # arete saillante arrondie ; pli rentrant laisse vif")
+t = rem(t, "(-1.53, [(26.6, .045, .87), (32.0, .045, .87)])", "(-1.53, [(26.6, .0, .87), (32.0, .0, .87)])")
+ferme("50_relief.py", t)
+t = ouvre("70_details.py")
+t = rem(t, "for q0, c in ((-.262, None), (-.25, 0), (.10, 0), (.50, 0),", "for q0, c in ((-.432, None), (-.42, 0), (.0, 0), (.45, 0),")
+t = rem(t, "m = float(np.clip(.15 + .752 * (q0 + .25), .15, 1.0))", "m = float(np.clip(.15 + .654 * (q0 + .42), .15, 1.0))")
+ferme("70_details.py", t); print("ok")

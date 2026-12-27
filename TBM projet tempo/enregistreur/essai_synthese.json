@@ -1,0 +1,315 @@
+{
+ "essai_synthese.csv": {
+  "avion": "essai",
+  "mesures": [
+   {
+    "theme": "avion",
+    "quoi": "masse au depart",
+    "mesure": 7394.0,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "lb",
+    "hors_tableau": false,
+    "detail": "",
+    "n": 1
+   },
+   {
+    "theme": "avion",
+    "quoi": "centrage",
+    "mesure": 25.0,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "% de corde",
+    "hors_tableau": false,
+    "detail": "",
+    "n": 1
+   },
+   {
+    "theme": "avion",
+    "quoi": "inertie en roulis",
+    "mesure": 4100.0,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "slug.ft2",
+    "hors_tableau": false,
+    "detail": "",
+    "n": 1
+   },
+   {
+    "theme": "avion",
+    "quoi": "inertie en tangage",
+    "mesure": 6700.0,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "slug.ft2",
+    "hors_tableau": false,
+    "detail": "",
+    "n": 1
+   },
+   {
+    "theme": "avion",
+    "quoi": "inertie en lacet",
+    "mesure": 8500.0,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "slug.ft2",
+    "hors_tableau": false,
+    "detail": "",
+    "n": 1
+   },
+   {
+    "theme": "sol",
+    "quoi": "enfoncement au repos, roue avant",
+    "mesure": 50.0,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "%",
+    "hors_tableau": false,
+    "detail": "modele : avant 50 % de detente restante, principaux 80 %",
+    "n": 1
+   },
+   {
+    "theme": "sol",
+    "quoi": "enfoncement au repos, roue gauche",
+    "mesure": 80.0,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "%",
+    "hors_tableau": false,
+    "detail": "modele : avant 50 % de detente restante, principaux 80 %",
+    "n": 1
+   },
+   {
+    "theme": "sol",
+    "quoi": "enfoncement au repos, roue droite",
+    "mesure": 80.0,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "%",
+    "hors_tableau": false,
+    "detail": "modele : avant 50 % de detente restante, principaux 80 %",
+    "n": 1
+   },
+   {
+    "theme": "sol",
+    "quoi": "assiette au repos",
+    "mesure": 0.29999999999999993,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "deg",
+    "hors_tableau": false,
+    "detail": "",
+    "n": 1
+   },
+   {
+    "theme": "sol",
+    "quoi": "rayon de virage du centre, roue a 19 deg",
+    "mesure": 5.899999540852381,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "m",
+    "hors_tableau": false,
+    "detail": "manuel, palonnier seul (19 deg) : 5,9 m au milieu des roues ; avec frein (28 deg) : 4,3 m",
+    "n": 1
+   },
+   {
+    "theme": "decollage",
+    "quoi": "vitesse au decollage",
+    "mesure": 90.0,
+    "manuel": 90.0,
+    "ecart_pct": 0.0,
+    "unite": "KIAS",
+    "hors_tableau": false,
+    "detail": "7394 lb, 0 ft, volets TO, couple 100 %",
+    "n": 1
+   },
+   {
+    "theme": "decollage",
+    "quoi": "distance de roulage",
+    "mesure": 1735.518125577673,
+    "manuel": 1720.0,
+    "ecart_pct": 0.9022166033530751,
+    "unite": "ft",
+    "hors_tableau": false,
+    "detail": "7394 lb, 0 ft, volets TO, couple 100 %",
+    "n": 1
+   },
+   {
+    "theme": "decollage",
+    "quoi": "distance jusqu'a 50 ft",
+    "mesure": 2358.1333902665833,
+    "manuel": 2440.0,
+    "ecart_pct": -3.3551889235006835,
+    "unite": "ft",
+    "hors_tableau": false,
+    "detail": "7394 lb, 0 ft, volets TO, couple 100 %",
+    "n": 1
+   },
+   {
+    "theme": "decollage",
+    "quoi": "vitesse a 50 ft",
+    "mesure": 99.36,
+    "manuel": 99.0,
+    "ecart_pct": 0.3636363636363631,
+    "unite": "KIAS",
+    "hors_tableau": false,
+    "detail": "7394 lb, 0 ft, volets TO, couple 100 %",
+    "n": 1
+   },
+   {
+    "theme": "atterrissage",
+    "quoi": "vitesse a 50 ft",
+    "mesure": 85.0,
+    "manuel": 84.65416831445012,
+    "ecart_pct": 0.40852292620167424,
+    "unite": "KIAS",
+    "hors_tableau": false,
+    "detail": "7394 lb, 0 ft, volets LDG",
+    "n": 1
+   },
+   {
+    "theme": "atterrissage",
+    "quoi": "vitesse au toucher",
+    "mesure": 77.72096,
+    "manuel": 77.03333605318285,
+    "ecart_pct": 0.8926316605870838,
+    "unite": "KIAS",
+    "hors_tableau": false,
+    "detail": "7394 lb, 0 ft, volets LDG",
+    "n": 1
+   },
+   {
+    "theme": "atterrissage",
+    "quoi": "vario au toucher",
+    "mesure": -947.3684,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "ft/min",
+    "hors_tableau": false,
+    "detail": "7394 lb, 0 ft, volets LDG",
+    "n": 1
+   },
+   {
+    "theme": "atterrissage",
+    "quoi": "roulage jusqu'a l'arret",
+    "mesure": 1832.145547323822,
+    "manuel": 1812.3440461161476,
+    "ecart_pct": 1.092590628700384,
+    "unite": "ft",
+    "hors_tableau": false,
+    "detail": "7394 lb, 0 ft, volets LDG. Le manuel suppose freinage maximal et inversion",
+    "n": 1
+   },
+   {
+    "theme": "decrochage",
+    "quoi": "vitesse minimale, volets lisse",
+    "mesure": 80.01667,
+    "manuel": 80.34821884344423,
+    "ecart_pct": -0.4126399417642799,
+    "unite": "KIAS",
+    "hors_tableau": false,
+    "detail": "7394 lb, couple 1 %, incidence 16.0 deg ; alarme a 80 KIAS. Le manuel est au ralenti, ailes horizontales",
+    "n": 1
+   },
+   {
+    "theme": "montee",
+    "quoi": "vario",
+    "mesure": 2036.85,
+    "manuel": 1994.094764531951,
+    "ecart_pct": 2.1521379798258846,
+    "unite": "ft/min",
+    "hors_tableau": false,
+    "detail": "7394 lb, 734 ft, 124 KIAS, volets lisse, train rentre, couple 100 %, incidence 4.7 deg, compensateur 0 %, ITT 600",
+    "n": 10
+   },
+   {
+    "theme": "palier",
+    "quoi": "vitesse vraie",
+    "mesure": 297.0,
+    "manuel": 298.0776249863733,
+    "ecart_pct": -0.3615249505636473,
+    "unite": "KTAS",
+    "hors_tableau": false,
+    "detail": "7394 lb, 20000 ft, 170 KIAS, volets lisse, train rentre, couple 100 %, incidence 5.0 deg, compensateur 0 %, ITT 600",
+    "n": 4
+   },
+   {
+    "theme": "palier",
+    "quoi": "consommation",
+    "mesure": 68.9,
+    "manuel": 68.9149574578829,
+    "ecart_pct": -0.0217042256639882,
+    "unite": "USG/h",
+    "hors_tableau": false,
+    "detail": "7394 lb, 20000 ft, 170 KIAS, volets lisse, train rentre, couple 100 %, incidence 5.0 deg, compensateur 0 %, ITT 600",
+    "n": 4
+   },
+   {
+    "theme": "plane",
+    "quoi": "finesse",
+    "mesure": 13.635337549993984,
+    "manuel": 13.699999999999998,
+    "ecart_pct": -0.47198868617529555,
+    "unite": "",
+    "hors_tableau": false,
+    "detail": "7394 lb, 19855 ft, 120 KIAS, volets lisse, train rentre, couple 1 %, incidence 5.0 deg, compensateur 0 %, ITT 600. Le manuel : helice en drapeau, 120 KIAS",
+    "n": 3
+   },
+   {
+    "theme": "configuration",
+    "quoi": "couple pour -947 ft/min",
+    "mesure": 20.475020475020475,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "%",
+    "hors_tableau": false,
+    "detail": "7394 lb, 484 ft, 85 KIAS, volets LDG, train sorti, couple 20 %, incidence 16.0 deg, compensateur 0 %, ITT 600",
+    "n": 1
+   },
+   {
+    "theme": "configuration",
+    "quoi": "couple pour -947 ft/min",
+    "mesure": 20.475020475020475,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "%",
+    "hors_tableau": false,
+    "detail": "7394 lb, 294 ft, 85 KIAS, volets LDG, train sorti, couple 20 %, incidence 16.0 deg, compensateur 0 %, ITT 600",
+    "n": 1
+   },
+   {
+    "theme": "configuration",
+    "quoi": "couple pour -947 ft/min",
+    "mesure": 20.475020475020475,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "%",
+    "hors_tableau": false,
+    "detail": "7394 lb, 105 ft, 85 KIAS, volets LDG, train sorti, couple 20 %, incidence 16.0 deg, compensateur 0 %, ITT 600",
+    "n": 1
+   },
+   {
+    "theme": "roulis",
+    "quoi": "taux de roulis maximal",
+    "mesure": 60.0,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "deg/s",
+    "hors_tableau": false,
+    "detail": "170 KIAS, volets lisse",
+    "n": 1
+   },
+   {
+    "theme": "moteur",
+    "quoi": "couple maximal",
+    "mesure": 100.0,
+    "manuel": 100.0,
+    "ecart_pct": 0.0,
+    "unite": "%",
+    "hors_tableau": false,
+    "detail": "0 ft, Np 1925 tr/min, debit 590 lb/h, ITT 600, traction 0 lb",
+    "n": 1
+   }
+  ]
+ }
+}

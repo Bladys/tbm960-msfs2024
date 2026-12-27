@@ -1,0 +1,10 @@
+# DEMANDE DE L'UTILISATEUR (26/12, 22 h 45) : photo_11.png, dessus de la casquette. À FAIRE AVANT DE RENDRE LA CASQUETTE, bloquant au contrôle
+Photo : `refonte/retours_copie6/photo_11.png` ; la même vue chez nous : `refonte/retours_copie6/p11.jpg` (o -.13,.665,-2.97 ; t .10,.555,-2.93 ; champ .62).
+Causes trouvées par le coordinateur :
+1. FORME : la bosse de HOMESAFE (île « bosse » de `cockpit_d/zones/coque/travail/casquette.py`, lignes 27 à 32) est une nappe à part qui PLONGE dans le dessus (`dessus(hu, -110.4, .0)`, 0,05 pouce sous la surface). Son intersection laisse un trait net en triangle, un bout carré vers le pare-brise et un pli sombre le long des flancs.
+   À obtenir : une seule peau continue. La bosse naît du dessus en pente douce, tangente partout (même plan tangent au raccord, congé large d'au moins 25 mm sur les flancs), s'éteint vers le pare-brise sans aucune ligne, et borde proprement la plaque HOMESAFE à l'arrière. Soit une vraie surface unique (dessus + hauteur de bosse lissée), soit deux nappes cousues sommet à sommet avec les mêmes normales. Vérifier au mode « zebre » de rendu.py : bandes continues.
+2. CUIR : carreau de grain de 129 mm (0,344 uv/m x 22,48), plis de 1,6 mm et plus, trop marqués ; rugosité 153/255 = 0,60 : au soleil le noir devient gris rosé brillant. Un dessus de planche de 960 est NOIR MAT anti-reflet. À obtenir : plis d'environ 0,8 à 1 mm, relief environ moitié moins fort, rugosité 0,85 ou plus, même taille de grain sur la bosse, la lèvre, le dessus et les deux bouts, sans direction ni étirement. Le dessus a donc besoin de sa propre matière de grain (GRAINS dans `travail/monte_tex.py`), séparée du cuir du bas (`coque_bas`), sans changer ce dernier.
+3. Vérifier que l'ombre cuite ne garde pas le trait de l'ancienne intersection : à recuire jeu fermé.
+Attention : `vue_ciel.py` ne montre PAS le grain fin (carte de détail) : juger le grain sur une image faite avec la carte de détail appliquée, à l'échelle, à côté de la photo.
+
+**MISE À JOUR 23 h 20 : lire `refonte/porte6/refs/video_n1253c/FICHE.md` (vrai 960 en 4K). En cas de désaccord, elle remplace ce qui précède.**

@@ -1,0 +1,12 @@
+<ModelInfo>
+	<LODS>
+		<LOD minSize="45.0" ModelFile="TBM960_CAPOT_LOD0.gltf"/>
+		<LOD minSize="18.0" ModelFile="TBM960_CAPOT_LOD1.gltf"/>
+		<LOD minSize="7.0" ModelFile="TBM960_CAPOT_LOD2.gltf"/>
+		<LOD minSize="2.0" ModelFile="TBM960_CAPOT_LOD3.gltf"/>
+		<LOD minSize="0.0" ModelFile="TBM960_CAPOT_LOD4.gltf"/>
+	</LODS>
+	<Behaviors Compiled="True" Version="2" Revision="1">
+		<IncludeBase RelativeFile="TBM960_CAPOT.behavior.xml"/>
+	</Behaviors>
+</ModelInfo>

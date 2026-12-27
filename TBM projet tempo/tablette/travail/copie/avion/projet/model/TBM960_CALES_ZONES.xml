@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{6cd7c8ac-3104-5a7b-8421-bd484cab4cec}" version="1.1">
+	<LODS>
+		<LOD minSize="0" ModelFile="TBM960_CALES_ZONES_LOD0.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Réglages communs des interactions, à charger avant les gabarits de clic -->
+		<Component ID="CONFIG">
+			<Parameters Type="Override">
+				<UseParametersFn Name="ASOBO_Configure_Global_Parameters"/>
+			</Parameters>
+		</Component>
+		<!-- Zones de clic invisibles, attachées directement à l'avion : elles doublent celles des cales, qui sont attachées aux jambes du train -->
+		<Component ID="ZONES_CALES">
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CALES_AVANT_RETIRER</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_ZONE_CALES_AVANT_RETIRER</COMPONENT_ID>
+				<VISIBILITY_CODE>(A:COVER ON:0, Bool) (A:SIM ON GROUND, Bool) and (A:GEAR POSITION:0, percent) 99 &gt; and</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>CALES_AVANT_RETIRER</IN_BASE_NAME>
+				<IE_NAME>ZONE_CALES_AVANT_RETIRER</IE_NAME>
+				<ON_EVENT>0 (&gt;A:COVER ON:0, Bool) 0 0 (&gt;K:2:COVER_SET)</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Cales de roue : retirer'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CALES_AVANT_POSER</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_ZONE_CALES_AVANT_POSER</COMPONENT_ID>
+				<VISIBILITY_CODE>(A:COVER ON:0, Bool) ! (A:SIM ON GROUND, Bool) and (A:GROUND VELOCITY, knots) 0.5 &lt; and</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>CALES_AVANT_POSER</IN_BASE_NAME>
+				<IE_NAME>ZONE_CALES_AVANT_POSER</IE_NAME>
+				<ON_EVENT>1 (&gt;A:COVER ON:0, Bool) 1 0 (&gt;K:2:COVER_SET)</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Cales de roue : poser'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CALES_GAUCHE_RETIRER</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_ZONE_CALES_GAUCHE_RETIRER</COMPONENT_ID>
+				<VISIBILITY_CODE>(A:COVER ON:0, Bool) (A:SIM ON GROUND, Bool) and (A:GEAR POSITION:0, percent) 99 &gt; and</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>CALES_GAUCHE_RETIRER</IN_BASE_NAME>
+				<IE_NAME>ZONE_CALES_GAUCHE_RETIRER</IE_NAME>
+				<ON_EVENT>0 (&gt;A:COVER ON:0, Bool) 0 0 (&gt;K:2:COVER_SET)</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Cales de roue : retirer'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CALES_GAUCHE_POSER</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_ZONE_CALES_GAUCHE_POSER</COMPONENT_ID>
+				<VISIBILITY_CODE>(A:COVER ON:0, Bool) ! (A:SIM ON GROUND, Bool) and (A:GROUND VELOCITY, knots) 0.5 &lt; and</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>CALES_GAUCHE_POSER</IN_BASE_NAME>
+				<IE_NAME>ZONE_CALES_GAUCHE_POSER</IE_NAME>
+				<ON_EVENT>1 (&gt;A:COVER ON:0, Bool) 1 0 (&gt;K:2:COVER_SET)</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Cales de roue : poser'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CALES_DROITE_RETIRER</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_ZONE_CALES_DROITE_RETIRER</COMPONENT_ID>
+				<VISIBILITY_CODE>(A:COVER ON:0, Bool) (A:SIM ON GROUND, Bool) and (A:GEAR POSITION:0, percent) 99 &gt; and</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>CALES_DROITE_RETIRER</IN_BASE_NAME>
+				<IE_NAME>ZONE_CALES_DROITE_RETIRER</IE_NAME>
+				<ON_EVENT>0 (&gt;A:COVER ON:0, Bool) 0 0 (&gt;K:2:COVER_SET)</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Cales de roue : retirer'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>CALES_DROITE_POSER</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_ZONE_CALES_DROITE_POSER</COMPONENT_ID>
+				<VISIBILITY_CODE>(A:COVER ON:0, Bool) ! (A:SIM ON GROUND, Bool) and (A:GROUND VELOCITY, knots) 0.5 &lt; and</VISIBILITY_CODE>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>CALES_DROITE_POSER</IN_BASE_NAME>
+				<IE_NAME>ZONE_CALES_DROITE_POSER</IE_NAME>
+				<ON_EVENT>1 (&gt;A:COVER ON:0, Bool) 1 0 (&gt;K:2:COVER_SET)</ON_EVENT>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Cales de roue : poser'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.TOGGLE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

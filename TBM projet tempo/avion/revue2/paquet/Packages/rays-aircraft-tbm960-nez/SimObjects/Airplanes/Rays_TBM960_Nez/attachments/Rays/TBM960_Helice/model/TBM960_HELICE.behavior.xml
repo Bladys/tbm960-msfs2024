@@ -1,0 +1,42 @@
+<ModelBehaviors Compiled="True" Version="2" Revision="1">
+	<Components Count="4">
+		<Component ID="HELICE_VERSIONS">
+			<Components Count="2"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="PROP_ROTATION" Node="PROP_ROTATION" OwnerID="0">
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="PROP_DETAIL" Node="PROP_DETAIL" OwnerID="0">
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="HELICE_CALAGE">
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+	</Components>
+	<Animations Count="1">
+		<Animation OwnerID="3" Name="PROPELLER_PITCH" Guid="{DE79F200-2700-E62C-4097-D733003E6C8A}" Length="360.000000" Autoplay="True" Type="Sim">
+			<Parameter Lag="100" Wrap="True">
+				<Code StringID="8673818903410407798"/>
+			</Parameter>
+		</Animation>
+	</Animations>
+	<VisibilityCodes Count="2">
+		<Visibility OwnerID="1">
+			<Parameter>
+				<Code StringID="4615626374554893809"/>
+			</Parameter>
+		</Visibility>
+		<Visibility OwnerID="2">
+			<Parameter>
+				<Code StringID="4434017939920309161"/>
+			</Parameter>
+		</Visibility>
+	</VisibilityCodes>
+	<Strings Count="3">
+		<8673818903410407798>90 (A:PROP BETA:1, degrees) - dnor</8673818903410407798>
+		<4434017939920309161>(A:PROP RPM:1, rpm) 20 &gt; !</4434017939920309161>
+		<4615626374554893809>(A:PROP RPM:1, rpm) 20 &gt;</4615626374554893809>
+	</Strings>
+</ModelBehaviors>

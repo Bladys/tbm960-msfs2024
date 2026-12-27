@@ -1,0 +1,11 @@
+SP="/c/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad"; W="C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad"; M=karman; PY="$SP/venv/Scripts/python.exe"
+B52="/c/Program Files/Blender Foundation/Blender 5.2/blender.exe"; export BLENDER_SYSTEM_SCRIPTS="" PYTHONDONTWRITEBYTECODE=1 PYTHONIOENCODING=utf-8; O="--background --factory-startup --disable-autoexec -noaudio --offline-mode --python-exit-code 7"
+construit() { timeout 580 "$B52" $O --python "$W/fuselage/src/construire_fus.py" -- "$W/fuselage/travail/$M" brut modules=$1 nom=$2.blend $3 < /dev/null 2>&1 | grep -v "^$\|Blender 5\|quit" ; }
+controle() { "$B52" $O --python "$W/fuselage/src/controle_fus.py" -- "$W/fuselage/travail/$M/$1.blend" $M < /dev/null 2>&1 | grep -v "^$\|Blender 5\|quit"; }
+voir() { b=$1; shift; "$B52" $O --python "$W/fuselage/src/voir_fus.py" -- "$W/fuselage/travail/$M/$b.blend" "$W/fuselage/travail/$M/vues" "$@" < /dev/null 2>&1 | grep -v "^$\|Blender 5\|quit\|Fra:\|Saved"; }
+superpose() { cd "$SP/fuselage"; "$PY" superpose_fus.py travail/$M/vues $1 travail/$M/vues/$2 $3 $4; cd "/h/TBM 980/TBM 960"; }
+multi() { b=$1; shift; true; "$B52" $O --python "$W/fuselage/travail/$M/multi.py" -- "$W/fuselage/travail/$M/$b.blend" "$W/fuselage/travail/$M/vues" "$@" < /dev/null 2>&1 | grep -v "^$\|Blender 5\|quit\|Fra:\|Saved\|Deprec\|use_nodes\|RENDU\|Read blend"; true; }
+planche() { o=$1; n=$2; l=$3; shift 3; L=""; for i in "$@"; do L="$L $SP/fuselage/travail/karman/vues/$i.png"; done; "$PY" $SP/fuselage/travail/karman/planche.py $SP/fuselage/travail/karman/vues/$o.jpg $n $l $L; }
+fait() { construit $1 $2 $3 > $SP/fuselage/travail/karman/journal.txt; grep "module karman\|rror\|line \|DEFAUT" $SP/fuselage/travail/karman/journal.txt; ! grep -q "Error" $SP/fuselage/travail/karman/journal.txt; }
+foto() { b=$1; o=$2; shift 2; opt=""; while [ "$1" != "P" ]; do opt="$opt $1"; shift; done; shift; "$B52" $O --python "$W/fuselage/travail/karman/foto.py" -- "$W/fuselage/travail/$M/$b.blend" "$W/fuselage/travail/$M/vues" $opt P "$@" < /dev/null 2>&1 | grep -i "error\|line "; "$PY" "$W/fuselage/travail/karman/ref/compare.py" "$W/fuselage/travail/$M/vues" "$W/fuselage/travail/$M/vues/$o.jpg" "$@"; }
+export REFK="$W/fuselage/travail/karman/ref"

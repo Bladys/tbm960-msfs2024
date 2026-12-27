@@ -1,0 +1,681 @@
+<ModelBehaviors Compiled="True" Version="2" Revision="1">
+	<Components Count="24">
+		<Component ID="CONFIG">
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="OUVRANT_PORTE_CABINE">
+			<Components Count="1"/>
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="PORTE_CABINE_MESH" Node="PORTE_CABINE_MESH" OwnerID="1">
+			<InputEvents Count="1"/>
+			<PartIDs Count="1">
+				<PORTE_CABINE_MESH/>
+			</PartIDs>
+		</Component>
+		<Component ID="OUVRANT_PORTE_CABINE_2">
+			<Components Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="ESCALIER_MESH" Node="ESCALIER_MESH" OwnerID="3">
+			<InputEvents Count="1"/>
+			<PartIDs Count="1">
+				<ESCALIER_MESH/>
+			</PartIDs>
+		</Component>
+		<Component ID="OUVRANT_PORTE_PILOTE">
+			<Components Count="1"/>
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="PORTE_PILOTE_MESH" Node="PORTE_PILOTE_MESH" OwnerID="5">
+			<InputEvents Count="1"/>
+			<PartIDs Count="1">
+				<PORTE_PILOTE_MESH/>
+			</PartIDs>
+		</Component>
+		<Component ID="OUVRANT_PORTE_COFFRE">
+			<Components Count="1"/>
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="PORTE_SOUTE_MESH" Node="PORTE_SOUTE_MESH" OwnerID="7">
+			<InputEvents Count="1"/>
+			<PartIDs Count="1">
+				<PORTE_SOUTE_MESH/>
+			</PartIDs>
+		</Component>
+		<Component ID="OUVRANT_ISSUE_SECOURS">
+			<Components Count="1"/>
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="ISSUE_MESH" Node="ISSUE_MESH" OwnerID="9">
+			<InputEvents Count="1"/>
+			<PartIDs Count="1">
+				<ISSUE_MESH/>
+			</PartIDs>
+		</Component>
+		<Component ID="ECLAIRAGE_COFFRE">
+			<UpdateCodes Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="ECLAIRAGE_CABINE">
+			<UpdateCodes Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="TRAPPE_GPU_CLIC">
+			<Components Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="GPU_TRAPPE_MESH" Node="GPU_TRAPPE_MESH" OwnerID="13">
+			<InputEvents Count="1"/>
+			<PartIDs Count="1">
+				<GPU_TRAPPE_MESH/>
+			</PartIDs>
+		</Component>
+		<Component ID="TRAPPE_GPU_MOUVEMENT">
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="CABLE_GPU">
+			<Components Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="VISIBILITE_CABLE_GPU" Node="GPU_CABLE" OwnerID="16">
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="TRAPPE_OXYGENE">
+			<Components Count="1"/>
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="KARMAN_PORTE_OXY_MESH" Node="KARMAN_PORTE_OXY_MESH" OwnerID="18">
+			<UpdateCodes Count="1"/>
+			<InputEvents Count="1"/>
+			<PartIDs Count="1">
+				<KARMAN_PORTE_OXY_MESH/>
+			</PartIDs>
+		</Component>
+		<Component ID="DIRECTION">
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="PROFONDEUR">
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="COMPENSATEUR_LACET">
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="COMPENSATEUR_TANGAGE">
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+	</Components>
+	<Mouserects Count="7">
+		<MouseRect OwnerID="2" Lock="False" HighlightNodeId="PORTE_CABINE_MESH" LockFlagsTemporary="LeftSingle">
+			<Callback Type="CallbackCode">
+				<IMCodeInstances>
+					<IMDefault StringID="14611164184389862339"/>
+					<IMDrag StringID="8299078137020096774"/>
+				</IMCodeInstances>
+				<DragData/>
+			</Callback>
+			<IMCursorsInstances>
+				<IMDefault>
+					<Cursor>Hand</Cursor>
+				</IMDefault>
+				<IMDrag>
+					<Cursor>Hand</Cursor>
+				</IMDrag>
+			</IMCursorsInstances>
+			<IMMouseFlagsInstances>
+				<IMDefault>WheelUp+Unlock+Lock+WheelDown</IMDefault>
+				<IMDrag>WheelUp+Unlock+Lock+WheelDown</IMDrag>
+			</IMMouseFlagsInstances>
+			<IMTooltipsInstances>
+				<IMDefault>
+					<Animated>
+						<AnimCursor Max="0.000000">1.000000</AnimCursor>
+					</Animated>
+				</IMDefault>
+				<IMDrag>
+					<TTTitle>Porte de cabine</TTTitle>
+					<TooltipEntries>
+						<TooltipEntry>UNKNOWN_PORTE_CABINE</TooltipEntry>
+					</TooltipEntries>
+				</IMDrag>
+			</IMTooltipsInstances>
+		</MouseRect>
+		<MouseRect OwnerID="4" Lock="False" HighlightNodeId="ESCALIER_MESH" LockFlagsTemporary="LeftSingle">
+			<Callback Type="CallbackCode">
+				<IMCodeInstances>
+					<IMDefault StringID="15805481766422852670"/>
+					<IMDrag StringID="4234513606806661682"/>
+				</IMCodeInstances>
+				<DragData/>
+			</Callback>
+			<IMCursorsInstances>
+				<IMDefault>
+					<Cursor>Hand</Cursor>
+				</IMDefault>
+				<IMDrag>
+					<Cursor>Hand</Cursor>
+				</IMDrag>
+			</IMCursorsInstances>
+			<IMMouseFlagsInstances>
+				<IMDefault>WheelUp+Unlock+Lock+WheelDown</IMDefault>
+				<IMDrag>WheelUp+Unlock+Lock+WheelDown</IMDrag>
+			</IMMouseFlagsInstances>
+			<IMTooltipsInstances>
+				<IMDefault>
+					<Animated>
+						<AnimCursor Max="0.000000">1.000000</AnimCursor>
+					</Animated>
+				</IMDefault>
+				<IMDrag>
+					<TTTitle>Porte de cabine</TTTitle>
+					<TooltipEntries>
+						<TooltipEntry>UNKNOWN_PORTE_CABINE_2</TooltipEntry>
+					</TooltipEntries>
+				</IMDrag>
+			</IMTooltipsInstances>
+		</MouseRect>
+		<MouseRect OwnerID="6" Lock="False" HighlightNodeId="PORTE_PILOTE_MESH" LockFlagsTemporary="LeftSingle">
+			<Callback Type="CallbackCode">
+				<IMCodeInstances>
+					<IMDefault StringID="17090738965065413536"/>
+					<IMDrag StringID="6109123515202031973"/>
+				</IMCodeInstances>
+				<DragData/>
+			</Callback>
+			<IMCursorsInstances>
+				<IMDefault>
+					<Cursor>Hand</Cursor>
+				</IMDefault>
+				<IMDrag>
+					<Cursor>Hand</Cursor>
+				</IMDrag>
+			</IMCursorsInstances>
+			<IMMouseFlagsInstances>
+				<IMDefault>WheelUp+Unlock+Lock+WheelDown</IMDefault>
+				<IMDrag>WheelUp+Unlock+Lock+WheelDown</IMDrag>
+			</IMMouseFlagsInstances>
+			<IMTooltipsInstances>
+				<IMDefault>
+					<Animated>
+						<AnimCursor Max="0.000000">1.000000</AnimCursor>
+					</Animated>
+				</IMDefault>
+				<IMDrag>
+					<TTTitle>Porte pilote</TTTitle>
+					<TooltipEntries>
+						<TooltipEntry>UNKNOWN_PORTE_PILOTE</TooltipEntry>
+					</TooltipEntries>
+				</IMDrag>
+			</IMTooltipsInstances>
+		</MouseRect>
+		<MouseRect OwnerID="8" Lock="False" HighlightNodeId="PORTE_SOUTE_MESH" LockFlagsTemporary="LeftSingle">
+			<Callback Type="CallbackCode">
+				<IMCodeInstances>
+					<IMDefault StringID="5116833782374745556"/>
+					<IMDrag StringID="18369007257034073873"/>
+				</IMCodeInstances>
+				<DragData/>
+			</Callback>
+			<IMCursorsInstances>
+				<IMDefault>
+					<Cursor>Hand</Cursor>
+				</IMDefault>
+				<IMDrag>
+					<Cursor>Hand</Cursor>
+				</IMDrag>
+			</IMCursorsInstances>
+			<IMMouseFlagsInstances>
+				<IMDefault>WheelUp+Unlock+Lock+WheelDown</IMDefault>
+				<IMDrag>WheelUp+Unlock+Lock+WheelDown</IMDrag>
+			</IMMouseFlagsInstances>
+			<IMTooltipsInstances>
+				<IMDefault>
+					<Animated>
+						<AnimCursor Max="0.000000">1.000000</AnimCursor>
+					</Animated>
+				</IMDefault>
+				<IMDrag>
+					<TTTitle>Coffre avant</TTTitle>
+					<TooltipEntries>
+						<TooltipEntry>UNKNOWN_PORTE_COFFRE</TooltipEntry>
+					</TooltipEntries>
+				</IMDrag>
+			</IMTooltipsInstances>
+		</MouseRect>
+		<MouseRect OwnerID="10" Lock="False" HighlightNodeId="ISSUE_MESH" LockFlagsTemporary="LeftSingle">
+			<Callback Type="CallbackCode">
+				<IMCodeInstances>
+					<IMDefault StringID="7187549012447979791"/>
+					<IMDrag StringID="6130161230172438958"/>
+				</IMCodeInstances>
+				<DragData/>
+			</Callback>
+			<IMCursorsInstances>
+				<IMDefault>
+					<Cursor>Hand</Cursor>
+				</IMDefault>
+				<IMDrag>
+					<Cursor>Hand</Cursor>
+				</IMDrag>
+			</IMCursorsInstances>
+			<IMMouseFlagsInstances>
+				<IMDefault>WheelUp+Unlock+Lock+WheelDown</IMDefault>
+				<IMDrag>WheelUp+Unlock+Lock+WheelDown</IMDrag>
+			</IMMouseFlagsInstances>
+			<IMTooltipsInstances>
+				<IMDefault>
+					<Animated>
+						<AnimCursor Max="0.000000">1.000000</AnimCursor>
+					</Animated>
+				</IMDefault>
+				<IMDrag>
+					<TTTitle>Issue de secours</TTTitle>
+					<TooltipEntries>
+						<TooltipEntry>UNKNOWN_ISSUE_SECOURS</TooltipEntry>
+					</TooltipEntries>
+				</IMDrag>
+			</IMTooltipsInstances>
+		</MouseRect>
+		<MouseRect OwnerID="14" Lock="False" HighlightNodeId="GPU_TRAPPE_MESH" LockFlagsTemporary="LeftSingle">
+			<Callback Type="CallbackCode">
+				<IMCodeInstances>
+					<IMDefault StringID="4035178019619535718"/>
+					<IMDrag StringID="2052151125912816206"/>
+				</IMCodeInstances>
+				<DragData/>
+			</Callback>
+			<IMCursorsInstances>
+				<IMDefault>
+					<Cursor>Hand</Cursor>
+				</IMDefault>
+				<IMDrag>
+					<Cursor>Hand</Cursor>
+				</IMDrag>
+			</IMCursorsInstances>
+			<IMMouseFlagsInstances>
+				<IMDefault>WheelUp+Unlock+Lock+WheelDown</IMDefault>
+				<IMDrag>WheelUp+Unlock+Lock+WheelDown</IMDrag>
+			</IMMouseFlagsInstances>
+			<IMTooltipsInstances>
+				<IMDefault>
+					<Animated>
+						<AnimCursor Max="0.000000">1.000000</AnimCursor>
+					</Animated>
+				</IMDefault>
+				<IMDrag>
+					<TTTitle>Prise de parc</TTTitle>
+					<TooltipEntries>
+						<TooltipEntry>UNKNOWN_TRAPPE_GPU</TooltipEntry>
+					</TooltipEntries>
+				</IMDrag>
+			</IMTooltipsInstances>
+		</MouseRect>
+		<MouseRect OwnerID="19" Lock="False" HighlightNodeId="KARMAN_PORTE_OXY_MESH" LockFlagsTemporary="LeftSingle">
+			<Callback Type="CallbackCode">
+				<IMCodeInstances>
+					<IMDefault StringID="4118204323595707537"/>
+					<IMDrag StringID="15616961092434967197"/>
+				</IMCodeInstances>
+				<DragData/>
+			</Callback>
+			<IMCursorsInstances>
+				<IMDefault>
+					<Cursor>Hand</Cursor>
+				</IMDefault>
+				<IMDrag>
+					<Cursor>Hand</Cursor>
+				</IMDrag>
+			</IMCursorsInstances>
+			<IMMouseFlagsInstances>
+				<IMDefault>WheelUp+Unlock+Lock+WheelDown</IMDefault>
+				<IMDrag>WheelUp+Unlock+Lock+WheelDown</IMDrag>
+			</IMMouseFlagsInstances>
+			<IMTooltipsInstances>
+				<IMDefault>
+					<Animated>
+						<AnimCursor Max="0.000000">1.000000</AnimCursor>
+					</Animated>
+				</IMDefault>
+				<IMDrag>
+					<TTTitle>Oxygène</TTTitle>
+					<TooltipEntries>
+						<TooltipEntry>UNKNOWN_TRAPPE_OXYGENE</TooltipEntry>
+					</TooltipEntries>
+				</IMDrag>
+			</IMTooltipsInstances>
+		</MouseRect>
+	</Mouserects>
+	<Animations Count="10">
+		<Animation OwnerID="1" Name="PORTE_CABINE" Guid="{46066C80-C800-19E8-80F2-6473800D0569}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="9728329605868843598"/>
+			</Parameter>
+		</Animation>
+		<Animation OwnerID="5" Name="PORTE_PILOTE" Guid="{88A0DC00-E580-7B43-0008-DEE000BFC681}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="3704874819749290395"/>
+			</Parameter>
+		</Animation>
+		<Animation OwnerID="7" Name="PORTE_COFFRE" Guid="{C5715B00-4100-7255-8088-057300514460}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="3495062841664942255"/>
+			</Parameter>
+		</Animation>
+		<Animation OwnerID="9" Name="ISSUE_SECOURS" Guid="{DE93B800-AC00-F973-8025-DF32007E8DC0}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="9687145864361594084"/>
+			</Parameter>
+		</Animation>
+		<Animation OwnerID="15" Name="TRAPPE_GPU" Guid="{56357400-6B00-FAB4-CCEB-E103803A2875}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter Lag="60">
+				<Code StringID="1142480764525098855"/>
+			</Parameter>
+		</Animation>
+		<Animation OwnerID="18" Name="TRAPPE_OXYGENE" Guid="{C6DF2800-8780-40F8-00EC-BF75001E62A1}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="4743857840491654449"/>
+			</Parameter>
+		</Animation>
+		<Animation OwnerID="20" Name="GOUVERNE_DIRECTION" Guid="{8429D700-D380-1B0D-80B2-1751008EC6E9}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="6782586754560879906"/>
+			</Parameter>
+		</Animation>
+		<Animation OwnerID="21" Name="GOUVERNE_PROFONDEUR" Guid="{3FAB8940-14C0-2D33-00BF-F1CC00B02386}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="13159201416736749701"/>
+			</Parameter>
+		</Animation>
+		<Animation OwnerID="22" Name="COMPENSATEUR_DIRECTION" Guid="{364CEF80-A600-EBC0-0038-22FF00D15873}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="15944785048321693882"/>
+			</Parameter>
+		</Animation>
+		<Animation OwnerID="23" Name="COMPENSATEUR_PROFONDEUR" Guid="{018151EE-5D00-8DD5-0034-677000EA89BD}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="16432320648139693072"/>
+			</Parameter>
+		</Animation>
+	</Animations>
+	<VisibilityCodes Count="1">
+		<Visibility OwnerID="17">
+			<Parameter>
+				<Code StringID="12257383862508822937"/>
+			</Parameter>
+		</Visibility>
+	</VisibilityCodes>
+	<UpdateCodes Count="3">
+		<Update OwnerID="11" StringID="11068381408494622281" Frequency="2.000000"/>
+		<Update OwnerID="12" StringID="4935090968540138333" Frequency="2.000000"/>
+		<Update OwnerID="19" StringID="4075075747808246717" Frequency="30.000000"/>
+	</UpdateCodes>
+	<InputEvents>
+		<Instances Count="7">
+			<InputEvent OwnerID="2" ID="UNKNOWN_PORTE_CABINE">
+				<Tooltip Inop="False">
+					<TTDescription>COCKPIT.TOOLTIPSV3.ACTION.OPEN_CLOSE</TTDescription>
+					<TTValue/>
+					<Interaction>PRIMARY_DOWN</Interaction>
+					<Icon>PUSH</Icon>
+					<TTInteraction>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteraction>
+					<InteractionLockable>LOCK</InteractionLockable>
+					<IconLockable>PUSH</IconLockable>
+					<TTInteractionLockable>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteractionLockable>
+				</Tooltip>
+				<Value/>
+				<Inc>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Inc>
+				<Dec>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Dec>
+				<Set>
+					<Code StringID="11543196794924089147"/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Set>
+			</InputEvent>
+			<InputEvent OwnerID="4" ID="UNKNOWN_PORTE_CABINE_2">
+				<Tooltip Inop="False">
+					<TTDescription>COCKPIT.TOOLTIPSV3.ACTION.OPEN_CLOSE</TTDescription>
+					<TTValue/>
+					<Interaction>PRIMARY_DOWN</Interaction>
+					<Icon>PUSH</Icon>
+					<TTInteraction>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteraction>
+					<InteractionLockable>LOCK</InteractionLockable>
+					<IconLockable>PUSH</IconLockable>
+					<TTInteractionLockable>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteractionLockable>
+				</Tooltip>
+				<Value/>
+				<Inc>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Inc>
+				<Dec>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Dec>
+				<Set>
+					<Code StringID="11543196794924089147"/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Set>
+			</InputEvent>
+			<InputEvent OwnerID="6" ID="UNKNOWN_PORTE_PILOTE">
+				<Tooltip Inop="False">
+					<TTDescription>COCKPIT.TOOLTIPSV3.ACTION.OPEN_CLOSE</TTDescription>
+					<TTValue/>
+					<Interaction>PRIMARY_DOWN</Interaction>
+					<Icon>PUSH</Icon>
+					<TTInteraction>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteraction>
+					<InteractionLockable>LOCK</InteractionLockable>
+					<IconLockable>PUSH</IconLockable>
+					<TTInteractionLockable>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteractionLockable>
+				</Tooltip>
+				<Value/>
+				<Inc>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Inc>
+				<Dec>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Dec>
+				<Set>
+					<Code StringID="15697325523631290510"/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Set>
+			</InputEvent>
+			<InputEvent OwnerID="8" ID="UNKNOWN_PORTE_COFFRE">
+				<Tooltip Inop="False">
+					<TTDescription>COCKPIT.TOOLTIPSV3.ACTION.OPEN_CLOSE</TTDescription>
+					<TTValue/>
+					<Interaction>PRIMARY_DOWN</Interaction>
+					<Icon>PUSH</Icon>
+					<TTInteraction>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteraction>
+					<InteractionLockable>LOCK</InteractionLockable>
+					<IconLockable>PUSH</IconLockable>
+					<TTInteractionLockable>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteractionLockable>
+				</Tooltip>
+				<Value/>
+				<Inc>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Inc>
+				<Dec>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Dec>
+				<Set>
+					<Code StringID="3809355527315869649"/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Set>
+			</InputEvent>
+			<InputEvent OwnerID="10" ID="UNKNOWN_ISSUE_SECOURS">
+				<Tooltip Inop="False">
+					<TTDescription>COCKPIT.TOOLTIPSV3.ACTION.OPEN_CLOSE</TTDescription>
+					<TTValue/>
+					<Interaction>PRIMARY_DOWN</Interaction>
+					<Icon>PUSH</Icon>
+					<TTInteraction>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteraction>
+					<InteractionLockable>LOCK</InteractionLockable>
+					<IconLockable>PUSH</IconLockable>
+					<TTInteractionLockable>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteractionLockable>
+				</Tooltip>
+				<Value/>
+				<Inc>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Inc>
+				<Dec>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Dec>
+				<Set>
+					<Code StringID="5770340305891958128"/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Set>
+			</InputEvent>
+			<InputEvent OwnerID="14" ID="UNKNOWN_TRAPPE_GPU">
+				<Tooltip Inop="False">
+					<TTDescription>COCKPIT.TOOLTIPSV3.ACTION.OPEN_CLOSE</TTDescription>
+					<TTValue/>
+					<Interaction>PRIMARY_DOWN</Interaction>
+					<Icon>PUSH</Icon>
+					<TTInteraction>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteraction>
+					<InteractionLockable>LOCK</InteractionLockable>
+					<IconLockable>PUSH</IconLockable>
+					<TTInteractionLockable>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteractionLockable>
+				</Tooltip>
+				<Value/>
+				<Inc>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Inc>
+				<Dec>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Dec>
+				<Set>
+					<Code StringID="10698900013483543699"/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Set>
+			</InputEvent>
+			<InputEvent OwnerID="19" ID="UNKNOWN_TRAPPE_OXYGENE">
+				<Tooltip Inop="False">
+					<TTDescription>COCKPIT.TOOLTIPSV3.ACTION.OPEN_CLOSE</TTDescription>
+					<TTValue/>
+					<Interaction>PRIMARY_DOWN</Interaction>
+					<Icon>PUSH</Icon>
+					<TTInteraction>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteraction>
+					<InteractionLockable>LOCK</InteractionLockable>
+					<IconLockable>PUSH</IconLockable>
+					<TTInteractionLockable>COCKPIT.TOOLTIPSV3.INTERACTION_KEYBIND_HINT_BUTTON_ONLY</TTInteractionLockable>
+				</Tooltip>
+				<Value/>
+				<Inc>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Inc>
+				<Dec>
+					<Code/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Dec>
+				<Set>
+					<Code StringID="11385189675900097232"/>
+					<Parameters>
+						<Param StringID="10992749366997106479" Type="Float"/>
+					</Parameters>
+				</Set>
+			</InputEvent>
+		</Instances>
+		<Bindings/>
+	</InputEvents>
+	<Strings Count="35">
+		<8299078137020096774>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_CABINE_Set) g0 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_PORTE_CABINE_Set) g0 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_CABINE_Inc) g0 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_CABINE_Dec) g0 } :0</8299078137020096774>
+		<7187549012447979791>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_ISSUE_SECOURS_Set) g1 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_ISSUE_SECOURS_Set) g1 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_ISSUE_SECOURS_Inc) g1 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_ISSUE_SECOURS_Dec) g1 } :1</7187549012447979791>
+		<16432320648139693072>(A:ELEVATOR TRIM POSITION, degrees) neg s0 0 &lt; if{ l0 15 / } els{ l0 20 / } 50 * 50 + 0 max 100 min</16432320648139693072>
+		<18369007257034073873>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_COFFRE_Set) g0 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_PORTE_COFFRE_Set) g0 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_COFFRE_Inc) g0 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_COFFRE_Dec) g0 } :0</18369007257034073873>
+		<6782586754560879906>(A:RUDDER DEFLECTION PCT, percent) 100 + 2 /</6782586754560879906>
+		<10992749366997106479>p0</10992749366997106479>
+		<4743857840491654449>(L:1:TBM960_TRAPPE_OXYGENE_POSITION) 100 *</4743857840491654449>
+		<4234513606806661682>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_CABINE_2_Set) g0 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_PORTE_CABINE_2_Set) g0 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_CABINE_2_Inc) g0 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_CABINE_2_Dec) g0 } :0</4234513606806661682>
+		<11543196794924089147>p0 if{ (A:SIM ON GROUND, Bool) if{ (A:INTERACTIVE POINT GOAL:&apos;PorteCabine&apos;_n, Percent) ! 100 * (&gt;A:INTERACTIVE POINT GOAL:&apos;PorteCabine&apos;_n, Percent) } }</11543196794924089147>
+		<15805481766422852670>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_CABINE_2_Set) g1 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_PORTE_CABINE_2_Set) g1 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_CABINE_2_Inc) g1 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_CABINE_2_Dec) g1 } :1</15805481766422852670>
+		<11068381408494622281>(A:INTERACTIVE POINT OPEN:&apos;CoffreAvant&apos;_n, Percent) 3 &gt; sp0 l0 (L:1:TBM960_ECLAIRAGE_COFFRE, Bool) != if{ l0 (&gt;L:1:TBM960_ECLAIRAGE_COFFRE, Bool) &apos;CircuitCoffre&apos;_n l0 (&gt;K:2:LOGO_LIGHTS_SET) }</11068381408494622281>
+		<2052151125912816206>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_TRAPPE_GPU_Set) g0 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_TRAPPE_GPU_Set) g0 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_TRAPPE_GPU_Inc) g0 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_TRAPPE_GPU_Dec) g0 } :0</2052151125912816206>
+		<9728329605868843598>(A:INTERACTIVE POINT OPEN:&apos;PorteCabine&apos;_n, Percent)</9728329605868843598>
+		<4935090968540138333>(A:INTERACTIVE POINT OPEN:&apos;PorteCabine&apos;_n, Percent) 3 &gt; (A:INTERACTIVE POINT OPEN:&apos;PortePilote&apos;_n, Percent) 3 &gt; or sp0 l0 (L:1:TBM960_ECLAIRAGE_CABINE, Bool) != if{ l0 (&gt;L:1:TBM960_ECLAIRAGE_CABINE, Bool) &apos;CircuitCabine&apos;_n l0 (&gt;K:2:RECOGNITION_LIGHTS_SET) }</4935090968540138333>
+		<6109123515202031973>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_PILOTE_Set) g0 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_PORTE_PILOTE_Set) g0 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_PILOTE_Inc) g0 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_PILOTE_Dec) g0 } :0</6109123515202031973>
+		<4035178019619535718>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_TRAPPE_GPU_Set) g1 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_TRAPPE_GPU_Set) g1 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_TRAPPE_GPU_Inc) g1 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_TRAPPE_GPU_Dec) g1 } :1</4035178019619535718>
+		<1142480764525098855>(L:1:TBM960_TRAPPE_GPU_OUVERTE, Bool) 100 * (A:INTERACTIVE POINT OPEN:&apos;PriseParc&apos;_n, Percent) 0 &gt; 100 * max</1142480764525098855>
+		<5770340305891958128>p0 if{ (A:SIM ON GROUND, Bool) if{ (A:INTERACTIVE POINT GOAL:&apos;IssueSecours&apos;_n, Percent) ! 100 * (&gt;A:INTERACTIVE POINT GOAL:&apos;IssueSecours&apos;_n, Percent) } }</5770340305891958128>
+		<13159201416736749701>(A:ELEVATOR DEFLECTION PCT, percent) 100 + 2 /</13159201416736749701>
+		<15697325523631290510>p0 if{ (A:SIM ON GROUND, Bool) if{ (A:INTERACTIVE POINT GOAL:&apos;PortePilote&apos;_n, Percent) ! 100 * (&gt;A:INTERACTIVE POINT GOAL:&apos;PortePilote&apos;_n, Percent) } }</15697325523631290510>
+		<4118204323595707537>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_TRAPPE_OXYGENE_Set) g1 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_TRAPPE_OXYGENE_Set) g1 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_TRAPPE_OXYGENE_Inc) g1 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_TRAPPE_OXYGENE_Dec) g1 } :1</4118204323595707537>
+		<10698900013483543699>p0 if{ (A:SIM ON GROUND, Bool) if{ (L:1:TBM960_TRAPPE_GPU_OUVERTE, Bool) ! (&gt;L:1:TBM960_TRAPPE_GPU_OUVERTE, Bool) } }</10698900013483543699>
+		<12257383862508822937>(A:INTERACTIVE POINT OPEN:&apos;PriseParc&apos;_n, Percent) 75 &gt;</12257383862508822937>
+		<3704874819749290395>(A:INTERACTIVE POINT OPEN:&apos;PortePilote&apos;_n, Percent)</3704874819749290395>
+		<15616961092434967197>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_TRAPPE_OXYGENE_Set) g0 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_TRAPPE_OXYGENE_Set) g0 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_TRAPPE_OXYGENE_Inc) g0 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_TRAPPE_OXYGENE_Dec) g0 } :0</15616961092434967197>
+		<17090738965065413536>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_PILOTE_Set) g1 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_PORTE_PILOTE_Set) g1 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_PILOTE_Inc) g1 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_PILOTE_Dec) g1 } :1</17090738965065413536>
+		<6130161230172438958>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_ISSUE_SECOURS_Set) g0 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_ISSUE_SECOURS_Set) g0 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_ISSUE_SECOURS_Inc) g0 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_ISSUE_SECOURS_Dec) g0 } :0</6130161230172438958>
+		<3495062841664942255>(A:INTERACTIVE POINT OPEN:&apos;CoffreAvant&apos;_n, Percent)</3495062841664942255>
+		<15944785048321693882>(A:RUDDER TRIM, degrees) neg s0 0 &lt; if{ l0 9.5 / } els{ l0 13.5 / } 50 * 50 + 0 max 100 min</15944785048321693882>
+		<4075075747808246717>(L:1:TBM960_TRAPPE_OXYGENE_POSITION) (L:1:TBM960_TRAPPE_OXYGENE_OUVERTE) (L:1:TBM960_TRAPPE_OXYGENE_POSITION) - 0.7 (A:ANIMATION DELTA TIME, seconds) * min -0.7 (A:ANIMATION DELTA TIME, seconds) * max + (&gt;L:1:TBM960_TRAPPE_OXYGENE_POSITION)</4075075747808246717>
+		<14611164184389862339>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_CABINE_Set) g1 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_PORTE_CABINE_Set) g1 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_CABINE_Inc) g1 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_CABINE_Dec) g1 } :1</14611164184389862339>
+		<11385189675900097232>p0 if{ (L:1:TBM960_TRAPPE_OXYGENE_OUVERTE) ! s0 if{ (A:SIM ON GROUND, Bool) if{ l0 (&gt;L:1:TBM960_TRAPPE_OXYGENE_OUVERTE) } } els{ 1 if{ l0 (&gt;L:1:TBM960_TRAPPE_OXYGENE_OUVERTE) } } }</11385189675900097232>
+		<3809355527315869649>p0 if{ (A:SIM ON GROUND, Bool) if{ (A:INTERACTIVE POINT GOAL:&apos;CoffreAvant&apos;_n, Percent) ! 100 * (&gt;A:INTERACTIVE POINT GOAL:&apos;CoffreAvant&apos;_n, Percent) } }</3809355527315869649>
+		<5116833782374745556>(M:Event) &apos;Lock&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_COFFRE_Set) g1 } (M:Event) &apos;Unlock&apos; scmi 0 == if{ 0 (&gt;B:UNKNOWN_PORTE_COFFRE_Set) g1 } (M:Event) &apos;WheelUp&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_COFFRE_Inc) g1 } (M:Event) &apos;WheelDown&apos; scmi 0 == if{ 1 (&gt;B:UNKNOWN_PORTE_COFFRE_Dec) g1 } :1</5116833782374745556>
+		<9687145864361594084>(A:INTERACTIVE POINT OPEN:&apos;IssueSecours&apos;_n, Percent)</9687145864361594084>
+	</Strings>
+</ModelBehaviors>

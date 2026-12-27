@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>TBM 960 : hélice, moteur, capot, train avant et fuselage</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Visionneur 3D du TBM 960 : hélice Hartzell à cinq pales et son mécanisme, moteur PT6E-66XT et ses accessoires, capot, prise d'air et échappements, train avant et son mécanisme, fuselage avec ses portes, sa cabine et son empennage.">
+<style>
+:root{color-scheme:light;--encre:#141618;--noir:#17191b;--noir2:#25282b;--trait:#3b3f43;--craie:#f1efea;--gris:#b4b6b6;--rouge:#c8202f;--rouge2:#ff6a72;--or:#cba75f}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{position:relative;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) auto;background:#a8a59e;color:var(--encre);font:16px/1.4 Bahnschrift,"DIN Alternate","DIN Next","Roboto Condensed","Segoe UI",system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;border-radius:4px;min-height:40px;padding:0 12px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+[hidden]{display:none!important}
+#scene{position:relative;overflow:hidden;grid-area:1/1}
+#vue{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+#vue.saisi{cursor:grabbing}
+#cotes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cotes path{fill:none;stroke:#8d1420;stroke-width:1.6}
+#cotes .tirets{stroke-dasharray:7 5;stroke-width:1.2}
+#cotes text{font-size:16px;font-weight:600;fill:#8d1420}
+#cotes rect{fill:#dedbd4}
+header{position:absolute;left:max(24px,env(safe-area-inset-left));top:20px;pointer-events:none;max-width:calc(100% - 170px)}
+h1{font-size:clamp(26px,3.2vw,40px);line-height:1.05;font-weight:700;font-stretch:80%;letter-spacing:-.005em}
+header p{margin-top:12px;font-size:16px}
+header h1,header p{transition:opacity .25s;width:fit-content;background:rgb(206 203 195/.78);box-shadow:0 0 0 6px rgb(206 203 195/.78);border-radius:2px}
+header.efface h1,header.efface p{opacity:0}
+#sujets{display:flex;gap:2px;margin-top:12px;width:max-content;max-width:100%;pointer-events:auto;background:var(--noir);border-radius:4px;overflow:auto hidden;scrollbar-width:none}
+#sujets button{flex:none;color:var(--craie);border-radius:0;padding:0 15px;min-height:42px}
+#sujets button:hover{background:var(--noir2)}
+#sujets [aria-pressed=true]{background:var(--rouge);color:#fff}
+#ouvrir{position:absolute;z-index:4;right:16px;top:16px;background:var(--noir);color:var(--craie);padding:0 16px;min-height:44px}
+#ouvrir:hover,#replier:hover{background:var(--noir2)}
+#replier{position:absolute;right:16px;bottom:16px;background:var(--noir);color:var(--craie);padding:0 14px;font-size:15px}
+#bulle{position:absolute;left:0;top:0;background:var(--noir);color:var(--craie);padding:5px 10px;border-radius:4px;font-size:14px;pointer-events:none;white-space:nowrap;max-width:min(420px,90vw);overflow:hidden;text-overflow:ellipsis}
+#fiche{position:absolute;left:24px;bottom:20px;width:min(340px,calc(100% - 48px));background:var(--craie);border-radius:6px;padding:16px 18px 14px;box-shadow:0 10px 30px #0004}
+#fiche h2{font-size:19px;line-height:1.2;font-weight:600;padding-right:36px}
+#fiche dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:10px 0 12px;font-size:15px}
+#fiche dt{color:#5c5f61}
+#fiche .actions{display:flex;flex-wrap:wrap;gap:6px}
+#fiche .actions button{background:#dcd9d1;padding:0 13px}
+#fiche .actions button:hover{background:#cfcbc1}
+#fiche .actions [aria-pressed=true]{background:var(--rouge);color:#fff}
+#fermer{position:absolute;right:6px;top:6px;width:40px;padding:0;font-size:22px;line-height:1}
+#liste{grid-area:1/2;width:340px;background:var(--craie);display:flex;flex-direction:column;overflow:hidden}
+#liste .tete{padding:16px 16px 10px;display:grid;gap:10px}
+#liste .tete div{display:flex;justify-content:space-between;align-items:center}
+#liste h2{font-size:21px;font-weight:600}
+#cherche{width:100%;height:44px;border:1px solid #8c8e8d;border-radius:4px;background:#fff;padding:0 12px;font-size:16px}
+#defile{overflow:auto;padding:0 8px 16px;overscroll-behavior:contain}
+#defile h3{position:sticky;top:0;background:var(--craie);display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;padding:10px 0 4px 8px;z-index:1}
+#defile ul{list-style:none;padding:0}
+#defile li{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;border-radius:4px}
+#defile li:hover{background:#e2dfd7}
+#defile li.choisie{background:var(--rouge);color:#fff}
+#defile li>button:first-child{text-align:left;padding:7px 4px 7px 8px;line-height:1.25;font-size:15px}
+#defile small{display:block;font-size:13px;opacity:.72}
+.oeil{width:44px;height:40px;padding:0;display:grid;place-items:center}
+.oeil svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
+.oeil[aria-pressed=false]{opacity:.38}
+.oeil[aria-pressed=true] .barre{display:none}
+#pupitre{grid-area:2/1/3/3;background:var(--noir);color:var(--craie);display:grid;grid-template-columns:var(--colonnes);--colonnes:minmax(0,1.75fr) minmax(0,1.15fr) minmax(0,1fr);gap:0 clamp(20px,2.2vw,40px);padding:16px max(24px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+#onglets{display:none}
+#pupitre .bloc>*+.duo{margin-top:2px}
+[data-sujet=ensemble] #pupitre{--colonnes:minmax(0,1.6fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.15fr)}
+[data-sujet=moteur] #pupitre,[data-sujet=capot] #pupitre{--colonnes:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.2fr)}
+[data-sujet=train] #pupitre{--colonnes:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr)}
+[data-sujet=fuselage] #pupitre{--colonnes:minmax(0,1.9fr) minmax(0,1fr) minmax(0,.85fr) minmax(0,2fr)}
+[data-avion][data-sujet=ensemble] #pupitre{--colonnes:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr)}
+#b-pas{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 22px;align-items:center}
+#profil{width:132px;height:132px;display:block}
+#profil .axe{stroke:#6a6e72;stroke-width:1;stroke-dasharray:4 4}
+#profil .arc{fill:none;stroke:var(--rouge2);stroke-width:2.4}
+#profil .corde{stroke:var(--rouge2);stroke-width:1.4}
+#profil text{fill:var(--gris);font-size:13px}
+.ligne{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.ligne output{flex:none;font-variant-numeric:tabular-nums;color:var(--craie)}
+#v-pas{font-size:30px;line-height:1;font-weight:600}
+label,.titre{font-size:15px;color:var(--gris)}
+.boutons{display:flex;flex-wrap:wrap;gap:6px}
+.boutons button,.duo button{background:var(--noir2);padding:0 13px;font-size:15px}
+.boutons button:hover,.duo button:hover{background:#33373b}
+#pupitre [aria-pressed=true]{background:var(--rouge);color:#fff}
+#v-meca{font-size:14px;color:var(--gris);margin-top:8px;font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:6px}
+.duo.trois{grid-template-columns:1.25fr 1fr 1.15fr}.duo.trois button{padding:0 8px}
+.duo button:first-child{border-radius:4px 0 0 4px}.duo button:last-child{border-radius:0 4px 4px 0}
+#b-montage,#b-capot,#b-train{display:grid;align-content:start}
+#b-train{grid-template-columns:1fr 1fr;gap:2px 28px}
+#b-train .large{grid-column:1/-1}
+#b-fus{order:-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 22px;align-content:start}
+#b-fus .large,#b-gouv .large{grid-column:1/-1}
+#b-fus .ligne button{min-height:32px;padding:0;text-align:left;font-size:15px;color:var(--craie);line-height:1.2}
+#b-fus .ligne button:hover{text-decoration:underline;text-underline-offset:4px}
+#pupitre #b-fus .ligne [aria-pressed=true]{background:none;color:#fff;font-weight:600}
+#b-fus .ligne{align-items:center}#b-fus output,#b-gouv output{font-size:14px;color:var(--gris)}
+#b-gouv{display:grid;align-content:start}
+#v-faits{font-size:15px;line-height:1.45;color:var(--gris);margin-top:4px;text-wrap:balance}
+#b-vues{display:grid;align-content:start;gap:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:none;display:block;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--piste,linear-gradient(90deg,var(--craie) var(--p,0%),#4a4e52 var(--p,0%)))}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--piste,linear-gradient(90deg,var(--craie) var(--p,0%),#4a4e52 var(--p,0%)))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--craie);border:5px solid var(--rouge)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--craie);border:5px solid var(--rouge)}
+#pas{--piste:linear-gradient(90deg,var(--or) 0 30.2%,#d3d6d7 30.2%)}
+#attente{position:absolute;inset:0;display:grid;place-content:center;gap:12px;background:#a8a59e;text-align:center;padding:24px}
+#attente p{font-size:18px}
+#attente progress{width:min(320px,70vw);height:8px;appearance:none;border:0;border-radius:4px;overflow:hidden;background:#8b8881;justify-self:center}
+#attente progress::-webkit-progress-bar{background:#8b8881}#attente progress::-webkit-progress-value{background:var(--rouge)}#attente progress::-moz-progress-bar{background:var(--rouge)}
+@media(max-width:1080px){
+#pupitre{display:block;padding:0 16px max(12px,env(safe-area-inset-bottom))}
+#onglets{display:flex;gap:2px;margin:0 -16px 12px;background:#0f1011}
+#onglets button{flex:1;border-radius:0;min-height:46px;padding:0 4px;color:var(--gris)}
+#pupitre #onglets [aria-selected=true]{background:var(--noir);color:var(--craie);box-shadow:inset 0 3px var(--rouge)}
+#pupitre .bloc{display:none;min-height:176px}#pupitre .bloc.ouvert{display:grid}
+#liste{grid-area:1/1;width:min(340px,100%);justify-self:end;z-index:3;padding-top:68px;box-shadow:-8px 0 30px #0003}
+}
+@media(max-height:560px) and (min-width:600px) and (max-width:1080px){
+header p{display:none}
+#b-fus{grid-template-columns:repeat(2,minmax(0,1fr))}#b-train{grid-template-columns:1fr}#fiche{bottom:62px}
+body{grid-template:minmax(0,1fr)/minmax(0,1fr) auto}
+#pupitre{grid-area:1/2;overflow:auto;width:330px}#pupitre #onglets{position:sticky;top:0;z-index:1}
+#b-pas{grid-template-columns:92px minmax(0,1fr);gap:4px 14px}#profil{width:92px;height:92px}
+#b-pas .reg{display:contents}#b-pas .curseur{grid-column:2}#v-meca{grid-column:1/-1}
+#b-pas .boutons{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+#fiche .plus{display:none}
+#sujets button{padding:0 11px}
+}
+@media(max-width:560px){
+#b-fus{grid-template-columns:1fr}
+header{left:12px;top:12px;max-width:calc(100% - 24px)}header h1,header p{max-width:calc(100% - 100px)}header p{font-size:14px}#sujets{margin-top:9px}#sujets button{padding:0 12px;min-height:40px}
+#ouvrir{right:12px;top:12px}#replier{right:10px;bottom:10px}
+#b-pas{grid-template-columns:92px minmax(0,1fr);gap:4px 14px}#profil{width:92px;height:92px}
+#b-pas .boutons{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}#fiche .plus{display:none}#fiche dl{font-size:14px;margin:6px 0 9px}#v-meca{grid-column:1/-1}
+#b-pas .reg{display:contents}#b-pas .curseur{grid-column:2}
+.boutons button{flex:1 1 auto;padding:0 9px}
+#fiche{left:10px;bottom:62px;width:calc(100% - 20px);padding:12px 14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="scene">
+<canvas id="vue" tabindex="0" aria-label="Avion en trois dimensions. Glisser pour tourner autour, molette pour zoomer, clic sur une pièce pour l'identifier. Au clavier : flèches, plus et moins."></canvas>
+<svg id="cotes" hidden aria-hidden="true"></svg>
+<header><h1 id="titre">TBM 960</h1><p id="sous-titre">Hélice, moteur, capot, train avant et fuselage</p>
+<nav id="sujets" aria-label="Partie à examiner"><button data-sujet="ensemble" aria-pressed="true">Ensemble</button><button data-sujet="helice" aria-pressed="false">Hélice</button><button data-sujet="moteur" aria-pressed="false">Moteur</button><button data-sujet="capot" aria-pressed="false">Capot</button><button data-sujet="train" aria-pressed="false">Train avant</button><button data-sujet="fuselage" aria-pressed="false">Fuselage</button></nav></header>
+<button id="ouvrir" aria-expanded="false" aria-controls="liste">Pièces</button>
+<button id="replier" aria-expanded="true" aria-controls="pupitre">Masquer les commandes</button>
+<div id="bulle" hidden></div>
+<section id="fiche" hidden aria-live="polite">
+<h2 id="f-nom"></h2><button id="fermer" aria-label="Fermer la fiche">×</button><dl id="f-infos"></dl>
+<div class="actions"><button id="isoler" aria-pressed="false">Isoler</button><button id="masquer">Masquer</button><button id="cadrer">Cadrer</button><button id="ouvre" hidden>Ouvrir</button></div>
+</section>
+<div id="attente" role="status"><p id="a-texte">Préparation du modèle</p><progress id="a-barre" max="100" value="2"></progress></div>
+</main>
+<aside id="liste" hidden aria-label="Liste des pièces">
+<div class="tete"><div><h2>Pièces</h2><button id="tout">Tout afficher</button></div><input id="cherche" type="search" placeholder="Nom de pièce ou repère" aria-label="Chercher une pièce"></div>
+<div id="defile"></div>
+</aside>
+<section id="pupitre" aria-label="Commandes">
+<div id="onglets" role="tablist"><button role="tab" aria-selected="true" data-bloc="b-pas" data-pour="ensemble helice">Pas</button><button role="tab" aria-selected="false" data-bloc="b-capot" data-pour="ensemble moteur capot" id="o-capot">Capot</button><button role="tab" aria-selected="false" data-bloc="b-fus" data-pour="ensemble fuselage">Portes</button><button role="tab" aria-selected="false" data-bloc="b-gouv" data-pour="fuselage">Gouvernes</button><button role="tab" aria-selected="false" data-bloc="b-train" data-pour="train">Train</button><button role="tab" aria-selected="false" data-bloc="b-montage">Montage</button><button role="tab" aria-selected="false" data-bloc="b-vues">Vues</button></div>
+<div class="bloc ouvert" id="b-pas" data-pour="ensemble helice">
+<svg id="profil" viewBox="-66 -66 132 132" role="img" aria-label="Section de la pale à 762 mm du centre, orientée au calage choisi">
+<path class="axe" d="M-60 0H60M0 60V-60"/><path id="p-section" fill="#cfd3d5"/><path id="p-corde" class="corde"/><path id="p-arc" class="arc"/><text x="6" y="-54">avant</text>
+</svg>
+<div class="reg"><div class="curseur"><div class="ligne"><label for="pas">Pas des pales, <span id="v-nom">petit pas</span></label><output id="v-pas" for="pas">19,5°</output></div>
+<input type="range" id="pas" min="-9.3" max="86.1" step="0.1" value="19.5"></div>
+<div class="boutons"><button data-pas="-9.3">Inversion</button><button data-pas="19.5">Petit pas</button><button data-pas="86.1">Drapeau</button><button id="cycle" aria-pressed="false">Cycle complet</button></div>
+<p id="v-meca"></p></div>
+</div>
+<div class="bloc" id="b-capot" data-pour="ensemble moteur capot">
+<div class="duo" data-pour="ensemble" role="group" aria-label="Capot"><button data-capot="0" aria-pressed="true">Capot en place</button><button data-capot="1" aria-pressed="false">Capot retiré</button></div>
+<div class="duo" data-pour="moteur" role="group" aria-label="Autour du moteur"><button data-entour="1" aria-pressed="true">Avec ses accessoires</button><button data-entour="0" aria-pressed="false">Moteur seul</button></div>
+<div data-pour="ensemble capot"><div class="ligne"><label for="portes">Portes du capot</label><output id="v-portes" for="portes">fermées</output></div><input type="range" id="portes" min="0" max="100" value="0"></div>
+<div class="duo trois" data-pour="ensemble capot" role="group" aria-label="Peinture"><button data-livree="0" aria-pressed="true">Livrée 960</button><button data-livree="1" aria-pressed="false">Blanc</button><button data-livree="2" aria-pressed="false" title="NOIR_INTEGRAL : noir satiné">Tout noir</button></div>
+<div data-pour="moteur"><div class="ligne"><label for="bouchon">Bouchon d'huile</label><output id="v-bouchon" for="bouchon">fermé</output></div><input type="range" id="bouchon" min="0" max="100" value="0"></div>
+<p id="v-faits" data-pour="moteur capot"></p>
+</div>
+<div class="bloc" id="b-fus" data-pour="ensemble fuselage"></div>
+<div class="bloc" id="b-gouv" data-pour="fuselage"></div>
+<div class="bloc" id="b-train" data-pour="train">
+<div class="large"><div class="ligne"><label for="relevage">Relevage</label><output class="v-relevage" for="relevage"></output></div><input type="range" id="relevage" class="relevage" min="0" max="100" step="0.5" value="100"></div>
+<div class="boutons large"><button data-train="rentre">Rentré</button><button data-train="vol">Sorti, en vol</button><button data-train="pose">Avion posé</button><button id="manoeuvre" aria-pressed="false">Manœuvre en boucle</button></div>
+<div><div class="ligne"><label for="braquage">Direction</label><output id="v-braquage" for="braquage"></output></div><input type="range" id="braquage" min="-28" max="28" step="0.5" value="0"></div>
+<div><div class="ligne"><label for="enfonce">Amortisseur</label><output id="v-enfonce" for="enfonce"></output></div><input type="range" id="enfonce" min="0" max="100" value="0"></div>
+<div class="boutons large"><button id="roule" aria-pressed="false">Faire tourner la roue</button><button id="phare" aria-pressed="false">Allumer le phare</button></div>
+</div>
+<div class="bloc" id="b-montage">
+<div class="duo" data-pour="ensemble helice" role="group" aria-label="Cône"><button data-cone="0" aria-pressed="true">Cône en place</button><button data-cone="1" aria-pressed="false">Cône retiré</button></div>
+<div class="duo" data-pour="ensemble helice" role="group" aria-label="Finition du cône"><button data-poli="0" aria-pressed="true">Poli miroir</button><button data-poli="1" aria-pressed="false">Noir satiné</button></div>
+<div class="ligne"><label for="eclate">Vue éclatée</label><output id="v-eclate" for="eclate">0 %</output></div><input type="range" id="eclate" min="0" max="100" value="0">
+<div data-pour="ensemble"><div class="ligne"><label for="relevage2">Train avant</label><output class="v-relevage" for="relevage2"></output></div><input type="range" id="relevage2" class="relevage" min="0" max="100" step="0.5" value="100"></div>
+<div data-pour="ensemble fuselage" id="d-ecorche"><div class="ligne"><label for="ecorche">Vue intérieure</label><output id="v-ecorche" for="ecorche">coque entière</output></div><input type="range" id="ecorche" min="0" max="100" value="0"></div>
+<div data-pour="helice"><div class="ligne"><label for="coupe">Coupe du moyeu</label><output id="v-coupe" for="coupe">fermé</output></div><input type="range" id="coupe" min="0" max="160" step="2" value="0"></div>
+</div>
+<div class="bloc" id="b-vues">
+<div class="boutons" id="vues" role="group" aria-label="Points de vue"></div>
+<div class="boutons" role="group" aria-label="Affichage"><button id="tourne" data-pour="ensemble helice" aria-pressed="false">Rotation</button><button id="b-cotes" aria-pressed="false">Cotes</button><button id="mailles" aria-pressed="false">Maillage</button></div>
+</div>
+</section>
+<!--DONNEES-->
+<script>
+"use strict";
+{
+const META = /*META*/null, P = META.pieces, RAD = Math.PI / 180, B = META.beta;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const nb = (x, d = 1) => (Math.abs(x) < .5 * 10 ** -d ? 0 : x).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d }).replace("-", "\u2212");
+const coupeNom = l => l.split(/ : (?![^(]*\))/), maitre = i => P[i].m ?? i; P.forEach((p, i) => { p.s = [i] }); P.forEach((p, i) => { if (p.m !== undefined) P[p.m].s.push(i) });
+const borne = (x, a, b) => Math.min(b, Math.max(a, x)), calme = matchMedia("(prefers-reduced-motion:reduce)");
+const toile = $("#vue"), svg = $("#cotes"), bulle = $("#bulle");
+
+/* ------------------------------------------------------------------ matrices, colonnes d'abord */
+const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let l = 0; l < 4; l++) o[c * 4 + l] = a[l] * b[c * 4] + a[4 + l] * b[c * 4 + 1] + a[8 + l] * b[c * 4 + 2] + a[12 + l] * b[c * 4 + 3]; return o };
+const tra = (x, y, z) => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]);
+const rotZ = a => { const c = Math.cos(a), s = Math.sin(a); return new Float32Array([c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]) };
+const app = (m, v, w = 1) => [0, 1, 2, 3].map(i => m[i] * v[0] + m[4 + i] * v[1] + m[8 + i] * v[2] + m[12 + i] * w);
+const sous = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], plus = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+const sca = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], croix = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const uni = a => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l] };
+const regarde = (o, c, h) => { const z = uni(sous(o, c)), x = uni(croix(h, z)), y = croix(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -sca(x, o), -sca(y, o), -sca(z, o), 1]) };
+const perspective = (t, r, n, f) => new Float32Array([1 / (t * r), 0, 0, 0, 0, 1 / t, 0, 0, 0, 0, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0]);
+const ortho = (r, n, f) => new Float32Array([1 / r, 0, 0, 0, 0, 1 / r, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1]);
+
+/* ------------------------------------------------------------------ cinematique : memes formules que cotes.py */
+const pasUtile = b => borne(b, B.inversion, B.drapeau);
+const fourche = b => META.bras * Math.sin((B.milieu - pasUtile(b)) * RAD);
+const anneau = b => Math.max(0, fourche(b) - META.contact);
+const matPale = (k, b) => { const t = META.theta[k] * RAD, c = Math.cos(t), s = Math.sin(t), cb = Math.cos(b * RAD), sb = Math.sin(b * RAD); return new Float32Array([-s * cb, c * cb, sb, 0, s * sb, -c * sb, cb, 0, c, s, 0, 0, 0, 0, 0, 1]) };
+
+/* portes, tirants, bouchon d'huile : rotation autour d'un axe, memes lois que les animations du modele MSFS */
+const ART = META.articulations, IDENTITE = tra(0, 0, 0), lisse = ([a, b], x) => { const t = borne((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t) };
+const autour = (p, [x, y, z], g) => {
+  const c = Math.cos(g * RAD), s = Math.sin(g * RAD), k = 1 - c, m = [c + x * x * k, y * x * k + z * s, z * x * k - y * s, 0, x * y * k - z * s, c + y * y * k, z * y * k + x * s, 0, x * z * k + y * s, y * z * k - x * s, c + z * z * k, 0];
+  return new Float32Array([...m, p[0] - m[0] * p[0] - m[4] * p[1] - m[8] * p[2], p[1] - m[1] * p[0] - m[5] * p[1] - m[9] * p[2], p[2] - m[2] * p[0] - m[6] * p[1] - m[10] * p[2], 1]);
+};
+/* mouvement releve image par image : quaternion et deplacement de l'origine, interpoles entre deux releves */
+const releve = ({ p, s, q }, x) => {
+  let i = 0; while (i < s.length - 2 && x > s[i + 1]) i++; const f = borne((x - s[i]) / (s[i + 1] - s[i]), 0, 1), v = [0, 1, 2, 3, 4, 5, 6].map(k => q[i * 7 + k] * (1 - f) + q[i * 7 + 7 + k] * f), l = Math.hypot(v[0], v[1], v[2], v[3]), [a, b, c, w] = v.map(e => e / l);
+  const m = [1 - 2 * (b * b + c * c), 2 * (a * b + c * w), 2 * (a * c - b * w), 0, 2 * (a * b - c * w), 1 - 2 * (a * a + c * c), 2 * (b * c + a * w), 0, 2 * (a * c + b * w), 2 * (b * c - a * w), 1 - 2 * (a * a + b * b), 0];
+  return new Float32Array([...m, ...[0, 1, 2].map(k => p[k] + v[4 + k] - m[k] * p[0] - m[4 + k] * p[1] - m[8 + k] * p[2]), 1]);
+};
+const TR = META.train.axe ? META.train : null, COURSE = TR ? TR.detente + TR.ecrasement : 1;
+/* fuselage : ouvrants [cle, titre, duree en secondes] et gouvernes [cle, butee basse, butee haute] ; les etats s'appellent f_<cle> */
+const FU = META.fus || null, OUVRANTS = FU ? FU.ouvrants : [], GOUV = FU ? FU.gouvernes : [], degres = (g, x) => x < .5 ? g[1] * (1 - 2 * x) : g[2] * (2 * x - 1);
+/* grandeur que suit chaque mouvement ; la direction s'efface des que la jambe quitte sa position verrouillee */
+const VALEUR = { train: () => etat.sortie < 1 ? etat.sortie / 2 : .5 + (etat.enfonce + TR.detente) / COURSE / 2, braquage: () => etat.braquage * borne((etat.sortie - .7) / .3, 0, 1) };
+function articule(os) {
+  const a = ART[os]; if (!a) return null; const x = VALEUR[a.v] ? VALEUR[a.v]() : etat[a.v];
+  const m = a.q ? releve(a, x) : a.chemin ? mul(tra(...a.chemin.reduce((s, [i, j, k, ...t]) => plus(s, [i, j, k], lisse(t, x)), [0, 0, 0])), autour(a.p, a.a, a.g * lisse(a.t, x))) : autour(a.p, a.a, a.t ? a.g * lisse(a.t, x) : a.g * x);
+  const q = a.parent && articule(a.parent); return q ? mul(q, m) : m;
+}
+
+/* ------------------------------------------------------------------ etat */
+const etat = { beta: B.petit, eclate: 0, coupe: 0, cone: 0, spin: 0, recul: 0, cache: 0, porte: 0, capot: 0, bouchon: 0, sortie: 1, enfonce: 0, braquage: 0, roue: 0, phare: 0, ecorche: 0 }, but = { beta: B.petit, recul: 0, eclate: 0, coupe: 0, cone: 0, porte: 0, capot: 0, bouchon: 0, sortie: 1, enfonce: 0, braquage: 0, phare: 0, ecorche: 0 };
+for (const o of [etat, but]) { for (const [c] of OUVRANTS) o["f_" + c] = 0; for (const [c] of GOUV) o["f_" + c] = .5 }
+/* mouvements a vitesse constante : [etat, duree en secondes] */
+const DUREES = [["cone", 1.1], ["capot", 1.1], ["porte", 2.6], ["bouchon", 1.8], ["ecorche", 1.4], ...OUVRANTS.map(([c, , d]) => ["f_" + c, d]), ...GOUV.map(([c]) => ["f_" + c, 1.6])];
+const opt = { tourne: false, poli: 0, mailles: false, cotes: false, cycle: 0, choix: -1, survol: -1, isole: -1, sujet: "ensemble", livree: 0, entour: 1, roule: false, boucle: 0 }, caches = new Set();
+/* vues : azimut (positif du cote gauche de l'avion), hauteur, puis rayon et centre du cadre ; rayon 0 : cadre calcule sur les pieces visibles, ou sur
+   les seuls groupes cites ; porte, capot : reglages de la vue. eclate : recul du centre et du point de vue quand on regle la vue a la main */
+const PRISE = [24, -7, 13.5, [1, -15.5, -6], { capot: 0, spin: 0 }], TUBE = [122, 10, 17, [21, -1.5, -30], { capot: 0 }], HELICE = ["PALES", "MECANISME", "INTERNE", "CONE"];
+const SUJETS = {
+  ensemble: { titre: "Nez du TBM 960", sous: "Hélice, moteur, capot et train avant", g: [...HELICE, "MOTEUR", "ENTOURAGE", "CAPOT", "TRAIN"], eclate: [-30, 1.35, 80], spin: 18,
+    vues: { "Trois quarts": [42, 12], "Face": [0, 0, 0, null, { spin: 0 }], "Profil": [90, 2, 0, null, { spin: 0 }], "Arrière": [146, 14], "Prise d'air": PRISE, "Échappement": TUBE, "Portes ouvertes": [60, 17, 0, ["CAPOT", "CONE"], { porte: 1, capot: 0 }], "Train avant": [38, -4, 0, ["TRAIN"], { capot: 0, train: "pose" }], "Moteur": [56, 14, 0, ["MOTEUR", "ENTOURAGE", "CONE"], { capot: 1 }] } },
+  helice: { titre: "Hélice du TBM 960", sous: "Hartzell 5D31-NK366B1, cinq pales 86DB01B", g: HELICE, eclate: [24, .3, 34],
+    vues: { "Trois quarts": [-36, 13], "Face": [0, 0], "Profil": [-90, 0], "Arrière": [152, 12], "Moyeu": [-40, 20, 14.5, [0, .5, 3.5]], "Pale": [-14, 4, 21, [-.8, 27, 0]], "Pointe": [-14, 2, 7.5, [2.2, 40.6, 0]] } },
+  moteur: { titre: "Moteur du TBM 960", sous: "Pratt & Whitney Canada PT6E-66XT", g: ["MOTEUR", "ENTOURAGE"], eclate: [-50, 1.5, 80], faits: "Longueur 1\u202f727 mm, diamètre 482 mm, 242 kg à sec (certificat EASA). 667 kW (895 SHP) à l'hélice, régulée à 1\u202f925 tr/min.",
+    vues: { "Trois quarts": [52, 16], "Gauche": [90, 4], "Droite": [-90, 4], "Avant": [8, 6], "Dessus": [90, 76], "Arrière": [140, 26], "Réducteur": [48, 16, 13, [0, 0, -11]], "Accessoires": [72, 20, 18, [9, 0, -54]] } },
+  capot: { titre: "Capot du TBM 960", sous: "Prise d'air, échappements et portes", g: ["CAPOT"], eclate: [-20, 1.0, 60], faits: "Ouverture de la prise d'air : 476 mm de large, 152 mm de haut. Portes ouvertes à 86°, tenues par un tirant.",
+    vues: { "Trois quarts": [42, 12], "Face": [0, 0], "Profil": [90, 2], "Dessous": [38, -40], "Prise d'air": PRISE, "Échappement": TUBE, "Intérieur": [62, 20, 0, null, { porte: 1 }] } },
+  train: { titre: "Train avant du TBM 960", sous: "Atterrisseur relevable vers l'arrière, roue orientable, phare à diodes", g: ["TRAIN"], eclate: [0, .9, 60],
+    vues: { "Trois quarts": [36, 4, 0, null, { train: "pose" }], "Face": [0, 0, 0, null, { train: "pose" }], "Profil": [90, 0, 0, null, { train: "pose" }], "Arrière": [150, 6, 0, null, { train: "pose" }], "Dessous": [30, -48, 0, null, { train: "vol" }], "Phare": [16, 2, 6, TR ? TR.phare : [0, 0, 0], { train: "pose" }], "Roue": [64, 6, 12.5, TR ? TR.axe : [0, 0, 0], { train: "pose" }], "Mécanisme": [118, 16, 19, TR ? plus(TR.pivot, [0, -3, -4]) : [0, 0, 0], { train: "pose" }], "Rentré": [40, -34, 0, null, { train: "rentre" }] } }
+};
+const TOUTES = v => Object.fromEntries(OUVRANTS.map(([c]) => ["f_" + c, v]));
+if (FU) {
+  const FF = ["PEAU", "OUVRANTS", "CABINE", "EMPENNAGE", "EQUIPEMENTS"], [[x0, y0, z0], [x1, y1, z1]] = FU.tout, ferme = { fus: TOUTES(0), ecorche: 0 }, E = SUJETS.ensemble, porte = c => ({ fus: { ...TOUTES(0), ["f_" + c]: 1 }, ecorche: 0 });
+  Object.assign(E, { titre: "TBM 960", sous: "Avion complet, sans les ailes", g: [...E.g, ...FF], eclate: [-60, .55, 120], ombre: 250 });
+  E.vues = { "Trois quarts": [42, 10, 0, null, { ...ferme, porte: 0, capot: 0, train: "pose" }], "Face": [0, 0, 0, null, { spin: 0 }], "Profil": [90, 2, 0, null, { spin: 0 }], "Dessus": [90, 82], "Arrière": [146, 14], "Ventre": [58, -34], "Tout ouvert": [68, 16, 0, null, { fus: TOUTES(1), porte: 1, capot: 0, ecorche: 0, train: "pose" }], "Nez": [42, 10, 0, ["CAPOT", "CONE", "PALES"], { capot: 0 }], "Moteur": [56, 14, 0, ["MOTEUR", "ENTOURAGE", "CONE"], { capot: 1 }], "Train avant": [38, -4, 0, ["TRAIN"], { capot: 0, train: "pose" }], "Cabine": [-72, 24, 0, ["CABINE"], { ecorche: 1, fus: TOUTES(0) }] };
+  SUJETS.fuselage = { titre: "Fuselage du TBM 960", sous: "Portes, escaliers, coffre, trappes, antennes et empennage", g: FF, eclate: [-20, .55, 120], ombre: 230,
+    vues: { "Trois quarts": [48, 10, 0, null, ferme], "Gauche": [90, 2], "Droite": [-90, 2], "Dessus": [90, 82], "Dessous": [62, -38], "Porte de cabine": [74, 12, 62, [22, 2, -218], porte("cabine")], "Porte pilote": [64, 10, 44, [20, 4, -128], porte("pilote")], "Coffre avant": [66, 14, 30, [18, 2, -87], porte("soute")], "Prise de parc": [74, -6, 15, [17, -21, -69], porte("gpu")], "Issue de secours": [-76, 10, 40, [-25, 8, -190], porte("issue")], "Cabine": [-72, 24, 0, ["CABINE"], { ecorche: 1, fus: TOUTES(0) }], "Poste de pilotage": [-128, 34, 34, [0, 8, -112], { ecorche: 1, fus: TOUTES(0) }], "Empennage": [130, 14, 0, ["EMPENNAGE"], ferme], "Antennes du ventre": [40, -50, 62, [0, -18, -200], ferme] } };
+} else { delete SUJETS.fuselage; $$("#b-fus,#b-gouv,#d-ecorche,[data-bloc=b-fus],[data-bloc=b-gouv],[data-sujet=fuselage]").forEach(e => e.remove()) }
+if (!TR) { delete SUJETS.train; delete SUJETS.ensemble.vues["Train avant"]; if (!FU) SUJETS.ensemble.sous = "Hélice, moteur et capot" }
+const SU = () => SUJETS[opt.sujet], dansSujet = p => (SU().g.includes(p.g) && !(opt.sujet === "moteur" && !opt.entour && p.g !== "MOTEUR")) || (opt.sujet === "capot" && !!p.k);
+const cam = { az: 42, el: 12, r: 51, c: [0, -3, -20] }, vise = { ...cam, c: [...cam.c] };
+let sale = false, pret = false, avant = 0, W = 1, H = 1, dpr = 1;
+const reveille = () => { if (pret && !sale) { sale = true; requestAnimationFrame(image) } };
+
+/* ------------------------------------------------------------------ WebGL 2 */
+const gl = toile.getContext("webgl2", { antialias: true, alpha: false, stencil: true, powerPreference: "high-performance" });
+const SOMMET = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aP; layout(location=1) in float aW; layout(location=2) in vec2 aN; layout(location=3) in vec2 aT;
+uniform mat4 uVP,uM,uM2,uSpin,uOmbre; uniform vec3 uMin,uTaille; uniform float uGonfle; uniform vec2 uEcran,uUV;
+out vec3 vH,vP,vN; out vec2 vT; out vec4 vS;
+vec3 oct(vec2 e){vec3 v=vec3(e,1.-abs(e.x)-abs(e.y));if(v.z<0.)v.xy=(1.-abs(v.yx))*vec2(v.x>=0.?1.:-1.,v.y>=0.?1.:-1.);return normalize(v);}
+void main(){vec4 p=vec4(uMin+aP*uTaille,1.);vec4 h=mix(uM2*p,uM*p,aW);vec3 n=mat3(uM)*oct(aN);vec4 w=uSpin*h;
+vH=h.xyz;vP=w.xyz;vN=mat3(uSpin)*n;vT=aT*uUV.x+uUV.y;vS=uOmbre*vec4(vP+vN*.03,1.);gl_Position=uVP*w;
+if(uGonfle>0.){vec4 q=uVP*vec4(vN,0.);gl_Position.xy+=normalize(q.xy+1e-6)*uGonfle*gl_Position.w/uEcran*2.;}}`;
+const COUPE = `uniform vec4 uCoupe; uniform float uPlan;
+bool ote(vec3 h){return h.x<uPlan||uCoupe.w>0.&&dot(h.xy,uCoupe.xy)>0.&&dot(h.xy,uCoupe.zy*vec2(1.,1.))>0.;}
+uniform float uFondu; float bayer(vec2 p){ivec2 i=ivec2(p)&3;int m[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5);return(float(m[i.y*4+i.x])+.5)/16.;}
+void trie(vec3 h){if(ote(h))discard;if(uFondu>0.&&bayer(gl_FragCoord.xy)<uFondu)discard;}`;
+const COULEUR = `
+vec3 neutre(vec3 c){const float s=.76;float x=min(c.r,min(c.g,c.b));c-=x<.08?x-6.25*x*x:.04;float p=max(c.r,max(c.g,c.b));if(p<s)return c;float d=1.-s,n=1.-d*d/(p+d-s);c*=n/p;return mix(c,vec3(n),1.-1./(.15*(p-n)+1.));}
+vec3 srgb(vec3 c){c=clamp(c,0.,1.);return mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
+float grain(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))))-.5;}`;
+const FRAGMENT = `#version 300 es
+precision highp float; precision highp sampler2DShadow;
+in vec3 vH,vP,vN; in vec2 vT; in vec4 vS; out vec4 o;
+uniform sampler2D uCouleur,uRelief; uniform sampler2DShadow uCarte; uniform vec3 uOeil; uniform mat3 uEnv; uniform float uOuvert,uChoix,uTexel,uTamis,uVerre,uLueur,uBiais;
+${COUPE}${COULEUR}
+const vec3 CLE=vec3(-.5012,.6215,.6015);
+float boite(vec3 d,vec3 c,vec2 t,float s){float z=dot(d,c);if(z<=.02)return 0.;vec3 u=normalize(cross(vec3(0,1,0),c)),v=cross(c,u);vec2 p=abs(vec2(dot(d,u),dot(d,v))/z);
+ vec2 e=clamp((t+s-p)/(2.*s),0.,1.);e=e*e*(3.-2.*e);vec2 k=mix(vec2(1.),4.*t*s/((t+s)*(t+s)),step(t,vec2(s)));return e.x*e.y*k.x*k.y;}
+vec3 fond(vec3 d,float s){float w=.05+s;vec3 haut=mix(vec3(.60,.63,.67),vec3(1.10,1.12,1.15),smoothstep(-.1,.95,d.y));vec3 bas=mix(vec3(.21,.20,.19),vec3(.075,.07,.066),smoothstep(0.,.8,-d.y));return mix(bas,haut,smoothstep(-w,w,d.y+.04));}
+vec3 lampes(vec3 d,float s){return vec3(.93,.97,1.05)*5.0*boite(d,normalize(vec3(.93,.12,.36)),vec2(.11,.80),s)+vec3(1.)*5.5*boite(d,normalize(vec3(.22,.50,-.84)),vec2(.62,.20),s)+vec3(1.04,1.,.95)*3.2*boite(d,normalize(vec3(-.93,-.06,-.34)),vec2(.09,.70),s)+vec3(1.)*1.6*boite(d,normalize(vec3(.05,.985,.16)),vec2(.7,.45),s);}
+float ombre(){vec3 p=vS.xyz/vS.w*.5+.5;if(p.z>1.||any(lessThan(p.xy,vec2(0.)))||any(greaterThan(p.xy,vec2(1.))))return 1.;float a=6.2832*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),r=0.;
+ for(int i=0;i<12;i++){float f=float(i),q=sqrt((f+.5)/12.)*2.4*uTexel,t=a+f*2.39996;r+=texture(uCarte,vec3(p.xy+q*vec2(cos(t),sin(t)),p.z-uBiais));}return r/12.;}
+void main(){trie(vH);vec3 N=normalize(vN),V=normalize(uOeil-vP);
+if(!gl_FrontFacing)N=-N;
+vec4 k=texture(uCouleur,vT),m=texture(uRelief,vT);float bord=1.;if(uTamis>.5){bord=clamp((k.a-.33)/max(fwidth(k.a),.001)+.5,0.,1.);if(bord<.02)discard;k.a=1.;}
+vec3 dx=dFdx(vP),dy=dFdy(vP);vec2 ux=dFdx(vT),uy=dFdy(vT);vec3 px=cross(dy,N),py=cross(N,dx),T=px*ux.x+py*uy.x,S=px*ux.y+py*uy.y;float g=max(dot(T,T),dot(S,S));vec2 q=(m.rg*255.-128.)/127.;
+vec3 G=N;if(g>0.)N=normalize((T*q.x+S*q.y)*inversesqrt(g)+N*sqrt(max(0.,1.-dot(q,q))));
+float ru=clamp(m.b,.05,1.),me=m.a,ao=mix(k.a,1.,uOuvert);vec3 vx=dFdx(G),vy=dFdy(G);float al=ru*ru;al=sqrt(min(1.,al*al+min(.5*(dot(vx,vx)+dot(vy,vy)),.18)));
+float nv=clamp(dot(N,V),.001,1.);vec3 R=reflect(-V,N);float ho=clamp(1.+1.6*dot(R,G),0.,1.);vec3 n=uEnv*N,r=uEnv*R;float s=.012+1.25*al;
+float nl=max(dot(n,CLE),0.),om=nl>0.||dot(r,CLE)>0.?ombre():0.;
+vec3 F0=mix(vec3(.04),k.rgb,me);vec4 c=ru*vec4(-1.,-.0275,-.572,.022)+vec4(1.,.0425,1.04,-.04);float a4=min(c.x*c.x,exp2(-9.28*nv))*c.x+c.y;vec2 ab=vec2(-1.04,1.04)*a4+c.zw;vec3 F=F0*ab.x+ab.y;
+vec3 E=mix(vec3(.24,.23,.22),vec3(.80,.83,.87),n.y*.5+.5)*(.35+.65*ao)+vec3(.62)*max(dot(n,normalize(vec3(.93,.12,.36))),0.)*ao+vec3(.70)*max(dot(n,normalize(vec3(.22,.50,-.84))),0.)*ao;
+vec3 d=k.rgb*(1.-me)*(E*ao+vec3(1.75,1.70,1.62)*nl*om);
+float so=clamp(pow(nv+ao,exp2(-16.*ru-1.))-1.+ao,0.,1.)*ho*ho;
+vec3 e=(fond(r,s)+lampes(r,s))*so+vec3(1.04,1.,.95)*10.*boite(r,CLE,vec2(.40,.28),s)*om*ho;
+if(uVerre>0.){float f=.04+.96*pow(1.-nv,5.),a=clamp(uVerre+f,0.,1.);vec3 v=k.rgb*uVerre*.5+e*f;v=mix(v,vec3(.95,.045,.07)*.7,uChoix*.6);o=vec4(srgb(neutre(v)),max(a,uChoix*.5));return;}
+vec3 x=d+e*F+mix(k.rgb,vec3(1.,.985,.95),.6)*uLueur;x=mix(x,vec3(.95,.045,.07)*(.18+.9*dot(x,vec3(.3,.5,.2))+.35*pow(1.-nv,2.)),uChoix);
+o=vec4(srgb(neutre(x*.98))+grain(gl_FragCoord.xy)/255.,bord);}`;
+const PLAT = `#version 300 es
+precision highp float; in vec3 vH,vP,vN; in vec2 vT; in vec4 vS; out vec4 o; uniform vec4 uTeinte; uniform vec3 uOeil; uniform float uPortee;
+${COUPE}
+void main(){trie(vH);if(uPortee>0.){float z=clamp(distance(vP,uOeil)/uPortee,0.,.9999)*255.;o=vec4(uTeinte.xy,floor(z)/255.,fract(z));}else o=uTeinte;}`;
+/* la coupe : on compte les faces au-dela du plan (stencil), puis on hachure les points qui sont dans la matiere */
+const RAYON = `uniform vec4 uCoupe; uniform vec3 uOeilH; int face;
+bool sort(vec3 D,out float b){float a=0.;b=1e6;face=0;for(int i=0;i<2;i++){vec2 n=i==0?uCoupe.xy:uCoupe.zy;float c=dot(n,uOeilH.xy),d=dot(n,D.xy);if(d>0.)a=max(a,-c/d);else if(d<0.){if(-c/d<b){b=-c/d;face=i;}}else if(c<=0.)return false;}return b>a;}`;
+const COMPTE = `#version 300 es
+precision highp float; in vec3 vH,vP,vN; in vec2 vT; in vec4 vS; out vec4 o; ${RAYON}
+void main(){float b;if(!sort(vH-uOeilH,b)||b>=1.)discard;o=vec4(0.);}`;
+const TRANCHE = `#version 300 es
+precision highp float; out vec4 o; uniform mat3 uRayons; uniform mat4 uVPH; uniform vec2 uEcran; uniform vec3 uTrame; ${RAYON}
+void main(){vec3 D=uRayons*vec3(gl_FragCoord.xy/uEcran*2.-1.,1.);float b;if(!sort(D,b))discard;vec3 q=uOeilH+D*b;vec4 z=uVPH*vec4(q,1.);gl_FragDepth=clamp(z.z/z.w*.5+.5,0.,1.);
+float r=length(q.xy),s=(q.z*uTrame.x+r)*uTrame.y,w=length(vec2(dFdx(s),dFdy(s)))*.6,t=abs(fract(s)-.5),l=smoothstep(.16+w,.16-w,t);l=mix(l,.32,smoothstep(.3,.8,w));
+vec3 c=mix(vec3(.93,.91,.865),vec3(.965,.95,.915),float(face));o=vec4(mix(c,vec3(.77,.13,.18),l*.85+uTrame.z*.0),1.);if(uTrame.z>0.)o.rgb=mix(o.rgb,vec3(.92,.22,.28),uTrame.z);}`;
+const PLEIN = `#version 300 es
+void main(){gl_Position=vec4(vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.),1.,1.);}`;
+const FOND = `#version 300 es
+precision highp float; out vec4 o; uniform vec2 uEcran; ${COULEUR}
+void main(){vec2 p=gl_FragCoord.xy/uEcran;float r=length((p-vec2(.5,.56))*vec2(max(1.,uEcran.x/uEcran.y),1.)*vec2(.80,1.));vec3 c=mix(vec3(.800,.788,.760),vec3(.520,.510,.488),smoothstep(0.,1.05,r));o=vec4(c+grain(gl_FragCoord.xy)/255.,1.);}`;
+const RANGE = `#version 300 es
+precision highp float; out vec4 o; uniform sampler2D uSource; uniform vec2 uEcran; uniform vec4 uVoie; void main(){o=vec4(dot(texture(uSource,gl_FragCoord.xy/uEcran),uVoie));}`;
+
+/* halo d'un phare allume : carre tourne vers l'oeil, ajoute a l'image, cache par ce qui passe devant */
+const COIN = `#version 300 es
+uniform mat4 uVP; uniform vec3 uC,uX,uY; uniform float uR; out vec2 q; void main(){q=vec2(float(gl_VertexID&1)*2.-1.,float(gl_VertexID>>1)*2.-1.);gl_Position=uVP*vec4(uC+(uX*q.x+uY*q.y)*uR,1.);}`;
+const HALO = `#version 300 es
+precision highp float; in vec2 q; out vec4 o; uniform float uI;
+void main(){float r=length(q);if(r>=1.)discard;float b=1.-r;o=vec4(vec3(1.,.985,.95)*uI*(.85*exp(-r*r*26.)+.16*b*b*b/(.05+r)),0.);}`;
+
+const programme = (v, f) => {
+  const p = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(x)); gl.attachShader(p, x) }
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p));
+  const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n) } return { p, u };
+};
+let prog, tex = {}, carte, fbo, choixFbo, vide, reduit = 0; const TO = 2048;
+
+const octets = el => { const t = el.textContent.trim(); el.remove(); if (Uint8Array.fromBase64) return Uint8Array.fromBase64(t); const s = atob(t), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a };
+const pause = () => new Promise(r => setTimeout(r));
+const avance = (v, t) => { $("#a-barre").value = v; if (t) $("#a-texte").textContent = t; return pause() };
+
+/* sommets de 16 octets : ecarts d'un sommet au suivant, octets bas puis hauts ; indices : distance au prochain sommet neuf */
+let tampon;
+const relie = (p, sb, eb) => { const a = gl.createVertexArray(), o = p.v[0] * 16; gl.bindVertexArray(a); gl.bindBuffer(gl.ARRAY_BUFFER, sb); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, eb); [[3, gl.UNSIGNED_SHORT, 0], [1, gl.UNSIGNED_SHORT, 6], [2, gl.SHORT, 8], [2, gl.UNSIGNED_SHORT, 12]].forEach(([n, t, d], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, t, true, 16, o + d) }); return a };
+async function geometrie(b) {
+  const d = new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer()), n = META.sommets, m = META.indices, S = new Uint16Array(n * 8), I = new Uint16Array(m);
+  for (let k = 0; k < 8; k++) { const o = 2 * n * k; for (const p of P) { let v = 0; for (let i = p.v[0], f = i + p.v[1]; i < f; i++) { const z = d[o + i] | d[o + n + i] << 8; v = v + (z >>> 1 ^ -(z & 1)) & 65535; S[i * 8 + k] = v } } }
+  for (const p of P) { let h = 0; for (let i = p.i[0], f = i + p.i[1]; i < f; i++) { const c = d[16 * n + i] | d[16 * n + m + i] << 8; I[i] = h - c; if (!c) h++ } }
+  const sb = gl.createBuffer(), ib = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ARRAY_BUFFER, sb); gl.bufferData(gl.ARRAY_BUFFER, S, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW);
+  tampon = { sb, I }; for (const p of P) p.vao = [relie(p, sb, ib)]; gl.bindVertexArray(null);
+}
+/* aretes des triangles, preparees au premier affichage du maillage */
+function aretes() {
+  if (!tampon.I) return; const { sb, I } = tampon, L = []; let n = 0;
+  for (const p of P) {
+    const t = p.i[1], o = p.i[0], k = new Uint32Array(t); for (let q = 0; q < t; q += 3) for (let j = 0; j < 3; j++) { const a = I[o + q + j], b = I[o + q + (j + 1) % 3]; k[q + j] = a < b ? a * 65536 + b : b * 65536 + a } k.sort();
+    const u = new Uint16Array(t * 2); let m = 0; for (let i = 0; i < t; i++) if (!i || k[i] !== k[i - 1]) { u[m++] = k[i] >>> 16; u[m++] = k[i] & 65535 } p.w = [n, m]; n += m; L.push(u.subarray(0, m));
+  }
+  const tout = new Uint16Array(n), ab = gl.createBuffer(); let o = 0; for (const u of L) { tout.set(u, o); o += u.length }
+  gl.bindVertexArray(null); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ab); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, tout, gl.STATIC_DRAW); for (const p of P) p.vao[1] = relie(p, sb, ab); gl.bindVertexArray(null); tampon.I = null;
+}
+
+async function bitmap(id, t) {
+  const b = new Blob([octets($("#tex-" + id))], { type: "image/webp" }), o = { colorSpaceConversion: "none", premultiplyAlpha: "none" };
+  try { const im = await createImageBitmap(b, o); if (!t || im.width <= t) return im; im.close(); return await createImageBitmap(b, { ...o, resizeWidth: t, resizeHeight: t, resizeQuality: "high" }) } catch { return createImageBitmap(b) }
+}
+const envoie = (cible, fmt, im) => { gl.bindTexture(gl.TEXTURE_2D, cible); gl.texImage2D(gl.TEXTURE_2D, 0, fmt, gl.RGBA, gl.UNSIGNED_BYTE, im) };
+const regle = (f, a, bord = gl.CLAMP_TO_EDGE) => { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, f); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, a); for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, w, bord) };
+/* couleur + occlusion dans une texture, relief (x, y) + rugosite + metal dans l'autre ; modele : jeu qui partage la meme occlusion et le meme relief */
+async function atlas(pre, t, dit, modele) {
+  const VOIES = { occlusion: ["c", 3], nx: ["r", 0], ny: ["r", 1], rugosite: ["r", 2], metal: ["r", 3] }, T = { c: gl.createTexture(), r: gl.createTexture() }, taille = {}, f = gl.createFramebuffer(), tmp = gl.createTexture();
+  const noms = ["couleur", "rugosite", "metal", ...(modele ? [] : ["occlusion", "nx", "ny"])], lit = n => n && bitmap(pre + "-" + n, t); let suite = lit(noms[0]);
+  const verse = (source, voie, nom) => {
+    const [ou, v] = VOIES[nom], n = taille[ou], un = i => [0, 1, 2, 3].map(j => +(i === j)); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, T[ou], 0); gl.viewport(0, 0, n, n); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.colorMask(...un(v).map(Boolean));
+    gl.useProgram(prog.range.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, source); gl.uniform1i(prog.range.u.uSource, 0); gl.uniform2f(prog.range.u.uEcran, n, n); gl.uniform4f(prog.range.u.uVoie, ...un(voie)); gl.bindVertexArray(vide); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.colorMask(true, true, true, true); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  };
+  for (let i = 0; i < noms.length; i++) {
+    const im = await suite; suite = lit(noms[i + 1]);
+    if (!i) { envoie(T.c, gl.SRGB8_ALPHA8, im); regle(gl.NEAREST, gl.NEAREST); taille.c = im.width }
+    else { if (!taille.r) { taille.r = modele?.n ?? im.width; gl.bindTexture(gl.TEXTURE_2D, T.r); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, taille.r, taille.r, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); regle(gl.NEAREST, gl.NEAREST) } envoie(tmp, gl.RGBA8, im); regle(gl.LINEAR, gl.LINEAR); verse(tmp, 0, noms[i]) }
+    im.close(); if (dit) await dit();
+  }
+  if (modele) { verse(modele.c, 3, "occlusion"); verse(modele.r, 0, "nx"); verse(modele.r, 1, "ny") }
+  gl.deleteFramebuffer(f); gl.deleteTexture(tmp); const an = gl.getExtension("EXT_texture_filter_anisotropic");
+  for (const x of [T.c, T.r]) { gl.bindTexture(gl.TEXTURE_2D, x); gl.generateMipmap(gl.TEXTURE_2D); regle(gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR, "GF".includes(pre) ? gl.REPEAT : gl.CLAMP_TO_EDGE); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT))) }
+  return { c: T.c, r: T.r, n: taille.r };
+}
+
+/* matiere sans image : un seul point de couleur */
+const uni1 = (fmt, v) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, fmt, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(v)); regle(gl.NEAREST, gl.NEAREST); return t };
+async function prepare() {
+  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); vide = gl.createVertexArray();
+  prog = { forme: programme(SOMMET, FRAGMENT), compte: programme(SOMMET, COMPTE), tranche: programme(PLEIN, TRANCHE), plat: programme(SOMMET, PLAT), fond: programme(PLEIN, FOND), range: programme(PLEIN, RANGE), halo: programme(COIN, HALO) };
+  await avance(8, "Lecture de la géométrie"); await geometrie(octets($("#geo")));
+  const petit = Math.min(screen.width, screen.height) < 700 || (navigator.deviceMemory || 8) < 4 || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096; let k = 0; const total = 1 + META.jeux.reduce((n, j) => n + (j[1] ? 3 : 6), 0), dit = () => avance(12 + 86 * ++k / total, "Chargement des textures"); reduit = petit ? 1024 : 0;
+  await dit(); for (const [l, base, mini] of META.jeux) tex[l] = await atlas(l, petit ? mini : 0, dit, base && tex[base]);
+  for (const [l, c, m] of [["V", [150, 158, 160, 255], [128, 128, 14, 0]], ["VH", [14, 28, 64, 255], [128, 128, 14, 0]], ["L", [240, 236, 224, 255], [128, 128, 70, 0]], ["Z", [240, 238, 230, 255], [128, 128, 60, 0]]]) tex[l] = { c: uni1(gl.SRGB8_ALPHA8, c), r: uni1(gl.RGBA8, m) };
+  carte = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, carte); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, TO, TO, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null); regle(gl.LINEAR, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+  fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, carte, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
+  choixFbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, choixFbo); for (const [f, a] of [[gl.RGBA8, gl.COLOR_ATTACHMENT0], [gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]]) { const b = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, b); gl.renderbufferStorage(gl.RENDERBUFFER, f, 1, 1); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, a, gl.RENDERBUFFER, b) }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+}
+
+/* ------------------------------------------------------------------ pose de chaque piece */
+const doux = t => t * t * (3 - 2 * t), CHAMP = 24 * RAD;
+/* etendue du modele, vue eclatee comprise : profondeur de la camera et limites du deplacement */
+const ETENDUE = Math.max(...P.map(p => p.lo[2] + p.t[2])) - Math.min(...P.map(p => p.lo[2])), LOIN = Math.max(330, ETENDUE * 1.15 + 60);
+/* axe de l'helice : tourne de 3 deg vers la droite de l'avion et de 1 deg vers le bas */
+const CALAGE = new Float32Array(META.calage), DECALAGE = (() => { const m = CALAGE, r = new Float32Array(16); for (let i = 0; i < 3; i++) { for (let j = 0; j < 3; j++) r[4 * j + i] = m[4 * i + j]; r[12 + i] = -(m[4 * i] * m[12] + m[4 * i + 1] * m[13] + m[4 * i + 2] * m[14]) } r[15] = 1; return r })(), tourH = () => mul(CALAGE, rotZ(etat.spin)), detour = () => mul(rotZ(-etat.spin), DECALAGE);
+const estCone = p => p.g === "CONE", estCapot = p => p.g === "CAPOT", deHelice = p => HELICE.includes(p.g), tourne = p => deHelice(p) || p.os === "ARBRE", sansCapot = () => opt.sujet === "ensemble" ? etat.capot : 0;
+const visible = i => { const p = P[i], j = maitre(i); return opt.isole >= 0 ? opt.isole === j : dansSujet(p) && !caches.has(j) && !(estCone(p) && etat.cone >= .999) && !(estCapot(p) && sansCapot() >= .999) && !(etat.f_gpu < .7 && p.n.startsWith("GPU_CABLE")) };
+const fondu = p => opt.isole >= 0 ? 0 : estCone(p) ? borne((etat.cone - .5) / .5, 0, 1) : estCapot(p) ? borne((sansCapot() - .4) / .6, 0, 1) : 0;
+function matrices(p, k) {
+  if (!deHelice(p)) { const cable = ART[p.os + "_A"], q = etat.eclate + (estCapot(p) && opt.isole < 0 ? 24 * doux(sansCapot()) / (Math.hypot(...p.e) || 1) : 0), a = articule(p.os), d = tra(p.e[0] * q, p.e[1] * q, p.e[2] * q), m = a ? mul(d, a) : d; return [m, cable ? mul(d, articule(p.os + "_A")) : m] }
+  const b = pasUtile(etat.beta), mp = p.pale ? matPale(k, p.os === "PALE" ? b : B.milieu) : null, t = etat.eclate, e = p.pale ? app(mp, p.e, 0) : p.e;
+  const d = [e[0] * t, e[1] * t, e[2] * t + (estCone(p) && opt.isole < 0 ? 30 * doux(etat.cone) : 0)], pose = z => mul(tra(d[0], d[1], d[2] + z), mp || tra(0, 0, 0)), f = fourche(b), a = anneau(b);
+  if (p.os === "RESSORT") return [pose(f), pose(0)]; if (p.os === "RESSORT_BETA") return [pose(a), pose(0)];
+  const m = pose(p.os === "FOURCHE" ? f : p.os === "BETA" ? a : 0); return [m, m];
+}
+function camera() {
+  const t = etat.eclate, [dz, ke] = SU().eclate, c = [cam.c[0], cam.c[1], cam.c[2] + dz * t], a = cam.az * RAD, e = cam.el * RAD, h = Math.tan(CHAMP / 2), ra = W / H, hc = etat.cache, d = cam.r * (1 + ke * t) * (1 + .16 * etat.recul) / Math.sin(Math.atan(h * Math.min(1 - hc, ra)));
+  const o = plus(c, [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)], d), v = regarde(o, c, [0, 1, 0]), pj = perspective(h, ra, Math.max(1, d - LOIN * .6), d + LOIN); pj[9] = -hc;
+  return { o, c, d, v, vp: mul(pj, v), h, ra, hc };
+}
+function commun(p, u, K, spin) {
+  const a = etat.coupe / 2 * RAD, on = etat.coupe > .5 && opt.sujet !== "moteur" && opt.sujet !== "capot" ? 1 : 0; p.spin = spin; u.uFondu && gl.uniform1f(u.uFondu, 0);
+  p.angle = [-Math.cos(a), Math.sin(a), Math.cos(a), on]; u.uCoupe && gl.uniform4f(u.uCoupe, 0, 0, 0, 0); u.uPlan && gl.uniform1f(u.uPlan, -1e6); u.uGonfle && gl.uniform1f(u.uGonfle, 0); u.uEcran && gl.uniform2f(u.uEcran, W, H);
+}
+function trace(p, i, u, prg, mode, avantK) {
+  gl.uniform3fv(u.uMin, p.lo); gl.uniform3fv(u.uTaille, p.t); gl.uniformMatrix4fv(u.uSpin, false, tourne(p) ? prg.spin : IDENTITE); u.uUV && gl.uniform2f(u.uUV, ...(p.u || [1, 0])); gl.bindVertexArray(p.vao[mode === gl.LINES ? 1 : 0]);
+  u.uCoupe && gl.uniform4f(u.uCoupe, ...(p.c && prg.angle[3] ? prg.angle : [0, 0, 0, 0])); u.uFondu && gl.uniform1f(u.uFondu, fondu(p)); u.uPlan && gl.uniform1f(u.uPlan, p.x && etat.ecorche > .001 && opt.isole < 0 ? -34 * (1 - etat.ecorche) : -1e6);
+  for (let k = 0; k < (p.pale ? 5 : 1); k++) { const [m, n] = matrices(p, k); gl.uniformMatrix4fv(u.uM, false, m); gl.uniformMatrix4fv(u.uM2, false, n); avantK && avantK(k); const [o, c] = mode === gl.LINES ? p.w : p.i; gl.drawElements(mode, c, gl.UNSIGNED_SHORT, o * 2) }
+}
+
+function rendu() {
+  const K = camera(), spin = tourH(), az = cam.az * RAD, ca = Math.cos(az), sa = Math.sin(az);
+  /* le studio tourne avec le point de vue : l'helice reste toujours bien eclairee */
+  const env = new Float32Array([ca, 0, sa, 0, 1, 0, -sa, 0, ca]), L = [-.5012, .6215, .6015], dir = [L[0] * ca + L[2] * sa, L[1], -L[0] * sa + L[2] * ca];
+  const rayon = Math.min((SU().ombre || 62) + SU().eclate[2] * etat.eclate, Math.max(9, K.d * K.h * Math.max(1, K.ra) * 1.15)), centre = K.c, recule = Math.max(180, rayon * 1.6), vpL = mul(ortho(rayon, 1, 2.2 * recule), regarde(plus(centre, dir, recule), centre, [0, 1, 0]));
+  gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.STENCIL_TEST);
+  let q = prog.plat; gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, TO, TO); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(q.p); gl.uniformMatrix4fv(q.u.uVP, false, vpL); commun(q, q.u, K, spin); gl.uniform1f(q.u.uPortee, 0);
+  gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2.2, 5); P.forEach((p, i) => { if (visible(i) && p.a !== "V" && fondu(p) < .5) trace(p, i, q.u, q, gl.TRIANGLES) }); gl.disable(gl.POLYGON_OFFSET_FILL);
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clear(gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT); gl.depthMask(false); gl.disable(gl.DEPTH_TEST);
+  gl.useProgram(prog.fond.p); gl.uniform2f(prog.fond.u.uEcran, W, H); gl.bindVertexArray(vide); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthMask(true); gl.enable(gl.DEPTH_TEST);
+
+  const oH = app(detour(), K.o); if (opt.mailles) { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1) }
+  q = prog.forme; const u = q.u, teinte = i => maitre(i) === opt.choix ? .62 : maitre(i) === opt.survol ? (estCapot(P[i]) ? .10 : .28) : 0; let jeu, lueur = 0; gl.useProgram(q.p); gl.uniformMatrix4fv(u.uVP, false, K.vp); commun(q, u, K, spin); gl.uniformMatrix4fv(u.uOmbre, false, vpL); gl.uniformMatrix3fv(u.uEnv, false, env);
+  gl.uniform3fv(u.uOeil, K.o); gl.uniform1f(u.uOuvert, borne(etat.eclate * 1.6, 0, .8)); gl.uniform1f(u.uTexel, 1 / TO); gl.uniform1f(u.uBiais, .24 / (2.2 * recule)); gl.uniform1f(u.uVerre, 0); gl.uniform1f(u.uLueur, 0); gl.uniform1i(u.uCouleur, 0); gl.uniform1i(u.uRelief, 1); gl.uniform1i(u.uCarte, 2); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, carte);
+  const peint = (p, i) => {
+    const a_ = p.a === "V" && p.n.startsWith("VITRE_HUBLOT") ? "VH" : p.a, l_ = META.livrees[opt.livree][a_], t = tex[l_ && tex[l_] ? l_ : a_ === "C" && opt.poli ? "P" : a_];
+    if (t !== jeu) { jeu = t; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t.c); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t.r); const ta = p.a === "G" || p.a === "e" || p.a === "i" || p.a === "j"; gl.uniform1f(u.uTamis, ta ? 1 : 0); gl[ta ? "enable" : "disable"](gl.SAMPLE_ALPHA_TO_COVERAGE) } const lu = p.lu || p.a === "L" || p.a === "Z" ? 5 * etat.phare : 0; if (lu !== lueur) gl.uniform1f(u.uLueur, lueur = lu); gl.uniform1f(u.uChoix, teinte(i)); trace(p, i, u, q, gl.TRIANGLES);
+  };
+  P.forEach((p, i) => { if (visible(i) && p.a !== "V") peint(p, i) }); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+  if (prog.forme.angle[3]) {
+    const an = prog.forme.angle, v = K.v, ax = i => [v[i], v[4 + i], v[8 + i]], x = ax(0), y = ax(1), z = ax(2), inv = detour(), col = (a, k) => app(inv, a.map(e => e * k), 0).slice(0, 3); gl.enable(gl.STENCIL_TEST);
+    const cy = col(y, K.h), rayons = new Float32Array([...col(x, K.h * K.ra), ...cy, ...plus(col(z, -1), cy, -K.hc)]), vph = mul(K.vp, spin);
+    P.forEach((p, i) => {
+      if (!visible(i) || p.c !== 1) return; const [m] = matrices(p, 0), d = [m[12], m[13], m[14]], c = prog.compte, h = prog.tranche;
+      gl.useProgram(c.p); gl.uniformMatrix4fv(c.u.uVP, false, K.vp); gl.uniformMatrix4fv(c.u.uSpin, false, spin); gl.uniform1f(c.u.uGonfle, 0); gl.uniform4f(c.u.uCoupe, ...an); gl.uniform3f(c.u.uOeilH, oH[0], oH[1], oH[2]);
+      gl.uniform3fv(c.u.uMin, p.lo); gl.uniform3fv(c.u.uTaille, p.t); gl.uniformMatrix4fv(c.u.uM, false, m); gl.uniformMatrix4fv(c.u.uM2, false, m);
+      gl.disable(gl.DEPTH_TEST); gl.colorMask(false, false, false, false); gl.stencilFunc(gl.ALWAYS, 0, 255); gl.stencilOpSeparate(gl.BACK, gl.KEEP, gl.KEEP, gl.INCR_WRAP); gl.stencilOpSeparate(gl.FRONT, gl.KEEP, gl.KEEP, gl.DECR_WRAP);
+      gl.bindVertexArray(p.vao[0]); gl.drawElements(gl.TRIANGLES, p.i[1], gl.UNSIGNED_SHORT, p.i[0] * 2);
+      gl.useProgram(h.p); gl.uniformMatrix3fv(h.u.uRayons, false, rayons); gl.uniformMatrix4fv(h.u.uVPH, false, vph); gl.uniform2f(h.u.uEcran, W, H); gl.uniform4f(h.u.uCoupe, ...an); gl.uniform3f(h.u.uOeilH, oH[0], oH[1], oH[2]); gl.uniform3f(h.u.uTrame, i % 2 ? 1 : -1, [3.2, 4.4, 5.6][i % 3], teinte(i));
+      gl.enable(gl.DEPTH_TEST); gl.colorMask(true, true, true, true); gl.stencilFunc(gl.NOTEQUAL, 0, 255); gl.stencilOp(gl.ZERO, gl.ZERO, gl.ZERO); gl.bindVertexArray(vide); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    });
+    gl.disable(gl.STENCIL_TEST);
+  }
+  /* vitres : apres tout le reste, de la plus lointaine a la plus proche, sans masquer ce qui est derriere */
+  const vitres = P.map((p, i) => i).filter(i => P[i].a === "V" && visible(i)); if (vitres.length) {
+    const loin = i => { const [m] = matrices(P[i], 0), c = app(m, P[i].lo.map((x, j) => x + P[i].t[j] / 2)); return Math.hypot(...sous(c, K.o)) }, od = vitres.map(i => [loin(i), i]).sort((a, b) => b[0] - a[0]);
+    q = prog.forme; gl.useProgram(q.p); jeu = null; gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); for (const [, i] of od) { gl.uniform1f(u.uVerre, P[i].n.startsWith("VITRE_HUBLOT") ? .62 : .10); peint(P[i], i) } gl.uniform1f(u.uVerre, 0); gl.depthMask(true); gl.disable(gl.BLEND);
+  }
+  if (etat.phare > .01) P.forEach((p, i) => {
+    if (!p.lu || !visible(i)) return; const [m] = matrices(p, 0), c = app(m, p.lo.map((x, j) => x + p.t[j] / 2)).slice(0, 3), d = uni(app(m, TR.faisceau, 0)), w = uni(sous(K.o, c)), k = borne(sca(d, w), 0, 1); if (k < .05) return;
+    const h = prog.halo, x = [K.v[0], K.v[4], K.v[8]], y = [K.v[1], K.v[5], K.v[9]]; gl.useProgram(h.p); gl.uniformMatrix4fv(h.u.uVP, false, K.vp); gl.uniform3fv(h.u.uC, plus(c, w, 1.6)); gl.uniform3fv(h.u.uX, x); gl.uniform3fv(h.u.uY, y);
+    gl.uniform1f(h.u.uR, 4 + 9 * k * k); gl.uniform1f(h.u.uI, etat.phare * k * k * borne((Math.hypot(...sous(K.o, c)) - 14) / 95, .07, 1)); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.bindVertexArray(vide); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.depthMask(true); gl.disable(gl.BLEND);
+  });
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0); gl.disable(gl.POLYGON_OFFSET_FILL);
+  if (opt.mailles) {
+    aretes(); q = prog.plat; gl.useProgram(q.p); gl.uniformMatrix4fv(q.u.uVP, false, K.vp); commun(q, q.u, K, spin); gl.uniform1f(q.u.uPortee, 0); gl.uniform4f(q.u.uTeinte, 1, .46, .22, .22 + .4 * borne(14 / cam.r, 0, 1)); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    P.forEach((p, i) => { if (visible(i)) trace(p, i, q.u, q, gl.LINES) }); gl.disable(gl.BLEND);
+  }
+  gl.bindVertexArray(null); if (opt.cotes) dessineCotes(K, spin);
+}
+
+/* piece et point sous le curseur : rendu d'un seul pixel */
+function pointe(x, y) {
+  const K = camera(), spin = tourH(), q = prog.plat, px = Math.floor(x * dpr), py = Math.floor(H - 1 - y * dpr), portee = K.d + LOIN, r = new Uint8Array(4);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, choixFbo); gl.viewport(-px, -py, W, H); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(q.p); gl.uniformMatrix4fv(q.u.uVP, false, K.vp); commun(q, q.u, K, spin); gl.uniform1f(q.u.uPortee, portee); gl.uniform3fv(q.u.uOeil, K.o);
+  P.forEach((p, i) => { if (visible(i)) trace(p, i, q.u, q, gl.TRIANGLES, k => gl.uniform4f(q.u.uTeinte, (i + 1 & 255) / 255, (i + 1 >> 8 | k << 4) / 255, 0, 0)) });
+  gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, r); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindVertexArray(null); const n = r[0] | (r[1] & 15) << 8; if (!n) return null;
+  const z = (r[2] + r[3] / 255) / 255 * portee, nx = 2 * x * dpr / W - 1, ny = 1 - 2 * y * dpr / H - K.hc, v = K.v, d = uni([0, 1, 2].map(i => v[i * 4] * nx * K.h * K.ra + v[i * 4 + 1] * ny * K.h - v[i * 4 + 2]));
+  return { i: maitre(n - 1), k: r[1] >> 4, p: plus(K.o, d, z) };
+}
+
+/* ------------------------------------------------------------------ cotes principales ; releve : ne rien tracer, rendre seulement les points a faire tenir dans le cadre */
+function dessineCotes(K, spin, releve) {
+  const w = W / dpr, h = H / dpr, pr = p => { const q = app(K.vp, p); return [(q[0] / q[3] * .5 + .5) * w, (.5 - q[1] / q[3] * .5) * h] }, f = p => p.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join("");
+  const ligne = (...p) => f(p.map(pr)), R = META.rayon + 14 * etat.eclate, [a0, a1, rc] = META.cone, t = etat.eclate, prof = Math.abs(Math.cos(cam.az * RAD)) < .35; let o = "", x = "";
+  const texte = (p, v, dx = 0) => { const q = pr(p); x += `<text x="${(q[0] + dx).toFixed(1)}" y="${(q[1] + 5.5).toFixed(1)}" text-anchor="${dx < 0 ? "end" : dx > 0 ? "start" : "middle"}">${v}</text>` };
+  /* cote de a vers b, decalee de d par rapport aux points mesures */
+  const cote = (a, b, d, v, k = .5) => {
+    const A = plus(a, d), B = plus(b, d); if (releve) return void releve.push(plus(a, d, 1.12), plus(b, d, 1.12)); const [p, q] = [pr(A), pr(B)], g = Math.atan2(q[1] - p[1], q[0] - p[0]), fl = (m, g) => `M${m[0] + 9 * Math.cos(g + .35)} ${m[1] + 9 * Math.sin(g + .35)}L${m[0]} ${m[1]}L${m[0] + 9 * Math.cos(g - .35)} ${m[1] + 9 * Math.sin(g - .35)}`;
+    o += `<path class="tirets" d="${ligne(a, plus(a, d, 1.12))}${ligne(b, plus(b, d, 1.12))}"/><path d="${ligne(A, B)}${fl(p, g)}${fl(q, g + Math.PI)}"/>`; texte(plus(A, sous(B, A), k), v);
+  };
+  const su = opt.sujet, plie = t < .02, face = Math.abs(Math.cos(cam.az * RAD)) > .4, cote_ = Math.abs(Math.sin(cam.az * RAD)) > .4, mm = (v, d = 0) => nb(v * 25.4, d) + " mm", po = (v, d = 1) => nb(v, d) + " in";
+  const note = (l, n, v) => { if (releve) return void releve.push(n); o += `<path d="${ligne(l, n)}"/>`; texte(n, v, pr(n)[0] < pr(l)[0] ? -8 : 8) };
+  if (su === "helice" || su === "ensemble") {
+    o += `<path class="tirets" d="${ligne(...Array.from({ length: 97 }, (_, i) => [R * Math.cos(i * Math.PI / 48), R * Math.sin(i * Math.PI / 48), 0]))}"/>`;
+    if (plie) prof ? cote([0, -R, 0], [0, R, 0], [0, 0, su === "helice" ? -22 : 34], "Ø 2,311 m (91 in)", su === "helice" ? .8 : .32) : cote([-R, 0, 0], [R, 0, 0], [0, -R - 2.5, 0], "Ø 2,311 m (91 in), diamètre balayé");
+  }
+  if (su === "helice") {
+    if (etat.cone < .02 && plie) { cote([0, 0, a0], [0, 0, a1], prof ? [0, -rc - 7, 0] : [rc + 8, 0, 0], `Cône ${mm(a1 - a0)}`); prof ? cote([0, -rc, a0], [0, rc, a0], [0, 0, -8], `Ø ${mm(rc * 2)}`) : cote([-rc, 0, a0], [rc, 0, a0], [0, -rc - 5, 0], `Ø ${mm(rc * 2)}`) }
+    const m = mul(spin, matPale(0, pasUtile(etat.beta))); note(app(m, [-6, 0, 30 + 14 * t]), app(m, [9, 0, 30 + 14 * t]), "Calage mesuré à 762 mm (30 in)");
+  }
+  if (su === "ensemble" && plie && !(FU && cam.r > 60)) {
+    if (cote_ && etat.cone < .02) { cote([0, -rc, a0], [0, -rc, a1], [0, prof ? -26 : -20, 0], `Cône ${mm(a1 - a0)}`); if (etat.capot < .02 && etat.porte < .02) cote([0, 17, META.joint], [0, 17, a1], [0, prof ? 12 : 9, 0], "Cône et capot : " + nb((a1 - META.joint) * .0254, 2) + " m", .3) }
+  }
+  if (su === "moteur" && plie) {
+    const z1 = -3.66, z0 = z1 - 67.98, d = 9.485, y = opt.entour ? -28 : -19; if (cote_) cote([0, -d, z0], [0, -d, z1], [0, y + d, 0], `Longueur ${mm(z1 - z0)} (${po(z1 - z0, 2)})`);
+    prof ? cote([0, -d, -38], [0, d, -38], [0, 0, 44], `Ø ${mm(2 * d)} (18,97 in)`, .9) : cote([-d, 0, -38], [d, 0, -38], [0, 21, 0], `Ø ${mm(2 * d)} (18,97 in)`);
+  }
+  if (su === "capot" && plie) {
+    const [l2, hh, hb, , , yb] = META.bouche, z = -6.16, c = META.capot, e = META.echappement;
+    if (face) { cote([-l2, yb - hb, z], [l2, yb - hb, z], [0, -5.5, 0], `Prise d'air : ${mm(2 * l2)} (${po(2 * l2)})`); const s_ = Math.sin(cam.az * RAD) < -.1 ? -1 : 1; cote([s_ * l2, yb - hb, z], [s_ * l2, yb + hh, z], [s_ * 5.5, 0, 0], `${mm(hh + hb)} (${po(hh + hb)})`) }
+    if (cam.r > 17) { if (cote_) cote([0, c[0][1], META.joint], [0, c[0][1], c[1][2]], [0, -7, 0], `Longueur ${mm(c[1][2] - META.joint)}`); else cote([c[0][0], 0, -60], [c[1][0], 0, -60], [0, c[1][1] + (etat.porte > .02 ? 30 : 6), 0], `Largeur au joint : ${mm(c[1][0] - c[0][0])}`) }
+    if (cote_ && cam.r > 14) { const s_ = Math.sin(cam.az * RAD) < 0 ? -1 : 1; note(s_ > 0 ? [25.1, 2.9, -28.2] : [-25.3, 2.9, -30.6], [s_ * 29, 10.5, s_ > 0 ? -36 : -38], "Sortie d'échappement : 194 × 156 mm") }
+  }
+  if (su === "train" && plie && TR) {
+    const [, ya, za] = TR.axe, posee = etat.sortie > .999 && Math.abs(etat.enfonce) < .05, R_ = 6.94, dv = etat.enfonce;
+    if (posee) {
+      if (cam.r > 17) { if (cote_) { cote([0, ya - R_, za], [0, ya + R_, za], [0, 0, 15], `Pneu 5.00-5 : Ø ${mm(2 * R_)} (${po(2 * R_)})`); cote([0, TR.sol, TR.pivot[2]], [0, TR.pivot[1], TR.pivot[2]], [0, 0, -26], `Pivot à ${mm(TR.pivot[1] - TR.sol)} du sol`) } else { cote([0, TR.sol, za], [0, 0, za], [22, 0, 0], `Axe d'hélice à ${nb(-TR.sol * .0254, 3)} m du sol`); cote([-2.46, ya, za], [2.46, ya, za], [0, -11, 0], `Pneu : ${mm(4.92)}`) } }
+      if (cam.r > 9) note(TR.phare, plus(TR.phare, [face ? 9 : 0, 5, 8]), "Phare à diodes, glace Ø 110 mm");
+    }
+  }
+  if (FU && (su === "fuselage" || su === "ensemble") && plie && cam.r > 60) {
+    const [[, y0, z0], [, y1, z1]] = FU.tout, [[lx0], [lx1]] = FU.largeur, [[px0, , pz0], [px1, py1]] = FU.plan, sol = TR ? TR.sol : y0 - 6, m2 = (v, d = 2) => nb(v * .0254, d) + " m", nez = su === "ensemble" ? a1 : z1;
+    if (cote_) { cote([0, sol, z0], [0, sol, nez], [0, -16, 0], (su === "ensemble" ? "Longueur " : "Fuselage et empennage : ") + m2(nez - z0)); cote([0, sol, z0], [0, y1, z0], [0, 0, -22], `Sommet de dérive à ${m2(y1 - sol - Math.tan(.85 * RAD) * 338)} du sol`) }
+    else { cote([lx0, 0, -200], [lx1, 0, -200], [0, sol - 14, 0], `Largeur du fuselage : ${m2(lx1 - lx0)}`); cote([px0, y1, pz0], [px1, y1, pz0], [0, 12, 0], `Plan horizontal : ${m2(px1 - px0)}`) }
+  }
+  if (releve) return; svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.innerHTML = o + x;
+  for (const e of $$("text", svg)) { const b = e.getBBox(), dx = borne(b.x, 10, w - b.width - 10) - b.x, dy = borne(b.y, 8, h - b.height - 8) - b.y, r = document.createElementNS(svg.namespaceURI, "rect"); for (const [k, v] of Object.entries({ x: b.x - 7, y: b.y - 3, width: b.width + 14, height: b.height + 6, rx: 3, transform: `translate(${dx} ${dy})` })) r.setAttribute(k, v); e.setAttribute("transform", `translate(${dx} ${dy})`); e.before(r) }
+}
+
+/* ------------------------------------------------------------------ boucle : on ne dessine que si quelque chose bouge */
+let enCours = false;
+function image(t) {
+  const dt = Math.min(.05, (t - avant) / 1000 || .016), net = calme.matches; clearTimeout(repos); if (enCours) cadence(t - avant); if (dpr !== echelle) taille(); avant = t; sale = false; let suite = false;
+  const vers = (o, c, b, v, e) => { const d = b - o[c]; if (Math.abs(d) < e || net) o[c] = b; else { o[c] += d * (1 - Math.exp(-v * dt)); suite = true } };
+  if (opt.cycle) { opt.cycle += dt; const p = (opt.cycle - 1e-3) % 12 / 12, s = p < .5 ? p * 2 : 2 - p * 2, d = B.drapeau, i = B.inversion; but.beta = etat.beta = d + (i - d) * doux(borne((s - .06) / .88, 0, 1)); suite = true; affichePas() }
+  else if (etat.beta !== but.beta) { const d = but.beta - etat.beta, v = 55 * dt; if (Math.abs(d) <= v || net) etat.beta = but.beta; else { etat.beta += Math.sign(d) * v; suite = true } affichePas() }
+  vers(etat, "eclate", but.eclate, 9, .001); vers(etat, "coupe", but.coupe, 9, .2); vers(etat, "recul", but.recul, 9, .002); vers(etat, "cache", cacheFiche, 11, .002);
+  for (const [c, duree] of DUREES) if (etat[c] !== but[c]) { const d = but[c] - etat[c], v = dt / duree; if (Math.abs(d) <= v || net) etat[c] = but[c]; else { etat[c] += Math.sign(d) * v; suite = true } REGLES[c] ? affiche(c) : c.startsWith("f_") && afficheFus(c) }
+  /* train : l'amortisseur se detend avant que la jambe ne rentre, et ne s'enfonce qu'une fois la jambe sortie */
+  if (TR) {
+    if (opt.boucle) { const f = etat.sortie === but.sortie && etat.enfonce === (but.sortie < 1 ? -TR.detente : but.enfonce); if (f && (opt.boucle += dt) > 1.2) { opt.boucle = 1e-3; but.sortie = +(but.sortie < .5); but.enfonce = -TR.detente } suite = true }
+    const rampe = (c, b, v) => { const d = b - etat[c]; if (Math.abs(d) <= v * dt || net) etat[c] = b; else { etat[c] += Math.sign(d) * v * dt } suite = true; afficheTrain() };
+    if (but.sortie < 1 && etat.sortie === 1 && etat.enfonce !== -TR.detente) rampe("enfonce", -TR.detente, 5); else if (etat.sortie !== but.sortie) rampe("sortie", but.sortie, 1 / 5.5); else if (etat.sortie === 1 && etat.enfonce !== but.enfonce) rampe("enfonce", but.enfonce, 5);
+    if (etat.braquage !== but.braquage) { vers(etat, "braquage", but.braquage, 9, .05); afficheTrain() } vers(etat, "phare", but.phare, 12, .01); if (opt.roule) { etat.roue = (etat.roue + dt * 150) % 360; suite = true }
+  }
+  for (const c of ["az", "el", "r"]) vers(cam, c, vise[c], 11, .004); for (const i of [0, 1, 2]) vers(cam.c, i, vise.c[i], 11, .002);
+  if (opt.tourne) { redresse = false; etat.spin = (etat.spin + dt * .55) % (2 * Math.PI); suite = true }
+  else if (redresse) { const t = tour + 2 * Math.PI * Math.round((etat.spin - tour) / (2 * Math.PI)); vers(etat, "spin", t, 9, .001); if (etat.spin === t) { etat.spin = tour; redresse = false } }
+  $("header").classList.toggle("efface", cam.r < .62 * rayonVue && etat.eclate < .5 || cam.r < 16); rendu(); enCours = suite; if (suite) reveille(); else if (echelle < fin()) repos = setTimeout(() => taille(fin()), 260);
+}
+const fin = () => Math.min(screen.width, screen.height) < 700 ? Math.min(devicePixelRatio || 1, 2) : 2; let echelle = 0, moyenne = 16, mesures = 0, repos = 0;
+const taille = (x = echelle || (echelle = fin())) => { const r = toile.getBoundingClientRect(); dpr = x; const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr)); if (w !== W || h !== H) { W = toile.width = w; H = toile.height = h; if (pret) rendu() } };
+function cadence(ms) { if (ms > 250) return; moyenne += (ms - moyenne) * .12; if (++mesures > 14 && moyenne > 30 && echelle > .8) { echelle = Math.max(.75, echelle * .72); mesures = 0; moyenne = 16; taille() } }
+
+/* ------------------------------------------------------------------ commandes */
+const vaVers = (a, e, r, c) => { vueAuto = null; while (vise.az - a > 180) a += 360; while (a - vise.az > 180) a -= 360; Object.assign(vise, { az: a, el: e, r, c: [...c] }); reveille() };
+const presse = (l, f) => l.forEach(b => b.setAttribute("aria-pressed", f(b)));
+function affichePas() {
+  const b = etat.beta, f = (fourche(b) - fourche(B.drapeau)) * 25.4, a = anneau(b) * 25.4, g = b * RAD, c = Math.cos(g), s = Math.sin(g), k = 7.6;
+  $("#v-pas").textContent = nb(b) + "°"; if (document.activeElement !== $("#pas") || opt.cycle) $("#pas").value = b;
+  $("#v-nom").textContent = b > 80 ? "drapeau" : b >= B.petit + .3 ? "en vol" : b > B.petit - .3 ? "petit pas" : b > 0 ? "plage bêta, au sol" : "inversion";
+  $("#v-meca").textContent = `Piston : ${nb(f)} mm sur ${nb((fourche(B.inversion) - fourche(B.drapeau)) * 25.4)}. Anneau bêta : ${nb(a)} mm.`;
+  $("#p-section").setAttribute("d", META.profil.map(([x, y], i) => (i ? "L" : "M") + (k * (x * c - y * s)).toFixed(1) + " " + (-k * (x * s + y * c)).toFixed(1)).join("") + "Z");
+  $("#p-corde").setAttribute("d", `M0 0L${(56 * c).toFixed(1)} ${(-56 * s).toFixed(1)}`); $("#p-arc").setAttribute("d", `M46 0A46 46 0 0 ${b < 0 ? 1 : 0} ${(46 * c).toFixed(1)} ${(-46 * s).toFixed(1)}`);
+}
+let vueAuto = null, rayonVue = 51, redresse = false, tour = 0;          /* tour : angle ou l'helice s'arrete quand on choisit une vue */
+/* tant que l'on n'a pas bouge le point de vue, le cadre suit la fenetre, les portes et la vue eclatee */
+const recadre = net => { if (!vueAuto || !pret && !net) return; const [a, e, , g] = vueAuto, [r, c] = ajuste(a, e, g); rayonVue = r; Object.assign(vise, { r, c }); if (net) { Object.assign(cam, vise, { c: [...c] }); etat.spin = tour } reveille() };
+const arreteCycle = () => { opt.cycle = 0; $("#cycle").setAttribute("aria-pressed", "false") };
+$("#pas").addEventListener("input", e => { arreteCycle(); etat.beta = but.beta = +e.target.value; affichePas(); reveille() });
+$$("[data-pas]").forEach(b => b.addEventListener("click", () => { arreteCycle(); but.beta = +b.dataset.pas; reveille() }));
+$("#cycle").addEventListener("click", e => { const on = !opt.cycle; if (on) { const s = (etat.beta - B.drapeau) / (B.inversion - B.drapeau); let a = 0, z = 1; for (let i = 0; i < 24; i++) { const m = (a + z) / 2; doux(m) < s ? a = m : z = m } opt.cycle = (a * .88 + .06) * 6 + 1e-3 } else arreteCycle(); e.currentTarget.setAttribute("aria-pressed", on); reveille() });
+const curseur = (id, f) => { const e = $("#" + id), g = () => { e.style.setProperty("--p", (e.value - e.min) / (e.max - e.min) * 100 + "%"); f(+e.value) }; e.addEventListener("input", g); g() };
+curseur("eclate", v => { but.eclate = v / 100; $("#v-eclate").textContent = v + " %"; recadre(); reveille() });
+curseur("coupe", v => { but.coupe = v; $("#v-coupe").textContent = v ? "ouvert sur " + v + "°" : "fermé"; reveille() });
+const cone = v => { but.cone = v; recadre(); presse($$("[data-cone]"), b => +b.dataset.cone === v); reveille() };
+$$("[data-cone]").forEach(b => b.addEventListener("click", () => cone(+b.dataset.cone)));
+$$("[data-poli]").forEach(b => b.addEventListener("click", () => { opt.poli = +b.dataset.poli; presse($$("[data-poli]"), x => x === b); if (but.cone) cone(0); reveille() }));
+/* capot, portes, bouchon d'huile */
+const REGLES = { ...(FU ? { ecorche: ["ecorche", x => x < .001 ? "coque entière" : x > .999 ? "côté droit ôté" : "en cours"] } : {}), porte: ["portes", x => x < .001 ? "fermées" : x > .999 ? "ouvertes" : nb(Math.abs(ART.PORTE_G.g) * lisse(ART.PORTE_G.t, x), 0) + "°"], bouchon: ["bouchon", x => x < .001 ? "fermé" : x > .999 ? "retiré" : x < ART.BOUCHON.t[1] ? "un quart de tour" : "en sortie"] };
+const affiche = c => { const [id, f] = REGLES[c], e = $("#" + id), x = etat[c]; e.value = x * 100; e.style.setProperty("--p", x * 100 + "%"); $("#v-" + id).textContent = f(x); majOuvre() };
+const capot = v => { but.capot = v; recadre(); presse($$("[data-capot]"), b => +b.dataset.capot === v); reveille() };
+const portes = v => { but.porte = v; if (v && but.capot && opt.sujet === "ensemble") capot(0); recadre(); reveille() };
+for (const c in REGLES) { $("#" + REGLES[c][0]).addEventListener("input", e => { const av = etat[c]; etat[c] = but[c] = e.target.value / 100; if (c === "porte" && but.capot && opt.sujet === "ensemble") capot(0); affiche(c); recadre(); if (c === "ecorche" && av < .02 && etat[c] >= .02 && Math.sin(vise.az * RAD) > 0) va([-72, 22]); reveille() }) }
+$$("[data-capot]").forEach(b => b.addEventListener("click", () => capot(+b.dataset.capot)));
+$$("[data-livree]").forEach(b => b.addEventListener("click", () => { opt.livree = +b.dataset.livree; presse($$("[data-livree]"), x => x === b); if (but.capot) capot(0); reveille() }));
+$$("[data-entour]").forEach(b => b.addEventListener("click", () => { opt.entour = +b.dataset.entour; setTimeout(recadre); presse($$("[data-entour]"), x => x === b); if (opt.choix >= 0 && !dansSujet(P[opt.choix])) { isole(-1); choisis(-1) } majListe(); reveille() }));
+/* fuselage : un bouton et un curseur par ouvrant, un curseur par gouverne */
+const NOMS_GOUV = { direction: ["Direction", "à gauche", "à droite"], profondeur: ["Profondeur", "à piquer", "à cabrer"], tab_dir: ["Compensateur de direction", "à gauche", "à droite"], tab_prof: ["Compensateur de profondeur", "vers le bas", "vers le haut"] };
+function afficheFus(c) {
+  const e = $("#" + c), x = etat[c], g = GOUV.find(q => "f_" + q[0] === c); if (!e) return; if (document.activeElement !== e || but[c] !== x) e.value = x * 100; e.style.setProperty("--p", x * 100 + "%"); const v = $("#v-" + c);
+  if (g) { const d = degres(g, x), n = NOMS_GOUV[g[0]]; v.textContent = Math.abs(d) < .25 ? "au neutre" : nb(Math.abs(d), g[0].startsWith("tab") ? 1 : 0) + "° " + n[d < 0 ? 1 : 2]; return }
+  const fem = c === "f_soute" ? "" : "e"; v.textContent = x < .001 ? "fermé" + fem : x > .999 ? "ouvert" + fem : nb(x * 100, 0) + " %"; $(`[data-ouvre=${c}]`).setAttribute("aria-pressed", but[c] > .5); majOuvre();
+}
+const ouvre = (c, v) => { but[c] = v; afficheFus(c); recadre(); reveille() }, ecorche = v => { but.ecorche = v; recadre(); reveille() };
+if (FU) {
+  const l = (t, e) => { const d = document.createElement("div"); d.innerHTML = e; $("#" + t).append(d); return d };
+  for (const [c, t, , q] of OUVRANTS) l("b-fus", `<div class="ligne"><button data-ouvre="f_${c}" aria-pressed="false" title="${q || ""}">${t}</button><output id="v-f_${c}" for="f_${c}">${c === "soute" ? "fermé" : "fermée"}</output></div><input type="range" id="f_${c}" min="0" max="100" step="0.5" value="0" aria-label="${t}">`);
+  const b = l("b-fus", '<button id="tout-ouvrir">Tout ouvrir</button><button id="tout-fermer">Tout fermer</button><button id="feux" aria-pressed="false">Allumer les feux</button>'); b.className = "boutons large";
+  for (const [c] of GOUV) l("b-gouv", `<div class="ligne"><label for="f_${c}">${NOMS_GOUV[c][0]}</label><output id="v-f_${c}" for="f_${c}"></output></div><input type="range" id="f_${c}" min="0" max="100" step="1" value="50">`);
+  const n = l("b-gouv", '<button id="neutre">Tout au neutre</button>'); n.className = "boutons large";
+  for (const c of [...OUVRANTS, ...GOUV].map(q => "f_" + q[0])) { $("#" + c).addEventListener("input", e => { etat[c] = but[c] = e.target.value / 100; afficheFus(c); recadre(); reveille() }) }
+  $$("[data-ouvre]").forEach(e => e.addEventListener("click", () => ouvre(e.dataset.ouvre, +(but[e.dataset.ouvre] < .5))));
+  $("#tout-ouvrir").addEventListener("click", () => { for (const [c] of OUVRANTS) ouvre("f_" + c, 1); if (opt.sujet === "ensemble") portes(1) }); $("#tout-fermer").addEventListener("click", () => { for (const [c] of OUVRANTS) ouvre("f_" + c, 0); if (opt.sujet === "ensemble") portes(0) });
+  $("#neutre").addEventListener("click", () => { for (const [c] of GOUV) ouvre("f_" + c, .5) }); $("#feux").addEventListener("click", () => $("#phare") ? $("#phare").click() : (but.phare = +!but.phare, reveille()));
+  document.body.dataset.avion = ""; $$('[data-bloc=b-pas],#b-pas').forEach(e => { e.dataset.pour = "helice" }); document.title = "TBM 960 : hélice, moteur, capot, train avant et fuselage"; $("#vue").setAttribute("aria-label", $("#vue").getAttribute("aria-label").replace("Nez de l'avion", "Avion"));
+}
+/* train avant : relevage, direction, amortisseur, roue, phare */
+const POSES = { rentre: [0, "rentré"], vol: [1, "sorti, en vol"], pose: [1, "sorti, avion posé"] };
+function afficheTrain() {
+  if (!TR) return; const x = etat.sortie, v = etat.enfonce, b = etat.braquage;
+  $$(".relevage").forEach(e => { if (document.activeElement !== e || but.sortie !== etat.sortie) e.value = x * 100; e.style.setProperty("--p", x * 100 + "%") }); $$(".v-relevage").forEach(e => { e.textContent = x < .001 ? "rentré" : x < .999 ? nb(x * 100, 0) + " %" : v < -TR.detente + .05 ? "sorti, en vol" : Math.abs(v) < .05 ? "sorti, avion posé" : "sorti" });
+  const e = $("#enfonce"), q = (v + TR.detente) / COURSE * 100; if (document.activeElement !== e || but.enfonce !== v) e.value = q; e.style.setProperty("--p", q + "%"); e.disabled = x < 1; $("#v-enfonce").textContent = x < 1 ? "détendu" : q < .5 ? "détendu" : q > 99.5 ? "à fond" : `${innerWidth > 1080 ? "enfoncé de " : ""}${nb((v + TR.detente) * 25.4, 0)} mm`;
+  $("#v-braquage").textContent = Math.abs(b) < .25 ? "droit" : nb(Math.abs(b), 0) + "° à " + (b > 0 ? "gauche" : "droite");
+  presse($$("[data-train]"), n => n.dataset.train === (but.sortie < .001 ? "rentre" : but.sortie < 1 ? "" : but.enfonce < -TR.detente + .05 ? "vol" : Math.abs(but.enfonce) < .05 ? "pose" : ""));
+}
+const arreteBoucle = () => { opt.boucle = 0; $("#manoeuvre").setAttribute("aria-pressed", "false") };
+const train = n => { if (!TR) return; arreteBoucle(); but.sortie = POSES[n][0]; but.enfonce = n === "pose" ? 0 : -TR.detente; if (n !== "pose" && $("#braquage").value !== "0") direction(0); afficheTrain(); recadre(); reveille() };
+const direction = v => { but.braquage = v; const e = $("#braquage"); e.value = -v; e.style.setProperty("--p", (28 - v) / 56 * 100 + "%"); reveille() };
+if (TR) {
+  $$("[data-train]").forEach(b => b.addEventListener("click", () => train(b.dataset.train)));
+  $$(".relevage").forEach(e => e.addEventListener("input", () => { arreteBoucle(); const v = e.value / 100; etat.sortie = but.sortie = v; if (v < 1) etat.enfonce = but.enfonce = -TR.detente; afficheTrain(); reveille() }));
+  $("#braquage").addEventListener("input", e => { etat.braquage = -e.target.value; direction(-e.target.value); afficheTrain() }); $("#enfonce").addEventListener("input", e => { etat.enfonce = but.enfonce = e.target.value / 100 * COURSE - TR.detente; afficheTrain(); reveille() });
+  $("#manoeuvre").addEventListener("click", e => { const on = !opt.boucle; if (on) { direction(0); opt.boucle = 1; but.sortie = +(etat.sortie < .5); but.enfonce = -TR.detente } else arreteBoucle(); e.currentTarget.setAttribute("aria-pressed", on); reveille() });
+  $("#roule").addEventListener("click", e => { opt.roule = !opt.roule; e.currentTarget.setAttribute("aria-pressed", opt.roule); reveille() }); $("#phare").addEventListener("click", e => { but.phare = +!but.phare; e.currentTarget.setAttribute("aria-pressed", !!but.phare); $("#feux")?.setAttribute("aria-pressed", !!but.phare); reveille() });
+  direction(0);
+} else $$('[data-sujet=train],[data-bloc=b-train],#b-train,.relevage').forEach(e => (e.closest("div[data-pour=ensemble]") || e).remove());
+/* sujet examine : ensemble, helice, moteur, capot ou train */
+/* plus petit cadre qui contient les pieces visibles, sous un angle donne : les bords de l'image donnent des contraintes lineaires */
+const ajuste = (az, el, groupes) => final(() => {
+  const a = az * RAD, e = el * RAD, z = [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)], x = uni(croix([0, 1, 0], z)), y = croix(z, x), h = Math.tan(CHAMP / 2), ra = W / H, hc = etat.cache, [dz, ke] = SU().eclate;
+  const kx = h * ra * .94, kh = h * (1 - 2 * (W < 1.15 * H || opt.cotes ? 118 : 16) / (H / dpr)), kb = h * (1 - 2 * hc - .05); let A = -1e9, B_ = -1e9, C = -1e9, D = -1e9, z0 = 1e9, z1 = -1e9;
+  const point = q => { const u = sca(q, x), v = sca(q, y), w = sca(q, z); A = Math.max(A, u + kx * w); B_ = Math.max(B_, kx * w - u); C = Math.max(C, v + kh * w); D = Math.max(D, kb * w - v); z0 = Math.min(z0, w); z1 = Math.max(z1, w) };
+  P.forEach((p, i) => { if (!visible(i) || groupes && !groupes.includes(p.g)) return; for (let k = 0; k < (p.pale ? 5 : 1); k++) { const [m] = matrices(p, k); for (let j = 0; j < 8; j++) point(app(m, [0, 1, 2].map(n => p.lo[n] + (j >> n & 1) * p.t[n]))) } });
+  if (opt.cotes) { const s = { ...cam }, q = []; Object.assign(cam, { az, el, r: 61 }); dessineCotes(camera(), tourH(), q); Object.assign(cam, s); q.forEach(point) }
+  if ((opt.tourne || opt.cotes) && dansSujet(P[1])) for (let j = 0; j < 24; j++) point([META.rayon * Math.cos(j * Math.PI / 12), META.rayon * Math.sin(j * Math.PI / 12), 0]);
+  if (z1 < z0) return [51, [0, 0, -20]];
+  const d = Math.max((A + B_) / (2 * kx), (C + D) / (kh + kb)), cx = (A - B_) / 2, cy = (C - d * kh + d * kb - D) / 2, cz = (z0 + z1) / 2, c = plus(plus(plus([0, 0, 0], x, cx), y, cy), z, cz);
+  return [Math.max(4, (d - cz) * Math.sin(Math.atan(h * Math.min(1 - hc, ra)))) / (1 + ke * etat.eclate), [c[0], c[1], c[2] - dz * etat.eclate]];
+});
+function va(v) {
+  const [a, e, r = 0, c, f = {}] = v; redresse = !opt.tourne; tour = (f.spin ?? SU().spin ?? 0) * (a < 0 ? -1 : 1) * RAD; if (f.porte !== undefined) portes(f.porte); if (f.train) train(f.train); if (f.fus) for (const c in f.fus) but[c] !== f.fus[c] && ouvre(c, f.fus[c]); if (f.ecorche !== undefined && FU) ecorche(f.ecorche); if (f.capot !== undefined && opt.sujet === "ensemble") capot(f.capot);
+  but.recul = +(opt.cotes && !!r); if (r) vaVers(a, e, r, c); else { const [r_, c_] = ajuste(a, e, c); rayonVue = r_; vaVers(a, e, r_, c_); vueAuto = v }
+}
+function sujet(n) {
+  opt.sujet = document.body.dataset.sujet = n; const s = SU(), vues = Object.entries(s.vues); $("#titre").textContent = s.titre; $("#sous-titre").textContent = s.sous; $("#v-faits").textContent = s.faits || ""; $("#o-capot").textContent = n === "moteur" ? "Moteur" : "Capot";
+  presse($$("#sujets button"), b => b.dataset.sujet === n); $$("[data-pour]").forEach(e => { e.hidden = !e.dataset.pour.split(" ").includes(n) });
+  if ($(".bloc.ouvert").hidden) onglet(n === "helice" ? "b-pas" : n === "train" ? "b-train" : n === "fuselage" ? "b-fus" : "b-capot");
+  $("#vues").replaceChildren(...vues.map(([t, v]) => { const b = cree("button", { textContent: t }); b.addEventListener("click", () => va(v)); return b }));
+  for (const e of [$("#eclate"), $("#coupe")]) if (+e.value) { e.value = 0; e.dispatchEvent(new Event("input")) }
+  if (opt.choix >= 0 && !dansSujet(P[opt.choix])) { isole(-1); choisis(-1) } else if (opt.isole >= 0) isole(-1);
+  opt.survol = -1; bulle.hidden = true; majListe(); va(vues[0][1]);
+}
+const bascule = (id, cle, f) => $("#" + id).addEventListener("click", e => { opt[cle] = !opt[cle]; e.currentTarget.setAttribute("aria-pressed", opt[cle]); f && f(); reveille() });
+bascule("tourne", "tourne"); bascule("mailles", "mailles"); bascule("b-cotes", "cotes", () => { svg.toggleAttribute("hidden", !opt.cotes); but.recul = +(opt.cotes && !vueAuto); recadre() });
+const onglet = id => { $$("#onglets button").forEach(x => x.setAttribute("aria-selected", x.dataset.bloc === id)); $$(".bloc").forEach(x => x.classList.toggle("ouvert", x.id === id)) };
+$$("#onglets button").forEach(b => b.addEventListener("click", () => onglet(b.dataset.bloc)));
+
+/* ------------------------------------------------------------------ fiche et liste des pieces */
+const MOUVEMENT = { PALE: "Tourne avec la pale", FIXE: "Fixe sur le moyeu", CONE: "Fixe, se dépose avec le cône", FOURCHE: "Coulisse avec le piston", BETA: "Coulisse sous le petit pas", RESSORT: "Se comprime quand le pas diminue", RESSORT_BETA: "Se comprime sous le petit pas" };
+const MOBILES = { ARBRE: "Tourne avec l'hélice", BOUCHON: "Un quart de tour, puis sort par la porte gauche", PORTE_G: "S'ouvre de 86° vers le haut", PORTE_D: "S'ouvre de 86° vers le haut", TIRANT_G: "Se déplie quand la porte est ouverte", TIRANT_D: "Se déplie quand la porte est ouverte", TIGE_G: "Coulisse dans le tube quand la porte s'ouvre", TIGE_D: "Coulisse dans le tube quand la porte s'ouvre" };
+Object.assign(MOBILES, { T_JAMBE: "Bascule vers l'arrière autour de ses tourillons", T_TOURNANT: "Tourne avec la direction", T_COULISSANT: "Coulisse avec l'amortisseur et tourne avec la direction", T_ROUE: "Tourne sur l'essieu", T_COMPAS_HAUT: "Se replie avec l'amortisseur", T_COMPAS_BAS: "Se replie avec l'amortisseur", T_VERIN_CORPS: "Pivote sur son attache pendant le relevage", T_VERIN_TIGE: "Rentre dans le vérin quand le train remonte", T_ARBRE_PORTES: "Entraîné par la jambe, il commande les deux trappes",
+  T_PORTE_G: "Se ferme quand le train rentre", T_PORTE_D: "Se ferme quand le train rentre", T_BIELLE_PORTE_G: "Tire la trappe gauche", T_BIELLE_PORTE_D: "Tire la trappe droite", T_LEVIER_GALET_G: "Pousse la came de direction", T_LEVIER_GALET_D: "Pousse la came de direction", T_BIELLE_LIAISON: "Relie les deux leviers à galet", T_BIELLE_DIRECTION: "Transmet l'ordre des palonniers", T_LEVIER_RELAIS: "Renvoie l'ordre des palonniers", T_BIELLE_RESSORT: "Suit les palonniers, son ressort absorbe les chocs", T_AMORT_CORPS: "Freine les oscillations de la roue", T_AMORT_TIGE: "Coulisse quand la roue tourne", T_FIXE: "Fixé à l'avion" });
+const NOMS_FUS = { cabine: "S'ouvre vers le haut ; l'escalier et la main courante suivent", pilote: "S'ouvre vers l'avant ; le marchepied se déplie", soute: "Les loquets se lèvent, puis la porte bascule vers le haut", gpu: "S'ouvre vers le bas", issue: "Bascule vers l'intérieur, puis se dépose", oxygene: "S'ouvre dans le carénage droit", direction: "Suit les palonniers", profondeur: "Suit le volant", tab_dir: "Suit le compensateur de direction", tab_prof: "Suit le compensateur de profondeur" };
+for (const [k, a] of Object.entries(ART)) if (k.startsWith("F_")) MOBILES[k] = NOMS_FUS[a.v.slice(2)]; if (FU) MOBILES.F_FUSELAGE = "Fixé à la structure";
+const GROUPES = [["PEAU", "Fuselage, vitres et carénages"], ["OUVRANTS", "Portes, escalier, coffre et trappes"], ["CABINE", "Cabine et poste de pilotage"], ["EMPENNAGE", "Empennage"], ["EQUIPEMENTS", "Antennes et équipements"], ["CONE", "Cône"], ["PALES", "Pales"], ["MECANISME", "Moyeu et mécanisme"], ["INTERNE", "Intérieur du moyeu"], ["CAPOT", "Capot et échappements"], ["MOTEUR", "Moteur"], ["ENTOURAGE", "Autour du moteur"], ["TRAIN", "Train avant"]].filter(([g]) => P.some(p => p.g === g));
+const OEIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="barre" d="M4 20 20 4"/></svg>';
+const cree = (n, a = {}, ...e) => { const x = document.createElement(n); for (const [k, v] of Object.entries(a)) k in x && k !== "list" ? x[k] = v : x.setAttribute(k, v); x.append(...e); return x };
+const rangs = [];
+let cacheFiche = 0;
+const mesureFiche = () => { const f = $("#fiche"), r = f.getBoundingClientRect(), v = toile.getBoundingClientRect(); cacheFiche = !f.hidden && r.width > v.width * .6 ? borne((v.bottom - r.top) / v.height, 0, .7) : 0 };
+function choisis(i, cadre) {
+  opt.choix = i; if (opt.isole >= 0) isole(i); $("#fiche").hidden = i < 0; rangs.forEach((r, j) => r.li.classList.toggle("choisie", j === i));
+  if (i >= 0) { const p = P[i], [nom, ...reste] = coupeNom(p.l); $("#f-nom").textContent = nom;
+    const h = deHelice(p), l = [["Rôle", reste.join(" : ")], ["Repère Hartzell", h ? p.r : ""], ["Mouvement", (h ? MOUVEMENT : MOBILES)[p.os]], ["Matière", [...new Set(p.s.flatMap(j => P[j].f))].slice(0, 6).join(", ")], ["Quantité", p.pale ? "5, une par pale" : ""], ["Source", h ? p.so : p.r], ["Maillage", (p.s.reduce((n, j) => n + P[j].tri, 0) * (p.pale ? 5 : 1)).toLocaleString("fr-FR") + " triangles"]];
+    $("#f-infos").replaceChildren(...l.filter(x => x[1]).flatMap(([a, b]) => { const c = /Mat|Mail|Sour/.test(a) ? "plus" : ""; return [cree("dt", { textContent: a, className: c }), cree("dd", { textContent: b[0].toUpperCase() + b.slice(1), className: c })] })); if (!$("#liste").hidden) rangs[i].li.scrollIntoView({ block: "nearest" }); if (cadre) cadrer(i) }
+  majOuvre(); mesureFiche(); reveille();
+}
+/* bouton d'ouverture sur la fiche des portes et du bouchon d'huile */
+const mobile = () => { const p = P[opt.choix]; return !p ? "" : /^(PORTE|TIRANT|TIGE)_/.test(p.os) ? "porte" : p.os === "BOUCHON" ? "bouchon" : p.os.startsWith("F_") ? ouvrantDe(p) : "" };
+/* ouvrant que montre une piece du fuselage : celui qui la porte, ou celui qui la cache */
+const CACHEES = [["SOUTE_", "f_soute"], ["GPU_", "f_gpu"], ["ESC_", "f_cabine"], ["RAMPE_", "f_cabine"], ["PC_", "f_cabine"], ["MP_", "f_pilote"], ["PP_", "f_pilote"]], ouvrantDe = p => { const a = ART[p.os], c = a && OUVRANTS.some(([o]) => "f_" + o === a.v) ? a.v : (CACHEES.find(([q]) => p.n.startsWith(q)) || [])[1]; return c && c in but ? c : "" };
+const NOMS_OUVRE = { porte: "les portes du capot", f_cabine: "la porte de cabine", f_pilote: "la porte pilote", f_soute: "le coffre avant", f_gpu: "la prise de parc", f_issue: "l'issue de secours", f_oxygene: "la porte à oxygène" };
+const majOuvre = () => { const c = mobile(), b = $("#ouvre"); b.hidden = !c; if (c) b.textContent = c === "bouchon" ? ["Retirer le bouchon", "Remettre le bouchon"][+(but[c] > .5)] : ["Ouvrir ", "Fermer "][+(but[c] > .5)] + (NOMS_OUVRE[c] || "la porte") };
+$("#ouvre").addEventListener("click", () => { const c = mobile(), v = +(but[c] < .5); c === "porte" ? portes(v) : c.startsWith("f_") ? ouvre(c, v) : (but[c] = v); majOuvre(); cadrer(opt.choix); reveille() });
+function isole(i) { opt.isole = i; $("#isoler").setAttribute("aria-pressed", i >= 0); reveille() }
+/* calcul fait comme si les animations en cours etaient finies */
+const final = f => { const s = { ...etat }; for (const c of ["eclate", "sortie", "enfonce", ...DUREES.map(d => d[0])]) etat[c] = but[c]; if (redresse && !opt.tourne) etat.spin = tour; try { return f() } finally { Object.assign(etat, s) } };
+/* angle d'ou une piece se voit le mieux : petits rendus, une couleur par piece, on compte ses points */
+let vignette; const VG = 64;
+function oriente(i, c, r) {
+  if (!pret) return [vise.az, vise.el];
+  if (!vignette) { vignette = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, vignette); for (const [f, a] of [[gl.RGBA8, gl.COLOR_ATTACHMENT0], [gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]]) { const b = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, b); gl.renderbufferStorage(gl.RENDERBUFFER, f, VG, VG); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, a, gl.RENDERBUFFER, b) } }
+  const q = prog.plat, h = Math.tan(CHAMP / 2), d = r / Math.sin(Math.atan(h)), n = new Uint8Array(VG * VG * 4), spin = tourH(), pj = perspective(h, 1, Math.max(1, d - LOIN * .6), d + LOIN); let mieux = [0, vise.az, vise.el];
+  gl.bindFramebuffer(gl.FRAMEBUFFER, vignette); gl.viewport(0, 0, VG, VG); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0); gl.useProgram(q.p); gl.uniform1f(q.u.uPortee, 1e4);
+  for (const [da, el] of [[0, vise.el], [35, vise.el], [-35, vise.el], [0, 35], [0, -20], [70, 15], [-70, 15], [0, 65], [110, 20], [-110, 20], [150, 20], [-150, 20], [90, 55], [-90, 55], [90, -35], [-90, -35]]) {
+    const a = (vise.az + da) * RAD, e = el * RAD, o = plus(c, [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)], d); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(q.u.uVP, false, mul(pj, regarde(o, c, [0, 1, 0]))); commun(q, q.u, null, spin); gl.uniform3fv(q.u.uOeil, o); P.forEach((p, j) => { if (visible(j) && fondu(p) < .5) { gl.uniform4f(q.u.uTeinte, maitre(j) === i ? 1 : 0, 0, 0, 0); trace(p, j, q.u, q, gl.TRIANGLES) } });
+    gl.readPixels(0, 0, VG, VG, gl.RGBA, gl.UNSIGNED_BYTE, n); let t = 0; for (let j = 0; j < n.length; j += 4) t += n[j] > 0; const az = ((vise.az + da) % 360 + 540) % 360 - 180; t *= (da || el !== vise.el ? 1 : 1.3) * (1 - .25 * Math.max(0, Math.abs(az) - 100) / 80) * (el > 40 ? .72 : el < -10 ? .8 : 1); if (t > mieux[0]) mieux = [t, vise.az + da, el];
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.bindVertexArray(null); if (mieux[0] < 40 && opt.isole < 0) isole(i);          /* cachee de partout : on l'isole */
+  return mieux.slice(1);
+}
+function cadrer(i, k = 0) {
+  const o = P[i].os, v = SU().vues["Portes ouvertes"] || SU().vues["Intérieur"]; if (/^(PORTE|TIRANT|TIGE)_/.test(o) && but.porte > .5 && but.eclate < .05 && v && opt.isole < 0) { va([o.endsWith("_D") ? -v[0] : v[0], v[1], 0, v[3]]); return }
+  final(() => {
+    const p = P[i], h = deHelice(p), [m] = matrices(p, k), [dz, ke] = SU().eclate, c = app(tourne(p) ? mul(tourH(), m) : m, p.lo.map((x, j) => x + p.t[j] / 2)).slice(0, 3), r = Math.max(h ? 1.2 : p.os === "BOUCHON" ? 7 : 3.4, Math.hypot(...p.t) * .62), [az, el] = h ? [vise.az, vise.el] : oriente(i, c, r);
+    vaVers(az, el, r / (1 + ke * but.eclate), [c[0], c[1], c[2] - dz * but.eclate]);
+  });
+}
+function revele(p) {
+  if (estCone(p)) { if (but.cone) cone(0); return } if (opt.isole >= 0) return;
+  if (p.os.startsWith("F_")) { if (p.g === "CABINE") ecorche(1); else { const c = ouvrantDe(p); if (c && p.g === "OUVRANTS") ouvre(c, 1); if (but.ecorche && /_D$|_R[1-4]$|ISSUE/.test(p.n)) ecorche(0) } return }
+  if (!deHelice(p)) {
+    if (estCapot(p)) { capot(0); if (/TIRANT|TIGE|CADRE|JOINT_ROUGE/.test(p.n)) portes(1) } else if (opt.sujet === "ensemble" && p.g !== "TRAIN" && !p.k && !but.capot) capot(1);
+    return;
+  }
+  if (but.eclate > .3) return; if (p.g !== "PALES" && !but.cone) cone(1);
+  if (p.g === "INTERNE" && but.coupe < 100) { const c = $("#coupe"); c.value = 144; c.dispatchEvent(new Event("input")) }
+  if (p.g === "INTERNE") vise.el = Math.max(vise.el, 34);
+}
+function voit(i, v) { v ? caches.delete(i) : caches.add(i); rangs[i].oeil.setAttribute("aria-pressed", v); majGroupes(); reveille() }
+const tetes = []; const majGroupes = () => tetes.forEach(t => t.oeil.setAttribute("aria-pressed", t.l.some(i => !caches.has(i))));
+for (const [g, titre] of GROUPES) {
+  const l = P.map((p, i) => i).filter(i => P[i].g === g && P[i].m === undefined), ul = cree("ul"), oeil = cree("button", { className: "oeil", innerHTML: OEIL, "aria-pressed": "true", "aria-label": "Afficher : " + titre });
+  oeil.addEventListener("click", () => { const v = !l.some(i => !caches.has(i)); if (v && g === "CONE") cone(0); l.forEach(i => voit(i, v)) }); tetes.push({ oeil, l, h: cree("h3", {}, titre, oeil), ul });
+  for (const i of l) {
+    const p = P[i], nom = coupeNom(p.l)[0], b = cree("button", {}, nom, cree("small", { textContent: [deHelice(p) && p.r && "Repère " + p.r, p.pale && "× 5"].filter(Boolean).join(", ") })), o = cree("button", { className: "oeil", innerHTML: OEIL, "aria-pressed": "true", "aria-label": "Afficher : " + nom }), li = cree("li", {}, b, o);
+    b.addEventListener("click", () => { if (caches.has(i)) voit(i, true); revele(p); if (innerWidth <= 1080) panneau(false); choisis(i, true) }); o.addEventListener("click", () => voit(i, caches.has(i)));
+    li.addEventListener("pointerenter", () => { opt.survol = i; reveille() }); li.addEventListener("pointerleave", () => { opt.survol = -1; reveille() }); rangs[i] = { li, oeil: o, cle: [p.l, p.r, p.n, ...P.filter(q => q.m === i).map(q => q.l)].join(" ") }; ul.append(li);
+  }
+  $("#defile").append(tetes[tetes.length - 1].h, ul);
+}
+const aucune = cree("p", { textContent: "Aucune pièce ne correspond.", hidden: true }); $("#defile").append(aucune);
+const sansAccent = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const majListe = () => { const q = sansAccent($("#cherche").value.trim()); rangs.forEach((r, i) => { r.li.hidden = !dansSujet(P[i]) || !!q && !sansAccent(r.cle).includes(q) }); tetes.forEach(t => { t.h.hidden = t.ul.hidden = t.l.every(i => rangs[i].li.hidden) }); aucune.hidden = tetes.some(t => !t.h.hidden) };
+$("#cherche").addEventListener("input", majListe);
+$("#tout").addEventListener("click", () => { rangs.forEach((_, i) => voit(i, true)); isole(-1); cone(0); capot(0); if (FU) ecorche(0) });
+const panneau = v => { $("#liste").hidden = !v; $("#ouvrir").setAttribute("aria-expanded", v); $("#ouvrir").textContent = v ? "Fermer la liste" : "Pièces" };
+$("#ouvrir").addEventListener("click", () => panneau($("#liste").hidden));
+$("#replier").addEventListener("click", () => { const c = $("#pupitre"), v = !c.hidden; c.hidden = v; $("#replier").setAttribute("aria-expanded", !v); $("#replier").textContent = v ? "Afficher les commandes" : "Masquer les commandes" });
+$("#fermer").addEventListener("click", () => { isole(-1); choisis(-1) });
+$("#isoler").addEventListener("click", () => { const v = opt.isole < 0; isole(v ? opt.choix : -1); if (v) cadrer(opt.choix) });
+$("#masquer").addEventListener("click", () => { const i = opt.choix; isole(-1); choisis(-1); voit(i, false) });
+$("#cadrer").addEventListener("click", () => cadrer(opt.choix));
+
+/* ------------------------------------------------------------------ souris, doigts, clavier */
+const doigts = new Map(); let bouge = 0, dernier = null, attendu = 0;
+const pos = e => { const r = toile.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] };
+const deplace = (dx, dy) => { vueAuto = null; const K = camera(), k = 2 * K.d * K.h / (H / dpr) / (1), v = K.v; vise.c = plus(plus(vise.c, [v[0], v[4], v[8]], -dx * k), [v[1], v[5], v[9]], dy * k); const l = Math.hypot(...vise.c), lim = ETENDUE + 60; if (l > lim) vise.c = vise.c.map(x => x * lim / l) };
+const zoome = (f, p) => { vueAuto = null; const r = borne(vise.r * f, .8, ETENDUE), g = r / vise.r; if (p) { const K = camera(), k = 2 * K.d * K.h / (H / dpr), dx = (p[0] - W / dpr / 2) * k, dy = (H / dpr / 2 * (1 - K.hc) - p[1]) * k, v = K.v; vise.c = plus(plus(vise.c, [v[0], v[4], v[8]], dx * (1 - g)), [v[1], v[5], v[9]], dy * (1 - g)) } vise.r = r; reveille() };
+toile.addEventListener("pointerdown", e => { toile.setPointerCapture(e.pointerId); doigts.set(e.pointerId, pos(e)); if (doigts.size === 1) { bouge = 0; dernier = { t: performance.now(), p: pos(e), b: e.button } } else bouge = 99; toile.classList.add("saisi"); bulle.hidden = true });
+toile.addEventListener("pointermove", e => {
+  const p = pos(e), a = doigts.get(e.pointerId); if (!a) { if (e.pointerType === "mouse" && !attendu) attendu = requestAnimationFrame(() => { attendu = 0; survole(p) }); return }
+  const dx = p[0] - a[0], dy = p[1] - a[1]; bouge += Math.abs(dx) + Math.abs(dy);
+  if (doigts.size === 1) { if (e.buttons & 6 || e.shiftKey) deplace(dx, dy); else { vueAuto = null; vise.az -= dx * .32; vise.el = borne(vise.el + dy * .28, -88, 88); if (e.pointerType !== "mouse" || true) { cam.az += (vise.az - cam.az) * .6; cam.el += (vise.el - cam.el) * .6 } } }
+  else if (doigts.size === 2) { const o = [...doigts].find(([k]) => k !== e.pointerId)[1], d0 = Math.hypot(a[0] - o[0], a[1] - o[1]), d1 = Math.hypot(p[0] - o[0], p[1] - o[1]); zoome(d0 / Math.max(d1, 1), [(p[0] + o[0]) / 2, (p[1] + o[1]) / 2]); deplace(dx / 2, dy / 2) }
+  doigts.set(e.pointerId, p); reveille();
+});
+const lache = e => { if (!doigts.delete(e.pointerId)) return; if (!doigts.size) { toile.classList.remove("saisi"); if (e.type === "pointerup" && bouge < 7 && dernier?.b === 0 && pret) { const q = pointe(...dernier.p); q ? choisis(q.i) : opt.isole < 0 && choisis(-1) } } };
+toile.addEventListener("pointerup", lache); toile.addEventListener("pointercancel", lache);
+toile.addEventListener("pointerleave", () => { bulle.hidden = true; if (opt.survol >= 0) { opt.survol = -1; reveille() } });
+toile.addEventListener("dblclick", e => { const q = pret && pointe(...pos(e)); if (q) { vueAuto = null; vise.c = [q.p[0], q.p[1], q.p[2] - SU().eclate[0] * etat.eclate]; vise.r = Math.max(1, vise.r * .5); reveille() } });
+toile.addEventListener("wheel", e => { e.preventDefault(); zoome(Math.exp(borne(e.deltaY * (e.deltaMode ? 16 : 1), -240, 240) * .0016), pos(e)) }, { passive: false });
+toile.addEventListener("contextmenu", e => e.preventDefault());
+function survole(p) { if (!pret) return; const q = pointe(...p), i = q ? q.i : -1; if (i !== opt.survol) { opt.survol = i; reveille() } bulle.hidden = i < 0; if (i >= 0) { bulle.textContent = P[i].l; const w = bulle.offsetWidth, W1 = W / dpr; bulle.style.transform = `translate(${borne(p[0] + 16, 8, W1 - w - 8)}px,${Math.max(8, p[1] - 36)}px)` } }
+toile.addEventListener("keydown", e => {
+  const f = { ArrowLeft: () => vise.az += 8, ArrowRight: () => vise.az -= 8, ArrowUp: () => vise.el = Math.min(88, vise.el + 6), ArrowDown: () => vise.el = Math.max(-88, vise.el - 6), "+": () => zoome(.85), "=": () => zoome(.85), "-": () => zoome(1.18), Escape: () => $("#fermer").click() }[e.key];
+  if (f && !e.ctrlKey && !e.metaKey) { vueAuto = null; f(); e.preventDefault(); reveille() }
+});
+
+/* ------------------------------------------------------------------ depart */
+const echec = t => { $("#attente").hidden = false; $("#a-texte").textContent = t; $("#a-barre").hidden = true };
+affichePas(); afficheTrain(); for (const [c] of [...OUVRANTS, ...GOUV]) afficheFus("f_" + c); $$("#sujets button").forEach(b => b.addEventListener("click", () => sujet(b.dataset.sujet)));
+if (!gl) echec("Ce visionneur a besoin de WebGL 2. Active l'accélération matérielle du navigateur, ou ouvre le fichier dans une version récente de Chrome, Edge, Firefox ou Safari.");
+else {
+  toile.addEventListener("webglcontextlost", e => { e.preventDefault(); echec("La carte graphique a interrompu l'affichage. Recharge la page.") });
+  taille(); { const h = location.hash.slice(1); sujet(SUJETS[h] ? h : "ensemble"); recadre(true) }
+  new ResizeObserver(() => { mesureFiche(); taille(); recadre(!pret); reveille() }).observe(toile);
+  prepare().then(() => { pret = true; taille(); rendu(); reveille(); $("#attente").hidden = true; window.visionneur = { etat, but, opt, cam, vise, reveille, rendu, choisis, sujet, va, ajuste, SUJETS, ouvre, ecorche, capot, portes, cone, train, direction, P }; }).catch(e => { console.error(e); echec("Le modèle n'a pas pu être chargé : " + e.message) });
+}
+}
+</script>
+</body>
+</html>

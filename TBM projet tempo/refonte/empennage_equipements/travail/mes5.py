@@ -1,0 +1,1 @@
+for y in (92.8,93.44,94,94.5,95): print(y, "axe", round(float(E.axe_dir(y)),3), "fente", round(float(E.fente(y)),3), "nez", np.round(np.atleast_1d(E.nez_dir(y)),3), "x", round(float(E.x_derive(y,E.axe_dir(y))),3))

@@ -1,0 +1,7 @@
+[
+{"nom":"v01_joint_g","centre":[22,2,-64],"dir":[1,0.12,0.12],"large":56,"l":2000},
+{"nom":"v02_joint_d","centre":[-22,2,-64],"dir":[-1,0.12,0.12],"large":56,"l":2000,"soleil":[-0.75,0.6,0.45]},
+{"nom":"v03_portes_ouv_g","centre":[18,5,-70],"dir":[0.85,0.22,0.55],"large":46,"l":2000,"etat":{"PORTE_GAUCHE":100,"PORTE_DROITE":100,"BOUCHON_HUILE":100}},
+{"nom":"v04_portes_ouv_d","centre":[-18,5,-70],"dir":[-0.85,0.22,0.55],"large":46,"l":2000,"soleil":[-0.75,0.6,0.45],"etat":{"PORTE_GAUCHE":100,"PORTE_DROITE":100,"BOUCHON_HUILE":100}},
+{"nom":"v05_dessous","centre":[0,-24,-66],"dir":[0.22,-1,0.18],"large":64,"l":2000,"soleil":[0.5,-0.6,0.5],"avec_sol":false,"etat":{"TRAIN":0,"AMORTISSEUR":0}}
+]

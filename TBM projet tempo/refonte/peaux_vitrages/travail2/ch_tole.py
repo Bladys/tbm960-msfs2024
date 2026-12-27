@@ -1,0 +1,6 @@
+L = [("b.h = (-.20 * g * (1 + .10 * b.bruit(18, k=2)) + .022 * l + .003 * b.bruit(2.5, k=3)).astype(np.float32)\n    b.o = np.clip(1 - .62 * np.exp(-(np.abs(y) / .52) ** 3), 0, 1)",
+      "b.h = (-.13 * np.exp(-(np.abs(y) / .66) ** 2.4) * (1 + .06 * b.bruit(18, k=2)) + .006 * l).astype(np.float32)      # flancs adoucis (pente .19 au lieu de .45) : sur une peinture sombre, la gorge ne s'allume plus en trait blanc\n    b.o = np.clip(1 - .74 * np.exp(-(np.abs(y) / .56) ** 3), 0, 1)"),
+     ("gorge de 1,3 mm remplie de mastic et peinte, levres a peine relevees par la peinture.\"\"\"\n    b = neuve(6, 41); y = b.y + .05 * b.bruit(30, k=1); g = np.exp(-(np.abs(y) / .60) ** 3.2); l =",
+      "gorge de 1,3 mm remplie de mastic et peinte, levres a peine relevees par la peinture.\"\"\"\n    b = neuve(6, 41); y = b.y + .05 * b.bruit(30, k=1); l ="),
+     ("b.h = .016 * f * np.sqrt(np.clip(1 - (q / R) ** 2, 0, 1)) - .024 * f * np.exp(-((q - R) / .28) ** 2); b.o = np.clip(1 - .13 * f * np.exp(-((q - R) / .30) ** 2), 0, 1)",
+      "b.h = -.020 * f * np.exp(-(q / (.86 * R)) ** 4); b.o = np.clip(1 - .05 * f * np.exp(-(q / R) ** 4), 0, 1)      # rivet arase, mastique et peint : une cuvette de 0,02 mm sans cerne (pente quatre fois plus faible qu'au premier passage)")]

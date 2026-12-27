@@ -1,0 +1,2 @@
+L=[('L.append(dict(p=reunit("VITRE_HUBLOT_EXT_" + suf, [glace_hublot(h) for h in noms]), nom="VITRE_HUBLOT_EXT_" + suf,', 'ng = "VITRE_HUBLOT_%s" % dict(AV="FIXES_AV", AR="FIXES_AR", F3="F3_GLACE", R2="R2_GLACE")[suf]; L.append(dict(p=reunit(ng, [glace_hublot(h) for h in noms]), nom=ng,'),
+('"""vitre interieure teintee d\'un hublot, teintee a opacite', '"""vitre interieure d\'un hublot, teintee, a opacite')]

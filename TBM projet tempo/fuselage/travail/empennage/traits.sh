@@ -1,0 +1,2 @@
+SP="/c/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad"; W="C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad"; B52="/c/Program Files/Blender Foundation/Blender 5.2/blender.exe"; export BLENDER_SYSTEM_SCRIPTS="" PYTHONDONTWRITEBYTECODE=1 PYTHONIOENCODING=utf-8
+"$B52" --background --factory-startup --disable-autoexec -noaudio --offline-mode --python "$W/fuselage/travail/empennage/traits.py" -- "$W/fuselage/travail/empennage/${1:-avec_peau.blend}" < /dev/null 2>&1 | grep -v "^Blender\|^$\|quit"

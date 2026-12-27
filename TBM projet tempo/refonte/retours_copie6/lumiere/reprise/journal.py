@@ -1,0 +1,22 @@
+import sys
+p="refonte/retours_copie6/lumiere/JOURNAL.md"; s=open(p,encoding="utf-8").read()
+def r(a,b):
+    global s; assert s.count(a)==1,(s.count(a),a[:80]); s=s.replace(a,b)
+r("essai `final8`)","essai `final9`)")
+r("Elle touche 1,9 % de la carte de la coque et 0,9 % de celle des parois.","Elle touche 1,9 % de la carte de la coque et 0,9 % de celle des parois. Elle égalise la bande de 6 à 21 mm : plus large (8 à 30), elle créait aux pieds une petite marche inverse au joint même ; plus étroite (4 à 14), la bande de 8 à 30 mm repassait au-dessus de 10 %.")
+r("**Corrigé** : 1,3 % et 3,9 % ; aucun joint au-delà de 10 %.","**Corrigé** : 1,6 % et 4,8 % ; aucun joint au-delà de 10 %. En gros plan, dans l'ombre seule, l'arête arrondie du montant fait un liseré clair irrégulier de 1 à 3 pixels : elle est vraiment éclairée, l'ancien flou la cachait ; à peine visible au ciel.")
+r("**Corrigé**, 2,8 % ; il reste 3 endroits sur 28 au-delà de 10 % (x -20 y -15, et x 22 y 2, a -112 à -113), dans une zone très sombre (0,2 à 0,3)","**Corrigé dans la bande du critère** : 4,7 %, 3 endroits sur 28 au-delà de 10 %, dans une zone très sombre (0,2 à 0,3). Tout contre le joint (2 à 8 mm), l'écart reste de 29 %, comme à l'essai refusé (26 %) : c'est le trait sombre du joint. De 8 à 14 mm : 3,4 %")
+r("le plancher du poste fait tout le chemin |","le plancher du poste fait tout le chemin, par un dégradé de 10 cm au plus. C'est une retouche, pas une lumière calculée ; pas de bande visible au ciel |")
+r("Environ 0,6 Go par passage complet |","Environ 0,6 Go par passage complet. `lumiere_mobiles.py` écrase toujours sa propre sauvegarde (`socle/ensemble_avant_*`) à chaque passage : je n'ai pas le droit d'y toucher, l'étape 3 garde donc la sienne, datée |")
+r("| haut du pare-brise (23) | 13,9 % / 83 % | 14,3 / 83 | 19,1 / 91 | **1,3 / 0** |","| haut du pare-brise (23) | 13,9 % / 83 % | 14,3 / 83 | 19,1 / 91 | **1,6 / 0** |")
+r("| **3,9** |","| **4,8** |"); r("**2,8 / 11**","**4,7 / 11**"); r("**1,2 / 0**","**1,8 / 0**"); r("**0,5 / 3**","**0,8 / 3**")
+i=s.index("`ombres.py`, 36 vues sur 36, 136 joints"); j=s.index("Autres contrôles : ceintures")
+s=s[:i]+"@@OMBRES@@\n\n"+s[j:]
+r("256 maintenant.","@@SIL@@ maintenant.")
+r("à peine visible au ciel, plus étroit qu'en copie 6.","à peine visible au ciel, plus étroit qu'en copie 6. Le joint du plafond est un trait fin et continu, là où la copie 6 avait des pointillés.")
+r("Il signale encore le creux des pieds","Ajouté à la reprise : une lecture au joint qui ignore le trait de contact. Il signale encore le creux des pieds")
+r("La fonction de sauvegarde a été essayée sur de vrais fichiers, copie impossible comprise.","Outil : `lumiere/reprise/tout_factice.sh` (`essai_sec/tout_sec.sh` est dépassé). La sauvegarde a été essayée sur de vrais fichiers, copie impossible comprise ; l'annonce d'un raccord périmé, par le même chemin que l'export.")
+r("`projet_final5` à `projet_final8`","`projet_final5` à `projet_final9`")
+r("- Les trois endroits du creux des pieds encore au-delà de 10 %.","- Creux des pieds : trois endroits au-delà de 10 %, et le trait sombre au joint même.\n- Vues porte ouverte : pas refaites.")
+r("(ensemble, ensemble_fus, tout, planche, journal)","(ensemble, ensemble_fus, ombres, tout, planche, journal)")
+open(p,"w",encoding="utf-8",newline="\n").write(s)

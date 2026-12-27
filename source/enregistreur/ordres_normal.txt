@@ -1,0 +1,2 @@
+Vitesse moitie | SIM_RATE_INCR | 0 | 0 | SIMULATION RATE;number | 0.5 | 0.01 | 2
+Vitesse normale | SIM_RATE_INCR | 0 | 0 | SIMULATION RATE;number | 1 | 0.01 | 2

@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SoundInfo Version="1.0">
+  <!-- TBM 960 / Wave Data / moteur 1 / cockpit et extérieur -->
+  <EngineSoundStates>
+    <Sound WwiseEvent="custom_engine_sound_01" WwiseData="false" FileName="tbm960_starter" ViewPoint="Inside" EngineIndex="1" Continuous="false" ApplyCockpitReverb="false" FadeOutType="2" FadeOutTime="0.2" StateOff="false" StateStart="true" StateOn="false" />
+    <Sound WwiseEvent="custom_engine_sound_05" WwiseData="false" FileName="tbm960_cockpit_ralenti" ViewPoint="Inside" EngineIndex="1" Continuous="true" ApplyCockpitReverb="false" FadeOutType="2" FadeOutTime="0.32" StateOff="false" StateStart="false" StateOn="true">
+      <PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+        <Point SimValue="0" Output="0.62" />
+        <Point SimValue="670" Output="0.62" />
+        <Point SimValue="1080" Output="1" />
+        <Point SimValue="1430" Output="1.32407" />
+        <Point SimValue="1640" Output="1.51852" />
+        <Point SimValue="2200" Output="1.51852" />
+      </PitchCurve>
+      <VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+        <Point SimValue="0" Output="0" />
+        <Point SimValue="300" Output="0" />
+        <Point SimValue="620" Output="18" />
+        <Point SimValue="900" Output="69" />
+        <Point SimValue="1080" Output="97" />
+        <Point SimValue="1170" Output="94" />
+        <Point SimValue="1290" Output="76" />
+        <Point SimValue="1410" Output="48" />
+        <Point SimValue="1530" Output="18" />
+        <Point SimValue="1640" Output="0" />
+        <Point SimValue="2200" Output="0" />
+      </VolumeCurve>
+    </Sound>
+    <Sound WwiseEvent="custom_engine_sound_06" WwiseData="false" FileName="tbm960_cockpit_intermediaire" ViewPoint="Inside" EngineIndex="1" Continuous="true" ApplyCockpitReverb="false" FadeOutType="2" FadeOutTime="0.32" StateOff="false" StateStart="false" StateOn="true">
+      <PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+        <Point SimValue="0" Output="0.72" />
+        <Point SimValue="1253" Output="0.72" />
+        <Point SimValue="1740" Output="1" />
+        <Point SimValue="1925" Output="1.1063" />
+        <Point SimValue="2200" Output="1.15" />
+      </PitchCurve>
+      <VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+        <Point SimValue="0" Output="0" />
+        <Point SimValue="1170" Output="0" />
+        <Point SimValue="1290" Output="18" />
+        <Point SimValue="1410" Output="46" />
+        <Point SimValue="1530" Output="76" />
+        <Point SimValue="1640" Output="94" />
+        <Point SimValue="1700" Output="89" />
+        <Point SimValue="1740" Output="76" />
+        <Point SimValue="1810" Output="42" />
+        <Point SimValue="1880" Output="10" />
+        <Point SimValue="1925" Output="0" />
+        <Point SimValue="2200" Output="0" />
+      </VolumeCurve>
+    </Sound>
+    <Sound WwiseEvent="custom_engine_sound_07" WwiseData="false" FileName="tbm960_cockpit_puissance" ViewPoint="Inside" EngineIndex="1" Continuous="true" ApplyCockpitReverb="false" FadeOutType="2" FadeOutTime="0.32" StateOff="false" StateStart="false" StateOn="true">
+      <PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+        <Point SimValue="0" Output="0.82" />
+        <Point SimValue="1579" Output="0.82" />
+        <Point SimValue="1925" Output="1" />
+        <Point SimValue="2200" Output="1.1" />
+      </PitchCurve>
+      <VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+        <Point SimValue="0" Output="0" />
+        <Point SimValue="1640" Output="0" />
+        <Point SimValue="1700" Output="5" />
+        <Point SimValue="1740" Output="18" />
+        <Point SimValue="1810" Output="52" />
+        <Point SimValue="1880" Output="84" />
+        <Point SimValue="1925" Output="94" />
+        <Point SimValue="2200" Output="94" />
+      </VolumeCurve>
+    </Sound>
+    <Sound WwiseEvent="custom_engine_sound_02" WwiseData="false" FileName="tbm960_exterieur_starter" ViewPoint="Outside" EngineIndex="1" Continuous="false" ApplyCockpitReverb="false" FadeOutType="2" FadeOutTime="0.2" FullScaleDistance="8" StateOff="false" StateStart="true" StateOn="false" />
+    <Sound WwiseEvent="custom_engine_sound_08" WwiseData="false" FileName="tbm960_exterieur_ralenti" ViewPoint="Outside" EngineIndex="1" Continuous="true" ApplyCockpitReverb="false" FadeOutType="2" FadeOutTime="0.32" FullScaleDistance="8" StateOff="false" StateStart="false" StateOn="true">
+      <PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+        <Point SimValue="0" Output="0.62" />
+        <Point SimValue="670" Output="0.62" />
+        <Point SimValue="1080" Output="1" />
+        <Point SimValue="1430" Output="1.32407" />
+        <Point SimValue="1640" Output="1.51852" />
+        <Point SimValue="2200" Output="1.51852" />
+      </PitchCurve>
+      <VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+        <Point SimValue="0" Output="0" />
+        <Point SimValue="300" Output="0" />
+        <Point SimValue="620" Output="18" />
+        <Point SimValue="900" Output="69" />
+        <Point SimValue="1080" Output="97" />
+        <Point SimValue="1170" Output="94" />
+        <Point SimValue="1290" Output="76" />
+        <Point SimValue="1410" Output="48" />
+        <Point SimValue="1530" Output="18" />
+        <Point SimValue="1640" Output="0" />
+        <Point SimValue="2200" Output="0" />
+      </VolumeCurve>
+    </Sound>
+    <Sound WwiseEvent="custom_engine_sound_09" WwiseData="false" FileName="tbm960_exterieur_intermediaire" ViewPoint="Outside" EngineIndex="1" Continuous="true" ApplyCockpitReverb="false" FadeOutType="2" FadeOutTime="0.32" FullScaleDistance="8" StateOff="false" StateStart="false" StateOn="true">
+      <PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+        <Point SimValue="0" Output="0.72" />
+        <Point SimValue="1253" Output="0.72" />
+        <Point SimValue="1740" Output="1" />
+        <Point SimValue="1925" Output="1.1063" />
+        <Point SimValue="2200" Output="1.15" />
+      </PitchCurve>
+      <VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+        <Point SimValue="0" Output="0" />
+        <Point SimValue="1170" Output="0" />
+        <Point SimValue="1290" Output="18" />
+        <Point SimValue="1410" Output="46" />
+        <Point SimValue="1530" Output="76" />
+        <Point SimValue="1640" Output="94" />
+        <Point SimValue="1700" Output="89" />
+        <Point SimValue="1740" Output="76" />
+        <Point SimValue="1810" Output="42" />
+        <Point SimValue="1880" Output="10" />
+        <Point SimValue="1925" Output="0" />
+        <Point SimValue="2200" Output="0" />
+      </VolumeCurve>
+    </Sound>
+    <Sound WwiseEvent="custom_engine_sound_10" WwiseData="false" FileName="tbm960_exterieur_puissance" ViewPoint="Outside" EngineIndex="1" Continuous="true" ApplyCockpitReverb="false" FadeOutType="2" FadeOutTime="0.32" FullScaleDistance="8" StateOff="false" StateStart="false" StateOn="true">
+      <PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+        <Point SimValue="0" Output="0.82" />
+        <Point SimValue="1579" Output="0.82" />
+        <Point SimValue="1925" Output="1" />
+        <Point SimValue="2200" Output="1.1" />
+      </PitchCurve>
+      <VolumeCurve SimVar="PROP RPM" Units="RPM" Index="1">
+        <Point SimValue="0" Output="0" />
+        <Point SimValue="1640" Output="0" />
+        <Point SimValue="1700" Output="5" />
+        <Point SimValue="1740" Output="18" />
+        <Point SimValue="1810" Output="52" />
+        <Point SimValue="1880" Output="84" />
+        <Point SimValue="1925" Output="94" />
+        <Point SimValue="2200" Output="94" />
+      </VolumeCurve>
+    </Sound>
+    <Sound WwiseEvent="custom_engine_sound_11" WwiseData="false" FileName="tbm960_cockpit_souffle_inverse" ViewPoint="Inside" EngineIndex="1" Continuous="true" ApplyCockpitReverb="false" FadeOutType="2" FadeOutTime="0.32" StateOff="false" StateStart="false" StateOn="true">
+      <PitchCurve SimVar="PROP RPM" Units="RPM" Index="1">
+        <Point SimValue="0" Output="0.65" />
+        <Point SimValue="1235" Output="0.65" />
+        <Point SimValue="1900" Output="1" />
+        <Point SimValue="2200" Output="1.1" />
+      </PitchCurve>
+      <VolumeCurve SimVar="PROP BETA" Units="RADIANS" Index="1">
+        <Point SimValue="-1.5" Output="72" />
+        <Point SimValue="-0.1623" Output="72" />
+        <Point SimValue="-0.09" Output="45" />
+        <Point SimValue="-0.015" Output="0" />
+        <Point SimValue="0" Output="0" />
+        <Point SimValue="1.5" Output="0" />
+      </VolumeCurve>
+    </Sound>
+  </EngineSoundStates>
+  <EngineSoundTransitions>
+    <Sound WwiseEvent="custom_engine_sound_03" WwiseData="false" FileName="tbm960_combustion_start" ViewPoint="Inside" EngineIndex="1" Continuous="false" ApplyCockpitReverb="false" FadeOutType="2" FadeOutTime="0.2" StateFrom="Start" StateTo="On" />
+    <Sound WwiseEvent="custom_engine_sound_04" WwiseData="false" FileName="tbm960_exterieur_combustion_start" ViewPoint="Outside" EngineIndex="1" Continuous="false" ApplyCockpitReverb="false" FadeOutType="2" FadeOutTime="0.2" FullScaleDistance="8" StateFrom="Start" StateTo="On" />
+  </EngineSoundTransitions>
+</SoundInfo>

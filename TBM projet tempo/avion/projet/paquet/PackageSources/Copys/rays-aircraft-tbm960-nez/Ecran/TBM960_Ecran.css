@@ -1,0 +1,186 @@
+/* TBM 960 : ecran de vol simple. Mise en page posee par le JavaScript ; ici, les couleurs et les textes.
+   Rien de recent : ni grid, ni gap, ni inset, ni clamp(), pour le moteur Coherent GT.
+   Teintes plus sombres et plus franches que ce que l'on voit : le jeu eclaircit tout ce qui brille (reglees dans le jeu le 24/12/2026). */
+
+tbm960-ecran {
+	display: block;
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: #000000;
+}
+
+tbm960-ecran #Mainframe,
+tbm960-ecran #Electricity {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+/* La police est livree avec la page : celle que le jeu prend par defaut n'a ni les accents ni le signe degre (vu dans le jeu le 24/12/2026).
+   Source Sans Pro, Adobe, licence libre SIL OFL 1.1 : voir SourceSansPro_LICENSE.txt. Une famille par graisse, comme les polices d'Asobo. */
+@font-face { font-family: "TBM960-Texte"; font-style: normal; font-weight: normal; src: url("/Pages/VCockpit/Instruments/Rays/TBM960/Ecran/SourceSansPro-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "TBM960-Gras"; font-style: normal; font-weight: normal; src: url("/Pages/VCockpit/Instruments/Rays/TBM960/Ecran/SourceSansPro-Bold.ttf") format("truetype"); }
+
+/* sans tension : #Ecran est masque par le JavaScript, il reste ce fond noir */
+tbm960-ecran #Electricity { display: block !important; }
+
+#Ecran {
+	position: absolute;
+	left: 0;
+	top: 0;
+	overflow: hidden;
+	background: #010203;
+	color: #ffffff;
+	font-family: "TBM960-Texte", "Roboto", "Segoe UI", Arial, sans-serif;
+	transform-origin: 0 0;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+#Ecran div { position: absolute; box-sizing: border-box; }
+#Ecran svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+
+/* ---- textes : 18 px au moins, soit 4,4 milliradians de haut a 75 cm pour les capitales ---- */
+#Ecran .txt { white-space: pre; overflow: visible; font-weight: normal; }
+#Ecran .t18 { font-size: 18px; }
+#Ecran .t20 { font-size: 20px; }
+#Ecran .t22 { font-size: 22px; }
+#Ecran .t24 { font-size: 24px; }
+#Ecran .t26 { font-size: 26px; }
+#Ecran .t28 { font-size: 28px; }
+#Ecran .t30 { font-size: 30px; }
+#Ecran .t32 { font-size: 32px; }
+#Ecran .t36 { font-size: 36px; }
+#Ecran .t40 { font-size: 40px; }
+#Ecran .t44 { font-size: 44px; }
+#Ecran .gras { font-family: "TBM960-Gras", "Roboto", "Segoe UI", Arial, sans-serif; font-weight: normal; }
+#Ecran .g { text-align: left; }
+#Ecran .c { text-align: center; }
+#Ecran .d { text-align: right; }
+#Ecran .leg { color: #c4d0da; }
+#Ecran .cyan { color: #30c6f6; }
+#Ecran .ombre { text-shadow: 0 0 3px #000000, 1px 1px 1px #000000; }
+
+#Ecran .txt[etat="blanc"] { color: #ffffff; }
+#Ecran .txt[etat="gris"] { color: #93a1ae; }
+#Ecran .txt[etat="vert"] { color: #1cd858; }
+#Ecran .txt[etat="cyan"] { color: #30c6f6; }
+#Ecran .txt[etat="ambre"] { color: #ff970a; }
+#Ecran .txt[etat="rouge"] { color: #ffffff; background: #d2140a; }
+#Ecran .d[etat="rouge"] { box-shadow: 6px 0 0 #d2140a; }
+
+/* ---- fonds ---- */
+#Ecran .f-vert { background: #14b548; }
+#Ecran .f-ambre { background: #ff970a; }
+#Ecran .f-rouge { background: #e21c10; }
+#Ecran .f-gris { background: #3b4854; }
+#Ecran .f-blanc { background: #ffffff; }
+#Ecran .f-noir { background: #010203; }
+#Ecran .f-cyan { background: #30c6f6; }
+#Ecran .pose { transform-origin: 0 0; }
+
+/* ---- traits des dessins ---- */
+#Ecran .s-vert { stroke: #14b548; }
+#Ecran .s-ambre { stroke: #ff970a; }
+#Ecran .s-rouge { stroke: #e21c10; }
+#Ecran .s-gris { stroke: #3b4854; }
+#Ecran .s-blanc { stroke: #ffffff; }
+#Ecran .s-noir { stroke: #010203; }
+
+/* ---- cadres ---- */
+#Ecran .bloc { background: #06090c; border: 1px solid #202b35; }
+#Ecran .trait { border-top: 1px solid #202b35; }
+#Ecran .filet { background: #202b35; }
+#Ecran .rail { background: #202b35; overflow: hidden; }
+#Ecran .plein { background: #ffffff; }
+#Ecran .plein[etat="ambre"] { background: #ff970a; }
+#Ecran .cuve { background: #0c1116; border: 2px solid #93a1ae; overflow: hidden; }
+#Ecran .cuve .plein { background: #2478ba; }
+#Ecran .cuve .plein[etat="ambre"] { background: #ff970a; }
+
+/* ---- jauges ---- */
+#Ecran .index { fill: #ffffff; stroke: #010203; stroke-width: 1.5; }
+#Ecran .curseur { width: 0 !important; height: 0 !important; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 12px solid #ffffff; }
+#Ecran .reglette { background: #ffffff; border: 1px solid #010203; }
+
+/* ---- horizon ---- */
+#Ecran .horizon { overflow: hidden; background: #10559a; }
+#Ecran .ciel { background: #10559a; }
+#Ecran .sol { background: #563514; }
+#Ecran .ligne { background: #ffffff; }
+#Ecran .fenetre { overflow: hidden; }
+#Ecran .fleche { fill: none; stroke: #ff2f1f; stroke-width: 9; }
+#Ecran .repere { fill: #ffffff; stroke: #010203; stroke-width: 1.5; }
+#Ecran .sonde { fill: #010203; stroke: #ffffff; stroke-width: 2.5; }
+#Ecran .sonde[etat="ambre"] { fill: #ff970a; }
+#Ecran .sonde[etat="rouge"] { fill: #e21c10; }
+#Ecran .maquette-fond { fill: none; stroke: #010203; stroke-width: 14; }
+#Ecran .maquette { fill: none; stroke: #ffd119; stroke-width: 8; }
+#Ecran .maquette-centre { fill: #ffd119; stroke: #010203; stroke-width: 3; }
+#Ecran .tube { background: #e8edf0; border: 3px solid #010203; border-radius: 14px; }
+#Ecran .bille { background: #010203; border-radius: 11px; }
+#Ecran .cartouche { background: #010203; border: 2px solid #93a1ae; }
+#Ecran .bandeau { background: #d2140a; color: #ffffff; border: 2px solid #ffffff; line-height: 42px !important; }
+
+/* ---- rubans ---- */
+#Ecran .ruban { background: #0c1116; border: 1px solid #202b35; overflow: hidden; }
+#Ecran .entete { background: #06090c; border-bottom: 1px solid #202b35; }
+#Ecran .lecture { background: #010203; border: 2px solid #ffffff; }
+#Ecran .bec-droit { border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 10px solid #ffffff; }
+#Ecran .bec-gauche { border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-right: 10px solid #ffffff; }
+#Ecran .hachure { fill: #e21c10; }
+#Ecran .relief { background: #563514; border-top: 4px solid #ffd119; }
+#Ecran .bulle { background: #010203; border: 1px solid #ffffff; }
+#Ecran .drapeau { background: #052f42; color: #ffffff; border-left: 2px solid #30c6f6; }
+#Ecran .pointe { left: -9px !important; width: 0 !important; height: 0 !important; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-right: 8px solid #30c6f6; }
+
+/* ---- rose ---- */
+#Ecran .cadran { fill: #0c1116; stroke: #3b4854; stroke-width: 2; }
+#Ecran .losange { fill: #30c6f6; stroke: #010203; stroke-width: 2; }
+#Ecran .silhouette { fill: #ffffff; }
+#Ecran .vent { fill: #30c6f6; stroke: #30c6f6; stroke-width: 5; }
+
+/* ---- etat ---- */
+#Ecran .jambe { border: 2px solid #3b4854; background: #06090c; color: #93a1ae; line-height: 34px !important; }
+#Ecran .jambe[etat="vert"] { border-color: #1cd858; background: #08431d; color: #ffffff; }
+#Ecran .jambe[etat="gris"] { border-color: #3b4854; background: #06090c; color: #93a1ae; }
+#Ecran .jambe[etat="bouge"] { border-color: #ff970a; background: #ff970a; color: #010203; }
+#Ecran .etiquette { border: 1px solid #3b4854; line-height: 28px !important; }
+#Ecran .etiquette[etat="gris"] { color: #ffffff; }
+#Ecran .alarme { padding-left: 12px; }
+#Ecran .alarme[etat="vide"] { background: transparent; }
+#Ecran .alarme[etat="rouge"] { background: #d2140a; color: #ffffff; }
+#Ecran .alarme[etat="eclat"] { background: #ffffff; color: #a80f07; }
+#Ecran .alarme[etat="ambre"] { background: #2a1b02; color: #ff970a; box-shadow: inset 6px 0 0 #ff970a; }
+#Ecran .alarme[etat="blanc"] { background: #0c1116; color: #ffffff; box-shadow: inset 6px 0 0 #ffffff; }
+
+/* ---- commandes ---- */
+#Ecran .bouton { background: #141e28; border: 2px solid #5f6e7c; color: #ffffff; cursor: pointer; }
+#Ecran .bouton:hover { background: #22303c; }
+#Ecran .bouton:active { background: #30c6f6; color: #010203; }
+#Ecran .bouton[etat="actif"] { background: #052f42; border-color: #30c6f6; color: #30c6f6; }
+#Ecran .chevron { fill: none; stroke: #ffffff; stroke-width: 5; }
+
+/* ---- listes de controle ---- */
+#Ecran .point { background: transparent; border-left: 5px solid transparent; cursor: pointer; }
+#Ecran .point .case, #Ecran .point .rond { fill: none; stroke: #93a1ae; stroke-width: 2.5; }
+#Ecran .point .coche { fill: none; stroke: #1cd858; stroke-width: 6; visibility: hidden; }
+#Ecran .point[etat^="auto"] .rond { display: none; }
+#Ecran .point[etat^="main"] .case { display: none; }
+#Ecran .point .txt { color: #ffffff; }
+#Ecran .point .d { color: #30c6f6; }
+#Ecran .point[etat$="fait"] .coche { visibility: inherit; }
+#Ecran .point[etat$="fait"] .txt { color: #a3b4c1; }
+#Ecran .point[etat$="fait"] .d { color: #1cd858; }
+#Ecran .point[etat$="suite"] { background: #11283a; border-left-color: #30c6f6; }
+#Ecran .note { white-space: normal; line-height: 27px; color: #ffffff; }
+#Ecran .feu { border: 1px solid #3b4854; color: #93a1ae; line-height: 28px; }
+#Ecran .feu[etat="vert"] { border-color: #1cd858; background: #08431d; color: #ffffff; }
+#Ecran .feu[etat="gris"] { border-color: #3b4854; background: transparent; color: #93a1ae; }

@@ -1,0 +1,1 @@
+coupe le moteur | ENGINE_AUTO_SHUTDOWN | 0 | 0 | GENERAL ENG COMBUSTION:1;Bool | 0 | 0.1 | 8

@@ -1,0 +1,11 @@
+def ouvre(n): return open("blocs/" + n, encoding="utf-8").read()
+def ferme(n, t): open("blocs/" + n, "w", encoding="utf-8", newline="\n").write(t)
+def rem(t, a, b, n=1):
+    assert t.count(a) == n, (t.count(a), a[:100]); return t.replace(a, b)
+t = ouvre("50_relief.py")
+t = rem(t, "K.point(C0).ravel(), V0.ravel(), [PROF, 20]])", "K.point(C0).ravel(), V0.ravel(), [PROF, 21]])")
+t = rem(t, "        self.t2b = np.stack(L + [D, d_bride(s) - .02, dl,", "        db = d_bride(s); k = lisse_(-e, 1.5, 3.5); db = db * (1 - k) + flou(db.reshape(f), 11).ravel() * k          # dos : loin du contour, une pente douce entre le chant avant, profond, et les autres\n        self.t2b = np.stack(L + [D, db - .02, dl,")
+ferme("50_relief.py", t)
+t = ouvre("60_champs.py")
+t = rem(t, "    L = [(lambda P: f(P, 2), lambda P: .0175 - clair * vers_clair(P, REL(P)), 0)] if clair else []; nu = lambda P: f(P, 1)", "    L = [(lambda P: f(P, 2), lambda P: .0175 - clair * vers_clair(P, REL(P)), 0), (lambda P: tronc(REL(P), clair > 0)[0], lambda P: tronc(REL(P), clair > 0)[2], 0)] if clair else []; nu = lambda P: f(P, 1)          # la seconde : arete du chant sur le cadre de la porte")
+ferme("60_champs.py", t); print("ok")

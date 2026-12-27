@@ -1,0 +1,7 @@
+[
+{"nom":"k01_planche_photo","oeil":[0,23,-152],"regard":[0,-0.2,1],"focale":18,"ratio":0.5625,"lampe":3},
+{"nom":"k02_cabine_photo","oeil":[0,19,-172],"regard":[0,-0.12,-1],"focale":18,"ratio":0.56,"lampe":4},
+{"nom":"k03_coffre_face","centre":[14,2,-86],"dir":[1,0.05,0.02],"large":30,"focale":60,"ratio":1.2,"lampe":0.6,"etat":{"COFFRE_AVANT":100}},
+{"nom":"k04_pilote_avant","oeil":[11,24,-137],"regard":[0,-0.12,1],"focale":18,"ratio":0.62},
+{"nom":"k05_poste_par_porte","centre":[8,6,-134],"dir":[0.95,0.22,0.02],"large":56,"focale":60,"ratio":0.8,"lampe":2,"etat":{"PORTE_PILOTE":100}}
+]

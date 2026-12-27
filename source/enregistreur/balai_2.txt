@@ -1,0 +1,7 @@
+pret, 6 etapes, echelle 1.319
+etape  0 : heure 19,01  moment 3  capteur 0,184  luminosite voulue 0.0115 relue 0,0115
+etape  1 : heure 18,01  moment 2  capteur 17,999  luminosite voulue 0.0115 relue 0,0115
+etape  2 : heure 17,76  moment 2  capteur 294,272  luminosite voulue 0.075 relue 0,075
+etape  3 : heure 17,52  moment 2  capteur 1574,77  luminosite voulue 0.42 relue 0,42
+etape  4 : heure 17,00  moment 1  capteur 5281,001  luminosite voulue 1.55 relue 1,55
+etape  5 : heure 12,01  moment 1  capteur 13252,464  luminosite voulue 3.3 relue 3,3

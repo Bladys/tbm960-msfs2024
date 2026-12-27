@@ -1,0 +1,7 @@
+exec(open("cale_sil.py",encoding="utf8").read().split('\nif __name__')[0].replace('print("depart','0 and print("depart'))
+c=np.load("cam_sil.npz"); pr=lambda P_: (lambda v: np.stack([c["f"]*v[:,0]/v[:,2]+c["cx"],c["f"]*v[:,1]/v[:,2]+c["cy"]],1))((P_-c["pos"])@c["R"].T)
+n=_n(np.array([.024,-.823,-.567])); QS=np.arange(-6,9,.25); CRr=np.array([pt_paroi(q,-2.6)[0] for q in QS]); CRr=CRr-bosse_pm(CRr,REL(CRr))[:,None]*n; H=np.arange(-.4,2.6,.05)
+print("angle rayon/normale", round(math.degrees(math.acos(_n(CRr[32]-c["pos"])@n))))
+uv=pr((CRr[:,None]+H[None,:,None]*n).reshape(-1,3))
+for x,y in ((170,990),(265,1060),(300,1112),(340,1168),(390,1215),(440,1260),(490,1300),(540,1345),(590,1382),(640,1395),(700,1390),(712,1392)): e=np.hypot(uv[:,0]-x,uv[:,1]-y); k=int(e.argmin()); print((x,y),"q %.2f h %.2f (ecart %.0f px)"%(QS[k//len(H)],H[k%len(H)],e[k]))
+D=np.load("avant.npz"); V=D["PP_PEAU|V"]; print("porte y",V[:,1].min().round(2),V[:,1].max().round(2),"a",V[:,2].min().round(2),V[:,2].max().round(2)); print("penes",{k:np.round(v["p"],1).tolist() for k,v in MV.PENES.items()})

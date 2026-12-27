@@ -1,0 +1,6 @@
+[
+ [
+  "    # vitrages et feux (matieres sans texture : atlas \"V\" et \"L\")\n",
+  "    # cabine_parois : garnitures hautes, plafond, arche (noms en zp_ : ranges apres les autres, ils ne decalent aucun numero de finition)\n    \"zp_sable\": ((.610, .533, .418), .58, 0, .02, .04, ((.30, .26, .20), 0), .08, \"garniture sable des parois hautes et du plafond\"),\n    \"zp_lisse\": ((.610, .533, .418), .47, 0, .02, .04, ((.30, .26, .20), 0), .06, \"embrasure lisse des hublots\"),\n    \"zp_doublure\": ((.0200, .0190, .0180), .60, 0, .05, .05, ((.04, .04, .04), 0), .05, \"fond sombre des joints\"),\n    \"zp_gradin\": ((.560, .565, .560), .40, 0, .02, .04, ((.40, .40, .40), 0), .10, \"gradins clairs derriere la vitre teintee des hublots\"),\n    \"zp_gradin_gris\": ((.330, .340, .355), .42, 0, .02, .04, ((.30, .30, .30), 0), .10, \"gradins gris derriere la vitre teintee des hublots\"),\n    # fin cabine_parois\n    # vitrages et feux (matieres sans texture : atlas \"V\" et \"L\")\n"
+ ]
+]

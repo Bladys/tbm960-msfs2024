@@ -1,0 +1,1 @@
+PORTE = dict(assise="SIE_005_01_ASSISE", dossier="SIE_005_01_DOSSIER", tete="SIE_005_01_DOSSIER", bras="SIE_006_01", sangles="SIE_013_01", harnais="SIE_013_01_HARNAIS")      # maille de cuir -> noeud qui la porte

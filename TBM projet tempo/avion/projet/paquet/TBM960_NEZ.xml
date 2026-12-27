@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Version="2" Name="TBM960_NEZ" FolderName="Packages" MetadataFolderName="PackagesMetadata">
+	<!--
+	Projet a donner a fspackagetool.exe (simulateur ferme, chemin sans espace).
+	[E] Format du projet : absent de la documentation ; releve dans des projets publics MSFS 2024
+	    et confirme par la compilation d'essai locale (simulateur 1.9.37.0, SDK 1.8.1).
+	[D] OutputDirectory "." : le paquet sort dans Packages\rays-aircraft-tbm960-nez, a cote de ce fichier.
+	[D] _PackageInt : fichiers intermediaires, ne pas les modifier a la main.
+	Bloc de commentaire supprimable sans effet.
+	-->
+	<OutputDirectory>.</OutputDirectory>
+	<TemporaryOutputDirectory>_PackageInt</TemporaryOutputDirectory>
+	<Packages>
+		<Package>PackageDefinitions\rays-aircraft-tbm960-nez.xml</Package>
+	</Packages>
+</Project>

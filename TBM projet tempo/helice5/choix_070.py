@@ -1,0 +1,8 @@
+# -*- coding: utf-8 -*-
+import sys; sys.path.insert(0, "H:/TBM 980/TBM 960/TBM projet tempo/helice5")
+from optimise_070 import *
+MES = {(0, 37): .990, (0, 69): .968, (0, 100): .992, (30, 100): .998, (50, 100): .999, (70, 100): 1.005, (92, 100): 1.001, (106, 100): 1.002, (138, 100): 1.027, (165, 100): 1.016, (200, 100): 1.0, (228, 100): .987, (0, 15): 1.09}      # biais du modele sur les points mesures
+for nom, c in (("A", dict(cd0=.0116, e=.279, thr=.976, ks=1.69, pw=2.)), ("A2", dict(cd0=.0100, e=.30, thr=.985, ks=1.69, pw=2.)), ("A3", dict(cd0=.0085, e=.30, thr=.975, ks=1.69, pw=2.)), ("B", dict(cd0=.0045, e=.30, thr=.935, ks=2., pw=4.)), ("B2", dict(cd0=.006, e=.28, thr=.94, ks=2., pw=4.)), ("C", dict(cd0=.007, e=.29, thr=.955, ks=1.8, pw=3.))):
+    c.update(pales=5, AR=4.5); L = [(V, q, equilibre(V, q * 24.42, **c)[0] / MES[(V, q)], m) for V, q, m, w in CIB]; print("%-3s" % nom, " ".join("%d/%d:%.0f(%+.1f)" % (V, q, t, 100 * t / m - 100) for V, q, t, m in L))
+    print("     ralenti 1120 tr :", " ".join("pas %.1f -> %.0f lb %.1f %%" % (b, *(lambda x: (x[0], x[1] / 24.42))(equilibre(0, None, 1120., beta=b, **c))) for b in (4., 4.5, 5., 5.5)), "| drapeau 500 tr : couple %.0f" % pale(P, 0., 500., 86.1, RHO0, c)[1])
+k = dict(pales=5, AR=4.5, cd0=.0069, e=.70, ks=2., pw=4., thr=.971); print("K1 ralenti 1120 tr pas 4 :", np.round(equilibre(0, None, 1120., beta=4., **k)[:2], 1), "(mesure 117 lb, 68 lb.pi) ; drapeau 500 tr : couple %.0f" % pale(P, 0., 500., 86.1, RHO0, k)[1], "; 4 pales %.0f" % pale(P, 0., 500., 86.1, RHO0, dict(pales=4, AR=3.6, cd0=.01, e=.5, ks=1.69, pw=2., thr=1.02))[1])

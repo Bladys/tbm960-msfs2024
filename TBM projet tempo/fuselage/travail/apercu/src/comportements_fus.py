@@ -1,0 +1,133 @@
+# -*- coding: utf-8 -*-
+"""Comportements MSFS 2024 du fuselage : portes, coffre, issue de secours, trappes, prise de parc, gouvernes et compensateurs. S'ajoute a comportements.MODELES.
+
+Chaque ouvrant suit un point interactif du simulateur (flight_model.cfg de l'accessoire TBM960_Fuselage) : un clic dessus, la touche des portes, l'embarquement des passagers ou
+l'avatar le font bouger de la meme facon. Au sol seulement : une porte ouverte en vol fait echouer le vol. Gabarits : pages Common\\Shared\\Templates\\Common et Doors du SDK."""
+import comportements as C
+
+GOAL, OPEN = "INTERACTIVE POINT GOAL:'%s'_n", "INTERACTIVE POINT OPEN:'%s'_n"
+# point interactif, animation, zones de clic (noeuds : la premiere porte aussi l'animation), titre, note
+OUVRANTS = [("PorteCabine", "PORTE_CABINE", ["PORTE_CABINE_MESH", "ESCALIER_MESH"], "Porte de cabine", "poignee, porte, escalier puis main courante, dans cet ordre"),
+            ("PortePilote", "PORTE_PILOTE", ["PORTE_PILOTE_MESH"], "Porte pilote", "poignee, porte, puis marchepied"),
+            ("CoffreAvant", "PORTE_COFFRE", ["PORTE_SOUTE_MESH"], "Coffre avant", "loquets, puis porte"),
+            ("IssueSecours", "ISSUE_SECOURS", ["ISSUE_MESH"], "Issue de secours", "poignee, bascule, puis depose")]
+
+
+def bascule(point):
+    return "(A:SIM ON GROUND, Bool) if{ (A:%s, Percent) ! 100 * (&gt;A:%s, Percent) }" % (GOAL % point, GOAL % point)
+
+
+def ouvrant(point, anim, zones, titre, note):
+    t = """		<!-- %s : %s. Clic au sol, ou touche des portes du simulateur -->
+		<Component ID="OUVRANT_%s">
+			<UseTemplate Name="ASOBO_CT_Interactive_Point_Toggle_Template">
+				<POINT_ID>'%s'_n</POINT_ID>
+				<IN_BASE_NAME>%s</IN_BASE_NAME>
+				<IE_NAME>%s</IE_NAME>
+				<ANIM_NAME>%s</ANIM_NAME>
+				<TOGGLE_INTERACTIVE_POINT>%s</TOGGLE_INTERACTIVE_POINT>
+				<TOOLTIPS_TITLE_ID>%s</TOOLTIPS_TITLE_ID>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+""" % (titre, note, anim, point, zones[0], anim, anim, bascule(point), titre)
+    for k, z in enumerate(zones[1:], 2):
+        t += """		<Component ID="OUVRANT_%s_%d">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>%s</IN_BASE_NAME>
+				<IE_NAME>%s_%d</IE_NAME>
+				<ON_EVENT>%s</ON_EVENT>
+				<TOOLTIPS_TITLE_ID>%s</TOOLTIPS_TITLE_ID>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+""" % (anim, k, z, anim, k, bascule(point), titre)
+    return t
+
+
+PARC = """		<!-- Trappe de la prise de parc : elle s'ouvre d'un clic, et toute seule quand un groupe de parc se branche -->
+		<Component ID="TRAPPE_GPU_CLIC">
+			<UseTemplate Name="ASOBO_CT_Simple_Interaction_Template">
+				<IN_BASE_NAME>%s</IN_BASE_NAME>
+				<IE_NAME>TRAPPE_GPU</IE_NAME>
+				<ON_EVENT>(A:SIM ON GROUND, Bool) if{ (L:1:TBM960_TRAPPE_GPU_OUVERTE, Bool) ! (&gt;L:1:TBM960_TRAPPE_GPU_OUVERTE, Bool) }</ON_EVENT>
+				<TOOLTIPS_TITLE_ID>Prise de parc</TOOLTIPS_TITLE_ID>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<Component ID="TRAPPE_GPU_MOUVEMENT">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>TRAPPE_GPU</ANIM_NAME>
+				<ANIM_CODE>(L:1:TBM960_TRAPPE_GPU_OUVERTE, Bool) 100 * (A:INTERACTIVE POINT OPEN:'PriseParc'_n, Percent) 0 &gt; 100 * max</ANIM_CODE>
+				<ANIM_LAG>60</ANIM_LAG>
+			</UseTemplate>
+		</Component>
+		<!-- Cable et prise du groupe de parc : caches tant qu'aucun groupe n'est branche ; ils n'apparaissent que trappe ouverte -->
+		<Component ID="CABLE_GPU">
+			<UseTemplate Name="ASOBO_GT_Component_Visibility_Template">
+				<NODE_ID>GPU_CABLE</NODE_ID>
+				<COMPONENT_ID>VISIBILITE_CABLE_GPU</COMPONENT_ID>
+				<VISIBILITY_CODE>(A:INTERACTIVE POINT OPEN:'PriseParc'_n, Percent) 75 &gt;</VISIBILITY_CODE>
+			</UseTemplate>
+		</Component>
+"""
+OXYGENE = """		<!-- Porte de remplissage d'oxygene, dans le carenage droit -->
+		<Component ID="TRAPPE_OXYGENE">
+			<UseTemplate Name="ASOBO_CT_Toggle_Interaction_Template">
+				<IN_BASE_NAME>%s</IN_BASE_NAME>
+				<IE_NAME>TRAPPE_OXYGENE</IE_NAME>
+				<ANIM_NAME>TRAPPE_OXYGENE</ANIM_NAME>
+				<VAR_NAME>TBM960_TRAPPE_OXYGENE_OUVERTE</VAR_NAME>
+				<VAR_SCOPE>L:1</VAR_SCOPE>
+				<SET_CONDITION>(A:SIM ON GROUND, Bool)</SET_CONDITION>
+				<LERP_MANUALLY>True</LERP_MANUALLY>
+				<PROGRESS_VAR_NAME>TBM960_TRAPPE_OXYGENE_POSITION</PROGRESS_VAR_NAME>
+				<PROGRESS_PER_SECOND>0.7</PROGRESS_PER_SECOND>
+				<TOOLTIPS_TITLE_ID>Oxygene</TOOLTIPS_TITLE_ID>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+"""
+
+
+def anime(ident, anim, code, note):
+    return """		<!-- %s -->
+		<Component ID="%s">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>%s</ANIM_NAME>
+				<ANIM_CODE>%s</ANIM_CODE>
+			</UseTemplate>
+		</Component>
+""" % (note, ident, anim, code)
+
+
+def tab(var, bas, haut):
+    """le compensateur va a l'oppose de l'effet demande ; course officielle differente dans les deux sens."""
+    return "(A:%s, degrees) neg s0 0 &lt; if{ l0 %g / } els{ l0 %g / } 50 * 50 + 0 max 100 min" % (var, bas, haut)
+
+
+GOUVERNES = (anime("DIRECTION", "GOUVERNE_DIRECTION", "(A:RUDDER DEFLECTION PCT, percent) 100 + 2 /", "Direction : 0 = 26 degres a gauche, 50 = neutre, 100 = 35 degres a droite")
+             + anime("PROFONDEUR", "GOUVERNE_PROFONDEUR", "(A:ELEVATOR DEFLECTION PCT, percent) 100 + 2 /", "Profondeur : 0 = 10 degres a piquer, 50 = neutre, 100 = 30 degres a cabrer")
+             + anime("COMPENSATEUR_LACET", "COMPENSATEUR_DIRECTION", tab("RUDDER TRIM", 9.5, 13.5), "Compensateur de direction : 9,5 degres pour virer a droite, 13,5 a gauche")
+             + anime("COMPENSATEUR_TANGAGE", "COMPENSATEUR_PROFONDEUR", tab("ELEVATOR TRIM POSITION", 15, 20), "Compensateurs de profondeur : 15 degres vers le bas pour cabrer, 20 vers le haut pour piquer"))
+
+
+def texte(noeuds=None, anims=None):
+    """comportements complets, ou limites aux noeuds et animations qui existent (essais partiels)."""
+    ok = lambda z: noeuds is None or z in noeuds; an = lambda a: anims is None or a in anims; T = C.REGLAGES
+    for p, a, z, titre, note in OUVRANTS:
+        z = [x for x in z if ok(x)]
+        if z and an(a): T += ouvrant(p, a, z, titre, note)
+    for modele, a, n in ((PARC, "TRAPPE_GPU", ZONE_GPU), (OXYGENE, "TRAPPE_OXYGENE", ZONE_OXY)):
+        if ok(n) and an(a): T += modele % n
+    for bloc in GOUVERNES.split("\t\t<!-- ")[1:]:
+        if an(bloc.split("<ANIM_NAME>")[1].split("<")[0]): T += "\t\t<!-- " + bloc
+    return T
+
+
+ZONE_GPU, ZONE_OXY = "GPU_PORTE_MESH", "KARMAN_PORTE_OXY_MESH"                     # noms definitifs a l'integration
+C.MODELES["TBM960_FUSELAGE"] = texte()

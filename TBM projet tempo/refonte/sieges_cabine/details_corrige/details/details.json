@@ -1,0 +1,12 @@
+{
+ "CUIR": {
+  "cote_mm": 128.0,
+  "pixels": 2048,
+  "comp": 1
+ },
+ "CUIR_PERFORE": {
+  "cote_mm": 128.0,
+  "pixels": 2048,
+  "comp": 1
+ }
+}

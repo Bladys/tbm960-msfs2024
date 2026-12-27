@@ -1,0 +1,2 @@
+f="C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/avion/corr/portes/travail/essai_mur/src/fuselage/pieces_fus_cabine.py"
+b=open(f,"rb").read(); a=b"(bord_pc, AR, 9, 1.3)"; print(b.count(a)); b=b.replace(a,b"(bord_pc, AR, 9, .28)"); a2=b"(c * (.4 if a0 else .6), 0, 0), \"garniture_noire\")"; print(b.count(a2)); b=b.replace(a2,b"(c * (.4 if a0 else .28), 0, 0), \"garniture_noire\")"); open(f,"wb").write(b)

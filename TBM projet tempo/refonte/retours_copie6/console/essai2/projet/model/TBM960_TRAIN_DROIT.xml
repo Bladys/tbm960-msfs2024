@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{94a01448-8af4-4846-9d6c-7f8120c42310}" version="1.1">
+	<LODS>
+		<LOD minSize="45" ModelFile="TBM960_TRAIN_DROIT_LOD0.gltf"/>
+		<LOD minSize="17" ModelFile="TBM960_TRAIN_DROIT_LOD1.gltf"/>
+		<LOD minSize="6.5" ModelFile="TBM960_TRAIN_DROIT_LOD2.gltf"/>
+		<LOD minSize="2.2" ModelFile="TBM960_TRAIN_DROIT_LOD3.gltf"/>
+		<LOD minSize="0" ModelFile="TBM960_TRAIN_DROIT_LOD4.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Réglages communs des interactions, à charger avant les gabarits de clic -->
+		<Component ID="CONFIG">
+			<Parameters Type="Override">
+				<UseParametersFn Name="ASOBO_Configure_Global_Parameters"/>
+			</Parameters>
+		</Component>
+		<!-- Jambe droite : relevage, vérin, portes et bielles ; les deux jambes bougent l'une après l'autre -->
+		<Component ID="TRAIN_PRINCIPAL_D">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>TRAIN_PRINCIPAL_D</ANIM_NAME>
+				<ANIM_CODE>(A:GEAR ANIMATION POSITION:2, percent) 50 / 0 max 1 min 1 r - 100 *</ANIM_CODE>
+				<ANIM_LAG>150</ANIM_LAG>
+			</UseTemplate>
+		</Component>
+		<!-- Amortisseur, compas, porte basse et flexible -->
+		<Component ID="AMORTISSEUR_PRINCIPAL_D">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>AMORTISSEUR_PRINCIPAL_D</ANIM_NAME>
+				<ANIM_CODE>(A:GEAR ANIMATION POSITION:2, percent) 50 - 2.7198 * 0 max 100 min</ANIM_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Roue et disque de frein -->
+		<Component ID="ROUE_PRINCIPALE_D">
+			<UseTemplate Name="ASOBO_ET_LANDING_Gear_Right_Tire_Template">
+				<ANIM_NAME>ROUE_PRINCIPALE_D</ANIM_NAME>
+				<SKIP_NODE_SWAP>True</SKIP_NODE_SWAP>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

@@ -1,0 +1,268 @@
+[
+{
+"nom": "EQ_AMARRAGE",
+"atlas": "Y",
+"tri": 200,
+"avant": 200,
+"vus_avant": 194
+},
+{
+"nom": "EQ_AMARRAGE_EMBASE",
+"atlas": "Y",
+"tri": 188,
+"avant": 188,
+"vus_avant": 118
+},
+{
+"nom": "EQ_AMARRAGE_VIS",
+"atlas": "Y",
+"tri": 44,
+"avant": 44,
+"vus_avant": 44
+},
+{
+"nom": "EQ_BOUCHON",
+"atlas": "X",
+"tri": 668,
+"avant": 668,
+"vus_avant": 553
+},
+{
+"nom": "EQ_BOUCHON_EMBASE",
+"atlas": "X",
+"tri": 348,
+"avant": 348,
+"vus_avant": 163
+},
+{
+"nom": "EQ_BOUCHON_LOGEMENT",
+"atlas": "X",
+"tri": 76,
+"avant": 76,
+"vus_avant": 48
+},
+{
+"nom": "EQ_BOUCHON_POIGNEE",
+"atlas": "X",
+"tri": 250,
+"avant": 250,
+"vus_avant": 219
+},
+{
+"nom": "EQ_MISE_A_L_AIR",
+"atlas": "Y",
+"tri": 312,
+"avant": 312,
+"vus_avant": 268
+},
+{
+"nom": "EQ_MISE_A_L_AIR_VIS",
+"atlas": "Y",
+"tri": 44,
+"avant": 44,
+"vus_avant": 44
+},
+{
+"nom": "EQ_PALETTE",
+"atlas": "X",
+"tri": 40,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "EQ_PALETTE_FENTE",
+"atlas": "X",
+"tri": 192,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "EQ_PALETTE_PLATINE",
+"atlas": "X",
+"tri": 572,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "EQ_PALETTE_VIS",
+"atlas": "X",
+"tri": 320,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "EQ_PITOT_EMBASE",
+"atlas": "Y",
+"tri": 220,
+"avant": 220,
+"vus_avant": 138
+},
+{
+"nom": "EQ_PITOT_MAT",
+"atlas": "Y",
+"tri": 128,
+"avant": 128,
+"vus_avant": 101
+},
+{
+"nom": "EQ_PITOT_TROUS",
+"atlas": "X",
+"tri": 16,
+"avant": 16,
+"vus_avant": 16
+},
+{
+"nom": "EQ_PITOT_TUBE",
+"atlas": "X",
+"tri": 544,
+"avant": 720,
+"vus_avant": 700
+},
+{
+"nom": "EQ_PITOT_VIS",
+"atlas": "X",
+"tri": 270,
+"avant": 360,
+"vus_avant": 360
+},
+{
+"nom": "EQ_PURGE_EXT",
+"atlas": "X",
+"tri": 278,
+"avant": 406,
+"vus_avant": 405
+},
+{
+"nom": "EQ_PURGE_INT",
+"atlas": "X",
+"tri": 278,
+"avant": 406,
+"vus_avant": 406
+},
+{
+"nom": "EQ_PURGE_VIS_EXT",
+"atlas": "X",
+"tri": 192,
+"avant": 240,
+"vus_avant": 240
+},
+{
+"nom": "EQ_PURGE_VIS_INT",
+"atlas": "X",
+"tri": 192,
+"avant": 240,
+"vus_avant": 240
+},
+{
+"nom": "EQ_RADAR_COLLIER",
+"atlas": "Y",
+"tri": 640,
+"avant": 850,
+"vus_avant": 475
+},
+{
+"nom": "EQ_RADAR_CORPS",
+"atlas": "Y",
+"tri": 640,
+"avant": 800,
+"vus_avant": 582
+},
+{
+"nom": "EQ_RADAR_LISERE",
+"atlas": "X",
+"tri": 148,
+"avant": 148,
+"vus_avant": 148
+},
+{
+"nom": "EQ_RADAR_MASTIC",
+"atlas": "X",
+"tri": 486,
+"avant": 540,
+"vus_avant": 532
+},
+{
+"nom": "EQ_RADAR_OREILLES",
+"atlas": "Y",
+"tri": 656,
+"avant": 656,
+"vus_avant": 539
+},
+{
+"nom": "EQ_RADAR_QUEUE",
+"atlas": "Y",
+"tri": 420,
+"avant": 500,
+"vus_avant": 358
+},
+{
+"nom": "EQ_RADAR_VIS",
+"atlas": "Y",
+"tri": 488,
+"avant": 488,
+"vus_avant": 448
+},
+{
+"nom": "EQ_RADOME",
+"atlas": "Y",
+"tri": 2640,
+"avant": 3712,
+"vus_avant": 3648
+},
+{
+"nom": "EQ_RADOME_RUBANS",
+"atlas": "Y",
+"tri": 680,
+"avant": 520,
+"vus_avant": 520
+},
+{
+"nom": "EQ_RADOME_VIS",
+"atlas": "X",
+"tri": 416,
+"avant": 752,
+"vus_avant": 752
+},
+{
+"nom": "EQ_SONDE",
+"atlas": "X",
+"tri": 208,
+"avant": 208,
+"vus_avant": 184
+},
+{
+"nom": "EQ_SONDE_EMBASE",
+"atlas": "X",
+"tri": 156,
+"avant": 156,
+"vus_avant": 102
+},
+{
+"nom": "EQ_SONDE_VIS",
+"atlas": "X",
+"tri": 80,
+"avant": 80,
+"vus_avant": 80
+},
+{
+"nom": "EQ_TERRE",
+"atlas": "X",
+"tri": 344,
+"avant": 344,
+"vus_avant": 313
+},
+{
+"nom": "EQ_TERRE_PIED",
+"atlas": "X",
+"tri": 220,
+"avant": 220,
+"vus_avant": 143
+},
+{
+"nom": "EQ_TERRE_VIS",
+"atlas": "X",
+"tri": 160,
+"avant": 160,
+"vus_avant": 160
+}
+]

@@ -1,0 +1,63 @@
+[
+ {
+  "nom": "cuit",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/cuire_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote",
+   "PDACBT"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/journaux/cuit.log",
+  "stop": 1
+ },
+ {
+  "nom": "peint",
+  "commande": [
+   "C:/Program Files/Git/usr/bin/bash.exe",
+   "-l",
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/outils/essai_module.sh",
+   "porte_pilote",
+   "porte_pilote,vitrage",
+   "PDACBT",
+   "2048",
+   "p"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/peint15.log",
+  "stop": 0
+ },
+ {
+  "nom": "finit",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/src/fuselage/finaliser_fus.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote",
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/projet"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/journaux/finit.log",
+  "stop": 1
+ },
+ {
+  "nom": "vues",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/outils/vues.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/projet/TBM960_FUSELAGE.blend",
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/images/apres_",
+   "vues=ho,dh,kt,a2,a3,a4,u1,siege,siege5,siege1,arcs,bas,cadre_av,cadre_ar,tranche,oblique,voyants,joint,joint_ar,poche,levier",
+   "contexte=C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/avion/projet/TBM960_FUSELAGE.blend",
+   "remplace=porte_pilote,vitrage",
+   "passes=32"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/vues15.log"
+ },
+ {
+  "nom": "coin",
+  "script": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/outils/coin.py",
+  "args": [
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/essais/porte_pilote/projet/TBM960_FUSELAGE.blend",
+   "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/images/coin15_",
+   "vues=coin,large,zebre,ar,bas,gros,prise,ouverte,tourne",
+   "rayons=1",
+   "croise=1",
+   "passes=32"
+  ],
+  "log": "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/porte_pilote/travail/coin15.log"
+ }
+]

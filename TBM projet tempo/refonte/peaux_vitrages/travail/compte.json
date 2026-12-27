@@ -1,0 +1,774 @@
+{
+"avant": {
+"PEAU_AV_G": [
+10196,
+"A"
+],
+"PEAU_AV_D": [
+10040,
+"A"
+],
+"PEAU_AV_V": [
+7916,
+"A"
+],
+"PEAU_MI_G": [
+7876,
+"B"
+],
+"PEAU_MI_D": [
+10128,
+"B"
+],
+"PEAU_MI_V": [
+5652,
+"B"
+],
+"PEAU_AR_G": [
+4188,
+"B"
+],
+"PEAU_AR_D": [
+4588,
+"B"
+],
+"PEAU_AR_V": [
+5044,
+"B"
+],
+"PEAU_PANNEAU_DROIT": [
+1028,
+"A"
+],
+"PEAU_VIS_PANNEAU": [
+3968,
+"A"
+],
+"PEAU_FEUILLURE": [
+3852,
+"A"
+],
+"PEAU_FEUILLURE_DROITE": [
+808,
+"A"
+],
+"PEAU_BORD_PUITS": [
+1164,
+"A"
+],
+"VITRE_PB_G": [
+412,
+"V"
+],
+"VITRE_PB_D": [
+416,
+"V"
+],
+"VITRE_PB_JOINT": [
+1200,
+"A"
+],
+"VITRE_PB_COUVRE_JOINT": [
+204,
+"A"
+],
+"VITRE_PB_MASTIC": [
+1132,
+"A"
+],
+"VITRE_PB_VIS": [
+3456,
+"A"
+],
+"VITRE_PB_CADRE_INT": [
+2000,
+"C"
+],
+"VITRE_PB_MONTANT_INT": [
+276,
+"C"
+],
+"VITRE_PB_DEGIVRAGE": [
+692,
+"C"
+],
+"VITRE_DROITE": [
+340,
+"V"
+],
+"VITRE_DROITE_JOINT": [
+438,
+"A"
+],
+"VITRE_DROITE_CADRE_INT": [
+1518,
+"C"
+],
+"VITRE_DROITE_AERATEUR": [
+212,
+"C"
+],
+"VITRE_DROITE_VIS": [
+1056,
+"A"
+],
+"VITRE_PILOTE": [
+272,
+"V"
+],
+"VITRE_PILOTE_JOINT": [
+396,
+"D"
+],
+"VITRE_PILOTE_CADRE_INT": [
+602,
+"D"
+],
+"VITRE_PILOTE_AERATEUR": [
+212,
+"D"
+],
+"VITRE_PILOTE_VIS": [
+720,
+"D"
+],
+"VITRE_HUBLOT_F1": [
+118,
+"V"
+],
+"VITRE_HUBLOT_F2": [
+118,
+"V"
+],
+"VITRE_HUBLOT_F3": [
+118,
+"V"
+],
+"VITRE_HUBLOT_R1": [
+118,
+"V"
+],
+"VITRE_HUBLOT_R2": [
+118,
+"V"
+],
+"VITRE_HUBLOT_R3": [
+118,
+"V"
+],
+"VITRE_HUBLOT_R4": [
+118,
+"V"
+],
+"VITRE_HUBLOT_JOINT_AV": [
+552,
+"A"
+],
+"VITRE_HUBLOT_JOINT_AR": [
+828,
+"B"
+],
+"VITRE_HUBLOT_JOINT_F3": [
+276,
+"D"
+],
+"VITRE_HUBLOT_JOINT_R2": [
+276,
+"D"
+],
+"VITRE_HUBLOT_CADRE_FUS": [
+5160,
+"C"
+],
+"VITRE_HUBLOT_CADRE_F3": [
+1032,
+"D"
+],
+"VITRE_HUBLOT_CADRE_R2": [
+1032,
+"D"
+],
+"KARMAN_CARENAGE_AV_G": [
+2182,
+"B"
+],
+"KARMAN_CARENAGE_DESSOUS_G": [
+1064,
+"B"
+],
+"KARMAN_CARENAGE_AV_D": [
+2182,
+"B"
+],
+"KARMAN_CARENAGE_DESSOUS_D": [
+1064,
+"B"
+],
+"KARMAN_CARENAGE_AR_G": [
+1968,
+"B"
+],
+"KARMAN_COIN_CARENAGE": [
+1186,
+"B"
+],
+"KARMAN_CARENAGE_AR_D": [
+2206,
+"B"
+],
+"KARMAN_VIS_G": [
+1974,
+"B"
+],
+"KARMAN_VIS_DESSOUS_G": [
+1248,
+"B"
+],
+"KARMAN_VIS_D": [
+2162,
+"B"
+],
+"KARMAN_VIS_DESSOUS_D": [
+1274,
+"B"
+],
+"KARMAN_CARENAGE_NERVURE_G": [
+2676,
+"B"
+],
+"KARMAN_CARENAGE_RAIDISSEURS_G": [
+812,
+"B"
+],
+"KARMAN_FERRURE_AV_G": [
+1332,
+"D"
+],
+"KARMAN_FERRURE_AR_G": [
+1332,
+"D"
+],
+"KARMAN_RAILS_G": [
+648,
+"B"
+],
+"KARMAN_PAROI_G": [
+868,
+"B"
+],
+"KARMAN_TUYAUX_G": [
+1387,
+"D"
+],
+"KARMAN_FERRURES_BOULONS_G": [
+640,
+"D"
+],
+"KARMAN_CARENAGE_NERVURE_D": [
+2676,
+"B"
+],
+"KARMAN_CARENAGE_RAIDISSEURS_D": [
+812,
+"B"
+],
+"KARMAN_FERRURE_AV_D": [
+1332,
+"D"
+],
+"KARMAN_FERRURE_AR_D": [
+1332,
+"D"
+],
+"KARMAN_RAILS_D": [
+808,
+"B"
+],
+"KARMAN_PAROI_D": [
+868,
+"B"
+],
+"KARMAN_TUYAUX_D": [
+1387,
+"D"
+],
+"KARMAN_FERRURES_BOULONS_D": [
+640,
+"D"
+],
+"KARMAN_COIN_NERVURES": [
+577,
+"B"
+],
+"KARMAN_COIN_VIS": [
+1598,
+"B"
+],
+"KARMAN_CLOISON_G": [
+164,
+"B"
+],
+"KARMAN_VIS_JOINT_SEUIL": [
+130,
+"B"
+],
+"KARMAN_OXY_FEUILLURE": [
+610,
+"B"
+],
+"KARMAN_OXY_BOUTEILLE": [
+808,
+"D"
+],
+"KARMAN_OXY_TETE": [
+1310,
+"D"
+],
+"KARMAN_PORTE_OXY_PANNEAU": [
+210,
+"B"
+],
+"KARMAN_PORTE_OXY_FERRURES": [
+579,
+"B"
+],
+"KARMAN_PURGE_G": [
+414,
+"B"
+],
+"KARMAN_PURGE_D": [
+414,
+"B"
+],
+"IMMAT_G": [
+760,
+"I"
+],
+"IMMAT_D": [
+760,
+"I"
+],
+"IMMAT_DERIVE_G": [
+540,
+"J"
+],
+"IMMAT_DERIVE_D": [
+540,
+"J"
+],
+"IMMAT_GOUVERNE_G": [
+540,
+"J"
+],
+"IMMAT_GOUVERNE_D": [
+540,
+"J"
+],
+"KARMAN_CARENAGE_FERMETURE_G": [
+723,
+"B"
+],
+"KARMAN_CARENAGE_FERMETURE_D": [
+691,
+"B"
+]
+},
+"apres": {
+"PEAU_AV_G": [
+9287,
+"A"
+],
+"PEAU_AV_D": [
+8441,
+"A"
+],
+"PEAU_AV_V": [
+5466,
+"A"
+],
+"PEAU_MI_G": [
+6005,
+"F"
+],
+"PEAU_MI_D": [
+6656,
+"F"
+],
+"PEAU_MI_V": [
+1708,
+"F"
+],
+"PEAU_AR_G": [
+2144,
+"B"
+],
+"PEAU_AR_D": [
+2765,
+"B"
+],
+"PEAU_AR_V": [
+2647,
+"B"
+],
+"PEAU_JOINTS_AV": [
+2322,
+"H"
+],
+"PEAU_JOINTS_MI": [
+4906,
+"H"
+],
+"PEAU_JOINTS_AR": [
+2400,
+"H"
+],
+"PEAU_PANNEAU_DROIT": [
+1286,
+"A"
+],
+"PEAU_VIS_PANNEAU": [
+64,
+"U"
+],
+"PEAU_FEUILLURE": [
+2220,
+"A"
+],
+"PEAU_FEUILLURE_DROITE": [
+808,
+"A"
+],
+"PEAU_BORD_PUITS": [
+1456,
+"A"
+],
+"VITRE_PB_G": [
+554,
+"V"
+],
+"VITRE_PB_D": [
+550,
+"V"
+],
+"VITRE_PB_JOINT": [
+784,
+"R"
+],
+"VITRE_PB_COUVRE_JOINT": [
+316,
+"A"
+],
+"VITRE_PB_MASTIC": [
+930,
+"H"
+],
+"VITRE_PB_VIS": [
+296,
+"H"
+],
+"VITRE_PB_CADRE_INT": [
+2160,
+"C"
+],
+"VITRE_PB_MONTANT_INT": [
+276,
+"C"
+],
+"VITRE_PB_DEGIVRAGE": [
+692,
+"C"
+],
+"VITRE_DROITE": [
+320,
+"V"
+],
+"VITRE_DROITE_JOINT": [
+292,
+"R"
+],
+"VITRE_DROITE_CADRE_INT": [
+1518,
+"C"
+],
+"VITRE_DROITE_AERATEUR": [
+212,
+"C"
+],
+"VITRE_DROITE_VIS": [
+88,
+"H"
+],
+"VITRE_PILOTE": [
+236,
+"V"
+],
+"VITRE_PILOTE_JOINT": [
+264,
+"R"
+],
+"VITRE_PILOTE_CADRE_INT": [
+602,
+"D"
+],
+"VITRE_PILOTE_AERATEUR": [
+212,
+"D"
+],
+"VITRE_PILOTE_VIS": [
+72,
+"H"
+],
+"VITRE_HUBLOT_F1": [
+278,
+"V"
+],
+"VITRE_HUBLOT_F2": [
+278,
+"V"
+],
+"VITRE_HUBLOT_F3": [
+278,
+"V"
+],
+"VITRE_HUBLOT_R1": [
+278,
+"V"
+],
+"VITRE_HUBLOT_R2": [
+278,
+"V"
+],
+"VITRE_HUBLOT_R3": [
+278,
+"V"
+],
+"VITRE_HUBLOT_R4": [
+278,
+"V"
+],
+"VITRE_HUBLOT_JOINT_AV": [
+1008,
+"R"
+],
+"VITRE_HUBLOT_JOINT_AR": [
+1500,
+"R"
+],
+"VITRE_HUBLOT_JOINT_F3": [
+492,
+"R"
+],
+"VITRE_HUBLOT_JOINT_R2": [
+492,
+"R"
+],
+"VITRE_HUBLOT_CADRE_FUS": [
+6376,
+"C"
+],
+"VITRE_HUBLOT_CADRE_F3": [
+1272,
+"D"
+],
+"VITRE_HUBLOT_CADRE_R2": [
+1272,
+"D"
+],
+"KARMAN_CARENAGE_AV_G": [
+4000,
+"B"
+],
+"KARMAN_CARENAGE_DESSOUS_G": [
+1642,
+"B"
+],
+"KARMAN_CARENAGE_AV_D": [
+4000,
+"B"
+],
+"KARMAN_CARENAGE_DESSOUS_D": [
+1642,
+"B"
+],
+"KARMAN_CARENAGE_AR_G": [
+3060,
+"B"
+],
+"KARMAN_COIN_CARENAGE": [
+1932,
+"B"
+],
+"KARMAN_CARENAGE_AR_D": [
+3074,
+"B"
+],
+"KARMAN_VIS_G": [
+588,
+"R"
+],
+"KARMAN_VIS_TETES_G": [
+42,
+"U"
+],
+"KARMAN_VIS_DESSOUS_G": [
+96,
+"U"
+],
+"KARMAN_VIS_D": [
+644,
+"R"
+],
+"KARMAN_VIS_TETES_D": [
+46,
+"U"
+],
+"KARMAN_VIS_DESSOUS_D": [
+98,
+"U"
+],
+"KARMAN_CARENAGE_NERVURE_G": [
+2676,
+"B"
+],
+"KARMAN_CARENAGE_RAIDISSEURS_G": [
+812,
+"B"
+],
+"KARMAN_FERRURE_AV_G": [
+1332,
+"D"
+],
+"KARMAN_FERRURE_AR_G": [
+1332,
+"D"
+],
+"KARMAN_RAILS_G": [
+648,
+"B"
+],
+"KARMAN_PAROI_G": [
+868,
+"B"
+],
+"KARMAN_TUYAUX_G": [
+1421,
+"D"
+],
+"KARMAN_FERRURES_BOULONS_G": [
+640,
+"D"
+],
+"KARMAN_CARENAGE_NERVURE_D": [
+2676,
+"B"
+],
+"KARMAN_CARENAGE_RAIDISSEURS_D": [
+812,
+"B"
+],
+"KARMAN_FERRURE_AV_D": [
+1332,
+"D"
+],
+"KARMAN_FERRURE_AR_D": [
+1332,
+"D"
+],
+"KARMAN_RAILS_D": [
+808,
+"B"
+],
+"KARMAN_PAROI_D": [
+868,
+"B"
+],
+"KARMAN_TUYAUX_D": [
+1421,
+"D"
+],
+"KARMAN_FERRURES_BOULONS_D": [
+640,
+"D"
+],
+"KARMAN_COIN_NERVURES": [
+1144,
+"P"
+],
+"KARMAN_COIN_RIVETS": [
+54,
+"U"
+],
+"KARMAN_COIN_VIS": [
+1598,
+"B"
+],
+"KARMAN_CLOISON_G": [
+336,
+"P"
+],
+"KARMAN_VIS_JOINT_SEUIL": [
+130,
+"B"
+],
+"KARMAN_OXY_FEUILLURE": [
+610,
+"B"
+],
+"KARMAN_OXY_BOUTEILLE": [
+808,
+"D"
+],
+"KARMAN_OXY_TETE": [
+1310,
+"D"
+],
+"KARMAN_PORTE_OXY_PANNEAU": [
+210,
+"B"
+],
+"KARMAN_PORTE_OXY_FERRURES": [
+579,
+"B"
+],
+"KARMAN_PURGE_G": [
+294,
+"B"
+],
+"KARMAN_PURGE_D": [
+294,
+"B"
+],
+"IMMAT_G": [
+760,
+"I"
+],
+"IMMAT_D": [
+760,
+"I"
+],
+"IMMAT_DERIVE_G": [
+540,
+"J"
+],
+"IMMAT_DERIVE_D": [
+540,
+"J"
+],
+"IMMAT_GOUVERNE_G": [
+540,
+"J"
+],
+"IMMAT_GOUVERNE_D": [
+540,
+"J"
+],
+"KARMAN_CARENAGE_FERMETURE_G": [
+691,
+"B"
+],
+"KARMAN_CARENAGE_FERMETURE_D": [
+723,
+"B"
+]
+}
+}

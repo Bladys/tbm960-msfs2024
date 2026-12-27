@@ -1,0 +1,132 @@
+{
+"cote": 2048,
+"echelle": 1.0,
+"places": {
+"mv_jacking_point": [
+6,
+6,
+504,
+560
+],
+"eq_bouchon_textes": [
+516,
+6,
+420,
+420
+],
+"plaque_verin": [
+942,
+6,
+765,
+396
+],
+"eq_placard_carburant": [
+6,
+572,
+825,
+315
+],
+"mv_palier_aviac": [
+837,
+572,
+512,
+304
+],
+"plaque_collier": [
+1355,
+572,
+378,
+246
+],
+"placard_pression": [
+6,
+893,
+615,
+240
+],
+"plaque_bras": [
+627,
+893,
+300,
+162
+],
+"roue_compteur_disque": [
+933,
+893,
+735,
+159
+],
+"logo_winglet_960": [
+6,
+1139,
+1542,
+156
+],
+"logo_winglet_tbm": [
+6,
+1301,
+1390,
+156
+],
+"roue_etiquette_parker": [
+6,
+1463,
+786,
+150
+],
+"eq_jet_arriere": [
+798,
+1463,
+540,
+129
+],
+"eq_jet_avant": [
+1344,
+1463,
+540,
+129
+],
+"mv_bielle_1": [
+6,
+1619,
+528,
+108
+],
+"mv_bielle_2": [
+540,
+1619,
+528,
+108
+],
+"mv_bielle_3": [
+1074,
+1619,
+528,
+108
+],
+"mv_bielle_4": [
+6,
+1733,
+528,
+108
+],
+"mv_verin_externe": [
+540,
+1733,
+728,
+105
+],
+"mv_verin_interne": [
+1274,
+1733,
+518,
+105
+],
+"eq_bouchon_poignee": [
+1798,
+1733,
+225,
+54
+]
+}
+}

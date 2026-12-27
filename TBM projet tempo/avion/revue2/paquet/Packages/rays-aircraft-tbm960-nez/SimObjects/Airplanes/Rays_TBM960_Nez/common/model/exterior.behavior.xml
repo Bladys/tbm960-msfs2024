@@ -1,0 +1,20 @@
+<ModelBehaviors Compiled="True" Version="2" Revision="1">
+	<Components Count="2">
+		<Component ID="DEPART_PROTECTIONS">
+			<UpdateCodes Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="DEPART_BATTERIE">
+			<UpdateCodes Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+	</Components>
+	<UpdateCodes Count="2">
+		<Update OwnerID="0" StringID="15224559482316688521" Frequency="1.000000"/>
+		<Update OwnerID="1" StringID="3821110936557205559" Frequency="2.000000"/>
+	</UpdateCodes>
+	<Strings Count="2">
+		<3821110936557205559>(A:GENERAL ENG STARTER:1, Bool) (A:ELECTRICAL MASTER BATTERY:1, Bool) ! and if{ 1 (&gt;K:MASTER_BATTERY_ON) }</3821110936557205559>
+		<15224559482316688521>(A:COVER ON:0, Bool) if{ 0 (&gt;A:COVER ON:0, Bool) } (A:COVER ON:1, Bool) if{ 0 (&gt;A:COVER ON:1, Bool) } (A:COVER ON:2, Bool) if{ 0 (&gt;A:COVER ON:2, Bool) } (A:COVER ON:3, Bool) if{ 0 (&gt;A:COVER ON:3, Bool) } (A:COVER ON:5, Bool) if{ 0 (&gt;A:COVER ON:5, Bool) } (A:COVER ON:6, Bool) if{ 0 (&gt;A:COVER ON:6, Bool) } (A:COVER ON:7, Bool) if{ 0 (&gt;A:COVER ON:7, Bool) }</15224559482316688521>
+	</Strings>
+</ModelBehaviors>

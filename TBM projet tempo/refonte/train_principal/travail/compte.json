@@ -1,0 +1,1410 @@
+{
+"JAMBE_AXE_COMPAS_BAS": {
+"tri": 386,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_AXE_COMPAS_HAUT": {
+"tri": 386,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_BAGUES_BAS": {
+"tri": 380,
+"aire": 0.0,
+"os": "COMPAS_B",
+"prop": {
+"groupe": "AILES",
+"os": "COMPAS_B",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1
+}
+},
+"JAMBE_BAGUES_FLEXIBLE": {
+"tri": 198,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1,
+"ouvert": 1
+}
+},
+"JAMBE_BAGUES_HAUT": {
+"tri": 518,
+"aire": 0.0,
+"os": "COMPAS_H",
+"prop": {
+"groupe": "AILES",
+"os": "COMPAS_H",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1
+}
+},
+"JAMBE_BIELLE_NOYAU": {
+"tri": 275,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"JAMBE_BLOC_COMPAS_BAS": {
+"tri": 594,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_BLOC_COMPAS_HAUT": {
+"tri": 340,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_BOUCHON_HAUT": {
+"tri": 140,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1
+}
+},
+"JAMBE_BOUCHONS_BAS": {
+"tri": 360,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1
+}
+},
+"JAMBE_BOULON_VERIN": {
+"tri": 1144,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_CHROME": {
+"tri": 126,
+"aire": 0.1,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_COLLIER_FLEXIBLE": {
+"tri": 462,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"JAMBE_COLLIERS_FUT": {
+"tri": 580,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"JAMBE_COMPAS_BAS": {
+"tri": 1980,
+"aire": 0.0,
+"os": "COMPAS_B",
+"prop": {
+"groupe": "AILES",
+"os": "COMPAS_B",
+"atlas": "J",
+"densite": 1.25,
+"niv": 0
+}
+},
+"JAMBE_COMPAS_HAUT": {
+"tri": 3120,
+"aire": 0.0,
+"os": "COMPAS_H",
+"prop": {
+"groupe": "AILES",
+"os": "COMPAS_H",
+"atlas": "J",
+"densite": 1.25,
+"niv": 0
+}
+},
+"JAMBE_CONDUIT_CONTACTEUR": {
+"tri": 236,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_CONDUIT_FREIN": {
+"tri": 1412,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_CONTACTEUR": {
+"tri": 728,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_CONTACTEUR_POUSSOIR": {
+"tri": 538,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1
+}
+},
+"JAMBE_ESSIEU": {
+"tri": 934,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_FILM_PLACARD": {
+"tri": 14,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1,
+"ouvert": 1
+}
+},
+"JAMBE_FLEXIBLE_FOURCHE": {
+"tri": 548,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_FLEXIBLE_FREIN": {
+"tri": 1500,
+"aire": 0.0,
+"os": "FLEXIBLE_FREIN",
+"prop": {
+"groupe": "AILES",
+"os": "FLEXIBLE_FREIN",
+"atlas": "J",
+"densite": 1.1,
+"niv": 0
+}
+},
+"JAMBE_FLEXIBLE_VERIN": {
+"tri": 476,
+"aire": 0.0,
+"os": "FLEXIBLE_VERIN",
+"prop": {
+"groupe": "AILES",
+"os": "FLEXIBLE_VERIN",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"JAMBE_FOURCHE": {
+"tri": 2856,
+"aire": 0.1,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.1,
+"niv": 0
+}
+},
+"JAMBE_FUT": {
+"tri": 7092,
+"aire": 0.5,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.15,
+"niv": 0
+}
+},
+"JAMBE_JOINT_COLLIER": {
+"tri": 220,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_PISTON": {
+"tri": 360,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 0.7,
+"niv": 0
+}
+},
+"JAMBE_PLAQUE_BRAS": {
+"tri": 180,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.4,
+"niv": 1
+}
+},
+"JAMBE_RACLEUR": {
+"tri": 230,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_SOMMET_COMPAS": {
+"tri": 888,
+"aire": 0.0,
+"os": "COMPAS_B",
+"prop": {
+"groupe": "AILES",
+"os": "COMPAS_B",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_TOURILLONS": {
+"tri": 1016,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_VALVE_BAS": {
+"tri": 344,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 2
+}
+},
+"JAMBE_VALVE_HAUT": {
+"tri": 338,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 2
+}
+},
+"JAMBE_VERIN_BAGUES": {
+"tri": 852,
+"aire": 0.0,
+"os": "VERIN_CORPS",
+"prop": {
+"groupe": "AILES",
+"os": "VERIN_CORPS",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"JAMBE_VERIN_BOUCHONS": {
+"tri": 330,
+"aire": 0.0,
+"os": "VERIN_CORPS",
+"prop": {
+"groupe": "AILES",
+"os": "VERIN_CORPS",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1
+}
+},
+"JAMBE_VERIN_CONTACTS": {
+"tri": 1268,
+"aire": 0.0,
+"os": "VERIN_CORPS",
+"prop": {
+"groupe": "AILES",
+"os": "VERIN_CORPS",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_VERIN_CORPS": {
+"tri": 1268,
+"aire": 0.1,
+"os": "VERIN_CORPS",
+"prop": {
+"groupe": "AILES",
+"os": "VERIN_CORPS",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"JAMBE_VERIN_FAISCEAU": {
+"tri": 904,
+"aire": 0.0,
+"os": "VERIN_CORPS",
+"prop": {
+"groupe": "AILES",
+"os": "VERIN_CORPS",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"JAMBE_VERIN_FLEXIBLES": {
+"tri": 224,
+"aire": 0.0,
+"os": "VERIN_CORPS",
+"prop": {
+"groupe": "AILES",
+"os": "VERIN_CORPS",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"JAMBE_VERIN_LIGATURES": {
+"tri": 744,
+"aire": 0.0,
+"os": "VERIN_CORPS",
+"prop": {
+"groupe": "AILES",
+"os": "VERIN_CORPS",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1,
+"ouvert": 1
+}
+},
+"JAMBE_VERIN_OEIL": {
+"tri": 776,
+"aire": 0.0,
+"os": "VERIN_TIGE",
+"prop": {
+"groupe": "AILES",
+"os": "VERIN_TIGE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_VERIN_ROTULE_FIXE": {
+"tri": 360,
+"aire": 0.0,
+"os": "VERIN_CORPS",
+"prop": {
+"groupe": "AILES",
+"os": "VERIN_CORPS",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_VERIN_ROTULE_TIGE": {
+"tri": 136,
+"aire": 0.0,
+"os": "VERIN_TIGE",
+"prop": {
+"groupe": "AILES",
+"os": "VERIN_TIGE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_VERIN_TIGE": {
+"tri": 270,
+"aire": 0.0,
+"os": "VERIN_TIGE",
+"prop": {
+"groupe": "AILES",
+"os": "VERIN_TIGE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"JAMBE_VERIN_TUBE": {
+"tri": 180,
+"aire": 0.0,
+"os": "VERIN_CORPS",
+"prop": {
+"groupe": "AILES",
+"os": "VERIN_CORPS",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"JAMBE_VERIN_VALVE": {
+"tri": 1294,
+"aire": 0.0,
+"os": "VERIN_CORPS",
+"prop": {
+"groupe": "AILES",
+"os": "VERIN_CORPS",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"JAMBE_VIS_FUT": {
+"tri": 242,
+"aire": 0.0,
+"os": "JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1
+}
+},
+"PORTE_ATTACHES": {
+"tri": 1220,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"PORTE_BASSE_CAISSON": {
+"tri": 1629,
+"aire": 0.2,
+"os": "COULISSE",
+"prop": {
+"ouvert": 1,
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 0.8,
+"niv": 5
+}
+},
+"PORTE_BASSE_JOINT": {
+"tri": 486,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 0.5,
+"niv": 1,
+"ouvert": 1
+}
+},
+"PORTE_BASSE_PANNEAU": {
+"tri": 621,
+"aire": 0.2,
+"os": "COULISSE",
+"prop": {
+"ouvert": 1,
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "Y",
+"densite": 1.0,
+"niv": 5
+}
+},
+"PORTE_BASSE_VIS": {
+"tri": 992,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "Y",
+"densite": 1.0,
+"niv": 1,
+"ouvert": 1
+}
+},
+"PORTE_BIELLE": {
+"tri": 844,
+"aire": 0.0,
+"os": "BIELLE_PORTE",
+"prop": {
+"groupe": "AILES",
+"os": "BIELLE_PORTE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"PORTE_COL_AR": {
+"tri": 1000,
+"aire": 0.0,
+"os": "PORTE_JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "PORTE_JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"PORTE_COL_AV": {
+"tri": 1000,
+"aire": 0.0,
+"os": "PORTE_JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "PORTE_JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"PORTE_COLS_VIS": {
+"tri": 304,
+"aire": 0.0,
+"os": "PORTE_JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "PORTE_JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1,
+"ouvert": 1
+}
+},
+"PORTE_EQUERRE": {
+"tri": 438,
+"aire": 0.0,
+"os": "PORTE_JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "PORTE_JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"PORTE_EQUERRE_VIS": {
+"tri": 640,
+"aire": 0.0,
+"os": "PORTE_JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "PORTE_JAMBE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1,
+"ouvert": 1
+}
+},
+"PORTE_FERRURE": {
+"tri": 628,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"PORTE_JAMBE_CAISSON": {
+"tri": 2460,
+"aire": 0.3,
+"os": "PORTE_JAMBE",
+"prop": {
+"ouvert": 1,
+"groupe": "AILES",
+"os": "PORTE_JAMBE",
+"atlas": "J",
+"densite": 0.8,
+"niv": 5
+}
+},
+"PORTE_JAMBE_DOUBLEUR": {
+"tri": 108,
+"aire": 0.0,
+"os": "PORTE_JAMBE",
+"prop": {
+"ouvert": 1,
+"groupe": "AILES",
+"os": "PORTE_JAMBE",
+"atlas": "J",
+"densite": 0.6,
+"niv": 3
+}
+},
+"PORTE_JAMBE_JOINT": {
+"tri": 576,
+"aire": 0.0,
+"os": "PORTE_JAMBE",
+"prop": {
+"groupe": "AILES",
+"os": "PORTE_JAMBE",
+"atlas": "J",
+"densite": 0.5,
+"niv": 1,
+"ouvert": 1
+}
+},
+"PORTE_JAMBE_PANNEAU": {
+"tri": 520,
+"aire": 0.3,
+"os": "PORTE_JAMBE",
+"prop": {
+"ouvert": 1,
+"groupe": "AILES",
+"os": "PORTE_JAMBE",
+"atlas": "Y",
+"densite": 1.0,
+"niv": 5
+}
+},
+"PORTE_SUPPORT_AR": {
+"tri": 444,
+"aire": 0.0,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"PORTE_SUPPORT_AV": {
+"tri": 444,
+"aire": 0.0,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"PUITS_AXE_VERIN": {
+"tri": 430,
+"aire": 0.0,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"PUITS_BOSSAGE": {
+"tri": 2000,
+"aire": 0.1,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 0
+}
+},
+"PUITS_COLLIERS": {
+"tri": 1116,
+"aire": 0.0,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 1,
+"ouvert": 1
+}
+},
+"PUITS_CONNECTEURS": {
+"tri": 582,
+"aire": 0.0,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 1,
+"ouvert": 1
+}
+},
+"PUITS_FAISCEAU": {
+"tri": 1182,
+"aire": 0.0,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 0
+}
+},
+"PUITS_FAISCEAU_BOUT": {
+"tri": 36,
+"aire": 0.0,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"PUITS_FENTES": {
+"tri": 14,
+"aire": 0.0,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 0.3,
+"niv": 0,
+"ouvert": 1
+}
+},
+"PUITS_FIL_VERIN": {
+"tri": 136,
+"aire": 0.0,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 1
+}
+},
+"PUITS_NERVURES": {
+"tri": 1116,
+"aire": 0.4,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 0
+}
+},
+"PUITS_PALIER_AR": {
+"tri": 720,
+"aire": 0.0,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 0
+}
+},
+"PUITS_PALIER_AV": {
+"tri": 680,
+"aire": 0.0,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 0
+}
+},
+"PUITS_PALIERS_VIS": {
+"tri": 1008,
+"aire": 0.0,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 1,
+"ouvert": 1
+}
+},
+"PUITS_POCHE": {
+"tri": 1500,
+"aire": 0.5,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 0
+}
+},
+"PUITS_POCHE_PLAFOND": {
+"tri": 580,
+"aire": 0.2,
+"os": "AILE",
+"prop": {
+"ouvert": 1,
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 0
+}
+},
+"PUITS_POCHE_VIS": {
+"tri": 1008,
+"aire": 0.0,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 1,
+"ouvert": 1
+}
+},
+"PUITS_RAIDISSEURS": {
+"tri": 916,
+"aire": 0.4,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 0.9,
+"niv": 0
+}
+},
+"PUITS_TRANCHEE": {
+"tri": 278,
+"aire": 1.2,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"PUITS_TUYAUX": {
+"tri": 1316,
+"aire": 0.0,
+"os": "AILE",
+"prop": {
+"groupe": "AILES",
+"os": "AILE",
+"atlas": "P",
+"densite": 1.0,
+"niv": 0,
+"ouvert": 1
+}
+},
+"ROUEP_ARRET": {
+"tri": 380,
+"aire": 0.0,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_BOUCHON": {
+"tri": 336,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_BOUCHONS_FREIN": {
+"tri": 128,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1
+}
+},
+"ROUEP_BOULONS_FREIN": {
+"tri": 792,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_CALES": {
+"tri": 340,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1
+}
+},
+"ROUEP_CLAVETTES": {
+"tri": 504,
+"aire": 0.0,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_COUDE": {
+"tri": 468,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_DISQUE": {
+"tri": 864,
+"aire": 0.1,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_ECROU": {
+"tri": 656,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_FIL_FREIN": {
+"tri": 320,
+"aire": 0.0,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1
+}
+},
+"ROUEP_FREIN_CORPS": {
+"tri": 3394,
+"aire": 0.1,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.15,
+"niv": 0
+}
+},
+"ROUEP_GARNITURES": {
+"tri": 640,
+"aire": 0.1,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_JANTE_EXT": {
+"tri": 2388,
+"aire": 0.2,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.1,
+"niv": 0
+}
+},
+"ROUEP_JANTE_INT": {
+"tri": 4080,
+"aire": 0.2,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.1,
+"niv": 0
+}
+},
+"ROUEP_LETTRES_PNEU_G": {
+"tri": 1372,
+"aire": 0.0,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1,
+"ouvert": 1
+}
+},
+"ROUEP_PISTONS": {
+"tri": 336,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_PLATEAU": {
+"tri": 528,
+"aire": 0.1,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_PNEU": {
+"tri": 6064,
+"aire": 0.8,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 0.9,
+"niv": 0
+}
+},
+"ROUEP_PRESSION": {
+"tri": 716,
+"aire": 0.1,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_PURGEUR": {
+"tri": 244,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_REPERE_JANTE": {
+"tri": 92,
+"aire": 0.0,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1
+}
+},
+"ROUEP_REPERE_PNEU": {
+"tri": 28,
+"aire": 0.0,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1
+}
+},
+"ROUEP_ROULEMENT_EXT": {
+"tri": 128,
+"aire": 0.0,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_ROULEMENT_INT": {
+"tri": 264,
+"aire": 0.0,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_SECURITE": {
+"tri": 172,
+"aire": 0.0,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_TEMOINS": {
+"tri": 240,
+"aire": 0.0,
+"os": "COULISSE",
+"prop": {
+"groupe": "AILES",
+"os": "COULISSE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1
+}
+},
+"ROUEP_TIRANTS": {
+"tri": 1356,
+"aire": 0.0,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_VALVE": {
+"tri": 220,
+"aire": 0.0,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 0
+}
+},
+"ROUEP_VIS_CLAVETTES": {
+"tri": 648,
+"aire": 0.0,
+"os": "ROUE",
+"prop": {
+"groupe": "AILES",
+"os": "ROUE",
+"atlas": "J",
+"densite": 1.0,
+"niv": 1
+}
+}
+}

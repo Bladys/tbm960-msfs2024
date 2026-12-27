@@ -1,0 +1,1 @@
+bash essai2.sh $1 "garnitures:('haut',);bords_embrasure;details_porte" "h2;8,18,-128;18.5,26.5,-131.5;50|pl;9,20,-131;17,27,-135;30|sil;10.76,14.78,-109.5;17.17,18.24,-121.67;32" 0 2>&1 | grep -E "Error|TOTAL"

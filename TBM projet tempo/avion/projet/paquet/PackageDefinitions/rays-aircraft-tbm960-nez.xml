@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AssetPackage Version="0.7.0">
+	<!--
+	Page de reference : sdk-tools/package-tool/package-tool-xml-properties
+	[E] Version 0.7.0 : CFD de tout l'avion, hélice à cinq pales, contact au sol avancé, FADEC, efforts, vibrations, usure gardée d'un vol à l'autre, tablette Raystudio avec SimBrief ; 0.6.0 : vol libre, commandes de base animées, écrans de vol, sons, collisions, livrée Raystudio, moteur allégé ; 0.5.0 : hélice animée du démarrage à l'arrêt ; 0.4.0 : avion complet, avec ses ailes et son train principal ; 0.3.0 : groupe de parc et cales ; 0.2.0 : avion sans les ailes ; 0.1.0 : nez seul.
+	[D] PackageOrderHint CUSTOM_SIMOBJECTS : SimObjects tiers ; obligatoire, sans lui la validation echoue.
+	[D] ContentType AIRCRAFT : type de contenu d'un avion.
+	[E] Title : texte libre, 50 caracteres au plus.
+	[O] Manufacturer : Daher, nom employe dans le manuel de vol officiel du TBM 960.
+	[E] Creator : auteur du paquet, 28 caracteres au plus.
+	[E] VisibleInStore false : essai local ; CanBeReferenced true : une livree separee pourra en dependre.
+	[D] FSXCompatibility false : pas de compilation au format FSX.
+	[D] ContentInfo : dossier copie en entier, y laisser seulement Thumbnail.jpg (JPG 360 x 240).
+	[D] Copy : dossier recopié tel quel ; ici, la page de l'écran de vol dans html_ui.
+	[D] ModularSimObject : le chemin doit contenir SimObjects\Airplanes\ puis le nom de l'avion.
+	Bloc de commentaire supprimable sans effet.
+	-->
+	<PackageOrderHint>CUSTOM_SIMOBJECTS</PackageOrderHint>
+	<ItemSettings>
+		<ContentType>AIRCRAFT</ContentType>
+		<Title>TBM 960 (essai)</Title>
+		<Manufacturer>Daher</Manufacturer>
+		<Creator>Rays</Creator>
+	</ItemSettings>
+	<Flags>
+		<VisibleInStore>false</VisibleInStore>
+		<CanBeReferenced>true</CanBeReferenced>
+	</Flags>
+	<AssetGroups>
+		<AssetGroup Name="ContentInfo">
+			<Type>ContentInfo</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageDefinitions\rays-aircraft-tbm960-nez\ContentInfo\</AssetDir>
+			<OutputDir>ContentInfo\rays-aircraft-tbm960-nez\</OutputDir>
+		</AssetGroup>
+		<AssetGroup Name="Rays_TBM960_Nez">
+			<Type>ModularSimObject</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageSources\SimObjects\Airplanes\Rays_TBM960_Nez\</AssetDir>
+			<OutputDir>SimObjects\Airplanes\Rays_TBM960_Nez\</OutputDir>
+		</AssetGroup>
+		<AssetGroup Name="TBM960_Ecran">
+			<Type>Copy</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageSources\Copys\rays-aircraft-tbm960-nez\Ecran\</AssetDir>
+			<OutputDir>html_ui\Pages\VCockpit\Instruments\Rays\TBM960\Ecran\</OutputDir>
+		</AssetGroup>
+		<AssetGroup Name="TBM960_Tablette">
+			<Type>Copy</Type>
+			<Flags>
+				<FSXCompatibility>false</FSXCompatibility>
+			</Flags>
+			<AssetDir>PackageSources\Copys\rays-aircraft-tbm960-nez\Tablette\</AssetDir>
+			<OutputDir>html_ui\Pages\VCockpit\Instruments\Rays\TBM960\Tablette\</OutputDir>
+		</AssetGroup>
+	</AssetGroups>
+</AssetPackage>

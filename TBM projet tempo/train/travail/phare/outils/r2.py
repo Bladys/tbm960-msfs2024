@@ -1,0 +1,2 @@
+L=[('seuil=80, fins=[sombre] + [clair] * 3)','seuil=80, fins=[sombre, vif, clair, clair])'),
+('(.036, .094), (.040, .062), (.006, .054), (.006, 0)], 12, "inox_poli", seuil=50, fins=["visserie"] * 2 + ["inox_poli", "acier_phosphate", "gris_boitier"])','(.036, .094), (.040, .062), (.012, .054), (.012, 0)], 12, "inox_poli", seuil=50, fins=["visserie"] * 2 + ["inox_poli", "acier_phosphate", "acier_nu"])')]

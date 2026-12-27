@@ -1,0 +1,1004 @@
+# -*- coding: utf-8 -*-
+"""Capot moteur du TBM 960, prise d'air et echappements.
+La peau est definie par des coupes a stations s (pouces derriere le cone). Demi-largeurs, dessus et dessous : trois vues officielles Daher ;
+flancs, ligne de crete du menton et coupe du joint avant : photo officielle calee sur l'helice ; details : images et video de l'utilisateur."""
+import math
+from functools import lru_cache
+import numpy as np
+from geo import *
+from formes import *
+from cotes import _pchip
+import cotes_moteur as K
+import cotes_train as KT                                                        # puits du train avant : ouverture du ventre
+from pieces_alentour import loft, rivet, droite
+
+EXT, INT, BORD = "capot_ext", "composite_int", "capot_ext"
+S0 = 6.2                                    # la ou le menton rejoint le fuseau avant
+S_LEVRE = K.LEVRE["s1"]                      # joint arriere de la levre, debut du menton
+S_FIN = 73.5
+EP = .14                                    # epaisseur de peau
+
+# ------------------------------------------------------------------ points nommes du demi-contour inferieur, par station
+#            A side          E1             B1             B2             V (creux)
+_HAUT = {.25: ((8.96, -4.76), (5.82, -8.31), (3.14, -9.65), (1.20, -10.08), (0, -10.15)),
+         2.0: ((9.95, -4.70), (6.70, -8.32), (3.70, -9.83), (1.40, -10.37), (0, -10.45)),
+         3.7: ((10.8, -4.70), (7.60, -8.30), (4.30, -9.95), (1.60, -10.62), (0, -10.74)),
+         4.6: ((11.2, -4.75), (8.20, -8.35), (4.70, -10.0), (1.70, -10.77), (0, -10.90)),
+         5.5: ((11.6, -4.80), (8.80, -8.40), (5.20, -10.03), (1.80, -10.95), (0, -11.08)),
+         6.2: ((11.9, -4.80), (9.30, -8.42), (5.80, -10.02), (2.20, -11.0), (0, -11.38)),
+         7.0: ((12.25, -4.85), (9.90, -8.45), (7.00, -9.95), (4.90, -10.65), (4.13, -11.28)),
+         8.0: ((12.6, -4.90), (10.65, -8.50), (8.40, -9.95), (6.95, -10.60), (6.20, -11.12)),
+         9.5: ((13.2, -4.90), (11.5, -8.55), (9.90, -9.97), (8.85, -10.53), (8.28, -10.93)),
+         12.: ((14.2, -4.90), (12.95, -8.60), (11.85, -10.05), (11.05, -10.7), (10.65, -11.05)),
+         15.: ((15.25, -4.9), (14.3, -8.70), (13.45, -10.4), (12.75, -11.2), (12.45, -11.60)),
+         18.5: ((16.4, -4.90), (15.7, -8.80), (15.0, -10.9), (14.35, -11.9), (14.10, -12.40)),
+         22.: ((17.6, -4.90), (17.15, -8.90), (16.65, -11.2), (16.1, -12.5), (15.85, -13.10)),
+         25.: ((18.5, -4.80), (18.0, -9.00), (17.55, -11.4), (17.1, -12.7), (16.85, -13.40)),
+         28.5: ((19.5, -4.70), (18.95, -9.0), (18.5, -11.5), (18.1, -12.9), (17.90, -13.70)),
+         32.: ((20.5, -4.50), (19.95, -9.0), (19.35, -11.75), (19.05, -13.2), (18.85, -14.2)),
+         40.: ((22.3, -4.50), (21.9, -9.0), (21.35, -11.75), (21.0, -13.2), (20.75, -14.2)),
+         50.: ((24.25, -4.5), (23.95, -9.0), (23.45, -11.75), (23.1, -13.2), (22.80, -14.2)),
+         60.: ((25.2, -4.5), (25.0, -9.0), (24.6, -11.75), (24.3, -13.2), (24.0, -14.2)),
+         74.: ((25.7, -4.5), (25.55, -9.0), (25.2, -11.75), (24.9, -13.2), (24.55, -14.2))}
+#            V              T2             T1             E2 (crete)      S flanc         C1             C2
+_BAS = {4.25: ((0, -11.87), (1.70, -11.85), (5.40, -11.64), (9.15, -11.86), (11.18, -15.9), (9.78, -19.38), (5.80, -21.03)),
+        5.5: ((0, -11.75), (1.90, -11.76), (5.70, -11.58), (9.60, -11.82), (11.68, -16.0), (10.22, -19.58), (6.75, -21.24)),
+        6.2: ((0, -11.38), (2.20, -11.72), (6.00, -11.54), (9.90, -11.78), (11.95, -16.05), (10.42, -19.68), (7.02, -21.30)),
+        7.0: ((4.13, -11.28), (5.00, -11.58), (7.20, -11.50), (10.25, -11.76), (12.22, -16.1), (10.68, -19.79), (7.28, -21.40)),
+        8.0: ((6.20, -11.12), (7.00, -11.42), (8.40, -11.44), (10.6, -11.76), (12.53, -16.2), (10.98, -19.92), (7.62, -21.54)),
+        9.5: ((8.28, -10.93), (8.90, -11.27), (9.75, -11.43), (11.1, -11.85), (12.97, -16.3), (11.38, -20.08), (8.12, -21.72)),
+        12.: ((10.65, -11.05), (10.9, -11.35), (11.4, -11.65), (12.15, -12.15), (13.65, -16.5), (12.10, -20.28), (9.02, -21.99)),
+        15.: ((12.45, -11.60), (12.6, -11.95), (12.95, -12.25), (13.4, -12.7), (14.55, -16.8), (13.14, -20.58), (9.93, -22.38)),
+        18.5: ((14.10, -12.40), (14.15, -12.75), (14.3, -13.1), (14.6, -13.55), (15.5, -17.1), (14.25, -20.92), (10.9, -22.80)),
+        22.: ((15.85, -13.10), (15.85, -13.5), (15.95, -13.9), (16.1, -14.40), (16.45, -17.4), (15.2, -21.2), (11.7, -23.05)),
+        25.: ((16.85, -13.40), (16.8, -13.9), (16.8, -14.35), (16.85, -14.85), (16.9, -17.7), (15.7, -21.3), (12.4, -23.15)),
+        28.5: ((17.90, -13.70), (17.8, -14.3), (17.7, -14.85), (17.65, -15.40), (17.25, -18.1), (16.1, -21.4), (12.9, -23.25)),
+        32.: ((18.85, -14.20), (18.65, -15.0), (18.5, -15.70), (18.3, -16.40), (17.6, -19.0), (16.4, -21.5), (13.4, -23.35)),
+        40.: ((20.75, -14.20), (20.5, -15.0), (20.25, -15.7), (19.95, -16.4), (18.75, -19.0), (16.9, -21.5), (13.7, -23.40)),
+        50.: ((22.80, -14.20), (22.5, -15.0), (22.2, -15.7), (21.85, -16.4), (20.4, -19.0), (18.0, -21.6), (14.2, -23.65)),
+        60.: ((24.0, -14.20), (23.7, -15.0), (23.4, -15.7), (23.0, -16.40), (21.4, -19.1), (18.8, -21.8), (14.6, -23.95)),
+        74.: ((24.55, -14.20), (24.25, -15.0), (23.95, -15.7), (23.55, -16.4), (22.0, -19.1), (19.3, -21.9), (15.0, -24.20))}
+
+
+def _table(T):
+    ss = sorted(T); return [[_pchip(ss, [T[s][k][i] for s in ss]) for i in (0, 1)] for k in range(len(T[ss[0]]))]
+
+
+_FH, _FB = _table(_HAUT), _table(_BAS)
+_exp = _pchip([0, 8, 20, 32, 45, 60, 74], [2.0, 2.0, 2.05, 2.13, 2.35, 2.68, 2.95])
+_yw = _pchip([0, 8, 20, 32, 45, 60, 74], [0, .05, .5, .9, .6, .2, 0])
+N_HAUT = 18; N_F = 9                                                          # segments : quart superieur, demi-fente
+SUB_H = (5, 4, 4); SUB_B = (4, 5, 6, 6, 6); LU = .85                            # L'arrondi de fond de fente s'etend sur LU pouces
+
+
+def spline(P, d0, d1, sub):
+    """Spline cubique C2 a parametre centripete, tangentes imposees aux bouts ; sub : segments par intervalle."""
+    P = np.asarray(P, float); n = len(P) - 1; h = np.maximum(np.linalg.norm(np.diff(P, axis=0), axis=1) ** .5, 1e-6); A = np.zeros((n + 1, n + 1)); B = np.zeros((n + 1, P.shape[1])); d = np.diff(P, axis=0) / h[:, None]
+    A[0, 0] = A[n, n] = 1; B[0] = np.asarray(d0, float) * np.linalg.norm(d[0]); B[n] = np.asarray(d1, float) * np.linalg.norm(d[-1])
+    for i in range(1, n):
+        A[i, i - 1], A[i, i], A[i, i + 1] = h[i], 2 * (h[i] + h[i - 1]), h[i - 1]; B[i] = 3 * (h[i] * d[i - 1] + h[i - 1] * d[i])
+    M = np.linalg.solve(A, B); out = [P[0]]
+    for i in range(n):
+        for k in range(1, sub[i] + 1):
+            t = k / sub[i]; out.append((2 * t**3 - 3 * t**2 + 1) * P[i] + (t**3 - 2 * t**2 + t) * h[i] * M[i] + (3 * t**2 - 2 * t**3) * P[i + 1] + (t**3 - t**2) * h[i] * M[i + 1])
+    return np.array(out)
+
+
+def _pas(Q, n, k=1.1):
+    """Reechantillonne une ligne en n segments, plus serres la ou elle tourne."""
+    Q = np.asarray(Q, float); L = longueur(Q); d = np.diff(Q, axis=0); a = np.unwrap(np.arctan2(d[:, 1], d[:, 0])); m = np.zeros(len(Q)); m[1:-1] = np.abs(np.diff(a)); w = L / max(L[-1], 1e-9) + k * np.cumsum(m) / math.pi; u = np.linspace(0, w[-1], n + 1)
+    return np.stack([np.interp(u, w, Q[:, i]) for i in (0, 1)], 1)
+
+
+def _sup(s, n):
+    """Quart superieur : du sommet au point le plus large."""
+    h, w, yw, e = float(K.hauteur(s)), float(K.demi_largeur(s)), float(_yw(s)), float(_exp(s)); t = np.linspace(0, math.pi / 2, n + 1)
+    return np.stack([w * np.sin(t) ** (2 / e), yw + (h - yw) * np.maximum(np.cos(t), 0) ** (2 / e)], 1)
+
+
+def _p(T, k, s):
+    return np.array([float(T[k][0](s)), float(T[k][1](s))])
+
+
+_yc = _pchip([.25, 2.0, 3.7, 4.6, 5.5, 6.2], [-10.15, -10.45, -10.74, -10.90, -11.08, -11.24])          # dessous du fuseau dans l'axe : paroi haute du col
+_ym = _pchip([0, 3, 6, 8.2, 10.65], [-11.42, -11.37, -11.20, -10.93, -11.05])                          # fond du creux, entre cone et levre
+
+
+def _fente(s, haute):
+    """Bord de la fente entre fuseau (haute) et menton, de x = 0 (ou du fond) vers l'exterieur, et sa tangente au bout."""
+    q = _p(_FH, 2, s) if haute else _p(_FB, 2, max(s, S_LEVRE)); yc = float(_yc(min(s, S0))) if haute else -11.87 + .05 * min(2.0, s - S_LEVRE); xv = math.sqrt(max(0.0, s - S0) / .047); x = np.unique(np.r_[xv + (q[0] - xv) * np.linspace(0, 1, 160) ** 3, np.linspace(xv, q[0], 60)])
+    u = np.clip((s - S0 - .047 * x * x + LU) / LU, 0, 1); y0 = yc + (q[1] - yc) * (x / q[0]) ** 2; ym = _ym(np.minimum(x, 10.6)); y = ym + np.sqrt(np.maximum(0, 1 - u * u)) * (y0 - ym); Q = np.stack([x, y], 1); return Q, norme(Q[-1] - Q[-3])
+
+
+def _analytique(s, f):
+    """Deux demi-contours (fuseau, menton) pour les stations de la fente."""
+    w = np.array([float(K.demi_largeur(s)), float(_yw(s))]); Q, t = _fente(s, True)
+    h = np.vstack([spline([w, _p(_FH, 0, s), _p(_FH, 1, s), Q[-1]], (0, -1), -t, [f * k for k in SUB_H]), _pas(Q[::-1], N_F * f)[1:]])
+    if s < 3.0:
+        return h, None
+    sb = max(s, S_LEVRE); Q, t = _fente(sb, False)
+    return h, np.vstack([_pas(Q, N_F * f), spline([Q[-1]] + [_p(_FB, k, sb) for k in (3, 4, 5, 6)] + [(0.0, -float(K.creux(sb)))], t, (-1, 0), [f * k for k in SUB_B])[1:]])
+
+
+def _releve(s, f):
+    """Memes demi-contours pris dans la table des points releves (derriere la fente)."""
+    P = [(float(K.demi_largeur(s)), float(_yw(s)))] + [_p(_FH, k, s) for k in range(5)] + [_p(_FB, k, s) for k in range(1, 7)] + [(0.0, -float(K.creux(s)))]
+    sub = [f * k for k in SUB_H] + [12] * 4 + [f * k for k in SUB_B]; q = spline(P, (0, -1), (-1, 0), sub); i = sum(sub[:3]); j = i + 24; k = j + 24
+    return np.vstack([q[:i + 1], _pas(q[i:j + 1], N_F * f)[1:]]), np.vstack([_pas(q[j:k + 1], N_F * f), q[k + 1:]])
+
+
+@lru_cache(None)
+def _coupes(s, f=1):
+    if s <= 7.6:
+        h, b = _analytique(s, f)
+    elif s >= 10.4:
+        h, b = _releve(s, f)
+    else:
+        t = (s - 7.6) / 2.8; t = t * t * (3 - 2 * t); u, v = _analytique(s, f), _releve(s, f); h, b = [p * (1 - t) + q * t for p, q in zip(u, v)]
+    return np.vstack([_sup(s, N_HAUT * f), h[1:]]), b
+
+
+def haut(s, f=1):
+    """Demi-contour du sommet au creux (s >= S0) ou au bas du fuseau avant (s < S0)."""
+    return _coupes(s, f)[0]
+
+
+def bas(s, f=1):
+    """Demi-contour du menton : du creux au bas."""
+    return _coupes(max(s, S_LEVRE), f)[1]
+
+
+@lru_cache(None)
+def demi(s):
+    return np.vstack([haut(s), bas(s)[1:]])
+
+
+def section(s, n=None):
+    """Contour ferme complet a la station s (s > S0), sens trigonometrique vu de face, a partir du bas."""
+    d = demi(s)
+    if n:
+        L = longueur(d); u = np.linspace(0, L[-1], n // 2 + 1); d = np.stack([np.interp(u, L, d[:, i]) for i in (0, 1)], 1)
+    g = d[::-1]; return np.vstack([g, (d * [-1, 1])[1:-1]])
+
+
+# ------------------------------------------------------------------ acces a un point de la peau
+def _coupe(s):
+    d = demi(round(float(s), 3)); return d, longueur(d)
+
+
+def abscisse(s, y=None, x=None):
+    """Longueur curviligne depuis le sommet du point de hauteur y (ou d'abscisse x, au dessus)."""
+    d, L = _coupe(s)
+    if x is not None:
+        return float(np.interp(x, d[:N_HAUT + 1, 0], L[:N_HAUT + 1]))
+    return float(np.interp(-y, np.maximum.accumulate(-d[:, 1]), L))
+
+
+def pt(s, l, c=1, d=0.0):
+    """Point de la peau a la longueur curviligne l, decale de d vers l'interieur, cote c."""
+    P, L = _coupe(s); q = np.array([np.interp(l, L, P[:, i]) for i in (0, 1)])
+    if d:
+        e = .12; a = np.array([np.interp(l - e, L, P[:, i]) for i in (0, 1)]); b = np.array([np.interp(l + e, L, P[:, i]) for i in (0, 1)]); f = l / L[-1]; ds = .25; P1, L1 = _coupe(s + ds); P0, L0 = _coupe(max(.25, s - ds))
+        u = np.array([*(b - a), 0]); v = np.array([*(np.array([np.interp(f * L1[-1], L1, P1[:, i]) for i in (0, 1)]) - np.array([np.interp(f * L0[-1], L0, P0[:, i]) for i in (0, 1)])), -(s + ds - max(.25, s - ds))])
+        n = norme(np.cross(u, v)); n = n if n[0] * 1 + 0 * n[1] >= 0 or l < 6 else -n
+        m = np.array([q[0], q[1] - (-5.0), 0]); n = n if n @ m > 0 else -n
+        r = np.array([*q, A_S - s]) - n * d
+    else:
+        r = np.array([*q, A_S - s])
+    return r * [c, 1, 1]
+
+
+def ny(s, y, c=1, d=0.0):
+    return pt(s, abscisse(s, y=y), c, d)
+
+
+def normale(s, l, c=1):
+    return norme(pt(s, l, c, 0) - pt(s, l, c, .2))
+
+
+def nappe(grille, c, d0, d1, fin, fin_bas=None, fin_cote=None, fin_bout=None):
+    """Plaque epaisse posee sur la peau : grille[i][j] = (s, l), comprise entre les decalages interieurs d0 (dehors) et d1 (dedans)."""
+    m, n = len(grille), len(grille[0]); f0 = d0 if callable(d0) else (lambda i, j: d0); f1 = d1 if callable(d1) else (lambda i, j: d1)
+    A = np.array([[pt(*grille[i][j], c, f0(i, j)) for j in range(n)] for i in range(m)]); B = np.array([[pt(*grille[i][j], c, f1(i, j)) for j in range(n)] for i in range(m)])
+    V = np.vstack([A.reshape(-1, 3), B.reshape(-1, 3)]); F, U, M = [], [], []; u = np.zeros((m, n)); v = np.zeros((m, n))
+    u[:, 1:] = np.cumsum(np.linalg.norm(np.diff(A, axis=1), axis=2), 1); v[1:] = np.cumsum(np.linalg.norm(np.diff(A, axis=0), axis=2).mean(1))[:, None]; o = m * n
+    for i in range(m - 1):
+        for j in range(n - 1):
+            q = (i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j); w = [(u[a // n, a % n], v[a // n, a % n]) for a in q]
+            F.append(q); U.append(w); M.append(fin); F.append(tuple(a + o for a in q[::-1])); U.append([(x + 200, y) for x, y in w[::-1]]); M.append(fin_bas or fin)
+    bord = [(0, j) for j in range(n)] + [(i, n - 1) for i in range(1, m)] + [(m - 1, j) for j in range(n - 2, -1, -1)] + [(i, 0) for i in range(m - 2, 0, -1)]; arc = 0.0; dec = 500.0
+    for k in range(len(bord)):
+        a, b = bord[k], bord[(k + 1) % len(bord)]; ia, ib = a[0] * n + a[1], b[0] * n + b[1]; l = float(np.linalg.norm(V[ia] - V[ib])); h = float(np.linalg.norm(V[ia] - V[ia + o]))
+        if arc > 9:
+            arc = 0.0; dec += 30
+        F.append((ia, ia + o, ib + o, ib)); U.append([(dec + arc, 0), (dec + arc, h), (dec + arc + l, h), (dec + arc + l, 0)]); M.append(fin_bout if fin_bout and a[0] == b[0] == m - 1 else fin_cote or fin); arc += l
+    return Piece().ajoute(V, F, U, M)
+
+
+# ------------------------------------------------------------------ solides de depart
+RANGS_AV = [.25, .6, 1.1, 1.7, 2.4, 3.05, 3.65, S_LEVRE, 4.65, 5.0, 5.35, 5.65, 5.9, 6.08, 6.2, 6.28, 6.4, 6.55, 6.75, 7.0, 7.3, 7.65, 8.05, 8.5, 9.0, 9.6, 10.3, 11.1, 12.0, 13.1, 14.3, 15.6, 17.0, 18.5, 20.0, 21.5, 23.0, 24.5, 26.0, 27.5, 29.0, 30.5, 32.0]
+RANGS_AR = [34.5, 37.0, 39.5, 42.0, 44.5, 47.0, 50.0, 53.0, 56.0, 59.0, 62.0, 65.0, 67.5, 69.3, 71.0, S_FIN]
+
+
+def _bandes(rangs, courbe, fin, v0=0.0):
+    """Deux nappes symetriques (gauche et droite) entre les rangs."""
+    p = Piece(); C = [courbe(s) for s in rangs]; n = len(C[0])
+    for c in (1, -1):
+        V, F, U = [], [], []; ls = [longueur(q) for q in C]
+        for s, q in zip(rangs, C):
+            V += [(c * x, y, A_S - s) for x, y in q]
+        for i in range(len(rangs) - 1):
+            for j in range(n - 1):
+                q = (i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j); F.append(q); U.append([(ls[a // n][a % n], rangs[a // n]) for a in q])
+        p = p + Piece().ajoute(V, F, U, fin)
+    return p
+
+
+def _bouchon(contour, s, fin):
+    c = [tuple(q) for q in contour]; m = len(c)
+    return Piece().ajoute([(x, y, A_S - s) for x, y in c], [tuple(range(m))], [[(x, y) for x, y in c]], fin)
+
+
+def _boucle(d):
+    """Contour ferme a partir d'un demi-contour dont les deux bouts sont sur l'axe."""
+    return np.vstack([d, (d * [-1, 1])[1:-1][::-1]])
+
+
+def exterieur():
+    r = RANGS_AV + RANGS_AR; ri = [s for s in r if s >= S_LEVRE]
+    p = _bandes(r, haut, EXT) + _bandes(ri, bas, EXT) + _bouchon(_boucle(haut(.25)), .25, EXT) + _bouchon(_boucle(bas(S_LEVRE)), S_LEVRE, EXT) + _bouchon(_boucle(demi(S_FIN)), S_FIN, EXT)
+    return p
+
+
+def _reduit(d, e, pas):
+    """Demi-contour decale vers l'interieur de e, echantillonne tous les pas points."""
+    P = _boucle(d); P = P[::-1] if aire(P) < 0 else P; Q = np.array(rentre([tuple(q) for q in P], e))
+    if len(Q) != len(P):
+        raise ValueError
+    # retrouve la moitie droite : memes indices
+    n = len(d); Q = Q[::-1] if aire(_boucle(d)) < 0 else Q; h = Q[:n].copy(); h[0, 0] = h[-1, 0] = 0.0; h[:, 0] = np.maximum(h[:, 0], 0)
+    i = sorted(set(list(range(0, n, pas)) + [n - 1])); return h[i]
+
+
+def interieurs(e=EP, pas=2):
+    """Volumes creux : fuseau avant, menton, partie commune."""
+    out = []
+    R = [(-.2, .72), (.62, .70), (.9, .40), (1.3, e), (2.4, e), (3.6, e), (5.0, e), (6.2, e), (7.4, e + .05), (8.6, e + .1), (9.75, e + .1)]
+    H = lambda s: haut(min(s, 5.0)) if s < 5.0 else _av(s)
+    S = [np.c_[_boucle(_reduit(_av(max(.25, s)), k, pas)), np.full(len(_boucle(_reduit(_av(max(.25, s)), k, pas))), A_S - s)] for s, k in R]
+    out.append(loft(S, INT, bouts=(True, True)))
+    R = [S_LEVRE - .4, S_LEVRE, 5.0, 6.0, 7.4, 8.6, 9.75]
+    S = [(lambda q: np.c_[q, np.full(len(q), A_S - s)])(_boucle(_reduit(_me(max(S_LEVRE, s)), e, pas))) for s in R]
+    out.append(loft(S, INT, bouts=(True, True)))
+    R = [9.6, 10.6, 12.0, 14.3, 17.0, 20.0, 23.0, 26.0, 29.0, 32.0, 37.0, 42.0, 47.0, 53.0, 59.0, 65.0, 69.3, 74.5]
+    S = [(lambda q: np.c_[q, np.full(len(q), A_S - s)])(_boucle(_reduit(demi(min(s, S_FIN)), e, pas))) for s in R]
+    out.append(loft(S, INT, bouts=(True, True)))
+    return out
+
+
+def _av(s):
+    """Fuseau avant referme sur lui-meme, meme derriere S0 (pour le volume creux)."""
+    if s <= 4.6:
+        return haut(s)
+    P = [(float(K.demi_largeur(s)), float(_yw(s))), _p(_FH, 0, s), _p(_FH, 1, s), (5.0, -9.85), (1.7, -10.45), (0.0, -10.52)]
+    return np.vstack([_sup(s, N_HAUT), spline(P, (0, -1), (-1, 0), (5, 4, 4, 5, 4))[1:]])
+
+
+def _me(s):
+    if s <= 5.0:
+        return bas(s)
+    P = [(0.0, -11.95), (1.8, -11.97), (5.6, -11.98), _p(_FB, 3, s) - (.45, .35)] + [_p(_FB, k, s) for k in (4, 5, 6)] + [(0.0, -float(K.creux(s)))]
+    return spline(P, (1, 0), (-1, 0), (3, 4, 5, 5, 6, 6, 7))
+
+
+# ------------------------------------------------------------------ ecopes laterales
+_yu = _pchip([6.9, 8.4, 10.4, 12, 14.3, 16.4, 18.0, 19.5, 21.0, 22.8], [-6.50, -6.38, -6.22, -6.05, -5.58, -4.95, -4.25, -3.72, -3.46, -3.40])
+_yl = _pchip([6.9, 8.4, 10.4, 13.4, 16.4, 18.0, 19.5, 21.0, 22.8], [-6.57, -6.88, -7.22, -7.75, -8.42, -9.05, -9.92, -10.80, -11.42])
+S_ECOPE = (6.95, 22.35)
+
+
+def _prof(s):
+    t = np.clip((s - S_ECOPE[0]) / (S_ECOPE[1] - S_ECOPE[0]), 0, 1); return 2.75 * t ** 1.35
+
+
+def outil_ecope(c, e=0.0, fin="capot_ext"):
+    """Volume retire pour l'ecope ; e : surepaisseur pour la cuvette."""
+    ss = list(np.linspace(S_ECOPE[0] - e * 1.5, S_ECOPE[1] + e, 26)); G = []
+    for s in ss:
+        sc = float(np.clip(s, 6.92, 22.7)); a, b = abscisse(sc, y=float(_yu(sc)) + e), abscisse(sc, y=float(_yl(sc)) - e); G.append([(sc if abs(sc - s) < .3 else s, a + (b - a) * j / 8) for j in range(9)])
+    for i, s in enumerate(ss):
+        G[i] = [(s, l) for _, l in G[i]]
+    return nappe(G, c, -.8, lambda i, j: float(_prof(ss[i])) + e + .015, fin)
+
+
+def outil_conduit(c, e=0.0, fin="interieur_noir"):
+    """Entree d'air proprement dite, sous la levre arriere de l'ecope."""
+    G = []; ss = np.linspace(21.9, 28.0 + e, 6)
+    for s in ss:
+        a, b = abscisse(22.35, y=float(_yu(22.35)) - .35 + e), abscisse(22.35, y=float(_yl(22.35)) + .45 - e); G.append([(s, a + (b - a) * j / 6) for j in range(7)])
+    return nappe(G, c, .55 - e, 2.76 + e, fin)
+
+
+# ------------------------------------------------------------------ decoupe et tubes d'echappement
+DEC_S, DEC_Y, DEC_R = 14.2, .12, 4.33
+# Tubulure relevee sur six images de la video (19:31 a 19:34, sortie gauche vue de l'arriere) et sur la photo officielle, recoupee avec les vues de dessus et de face.
+AXE_ECH = [(9.42, 16.71, -.55), (10.6, 16.1, -.46), (12.5, 15.2, -.22), (14.4, 14.35, -.03), (16.2, 13.95, .03), (18.2, 14.25, .02), (20.0, 15.4, -.03), (21.4, 17.05, -.07), (22.6, 19.2, -.12), (23.75, 21.6, -.19), (25.15, 24.3, -.29), (26.65, 27.4, -.43), (28.0, 30.1, -.58), (29.25, 32.6, -.72)]      # (x, s, y)
+LARG_ECH, HAUT_ECH, EXPO_ECH = ([0, 1, 7, 11, 20], [4.45, 4.42, 4.0, 3.92, 3.87]), ([0, 1, 7, 11, 16, 22, 28], [4.45, 4.42, 3.6, 3.36, 3.22, 3.14, 2.92]), ([0, 11], [2, 2.10])      # longueur le long de l'axe : demi-largeur, demi-hauteur, exposant
+COUPE_ECH = [(29.5, 20.55), (28.6, 20.95), (27.95, 21.32), (27.62, 21.56), (27.1, 21.98), (26.45, 22.61), (25.77, 23.46), (25.14, 24.54), (24.64, 25.83), (24.40, 27.1), (24.38, 28.32), (24.53, 29.40), (24.70, 30.45), (24.25, 30.64), (24.02, 30.72), (23.0, 30.95)]      # (x, s) : coupe en creux, puis bout tronque
+EP_ECH = .05
+
+
+def _tube_ech(c, e, cordon=0.0):
+    """Anneaux du tube, e pouces sous la surface exterieure. cordon : saillie des deux soudures longitudinales, a mi-hauteur (paroi interieure)."""
+    P = np.array([(x, y, A_S - s) for x, s, y in AXE_ECH]); S = souple(P, .8); L = longueur(S); out = []; n = 48; t = np.linspace(0, 2 * math.pi, n, endpoint=False); q = np.zeros(n)
+    if cordon:
+        w = np.array([-.030, -.014, .014, .030]); t = np.r_[t[1:n // 2], math.pi + w, t[n // 2 + 1:], 2 * math.pi + w]; q = np.r_[np.zeros(n // 2 - 1), 0, cordon, cordon, 0, np.zeros(n // 2 - 1), 0, cordon, cordon, 0]
+    for i in range(len(S)):
+        d = norme(S[min(i + 1, len(S) - 1)] - S[max(i - 1, 0)]); up = np.array([0, 1.0, 0]); lat = norme(np.cross(up, d)); a, b, ex = np.interp(L[i], *LARG_ECH) - e, np.interp(L[i], *HAUT_ECH) - e, 2 / np.interp(L[i], *EXPO_ECH)
+        out.append([S[i] + lat * (a - k) * np.sign(math.cos(u)) * abs(math.cos(u)) ** ex + up * b * np.sign(math.sin(u)) * abs(math.sin(u)) ** ex for u, k in zip(t, q)])
+    out = [np.array(q) * [c, 1, 1] for q in out]
+    return out
+
+
+def echappement(c=1):
+    """Tube d'echappement : paroi mince polie, coude vers l'arriere, sortie coupee en creux et tronquee au bout, soudures des deux demi-coquilles a l'interieur."""
+    KW = dict(souder=0); ext = _tube_ech(c, 0); inn = _tube_ech(c, EP_ECH, .020)
+    d = norme(inn[0].mean(0) - inn[2].mean(0)); inn[0] = inn[0] + d * .4
+    o = objet(loft(ext, "echappement", bouts=(True, True), lg=60), "ECHAPPEMENT", **KW); i = objet(loft(inn, "echappement_int", bouts=(True, True), lg=60), "dedans", **KW)
+    cut = COUPE_ECH + [(23.0, 40), (44, 40), (44, COUPE_ECH[0][1])]
+    k = objet(extrusion([(x * c, -(A_S - s)) for x, s in cut], -8, 8, fin="echappement").T(np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1.0]])), "coupe", **KW)
+    booleen(o, [i, k]); jette(i, k); nettoie(o, .3, lisse=40)
+    return o
+
+
+def bride_echappement(c=1):
+    """Contre-bride et vis de fixation du tube sur le conduit du moteur ; rang de rivets du tube juste au-dessus."""
+    M = repere(pe(c * K.X_PORT, K.Y_PORT, K.E_PORT), (c, 0, 0), (0, 0, -1))
+    p = extrusion(cercle(0, 0, 5.18, 60), .01, .17, [cercle(0, 0, 4.40, 60)[::-1]], "inox").T(M)
+    E = _tube_ech(c, 0)[1]; m = E.mean(0); p = p + somme([rivet(.075, "echappement").T(repere(q, norme(q - m))) for q in E[::2]])
+    return p + aux(ecrou(.19, tige_=.10), [polaire(4.86, 15 + 30 * i) for i in range(12)], .17).T(M)
+
+
+# ------------------------------------------------------------------ levre de la prise d'air
+def _anneau(P, ang, y0):
+    """Points d'un contour etoile autour de (0, y0), aux angles donnes."""
+    D = np.vstack([P, P[:1]]); a = np.unwrap(np.arctan2(D[:, 1] - y0, D[:, 0])); r = np.hypot(D[:, 0], D[:, 1] - y0); i = np.argsort(a); r = np.interp(np.mod(ang - a[0], 2 * math.pi) + a[0], a[i], r[i]); return np.stack([r * np.cos(ang), y0 + r * np.sin(ang)], 1)
+
+
+def _bez(P, n, serre=1.35):
+    t = np.linspace(0, 1, n)[:, None, None] ** serre; return (1 - t) ** 3 * P[0] + 3 * t * (1 - t) ** 2 * P[1] + 3 * t ** 2 * (1 - t) * P[2] + t ** 3 * P[3]
+
+
+Y_BOUCHE = -16.05
+
+
+def coupes_levre(f=3, next_=12, nint=15):
+    """Anneaux 3D de la levre : du joint arriere au nez, puis du nez a la bague interieure."""
+    S1 = S_LEVRE; J = _boucle(bas(S1, f)); ang = np.arctan2(J[:, 1] - Y_BOUCHE, J[:, 0]); N = _anneau(K.contour_prise(K.CRETE, 720), ang, Y_BOUCHE); B = _anneau(K.contour_prise(K.BAGUE, 720), ang, Y_BOUCHE)
+    z = lambda P, s: np.c_[P, np.full(len(P), A_S - s)]; pente = (_boucle(bas(S1 + .5, f)) - J) / .5; dehors = J - N; L = K.LEVRE["s1"] - K.LEVRE["s0"]
+    ext = _bez([z(N, K.LEVRE["s0"]), z(N + dehors * .42, K.LEVRE["s0"]), z(J - pente * .42 * L, S1 - .42 * L), z(J, S1)], next_)
+    E = _anneau(K.contour_prise(K.NEZ, 720), ang, Y_BOUCHE); h = np.linalg.norm(E - N, axis=1, keepdims=True); q = .62             # le nez passe par le bord mesure de l'ouverture
+    inn = _bez([z(N, K.LEVRE["s0"]), z(N + (E - N) * (1.25 + .08 / h), K.LEVRE["s0"]), z(B - (B - E) * q, K.S_BAGUE - q * (K.S_BAGUE - K.S_NEZ)), z(B, K.S_BAGUE)], nint)
+    return list(ext[::-1]) + list(inn[1:]), J
+
+
+def levre():
+    """Levre de la prise d'air : anneau poli d'une seule piece, degivre par les gaz d'echappement, avec son retour interieur et son cadre arriere."""
+    f = "levre_polie"; L, C = coupes_levre(); p = loft(L, f, lg=30); y0 = Y_BOUCHE; n = len(C); B = L[-1]
+    nez = min(range(len(L)), key=lambda i: L[i][0, 2] * -1); p.angle = 60.0; fin = next(i for i in range(nez, len(L)) if A_S - L[i][0, 2] > K.S_NEZ + .06)
+    for k in range(fin * n, (len(L) - 1) * n):                                             # derriere le nez, le retour ne reflete plus que l'interieur sombre
+        p.m[k] = "levre_interieure"
+    g = B[:, :2] + (C - B[:, :2]) * .06; h = C + (B[:, :2] - C) * .06                          # cadre arriere du caisson degivre
+    p = p + loft([np.c_[g, np.full(n, A_S - K.S_BAGUE + .06)], np.c_[h, np.full(n, A_S - S_LEVRE + .06)]], "inox", lg=30)
+    ll = longueur(np.vstack([C, C[:1]])); k = 40                                          # vis de fixation sur le pourtour
+    for i in range(k):
+        u = (i + .5) / k * ll[-1]; q = np.array([np.interp(u, ll, np.r_[C[:, j], C[0, j]]) for j in (0, 1)]); a = np.array([np.interp((u + .1) % ll[-1], ll, np.r_[C[:, j], C[0, j]]) for j in (0, 1)]) - q; m = norme((a[1], -a[0])); m = m if m @ (q - [0, y0]) > 0 else -m
+        p = p + revolution([(0, .13), (.012, .125), (.012, .05), (-.01, .04), (-.01, 0)], 8, "visserie").T(repere((*(q - m * .10), A_S - S_LEVRE + .30), (*m, .33)))
+    Z = np.array(L[nez:])[:, :, 2]; Q = np.array(L[nez:]); z = A_S - K.S_BAGUE + .25; R = np.array([[np.interp(-z, -Z[:, j], Q[:, j, i]) for i in (0, 1)] for j in range(n)]); R1 = np.array([[np.interp(-(z + .2), -Z[:, j], Q[:, j, i]) for i in (0, 1)] for j in range(n)])
+    lr = longueur(np.vstack([R, R[:1]])); m = 76                                                 # une rangee de rivets affleurants devant la bague
+    for i in range(m):
+        u = (i + .5) / m * lr[-1]; q, q1 = (np.array([np.interp(u, lr, np.r_[X[:, j], X[0, j]]) for j in (0, 1)]) for X in (R, R1)); a = np.array([np.interp((u + .1) % lr[-1], lr, np.r_[R[:, j], R[0, j]]) for j in (0, 1)]) - q
+        t = norme(np.array([*(q1 - q), .2])); nn = norme(np.cross(np.array([*a, 0]), t)); nn = nn if nn[:2] @ (np.array([0, y0]) - q) > 0 else -nn
+        p = p + revolution([(-.012, .125), (.006, .122), (.006, .098), (.000, .090), (.004, .0)], 10, "levre_interieure").T(repere((*q, z), nn))
+    return p
+
+
+def _paroi_col(x, s, haute):
+    """Hauteur de la peau en x, dans le creux : dessous du fuseau (haute) ou dessus du menton."""
+    Q = haut(s, 3) if haute else bas(s, 3); i = int(np.argmax(Q[:, 0])); Q = Q[i:][::-1] if haute else Q[:i + 1]; return float(np.interp(x, Q[:, 0], Q[:, 1]))
+
+
+X_COL = 7.35
+
+
+def col_prise():
+    """Tole polie du creux entre le cone et la levre : couvre-joint central, doublures et vis."""
+    f = "tole_polie"; n1, n2 = 14, 8; memo = {}
+
+    def rail(x):
+        x = abs(float(x)); k = round(x, 4)
+        if k not in memo:
+            sa = S0 + .047 * x * x; H = [.42 + (sa - .42) * math.sin(math.pi / 2 * i / n1) for i in range(n1)]; B = [sa - (sa - S_LEVRE - .02) * (1 - math.cos(math.pi / 2 * i / n2)) for i in range(1, n2 + 1)]
+            memo[k] = [(_paroi_col(x, s, True), s) for s in H] + [(float(_ym(x)), sa)] + [(_paroi_col(x, s, False), s) for s in B]
+        return [(y, A_S - s) for y, s in memo[k]]
+
+    def bande(xs, d0, d1, j0=0, j1=None, fin=f):
+        G = np.array([[(x, *q) for q in rail(x)] for x in xs]); X = lambda e: np.array([[(x, *q) for q in rail(x)] for x in np.asarray(xs) + e]); du = X(.05) - X(-.05); dv = np.gradient(G, axis=1); N = np.cross(du, dv); N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9)
+        N = N if N[len(xs) // 2, 3, 1] < 0 else -N; j1 = G.shape[1] if j1 is None else j1; A, B = (G + N * d1)[:, j0:j1], (G + N * d0)[:, j0:j1]; m, n = A.shape[:2]; o = m * n; V = np.vstack([A.reshape(-1, 3), B.reshape(-1, 3)]); F, U = [], []
+        lu = np.r_[0, np.cumsum(np.linalg.norm(np.diff(A, axis=0), axis=2).mean(1))]; lv = np.r_[0, np.cumsum(np.linalg.norm(np.diff(A, axis=1), axis=2).mean(0))]
+        for i in range(m - 1):
+            for j in range(n - 1):
+                q = (i * n + j, (i + 1) * n + j, (i + 1) * n + j + 1, i * n + j + 1); F.append(q); U.append([(lu[a // n], lv[a % n]) for a in q])
+        bord = [(i, 0) for i in range(m)] + [(m - 1, j) for j in range(1, n)] + [(i, n - 1) for i in range(m - 2, -1, -1)] + [(0, j) for j in range(n - 2, 0, -1)]; arc = 0.0
+        for k in range(len(bord)):
+            a, b = bord[k], bord[(k + 1) % len(bord)]; ia, ib = a[0] * n + a[1], b[0] * n + b[1]; l = float(np.linalg.norm(V[ia] - V[ib])); F.append((ib, ia, ia + o, ib + o)); U.append([(600 + arc + l, 0), (600 + arc, 0), (600 + arc, d1 - d0), (600 + arc + l, d1 - d0)]); arc += l
+        c = V[:o].mean(0); q = Piece().ajoute(V, F, U, fin); e = V[F[0][1]] - V[F[0][0]]; g = V[F[0][3]] - V[F[0][0]]
+        if np.cross(e, g) @ N[0, j0] < 0:
+            q.f = [t[::-1] for t in q.f]; q.uv = [t[::-1] for t in q.uv]
+        return q, G, N
+    p, G, N = bande(np.linspace(-X_COL, X_COL, 41), -.03, .05); p = p + bande(np.linspace(-.21, .21, 3), .04, .075)[0] + bande(np.linspace(-.035, .035, 3), .07, .10)[0]
+    for c in (-1, 1):
+        p = p + bande(np.linspace(c * 5.95 - .15, c * 5.95 + .15, 3), .04, .075)[0] + bande(np.linspace(c * 6.66 - .05, c * 6.66 + .05, 3), .04, .062, fin="gaine_noire")[0]
+        for x, js in ((7.02, (2, 5, 9, 13, 16)), (6.38, (17, 19))):
+            _, g, m = bande(np.array([c * x - .1, c * x, c * x + .1]), 0, .05)
+            for j in js:
+                p = p + tete(.17).T(repere(g[1, j] + m[1, j] * .052, m[1, j]))
+    p.angle = 50.0; return p
+
+
+NACA = (41.4, -18.95, 7.7, 2.3, 1.15)                                                                      # a gauche seulement : N961PG, N4MD et D-FBNV n'en ont pas a droite ; place relevee sur F-HEGM et D-FBNV, porte gauche fermee
+
+
+# ------------------------------------------------------------------ lignes de separation des panneaux
+yd = lambda s: -5.71 - (s - 32.0) * .0272                                                                  # bas des portes, sur quatre photos calees a 0,1 in pres
+yj = lambda s: 2.45 - .030 * (s - 31.5)                                                                     # joint horizontal du capot avant, derriere l'echappement ; devant, il suit l'axe
+JEU = .028; X_BANDE = 3.35; X_CHARN = 3.365; OUVERTURE_PORTE = 105.0
+S_BIAIS, K_BIAIS = 32.67, .0565                                                                           # joint avant : plan de biais, 2,4 in plus en arriere a droite qu'a gauche (N961PG et F-HAHF a droite, trois avions a gauche, vue de dessus)
+sx = lambda x: S_BIAIS - K_BIAIS * x                                                                       # station du joint avant a l'abscisse x (> 0 a gauche)
+sar = lambda y: np.maximum(69.40, 69.65 + .039 * np.asarray(y, float))                                     # joint arriere, incline de 2,2 deg : +0,65 in en haut (quatre photos)
+
+
+@lru_cache(None)
+def _profil_joint():
+    d, L = _coupe(32.7); return np.maximum.accumulate(-d[:, 1]), d[:, 0], L, d[:, 1]
+
+
+def sj(y, c=1):
+    """Station du joint avant a la hauteur y, cote c."""
+    h, x, _, _ = _profil_joint(); return float(sx(c * np.interp(-y, h, x)))
+
+
+def sl(l, c=1):
+    """Station du joint avant a la longueur curviligne l depuis le sommet."""
+    _, x, L, _ = _profil_joint(); return sx(c * np.interp(l, L, x))
+
+
+def sarl(l):
+    """Station du joint arriere a la longueur curviligne l."""
+    d, L = _coupe(69.8); return sar(np.interp(l, L, d[:, 1]))
+
+
+def _prisme(poly, x0, x1, fin=EXT):
+    """Prisme de profil (s, y) entre deux plans x."""
+    return extrusion([(-(A_S - s), y) for s, y in poly], x0, x1, fin=fin).T(np.array([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 0, 1.0]]))
+
+
+def _biais(poly, x0, x1, fin=EXT):
+    """Prisme dont le profil (s, y) change lineairement de x0 a x1 : poly(x) rend le contour, toujours avec les memes points."""
+    P0, P1 = poly(x0), poly(x1); p = _prisme(P0, x0, x1, fin); s = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip([(-(A_S - q[0]), q[1]) for q in P0], [(-(A_S - q[0]), q[1]) for q in P0[1:] + P0[:1]])); n = len(P0)
+    for k, (x, P) in enumerate(((x1, P1), (x0, P0))):
+        for i, (s_, y) in enumerate(P[::-1] if s < 0 else P):
+            p.v[k * n + i] = (x, y, A_S - s_)
+    return p
+
+
+def _deux_cotes(G, D, B=60.0, e=.002, fin=EXT):
+    """Prisme de profil G (s, y) a gauche (x > 0) et D a droite, de meme nombre de points."""
+    g = _prisme(G, 0, 1, fin); n = len(G); P = [(-(A_S - q[0]), q[1]) for q in G]; r = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(P, P[1:] + P[:1])) < 0; G, D = (G[::-1], D[::-1]) if r else (G, D)
+    V = [(x, y, A_S - s) for x, Q in ((B, G), (e, G), (-e, D), (-B, D)) for s, y in Q]; F, U, M = [], [], []
+    from mathutils.geometry import tessellate_polygon
+    from mathutils import Vector
+    for k, Q in ((0, G), (3, D)):
+        X = [(-(A_S - s), y) for s, y in Q]
+        for t in tessellate_polygon([[Vector((a, b, 0)) for a, b in X]]):
+            a, b, c = t; q = (X[b][0] - X[a][0]) * (X[c][1] - X[a][1]) - (X[b][1] - X[a][1]) * (X[c][0] - X[a][0])
+            if abs(q) < 1e-12: continue
+            if (q < 0) != (k == 3): b, c = c, b
+            F.append((k * n + a, k * n + b, k * n + c)); U.append([X[i] for i in (a, b, c)]); M.append(fin)
+    X = [(-(A_S - s), y) for s, y in G]; h = (B, e, -e, -B)
+    for k in range(3):
+        arc, dec = 0.0, 4000.0 + 1000 * k
+        for i in range(n):
+            j = (i + 1) % n; l = math.dist(X[i], X[j])
+            if arc > 9.0: arc = 0.0; dec += 30.0
+            F.append((k * n + i, (k + 1) * n + i, (k + 1) * n + j, k * n + j)); U.append([(dec + arc, h[k]), (dec + arc, h[k + 1]), (dec + arc + l, h[k + 1]), (dec + arc + l, h[k])]); M.append(fin); arc += l
+    return Piece().ajoute(np.array(V), F, U, M)
+
+
+def panneaux():
+    """Tous les panneaux composites, obtenus en decoupant une coque epaisse unique. Rend un dictionnaire d'objets."""
+    import bpy
+    KW = dict(souder=1e-4); coque = objet(exterieur(), "COQUE", **KW); creux = [objet(q, "creux%d" % i, **KW) for i, q in enumerate(interieurs())]
+    elargi = [objet(outil_ecope(c, .13, INT), "e", **KW) for c in (1, -1)] + [objet(outil_conduit(c, .10, INT), "f", **KW) for c in (1, -1)] + [objet(naca(1, *NACA, fin=INT, bout=INT, e=.10), "n", **KW), objet(socle_ouverture(), "s", **KW)]
+    booleen(creux[0], elargi[:2]); booleen(creux[2], elargi); jette(*elargi)
+    T = np.array([[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 0, 1.0]]); trous = []
+    for c in (1, -1):
+        trous += [objet(outil_ecope(c), "ecope", **KW), objet(outil_conduit(c), "conduit", **KW)]
+        trous.append(objet(extrusion(cercle(-(A_S - DEC_S), DEC_Y, DEC_R, 72), *((8, 30) if c > 0 else (-30, -8)), fin=EXT).T(T), "decoupe", **KW))
+    # petite entree NACA gauche ; ventre : puits du train, ouies, sorties du separateur, goulotte, joints longitudinaux
+    trous += [objet(naca(1, *NACA), "naca", **KW)] + [objet(q, "ventre", **KW) for q in outils_ventre()]
+    booleen(coque, creux + trous); jette(*(creux + trous)); out = {}
+    B, J = 60.0, JEU; ya = yj(DEC_S); ar = lambda y, j: float(sar(y)) + j; zb = yd(69.4)
+    porte = lambda x: [(sx(x) + J, yd(sx(x)) + J), (ar(zb, -J), zb + J), (ar(B, -J), B), (sx(x) + J, B)]
+    av_inf = lambda c: [(-5, -J), (DEC_S, -J), (DEC_S, ya - J), (sj(2.45, c) - J, yj(sj(2.45, c)) - J)] + [(sj(y, c) - J, y) for y in (-2.0, -5.0, -8.0, -10.0)] + flanc_joint(-J, c) + [(-5, -B)]      # le decrochement tombe dans la decoupe d'echappement
+    def inf(c):
+        s = sj(yd(32), c); return [(s + J, yd(s) - J), (ar(-9, -J), zb - J), (ar(-9, -J), -B)] + flanc_joint(J, c)[::-1] + [(sj(y, c) + J, y) for y in (-10.0, -8.0)]
+    P = dict(CAPOT_AV_SUP=_biais(lambda x: [(-5, J), (DEC_S, J), (DEC_S, ya + J), (sx(x) - J, yj(sx(x)) + J), (sx(x) - J, B), (-5, B)], -B, B), CAPOT_AV_INF=_deux_cotes(av_inf(1), av_inf(-1)), PORTE_G=_biais(porte, X_BANDE + J, B), PORTE_D=_biais(porte, -B, -X_BANDE - J),
+             BANDE_CENTRALE=_biais(lambda x: [(sx(x) + J, 0), (ar(0, -J), 0), (ar(B, -J), B), (sx(x) + J, B)], -X_BANDE + J, X_BANDE - J), CAPOT_INF=_deux_cotes(inf(1), inf(-1)),
+             VIROLE_AR=_prisme([(ar(-9, J), -B), (80, -B), (80, B), (ar(B, J), B), (ar(-6.41, J), -6.41)], -B, B))
+    for nom, q in P.items():
+        o = coque.copy(); o.data = coque.data.copy(); o.name = nom; bpy.context.scene.collection.objects.link(o); k = objet(q, "k", **KW)
+        if nom in ("CAPOT_AV_INF", "CAPOT_INF"):                                                       # sous le ventre, le joint avant s'avance vers l'arriere en arc
+            a = objet(devant_joint(-JEU if nom == "CAPOT_AV_INF" else JEU), "a", **KW); booleen(k, [a], "UNION" if nom == "CAPOT_AV_INF" else "DIFFERENCE"); jette(a)
+        booleen(o, [k], "INTERSECT"); jette(k); nettoie(o, .25, lisse=30); out[nom] = o
+    jette(coque)
+    return out
+
+
+def naca(c, s0, y0, lg, larg, prof, fin=EXT, bout="interieur_noir", e=0.0):
+    """Petite entree NACA : rampe et bouche ; e : surepaisseur pour la cuvette interieure."""
+    t = np.linspace(0, 1, 12); w = np.interp(t, [0, .15, .3, .45, .6, .75, .9, 1], [.08, .11, .19, .33, .55, .80, .97, 1.0]) * larg / 2 + e; G = []
+    for a, b in zip(t, w):
+        s = s0 + lg * a + (e if a == 1 else 0) - (e if a == 0 else 0); l0 = abscisse(s, y=y0); G.append([(s, l0 + b * k) for k in (-1, -.5, 0, .5, 1)])
+    return nappe(G, c, -.5, lambda i, j: .02 + e + prof * t[i] ** 1.25, fin, fin_bout=bout)
+
+
+# ------------------------------------------------------------------ ventre : ouverture du train avant, joints, ouies, sorties du separateur, goulotte
+# Repere du ventre : (|x|, s, d), d = hauteur au-dessus de la face exterieure de la peau, vers l'interieur ; sur_ventre() passe au repere commun.
+# Releve sur la photo de face 3l95vt (N964AR, 2024) et ses agrandissements, camera recalee ; recoupe avec les vues de cote de D-FBNV, N4MD, N961PG et la photo en vol.
+OUIES = ((-49.9, -52.3, 11.9), (-54.5, -57.0, 12.1), (-59.1, -61.7, 12.3)); XI_OUIE = 7.7                    # (bord avant, levre arriere, bord exterieur) ; pas de 4,65 in
+SORTIE_X, SORTIE_A, SORTIE_R = 11.4, -68.35, 2.42                                                            # trou rond affleurant, un de chaque cote
+_jt = {1: _pchip([-6, -3, 0, 3, 6, 10, 12, 14, 16, 18, 20, 22, 24, 26, 27, 28, 30], [34.97, 35.26, 35.35, 35.26, 34.97, 34.32, 33.93, 33.5, 33.05, 32.62, 32.24, 31.95, 31.76, 31.65, 31.61, 31.58, 31.55]),
+       -1: _pchip([-6, -3, 0, 3, 6, 10, 12, 14, 16, 18, 20, 24, 28, 30], [34.97, 35.26, 35.35, 35.26, 34.97, 34.34, 34.08, 33.94, 33.87, 33.84, 33.83, 33.82, 33.81, 33.80])}      # joint avant : station selon la longueur d'arc comptee depuis l'axe du ventre (voir ligne_joint)
+T_COIN = 16.5                                                                                               # la ou la peau passe a 45 deg : coupe en plan sous le ventre, coupe de profil sur le flanc
+_jl = _pchip([36.5, 39.0, 45.0, 52.6, 60.0, 68.4, 77.3], [12.1, 12.3, 12.75, 13.2, 13.7, 14.1, 14.25])
+joint_long = lambda a: float(_jl(-a))                                                                       # joints longitudinaux (|x|)
+QUARTS = (-45.45, -53.3, -61.7, -70.2)                                                                       # vis quart de tour le long des joints longitudinaux
+VIS_SORTIE = ((9.3, -66.2), (9.2, -70.7), (13.4, -65.5), (13.6, -70.6))
+VIS_GOULOTTE = ((11.62, -44.3), (11.92, -45.3), (12.02, -46.4), (8.58, -46.9), (8.74, -48.2), (9.02, -49.28))
+
+
+@lru_cache(None)
+def _bas_ventre(s):
+    """Dessous de la peau a la station s : |x| croissant, hauteur, longueur curviligne depuis le sommet."""
+    d, L = _coupe(min(s, S_FIN)); i = len(d) - 1
+    while i and d[i - 1, 0] > d[i, 0] + 1e-9:
+        i -= 1
+    return d[i:, 0][::-1], d[i:, 1][::-1], L[i:][::-1]
+
+
+def y_bas(x, s):
+    X, Y, _ = _bas_ventre(round(float(s), 3)); return float(np.interp(abs(x), X, Y))
+
+
+def l_bas(x, s):
+    X, _, L = _bas_ventre(round(float(s), 3)); return float(np.interp(abs(x), X, L))
+
+
+@lru_cache(None)
+def ligne_joint(c=1):
+    """Joint avant du capot inferieur, cote c : colonnes t (arc depuis l'axe du ventre), s, |x|, y. Arc doux sous le ventre (photo de face 3l95vt), vertical sur le flanc (photos de cote), ou il rejoint a y = -12 le joint de biais sj."""
+    s1 = sj(-12.0, c); te = float(_coupe(s1)[1][-1] - abscisse(s1, y=-12.0)); G = []
+    for t in np.r_[np.arange(0, T_COIN - .4, .75), T_COIN, np.arange(T_COIN + .75, te - .4, .75), te]:
+        s = s1 if t == te else float(_jt[c](t)); d, L = _coupe(s); G.append((t, s, *(float(np.interp(L[-1] - t, L, d[:, i])) for i in (0, 1))))
+    return np.array(G)
+
+
+def joint_av(x, c=1):
+    """Station du joint avant sous le ventre, a l'abscisse |x|."""
+    G = ligne_joint(c); G = G[G[:, 0] <= T_COIN]; return float(np.interp(abs(x), G[:, 2], G[:, 1]))
+
+
+def joint_fl(y, c=1):
+    """Station du joint avant sur le flanc, a la hauteur y."""
+    G = ligne_joint(c); G = G[G[:, 0] >= T_COIN]; return float(np.interp(y, G[:, 3], G[:, 1])) if y < -12.0 else sj(y, c)
+
+
+def flanc_joint(j, c=1, n=22):
+    """Profil (s + j, y) du joint sur le flanc, de y = -12 jusque sous le ventre ; toujours n + 1 points."""
+    G = ligne_joint(c); G = G[G[:, 0] >= T_COIN]; y0 = float(G[0, 3]); return [(float(np.interp(y, G[:, 3], G[:, 1])) + j, float(y)) for y in np.linspace(-12.0, y0, n)] + [(float(G[0, 1]) + j, -60.0)]
+
+
+def sur_ventre(p, c=1):
+    """Pose sur le ventre une piece dessinee en (|x|, s, d)."""
+    q = Piece(); q.v = np.array([(c * x, y_bas(x, s) + d, A_S - s) for x, s, d in p.v]).reshape(-1, 3); q.f = p.f if c > 0 else [f[::-1] for f in p.f]; q.uv = p.uv if c > 0 else [u[::-1] for u in p.uv]; q.m = p.m; return q
+
+
+def tole(A, B, fin, fin_dedans=None, fin_chant=None, ferme=False, dec=0.0):
+    """Tole fermee entre deux grilles de points de meme taille : A dehors, B dedans ; ferme : chaque file se referme sur elle-meme."""
+    A, B = np.asarray(A, float), np.asarray(B, float); m, n = A.shape[:2]; o = m * n; V = np.vstack([A.reshape(-1, 3), B.reshape(-1, 3)]); F, U, M = [], [], []; nj = n if ferme else n - 1
+    R = np.concatenate([A, A[:, :1]], 1); u = np.zeros((m, n + 1)); u[:, 1:] = np.cumsum(np.linalg.norm(np.diff(R, axis=1), axis=2), 1); v = np.r_[0, np.cumsum(np.linalg.norm(np.diff(A, axis=0), axis=2).mean(1))]
+    for i in range(m - 1):
+        for j in range(nj):
+            k = (j + 1) % n; q = (i * n + j, i * n + k, (i + 1) * n + k, (i + 1) * n + j); w = [(u[i, j] + dec, v[i]), (u[i, j + 1] + dec, v[i]), (u[i + 1, j + 1] + dec, v[i + 1]), (u[i + 1, j] + dec, v[i + 1])]
+            F.append(q); U.append(w); M.append(fin); F.append(tuple(a + o for a in q[::-1])); U.append([(x + 200, y) for x, y in w[::-1]]); M.append(fin_dedans or fin)
+    if ferme:
+        bords = [[(i, j) for j in range(n)] + [(i, 0)] for i in (0, m - 1)]
+    else:
+        bords = [[(0, j) for j in range(n)] + [(i, n - 1) for i in range(1, m)] + [(m - 1, j) for j in range(n - 2, -1, -1)] + [(i, 0) for i in range(m - 2, -1, -1)]]
+    for t, bord in enumerate(bords):
+        arc, d_ = 0.0, dec + 500.0 + 200 * t
+        for (ia, ja), (ib, jb) in zip(bord[:-1], bord[1:]):
+            a, b = ia * n + ja, ib * n + jb; l = float(np.linalg.norm(V[a] - V[b])); h = float(np.linalg.norm(V[a] - V[a + o]))
+            if arc > 9:
+                arc = 0.0; d_ += 30
+            F.append((a, a + o, b + o, b)); U.append([(d_ + arc, 0), (d_ + arc, h), (d_ + arc + l, h), (d_ + arc + l, 0)]); M.append(fin_chant or fin); arc += l
+    return Piece().ajoute(V, F, U, M)
+
+
+def _echancrures():
+    """Stations (s, retrait) des flancs de l'ouverture : 0,2 in de jeu devant les noeuds des charnieres des trappes, qui affleurent la peau ; la premiere part du coin avant."""
+    A = lambda f: A_S - KT.A_AVANT + f * (KT.A_AVANT - KT.A_ARRIERE); (a, b), (c, d) = ([A(f) for f in h] for h in KT.CHARNIERES[:2]); return [(a - 1, .21), (b + .10, .21), (b + .26, 0), (c - .26, 0), (c - .10, .20), ((c + d) / 2, .20), (d + .10, .20), (d + .26, 0)]
+
+
+def contour_puits(e=0.0, sf=75.2):
+    """Contour (x, s) de l'ouverture du train avant, elargi de e : bord avant droit, coins avant arrondis, flancs a KT.paroi_puits, echancres devant les charnieres."""
+    s0, r = A_S - KT.A_AVANT - .06, .20; N = _echancrures(); w = lambda s: float(KT.paroi_puits(A_S - s)) + float(np.interp(s, *zip(*N))); x0 = w(s0 + r) - r; av = np.linspace(-x0, x0, 11)
+    fl = [s for s, _ in N[1:]]; fl = sorted(fl + [s for s in np.arange(s0 + r + 1.2, sf - .6, 1.5) if min(abs(s - t) for t in fl) > .35] + [sf])
+    arc = lambda a0, a1, c: [(c * x0 + r * math.cos(t), s0 + r + r * math.sin(t)) for t in np.radians(np.linspace(a0, a1, 6))]
+    P = arc(180, 270, -1) + [(x, s0) for x in av[1:-1]] + arc(270, 360, 1) + [(w(s), s) for s in fl] + [(x, sf) for x in np.linspace(w(sf), -w(sf), 11)[1:-1]] + [(-w(s), s) for s in fl[::-1]]
+    return rentre(P, -e) if e else P
+
+
+def _pile(contours, fin):
+    """Volume ferme qui passe par des contours (x, s) superposes ; chaque niveau : (contour, d) si d est une hauteur sur la peau, (contour, None, y) pour un plan."""
+    G = [np.array([(x, y_bas(x, s) + q[1] if q[1] is not None else q[2], A_S - s) for x, s in q[0]]) for q in contours]; p = loft(G, fin, bouts=(True, True), lg=60)
+    C = np.array(contours[-1][0]); n = len(C); d = np.roll(C, -1, 0) - C; l = np.hypot(*d.T); av = np.roll(d, 1, 0); tourne = np.abs(np.arctan2(av[:, 0] * d[:, 1] - av[:, 1] * d[:, 0], (av * d).sum(1))); arc = k = 0.0      # chants : longueur le long du bord et hauteur vraie, une bande par flanc ; les faces fondues apres la coupe gardent un depliage juste
+    for j in range(n):
+        if tourne[j] > math.radians(15):
+            arc = 0.0; k += 1
+        for i in range(len(G) - 1):
+            p.uv[i * n + j] = [(5000 + 60 * k + arc + e, float(G[q][t % n][1])) for e, q, t in ((0, i, j), (l[j], i, j + 1), (l[j], i + 1, j + 1), (0, i + 1, j))]
+        arc += float(l[j])
+    return p
+
+
+def outil_puits():
+    """Ouverture : l'arete exterieure est cassee de 0,03 ; le chant garde la peinture du ventre."""
+    C, E = contour_puits(), contour_puits(.07); return _pile([(E, None, -30.0), (E, -.05), (C, .04), (C, None, -17.5)], EXT)
+
+
+def socle_ouverture():
+    """Surepaisseur de peau autour de l'ouverture : le bord replie fait 0,28 in de haut, peau comprise, sur 0,10 de large."""
+    C = contour_puits(.10, 75.0); return _pile([(C, -.4), (C, .28)], INT)
+
+
+Q_PLAN = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, A_S], [0, 0, 0, 1.0]])                              # contour (x, s) -> repere commun, extrusion suivant y
+
+
+def _perce(contour, c=1, fin=EXT):
+    return extrusion([(c * x, s) for x, s in contour], -30, -20.5, fin=fin).T(Q_PLAN)
+
+
+# Goulotte droite : tube rond, peint comme le ventre, qui sort par un trou ovale plus large que lui et pend vers l'arriere, coupe en biais.
+# Cylindre ajuste aux contours de la photo de face (silhouettes et levre a 1,3 pixel pres) ; pente de 22 deg, saillie de 1,1 in et bord arriere confirmes par la vue de cote de N4MD, ou il est peint en dore comme le capot.
+GOUL = dict(x=-10.37, a=-47.25, pente=22.0, lacet=-6.5, R=1.22, bout=.25, coupe=-19.5)
+CONTOUR_GOUL = courbe([(x, A_S - a) for x, a in ((9.28, -43.85), (9.84, -44.12), (10.42, -44.2), (10.90, -44.36), (11.20, -44.78), (11.36, -45.5), (11.52, -46.4), (11.66, -47.4), (11.5, -48.6), (10.95, -49.14), (10.1, -49.28), (9.48, -49.1), (9.24, -48.6), (9.12, -47.6), (8.95, -46.8), (8.76, -45.9), (8.73, -44.9), (8.80, -44.2), (8.96, -43.93))], 3)      # (|x|, s)
+
+
+def devant_joint(j):
+    """Partie du ventre situee devant le joint avant (station joint_av + j)."""
+    G, D = ((lambda q: q[q[:, 0] <= T_COIN])(ligne_joint(c)) for c in (1, -1)); y1 = float(G[-1, 3]) + .03 * (j > 0)      # les deux panneaux ne se touchent pas dans l'epaisseur, au changement de coupe
+    return extrusion([(-D[-1, 2], 26.0), (G[-1, 2], 26.0)] + [(x, s + j) for _, s, x, _ in G[::-1]] + [(-x, s + j) for _, s, x, _ in D[1:]], -30, y1, fin=EXT).T(Q_PLAN)
+
+
+def outils_ventre():
+    """Volumes retires de la peau du ventre."""
+    T = [outil_puits(), _perce(CONTOUR_GOUL, -1)]
+    for c in (1, -1):
+        for af, al, xo in OUIES:
+            T.append(_perce(rect(xo - XI_OUIE, af - al + .30, .10, (xo + XI_OUIE) / 2, A_S - (af + al - .30) / 2), c))
+        T.append(_perce(cercle(SORTIE_X, A_S - SORTIE_A, SORTIE_R, 48), c))
+        s0 = next(s for s in np.arange(33.0, 37.0, .01) if s >= joint_av(joint_long(A_S - s), c)); S = np.r_[s0, np.arange(36.0, 69.0, 1.5), 69.4]
+        T.append(nappe([[(s, l_bas(joint_long(A_S - s) + k, s)) for k in (-.028, .028)] for s in S], c, -.3, .10, "interieur_noir"))                          # joint longitudinal, dans l'epaisseur de la peau
+    return T
+
+
+def ouie(af, al, xo):
+    """Une ouie en tole : bord avant affleurant, volet incline qui descend vers l'arriere, joues triangulaires fermees, semelle collee sous la peau ; ouverte vers l'arriere. Repere du ventre."""
+    sf, sl, t, e, xi = A_S - af, A_S - al, .055, .02, XI_OUIE; h0, h1 = EP + .015, EP + .065; chute = lambda x: .70 - .18 * (x - xi) / (xo - xi)
+    X, Y = np.linspace(xi + e, xo - e, 7), np.linspace(xi + e + t, xo - e - t, 7); X_, Y_ = np.linspace(xi + e + .05, xo - e - .05, 7), np.linspace(xi + e + t + .05, xo - e - t - .05, 7)
+
+    def file(sc, sp, sq, XX, YY, dp, dq):
+        """sc : station de la semelle et du haut des joues ; sp, sq : stations du volet dehors et dedans ; dp, dq : ses hauteurs."""
+        return [(xi - .35, sc, h0), (xi + e, sc, h0)] + [(x, sp, dp(x)) for x in XX] + [(xo - e, sc, h0), (xo + .35, sc, h0)], [(xi - .35, sc, h1), (xi + e + t, sc, h1)] + [(x, sq, dq(x)) for x in YY] + [(xo - e - t, sc, h1), (xo + .35, sc, h1)]
+    R = [file(sf - .38, sf - .38, sf - .38, X_, Y_, lambda x: h0, lambda x: h1), file(sf + e, sf + e, sf + e + t, X_, Y_, lambda x: h0, lambda x: h1),
+         file(sf + e + .001, sf + e, sf + e + t, X, Y, lambda x: .012, lambda x: .012 + t), file(sl + .30, sl, sl, X, Y, lambda x: -chute(x), lambda x: t - chute(x))]
+    return tole([r[0] for r in R], [r[1] for r in R], "noir_satin")
+
+
+def ouies_ventre():
+    """Trois ouies de ventilation par cote et la bague des deux sorties rondes du separateur, qui depasse a peine de la peau."""
+    p = Piece(); s, R = A_S - SORTIE_A, SORTIE_R; P = []
+    for af, al, xo in OUIES:
+        P.append(ouie(af, al, xo))
+    P.append(revolution([(-.022, R - .055), (-.030, R - .045), (-.030, R - .020), (-.022, R - .010), (.62, R - .010), (.62, R - .055)], 48, EXT, ferme=True, seuil=40).T(tra(SORTIE_X, s, 0)))
+    for c in (1, -1):
+        for q in P:
+            p = p + sur_ventre(q, c)
+    p.angle = 30.0; return p
+
+
+def goulotte_ventre():
+    """Goulotte d'evacuation du cote droit : tube coupe en biais, embouche evasee dans le compartiment, volet papillon, platine et bride vissees au capot, bord arrondi du trou."""
+    g = GOUL; th, ph = math.radians(g["pente"]), math.radians(g["lacet"]); u = np.array([math.sin(ph) * math.cos(th), -math.sin(th), -math.cos(ph) * math.cos(th)]); o = np.array([g["x"], y_bas(g["x"], A_S - g["a"]), g["a"]]); R, e = g["R"], .06
+    b = norme(np.array([0, -1.0, 0]) + u[1] * u); l = np.cross(u, b); n = 44; F = np.linspace(0, 2 * math.pi, n, endpoint=False); k = math.tan(math.radians(g["coupe"]))
+    anneau = lambda r, t, biais_=0.0: np.array([o + u * (t + biais_ * r * math.cos(q)) + r * (math.cos(q) * b + math.sin(q) * l) for q in F])
+    T0 = ((-4.72, .24), (-4.66, .15), (-4.54, .05), (-4.36, 0), (-2.6, 0), (-1.0, 0)); p = tole([anneau(R + d, t) for t, d in T0] + [anneau(R, g["bout"], k)], [anneau(R + d - e, t - .03 * (d > 0)) for t, d in T0] + [anneau(R - e, g["bout"], k)], EXT, "noir_brillant", EXT, ferme=True)
+    # volet papillon entrouvert, son axe et son levier
+    c = o + u * -2.05; m = norme(math.cos(.95) * u + math.sin(.95) * b); p = p + revolution([(-.025, 0), (-.025, R - e - .05), (.025, R - e - .05), (.025, 0)], 30, "alu_brut").T(repere(c, m)) + tige(-R - .12, R + .34, .075, 10, "acier_usine").T(repere(c, l)) + bloc(enveloppe([(0, 0, .16), (.85, 0, .11)], 14), .20, .28, .02, "alu_brut").T(repere(c + l * R, l, -b))
+    # platine collee sous la peau autour du trou, bride et ses deux jambes
+    C = [tuple(q) for q in CONTOUR_GOUL]; P = rect(4.30, 6.10, .75, 10.22, A_S + 46.42); p = p + sur_ventre(extrusion(P, EP + .012, EP + .075, [rentre(C, -.03)], "composite_noir"), -1)
+    t = -4.02; c = o + u * t; p = p + tube(-.22, .22, R - .01, R + .07, 36, "inox").T(repere(c, u))
+    for s_ in (-1, 1):
+        q = c + l * s_ * (R + .10); y0 = y_bas(q[0], A_S - q[2]) + EP + .06; p = p + boite((q[0] - .05, q[0] + .05), (y0, q[1] + .05), (q[2] - .20, q[2] + .20), "inox", .02) + bloc(rect(.62, .46, .06), 0, .06, .015, "inox").T(repere((q[0] + s_ * l[0] * .26, y0, q[2]), (0, 1, 0), (1, 0, 0))) + ecrou(.13, tige_=.06).T(repere((q[0] + s_ * l[0] * .36, y0 + .06, q[2]), (0, 1, 0)))
+    # bord arrondi du trou
+    p = p + sur_ventre(balaye(np.array([(x, s, .035) for x, s in C + C[:1]]), .045, 8, EXT, bouts=False, lg=30), -1); p.angle = 38.0; return p
+
+
+def bord_ouverture():
+    """Plaquette noire au milieu du bord avant de l'ouverture ; a chaque coin avant, equerre blanche vissee sur la face interieure de la peau."""
+    s0 = A_S - KT.A_AVANT - .06; p = sur_ventre(bloc(rect(2.26, .17, .08, 0, s0 + .005), -.012, .075, .015, "noir_brillant", .010))
+    w = float(KT.paroi_puits(A_S - s0 - .25)) + .34; g = s0 - .13; q = bloc(adouci([(w - 2.16, g - .92), (w + .72, g - .92), (w + .72, g + 1.75), (w, g + 1.75), (w, g), (w - 2.16, g)], [.12, .30, .12, .12, .16, .12]), EP + .012, EP + .092, .02, "soute_blanc")
+    q = q + aux(ecrou(.17, tige_=.08, fin="cadmium_jaune"), [(w - 1.76, g - .65), (w + .33, g - .40), (w + .36, g + 1.35)], EP + .090)
+    return p + sur_ventre(q, 1) + sur_ventre(q, -1)
+
+
+# ------------------------------------------------------------------ interieur des portes et du capot avant
+def raidisseurs(c=1):
+    """Raidisseurs en omega et bordures de la face interieure d'une porte."""
+    p = Piece(); f = INT
+    for s in (40.6, 50.4, 60.2):
+        a, b = abscisse(s, x=5.6), abscisse(s, y=yd(s) + 2.4); n = 13; larg = lambda j: 1.25 if 0 < j < n - 1 else .95
+        for d0, d1, k in ((EP - .02, .95, .62), (EP - .02, .24, 1.0)):
+            G = [[(s + q * larg(j) * k, a + (b - a) * j / (n - 1)) for j in range(n)] for q in (-1, -.55, .55, 1)]
+            p = p + nappe(G, c, d0, (lambda i, j, D=d1: D if 0 < i < 3 and 0 < j < n - 1 else (.16 if D > .5 else D)), f)
+    n = 13; F_ = np.linspace(0, 1, n); rive = lambda s, f: abscisse(s, x=4.9) + (abscisse(s, y=yd(s) + .2) - abscisse(s, x=4.9)) * f
+    for bord in ("av", "ar"):
+        l = [rive(32.7 if bord == "av" else 69.5, f) for f in F_]; R = [[(lambda s: (s, rive(s, f)))(float(sl(q, c) + k if bord == "av" else sarl(q) - k)) for f, q in zip(F_, l)] for k in ((.72, 2.07) if bord == "av" else (1.60, .25))]; p = p + nappe(R, c, EP - .02, .30, f)
+    s0 = sj(yd(32), c) + .72; ss = np.linspace(s0, 69.15, 14); p = p + nappe([[(s, abscisse(s, y=yd(s) + .2 + k)) for k in (0, 1.5)] for s in ss], c, EP - .02, .30, f)
+    # demi-charniere en primaire vert
+    s0, s1 = float(sx(c * 3.4)) + .60, float(sar(14.9)) - .40; p = p + nappe([[(s, abscisse(s, x=3.40 + k)) for k in (0, 1.55)] for s in np.linspace(s0, s1, 12)], c, EP - .02, .30, "primaire_vert") + somme([rivet(.10, "primaire_vert").T(repere(pt(s, abscisse(s, x=4.25), c, .29), -normale(s, abscisse(s, x=4.25), c))) for s in np.arange(s0 + .7, s1 - .1, 1.75)])
+    return p
+
+
+def cadre_joints():
+    """Encadrement des portes : bord noir, cornieres orange, joints silicone rouges et leurs languettes."""
+    p, r_ = Piece(), Piece(); f = "primaire_orange"
+    for c in (1, -1):
+        n = 21; F_ = np.linspace(0, 1, n); mont = lambda s, f: abscisse(s, x=3.0) + (abscisse(s, y=yd(np.clip(s, 32, 69.4)) - .6) - abscisse(s, x=3.0)) * f
+        def rang(k, dev):
+            """Rangee a k pouces du joint avant (dev > 0) ou arriere, vers l'arriere."""
+            return [(lambda s: (s, mont(s, q)))(float(sl(mont(32.7, q), c) if dev > 0 else sarl(mont(69.6, q))) + k) for q in F_]
+        for k0, k1, dev in ((-.64, .41, 1), (.10, 1.10, -1)):
+            p = p + nappe([rang(k0, dev), rang(k1, dev)], c, EP - .02, .26, *(("composite_noir", f) if dev > 0 else (f,)))
+            kb = k1 if dev > 0 else k0; G = [rang(kb - dev * k, dev) for k in (0, .12)]; p = p + (nappe(G, c, EP, 1.20, f) + nappe(G, c, 1.18, 3.5, "composite_noir") if dev > 0 else nappe(G, c, EP, 1.75, "primaire_vert"))
+        sb = sj(yd(32), c); se = float(sar(-6.7)); ss = np.linspace(sb - .34, se + .8, 15); p = p + nappe([[(s, abscisse(s, y=yd(np.clip(s, 32, 69.4)) - .12 - k)) for k in (0, 1.1)] for s in ss], c, EP - .02, .26, "primaire_vert")
+        # bourrelet rouge continu : montant avant, seuil, montant arriere
+        lh, lb = abscisse(32.1, x=3.0), abscisse(32.1, y=yd(32) + .75); A = [pt(float(sl(l, c)) + .50, l, c, .40) for l in np.linspace(lh, lb, 22)] + [ny(sb + .50, yd(sb) + .16, c, .40)]; B = [ny(s, yd(s) + .16, c, .40) for s in np.linspace(sb + 1.5, se - .9, 18)]
+        D = [ny(se - .08, yd(se) + .16, c, .40)] + [pt(float(sarl(l)) - .08, l, c, .40) for l in np.linspace(abscisse(69.4, y=yd(69.4) + .75), abscisse(69.4, x=3.0), 24)]
+        T = coude(A + B + D, .30); r_ = r_ + balaye(T, .285, 12, "silicone_rouge", lg=10.0)
+        for s0, s1, n_ in ((sb + .21, sb + 6.1, 5), (62.2, se - .1, 5)):                                     # il affleure dans la fente, aux deux coins du bas et le long du montant arriere
+            r_ = r_ + nappe([[(s, abscisse(s, y=yd(s) + k)) for k in (-.026, .026)] for s in np.linspace(s0, s1, n_)], c, .05, .30, "silicone_rouge")
+        r_ = r_ + nappe([[(sb + s, abscisse(sb + s, y=yd(sb + s) + k)) for k in (-h, h + .01)] for s, h in ((.41, .045), (.66, .050), (1.66, .040), (2.76, .012))], c, -.004, .05, "silicone_rouge")
+        r_ = r_ + nappe([[(float(sarl(l)) + k, l) for l in np.linspace(abscisse(69.4, x=X_BANDE + .1), abscisse(69.4, y=yd(69.4)), 15)] for k in (-.026, .026)], c, .05, .30, "silicone_rouge")
+        L = longueur(T); m = int(L[-1] / 1.57)
+        for i in range(m):                                                                                 # languettes de tirage, 0,17 x 1,2 in tous les 1,6 in : vers le moteur, a plat sur le cadre ou au-dessus du seuil
+            q, t = au_long(T, (i + .5) / m * L[-1]); s = A_S - q[2]
+            if s > 67.9: continue                                                                           # aucune sur le montant arriere
+            u = np.array([-c, .06 * math.sin(7.3 * i), 0]) if s > sb + 2.4 else -normale(s, abscisse(s, y=q[1]), c) + np.array([0, 0, (-.30 if s < 40 else .30) + .06 * math.sin(5.1 * i)]); u = norme(u - (u @ t) * t)
+            r_ = r_ + boite((-.085, .085), (.22, 1.16 if s < sb + 2.4 else 1.40), (-.025, .025), "silicone_rouge").T(repere(q, np.cross(t, u), t))
+    return p, r_
+
+
+def joint_decoupe(c=1):
+    """Jonc noir autour de la decoupe d'echappement."""
+    P = []
+    for i in range(61):
+        a = 2 * math.pi * i / 60; P.append(ny(DEC_S + (DEC_R - .02) * math.cos(a), DEC_Y + (DEC_R - .02) * math.sin(a), c, .06))
+    return balaye(np.array(P), .13, 8, "gaine_noire", bouts=False)
+
+
+# ------------------------------------------------------------------ visserie, loquets, plaques, mat de purge
+def tete(d=.32):
+    """Vis a empreinte cruciforme et sa rondelle cuvette, relevees sur la video : rondelle de 16 mm, tete de 11 mm. Au-dessous de 9 mm, simple tete ronde."""
+    if d < .18:
+        return revolution([(-.03, d), (.012, d), (.022, d * .9), (.022, d * .42), (-.012, d * .36), (-.012, 0)], 12, "visserie", seuil=25)
+    k = d / .32; w, a = .034, .125; X = [(a, 0), (a, w), (w, w), (w, a), (0, a), (-w, a), (-w, w), (-a, w), (-a, 0), (-a, -w), (-w, -w), (-w, -a), (0, -a), (w, -a), (w, -w), (a, -w)]; G = [i * math.pi / 8 for i in range(16)]
+    C = lambda r, z: [(r * math.cos(g), r * math.sin(g), z) for g in G]; E = lambda z: [(x, y, z) for x, y in X]
+    return loft([np.array(q) * k for q in (C(.32, -.03), C(.32, .010), C(.235, .046), C(.208, .034), C(.190, .056), E(.056), E(.002))], "visserie", bouts=(False, True), lg=30)
+
+
+def pose_vis(p, s, l, c, d=.32):
+    return p + tete(d).T(repere(pt(s, l, c), normale(s, l, c)))
+
+
+def visserie_capot():
+    p = {k: Piece() for k in ("CAPOT_AV_SUP", "CAPOT_AV_INF", "PORTE_G", "PORTE_D", "BANDE_CENTRALE", "CAPOT_INF", "VIROLE_AR")}
+
+    def v(q, s, l, c, d=.32):
+        p[q] = pose_vis(p[q], s, l, c, d)
+    for c in (1, -1):
+        P = "PORTE_G" if c > 0 else "PORTE_D"
+        for y in (-7.68, -15.10, -21.3):                                                                             # paires de part et d'autre du joint avant
+            a, b = joint_fl(y, c) - .5, joint_fl(y, c) + .5; v("CAPOT_AV_INF", a, abscisse(a, y=y), c); v("CAPOT_INF", b, abscisse(b, y=y), c)
+        for x in (5.1, 11.2):                                                                                        # les memes sous le ventre ; |x| = 5,1 releve sur la photo de face
+            a, b = joint_av(x, c) - .5, joint_av(x, c) + .5; v("CAPOT_AV_INF", a, l_bas(x, a), c); v("CAPOT_INF", b, l_bas(x, b), c)
+        for a in QUARTS:                                                                                             # vis quart de tour, a l'exterieur des joints longitudinaux
+            s = A_S - a; v("CAPOT_INF", s, l_bas(joint_long(a) + .55, s), c)
+        for x, a in VIS_SORTIE:                                                                                      # platine de la sortie du separateur
+            v("CAPOT_INF", A_S - a, l_bas(x, A_S - a), c, .30)
+        for y in (-9.05, -17.35, -22.6):                                                                             # joint arriere : rien derriere lui sur les photos
+            v("CAPOT_INF", 68.75, abscisse(68.75, y=y), c, .24)
+        v("VIROLE_AR", 70.28, abscisse(70.28, y=3.60), c, .16)
+        for q, s, y in (("SUP", 2.6, .47), ("SUP", 8.5, .47), ("SUP", 20.4, yj(20.4) + .37), ("SUP", 25.75, 2.92), ("SUP", sj(3.97, c) - .74, 3.97), ("INF", sj(.83, c) - .80, .83)):      # joint horizontal du capot avant
+            v("CAPOT_AV_" + q, s, abscisse(s, y=y), c)
+        p["CAPOT_AV_INF"] = p["CAPOT_AV_INF"] + _aplat(c, [(sj(2.4, c) - 1.03, yj(30.6) - .13, sj(2.4, c) - .89, yj(30.6) + .02)], -.004, "interieur_noir")                               # encoche sombre au bord du joint
+        for s in np.arange(33.4, 69.8, 2.76):                                                                              # bande centrale
+            v("BANDE_CENTRALE", s, abscisse(s, x=2.82), c, .15)
+        q = sj(10.5, c) - .74; v("CAPOT_AV_SUP", q, abscisse(q, y=10.5), c, .24); q = float(sx(c * 1.7)) + .5; v("BANDE_CENTRALE", q, abscisse(q, x=1.7), c, .22); v("BANDE_CENTRALE", 69.6, abscisse(69.6, x=1.7), c, .22)
+        for s in (12.0, 20.0, 28.0):                                                                                       # dessous du capot avant
+            v("CAPOT_AV_INF", s, _coupe(s)[1][-1] - 7.2, c, .17)
+    v("CAPOT_AV_SUP", 32.05, .001, 1, .22)
+    for x, a in VIS_GOULOTTE:
+        p["CAPOT_INF"] = p["CAPOT_INF"] + tete(.15).finition("noir_satin").T(repere(pt(A_S - a, l_bas(x, A_S - a), -1), normale(A_S - a, l_bas(x, A_S - a), -1)))
+    p["CAPOT_INF"] = p["CAPOT_INF"] + bord_ouverture()
+    return p
+
+
+def plaque(c, s0, y0, S, B, d0, d1, fin, pente=-.031):
+    """Plaquette posee sur la peau, alignee sur le bas de porte : S decalages le long, B decalages en hauteur."""
+    return nappe([[(s0 + a, abscisse(s0 + a, y=y0 + pente * a) - b) for b in B] for a in S], c, d0, d1, fin)
+
+
+def _aplat(c, R, d, fin):
+    """Rectangles (s0, y0, s1, y1) sans epaisseur, poses a d pouces sous la peau (negatif : au-dessus), tournes vers l'exterieur."""
+    V, F, U = [], [], []
+    for s0, y0, s1, y1 in R:
+        k = len(V); V += [pt(s, abscisse(s, y=y), c, d) for s, y in ((s0, y0), (s1, y0), (s1, y1), (s0, y1))]; q, u = (k, k + 1, k + 2, k + 3), [(s0 + 800, y0), (s1 + 800, y0), (s1 + 800, y1), (s0 + 800, y1)]; F.append(q if c > 0 else q[::-1]); U.append(u if c > 0 else u[::-1])
+    return Piece().ajoute(np.array(V), F, U, fin)
+
+
+def _lame(c, s, y, S, bas, haut, d0, d1, fin, pente=-.031):
+    """Plaquette a bords variables : S abscisses autour de s, bas(a) et haut(a) limites en hauteur autour de y."""
+    return nappe([[(s + a, abscisse(s + a, y=y + pente * a + b)) for b in (bas(a), haut(a))] for a in S], c, d0, d1, fin)
+
+
+LETTRES = dict(P=[(0, 0, .16, 1), (.16, .84, .62, 1), (.16, .42, .62, .58), (.46, .58, .62, .84)], U=[(0, 0, .16, 1), (.46, 0, .62, 1), (.16, 0, .46, .16)], S=[(0, .84, .62, 1), (0, .58, .16, .84), (0, .42, .62, .58), (.46, .16, .62, .42), (0, 0, .62, .16)], H=[(0, 0, .16, 1), (.46, 0, .62, 1), (.16, .42, .46, .58)])      # traits des lettres
+
+
+def loquet(c, s, y, sens=1):
+    """Loquet affleurant de 107 x 23 mm : trois plaques d'inox dans un logement noir, bouton PUSH borde de rouge. sens = -1 : la meme piece tournee d'un demi-tour."""
+    L, H, f = 2.10, .46, "inox"; p = Piece()
+
+    def lame(S, m, r, d0, d1, fin, h0=0.0, h1=0.0):
+        def recul(a):
+            t = L - m - abs(a); return 0.0 if t >= r else r - math.sqrt(max(0.0, r * r - (r - t) ** 2))
+        return _lame(c, s, y, sorted(sens * a for a in S), lambda a: -(H - m - h0 - recul(a)), lambda a: H - m - h1 - recul(a), d0, d1, fin)
+    A = (0, .03, .07, .13); n = [-L + t for t in A]; g = [-L + .035 + t for t in A]
+    p = p + lame(n + [-1.0, 0, 1.0] + [-a for a in n], 0, .13, -.006, .10, "interieur_noir") + lame(g + [-1.10], .035, .12, -.020, .02, f) + lame([.47, 1.2] + [-a for a in g], .035, .12, -.020, .02, f)
+    p = p + lame([-1.085, 0, .455], .035, .12, -.012, .02, "rouge_vif") + lame([-1.065, 0, .435], .035, .12, -.026, .02, f, .048, .004)
+    R = []; k = .127; x = -(4 * .62 + 3 * .22) * k / 2                                                # le texte se lit de bas en haut sur le loquet avant gauche
+    for t in "PUSH":
+        for x0, y0, x1, y1 in LETTRES[t]:
+            a, b = sorted(-sens * (v - .5) * .18 for v in (y0, y1)); q0, q1 = sorted(c * sens * (x + v * k) for v in (x0, x1)); a, b = a + sens * .17, b + sens * .17; R.append((s + a, y - .031 * a + q0, s + b, y - .031 * a + q1))
+        x += .84 * k
+    p = p + _aplat(c, R, -.031, "rouge_vif") + _aplat(c, [(s + a - .028, y - .031 * a + b - .045, s + a + .028, y - .031 * a + b + .045) for a in (-1.90, 1.90) for b in (-.375, .375)], -.025, "interieur_noir")
+    return p + _lame(c, s, y, (-1.95, 0, 1.95), lambda a: -.40, lambda a: .40, EP - .02, EP + .62, "alu_brut")          # corps du loquet, derriere la peau
+
+
+def attache(c, s=50.55):
+    """Petite attache a ressort en inox au bas de la porte : tete arrondie, languette, chacune dans son logement."""
+    y = yd(s) + 2.77; S = lambda l: np.linspace(-l, l, 7); arc = lambda l: (lambda a: -.075 * (a / l) ** 2)
+    return _lame(c, s, y, S(.318), lambda a: -.84, arc(.318), -.006, .08, "interieur_noir", 0) + _lame(c, s, y, (-.228, .228), lambda a: -2.02, lambda a: -.80, -.005, .08, "interieur_noir", 0) + \
+        _lame(c, s, y, S(.285), lambda a: -.805, lambda a: -.035 - .06 * (a / .285) ** 2, -.034, .0, "inox_poli", 0) + _lame(c, s, y, (-.190, .190), lambda a: -1.985, lambda a: -.79, -.022, .0, "inox", 0)
+
+
+def event_porte(c):
+    """Petit event en demi-ogive, ouvert vers l'arriere, en tole polie."""
+    S0, S1, Y0, l, h, e = 58.60, 60.40, -.30, .785, 1.05, .075; T = (0, .02, .07, .16, .30, .50, .75, 1.0); n = 17; V, F, U, M = [], [], [], []
+
+    def anneau(t, m, s):
+        k = (1 - (1 - t) ** 2.2) ** .5; return [pt(s, abscisse(s, y=Y0 + (l - m) * k * math.cos(a)), c, .02 - (h - m) * k * math.sin(a)) for a in np.linspace(0, math.pi, n)]
+    A = [anneau(t, 0, S0 + (S1 - S0) * t) for t in T] + [anneau(1.0, e, S1)] + [anneau(t, e, S0 + (S1 - S0) * t) for t in (.75, .50, .30, .16, .07)] + [anneau(0, e, S0 + .09)]
+    V = np.array(A).reshape(-1, 3)
+    for i in range(len(A) - 1):
+        for j in range(n - 1):
+            F.append((i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j)); U.append([(j * .2 + (900 if i > 7 else 0), i * .25), (j * .2 + .2 + (900 if i > 7 else 0), i * .25), (j * .2 + .2 + (900 if i > 7 else 0), i * .25 + .25), (j * .2 + (900 if i > 7 else 0), i * .25 + .25)]); M.append("interieur_noir" if i > 7 else "inox_poli")
+    K_ = lambda s: (l - e) * (1 - (1 - (s - S0) / (S1 - S0)) ** 2.2) ** .5
+    return Piece().ajoute(V, F, U, M) + _lame(c, 0, Y0, [S0 + (S1 - S0) * t for t in (.12, .30, .50, .75, .985)], lambda s: -K_(s), K_, -.006, .02, "interieur_noir", 0) + _lame(c, 0, Y0, (S1 - .075, S1), lambda s: -l + .02, lambda s: l - .02, -.055, .02, "inox_poli", 0)      # seuil de l'ouverture
+
+
+def loquets():
+    """Deux loquets affleurants par porte (le second tourne d'un demi-tour), l'attache, l'event en demi-ogive ; trappe basse a gauche. Places relevees sur la video (15:46) et les deux photos officielles."""
+    out = {}
+    for c, nom in ((1, "PORTE_G"), (-1, "PORTE_D")):
+        a, m, z = (35.9, 50.3, 64.7) if c > 0 else (38.9, 51.9, 65.0); out[nom] = somme([loquet(c, s, yd(s) + 2.10 + k, sens) for s, sens, k in ((a, 1, 0), (z, -1, .12))]) + attache(c, m)
+        if c > 0: out[nom] = out[nom] + event_porte(c)
+    q = plaque(1, 65.45, -20.6, np.linspace(-2.2, 2.2, 5), np.linspace(-2.45, 2.45, 6), -.016, .02, EXT, 0.0); l = abscisse(66.7, y=-19.2)
+    out["CAPOT_INF"] = q + pose_vis(Piece(), 66.7, l, 1, .24).T(tra(*(normale(66.7, l, 1) * .016)))
+    return out
+
+
+# ------------------------------------------------------------------ dessous
+def purges():
+    """Dessous du capot, a gauche, a l'exterieur du joint longitudinal : mat de drainage noir, tube blanc, purge a corps six pans. Releves sur la photo de face de N964AR ; cotes de profondeur a 0,5 in pres."""
+    def au_ventre(x, a, vers=(0, -1, -.05)):
+        return repere((x, y_bas(x, A_S - a), a), vers, (1, 0, 0))
+    n = "noir_satin"
+    mat = revolution([(-.16, 0), (-.16, .16), (-.02, .16), (-.02, .23), (.035, .23), (.055, .205), (.055, .165), (1.95, .145), (2.10, .145), (2.10, .10), (1.95, .10), (1.95, 0)], 16, n).T(au_ventre(14.08, -62.4))
+    blanc = revolution([(-.16, 0), (-.16, .19), (.05, .19), (.09, .23), (.26, .23), (.30, .19), (.30, .135)], 12, n).T(au_ventre(14.62, -63.6)) + revolution([(.24, 0), (.24, .125), (1.58, .125), (1.62, .115), (1.62, .08), (1.45, .08), (1.45, 0)], 12, "teflon").T(au_ventre(14.62, -63.6))
+    M = au_ventre(14.60, -68.75); corps = revolution([(-.16, 0), (-.16, .50), (-.01, .50), (-.01, .58), (.05, .58), (.08, .54), (.08, .46)], 20, n) + six_pans(.92, .86, fin=n, z0=.07, deux_faces=True) + revolution([(.90, .46), (1.02, .43), (1.32, .20), (1.42, .17), (2.28, .155), (2.32, .14), (2.32, .09), (2.15, .09), (2.15, 0)], 16, n)
+    bouchon = tige(.36, .60, .10, 10, "peinture_blanche").T(repere((0, 0, .80), (1, .35, 0)))
+    return mat + blanc + (corps + bouchon).T(M)
+
+
+S_TIRANT, Y_TIRANT, FUT_TIRANT, REPLIE_TIRANT = 60.0, -2.0, 22.4, 23.4          # [V] pivot sur la porte ; longueurs du fut et du tirant replie, de l'axe au coude du crochet
+
+
+def _tirant(c):
+    """Geometrie du tirant : axe du pivot, direction rangee, angle, course, et passage du repere « porte ouverte » au repere range."""
+    l0 = abscisse(S_TIRANT, y=Y_TIRANT); q = pt(S_TIRANT, l0, c, 1.42); o = tourne_porte(q, c, OUVERTURE_PORTE); F = np.array(ps(c * 20.62, 11.45, 64.42)); L = float(np.linalg.norm(F - o))
+    s1 = S_TIRANT - REPLIE_TIRANT; d0 = norme(pt(s1, abscisse(s1, y=Y_TIRANT + .3), c, 1.55) - q)                               # direction rangee, vers l'avant le long de la porte
+    w = tourne_porte(np.array([q, q + (F - o) / L]), c, -OUVERTURE_PORTE); d1 = norme(w[1] - w[0]); ax = norme(np.cross(d0, d1)); ang = math.degrees(math.acos(float(np.clip(d0 @ d1, -1, 1)))); course = L - REPLIE_TIRANT
+    def range_(X):
+        X = np.atleast_2d(tourne_porte(np.atleast_2d(np.asarray(X, float)), c, -OUVERTURE_PORTE)) - q; a = math.radians(-ang)
+        X = X * math.cos(a) + np.cross(ax, X) * math.sin(a) + np.outer(X @ ax, ax) * (1 - math.cos(a)); return X + q - d0 * course
+    return dict(q=q, ax=ax, d0=d0, ang=ang, L=L, course=course, F=F, u=(F - o) / L, range_=range_, n=normale(S_TIRANT, l0, c))
+
+
+def tirant_porte(c=1):
+    """Tirant telescopique de la porte, range le long du panneau quand elle est fermee : fut articule et tige coulissante.
+    Rend le fut, la tige avec son crochet, sa goupille et sa cordelette, et la geometrie du mouvement."""
+    T = _tirant(c); q, ax, d0 = T["q"], T["ax"], T["d0"]; M = repere(q, d0, ax); f = "alu_brut"
+    fut = revolution([(.34, 0), (.34, .235), (FUT_TIRANT - .62, .235), (FUT_TIRANT - .58, .285), (FUT_TIRANT - .05, .285), (FUT_TIRANT, .255), (FUT_TIRANT, .195), (FUT_TIRANT - .4, .195)], 20, f, seuil=30).T(M)
+    fut = fut + revolution([(-.24, 0), (-.24, .33), (.24, .33), (.24, 0)], 18, "acier_usine").T(repere(q, ax)) + tige(-.52, .52, .125, 10, "visserie").T(repere(q, ax)) + tige(-.30, .30, .05, 6, "visserie").T(repere(q + d0 * (FUT_TIRANT - .3), ax))
+    G = np.array(ps(c * 21.03, 10.66, 64.72)); B = np.array(ps(c * 21.02, 10.70, 66.35)); P = coude([T["F"] - T["u"] * .55, T["F"], G, B], .42)
+    p = balaye(P, .155, 12, "primaire_vert")                                                                                    # ce qui suit est trace porte ouverte ; crochet coude, entre dans le tube du noeud
+    a = T["F"] - T["u"] * 1.05; b = T["F"] - T["u"] * 2.15; n = norme(np.cross(T["u"], (0, 0, 1.0))) * c; e = norme(np.cross(n, T["u"]))      # languette rivetee, cote arriere
+    if e[2] > 0: e = -e
+    m = (a + b) / 2 + e * .28; lg = bloc(enveloppe([(-.50, 0, .20), (.50, 0, .17)], 14), -.03, .03, .012, "inox", trous=()).T(repere(m, n, T["u"])) + revolution([(.03, .12), (.03, .10), (.09, .075), (.10, 0)], 10, "visserie").T(repere(m - T["u"] * -.32, n))
+    p = p + lg; w = m - T["u"] * .50; g = np.array(ps(c * 20.75, 9.92, 66.05))                                                   # goupille sous le noeud, reliee par une cordelette
+    p = p + tige(-.12, 1.42, .055, 8, "visserie").T(repere(g, (0, 1, 0))) + tore(0, .15, .03, 14, 6, "visserie").T(repere(g + np.array([0, -.25, 0]), (1, 0, 0)))
+    p = p + balaye(souple([w, w + np.array([c * .25, .45, -.45]), w + np.array([c * .75, .30, -1.25]), w + np.array([c * 1.05, -1.0, -1.75]), np.array(ps(c * 21.95, 10.6, 66.4)), g + np.array([c * .5, -.35, .1]), g + np.array([0, -.38, 0])], .35), .034, 6, "inox")
+    p.v = T["range_"](p.v); return fut, tige(FUT_TIRANT - T["course"] - 1.1, REPLIE_TIRANT - .30, .19, 16, "acier_usine").T(M) + p, T
+
+
+def ferrures_tirant(c=1):
+    """Chape rivetee a la porte et agrafe qui retient le tirant replie."""
+    T = _tirant(c); q, ax, n = T["q"], T["ax"], T["n"]; p = None
+    for k in (-.40, .40):
+        x = bloc(enveloppe([(0, 0, .36), (1.24, 0, .30)], 14), -.045, .045, .015, "primaire_vert").T(repere(q + ax * k, ax, n)); p = x if p is None else p + x
+    z = norme(np.cross(n, ax)); p = p + bloc(rect(1.7, 1.25, .2), -.05, .0, .012, "primaire_vert").T(repere(q + n * 1.24, -n, z)) + aux(bombee(.19, "visserie"), [(x_, y_) for x_ in (-.62, .62) for y_ in (-.42, .42)], .0).T(repere(q + n * 1.24, -n, z))
+    m = q + T["d0"] * (REPLIE_TIRANT - 4.2); s_ = -3.85 - m[2]; l_ = abscisse(s_, y=float(m[1])); n = normale(s_, l_, c); z = T["d0"]; y = norme(np.cross(n, z))       # agrafe a ressort
+    U = [(1.0, 0), (.30, 0), (.30, .66), (.315, 1.12), (.215, 1.52), (.42, 1.72)]; V_ = [(a - .045 if k_ else a, b + (.045 if k_ < 2 else 0)) for k_, (a, b) in enumerate(U)]
+    for sg in (1, -1):                                                                                                          # deux lames pliees : (ecart, hauteur depuis la porte)
+        C = [(sg * a, b) for a, b in U] + [(sg * a, b) for a, b in V_[::-1]]; p = p + bloc(C, -.25, .25, .0, "inox").T(repere(m + n * 1.24, z, -y))
+    return p + bloc(rect(.7, 1.5, .1), -.03, .0, .01, "inox").T(repere(m + n * 1.24, -n, z)) + aux(bombee(.16, "visserie"), [(0, -.5), (0, .5)], .0).T(repere(m + n * 1.24, -n, z))
+
+
+def crochet_tirant(c=1):
+    """Embouchure du tube du noeud : bague verte ou s'engage le crochet du tirant, trou de goupille borde."""
+    a, b = np.array(ps(c * 21.05, 10.64, 64.95)), np.array(ps(c * 21.0, 10.86, 70.9)); d = norme(b - a); p = revolution([(-.03, .19), (-.03, .56), (.02, .57), (.06, .55), (.9, .55), (.9, .19)], 24, "primaire_vert", ferme=True).T(repere(a, d))
+    g = a + d * 1.10 + np.array([0, -.66, 0]); return p + revolution([(-.02, .07), (-.02, .16), (.05, .16), (.05, .07)], 14, "inox", ferme=True).T(repere(g, (0, 1, 0)))
+
+
+def charniere(c):
+    """Axe de charniere d'une porte : point avant, direction vers l'arriere."""
+    a = pt(32.6, abscisse(32.6, x=X_CHARN), c, .06); b = pt(69.0, abscisse(69.0, x=X_CHARN), c, .06); return a, norme(b - a)
+
+
+def tourne_porte(P, c, deg):
+    """Applique l'ouverture de la porte (deg > 0) a des points."""
+    a, u = charniere(c); t = math.radians(deg) * (-c); P = np.atleast_2d(np.asarray(P, float)) - a; r = P * math.cos(t) + np.cross(u, P) * math.sin(t) + np.outer(P @ u, u) * (1 - math.cos(t)) + a
+    return r if len(r) > 1 else r[0]

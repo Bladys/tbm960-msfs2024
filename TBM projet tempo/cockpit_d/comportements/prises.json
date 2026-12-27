@@ -1,0 +1,305 @@
+{
+ "mode": "Pavés invisibles à cliquer (matière CKP_PRISE, sans étiquette Collision). Mètres, axes du modèle, depuis l'origine du parent au repos ; à poser à tous les niveaux où le parent existe.",
+ "prises": [
+  {
+   "nom": "SUP_015_PRISE",
+   "parent": "SUP_015",
+   "centre_m": [
+    -0.00465,
+    -0.01135,
+    0.00675
+   ],
+   "taille_m": [
+    0.0055,
+    0.0185,
+    0.0265
+   ],
+   "prend": "bord du cache rouge"
+  },
+  {
+   "nom": "SUP_011_PRISE",
+   "parent": "SUP_011",
+   "centre_m": [
+    5e-05,
+    -0.0242,
+    -0.0614
+   ],
+   "taille_m": [
+    0.0867,
+    0.0104,
+    0.0108
+   ],
+   "prend": "le rouleau de la barre"
+  },
+  {
+   "nom": "CON_001_PRISE",
+   "parent": "CON_001",
+   "centre_m": [
+    -0.0091,
+    0.1473,
+    -0.03095
+   ],
+   "taille_m": [
+    0.0638,
+    0.0808,
+    0.0257
+   ],
+   "prend": "le milieu de la boule"
+  },
+  {
+   "nom": "CON_003_PRISE",
+   "parent": "CON_003",
+   "centre_m": [
+    -0.00237,
+    0.00017,
+    -2e-05
+   ],
+   "taille_m": [
+    0.0095,
+    0.018,
+    0.019
+   ],
+   "prend": "TO/GA, un peu plus large que le bouton"
+  },
+  {
+   "nom": "CON_004_PRISE",
+   "parent": "CON_004",
+   "centre_m": [
+    0.001,
+    0.01234,
+    -0.0089
+   ],
+   "taille_m": [
+    0.023,
+    0.008,
+    0.015
+   ],
+   "prend": "les mots AT DISC sur la crête : du siège gauche, le bouton est caché"
+  },
+  {
+   "nom": "CON_005_PRISE",
+   "parent": "COCKPIT_CONSOLE",
+   "centre_m": [
+    -0.0695,
+    0.065,
+    -3.0695
+   ],
+   "taille_m": [
+    0.029,
+    0.038,
+    0.069
+   ],
+   "prend": "palette et grille UP, TO, LDG ; fixe"
+  },
+  {
+   "nom": "CON_006_PRISE",
+   "parent": "COCKPIT_CONSOLE",
+   "centre_m": [
+    0.0886,
+    0.072,
+    -3.0025
+   ],
+   "taille_m": [
+    0.0122,
+    0.044,
+    0.131
+   ],
+   "prend": "l'arc du volant qui dépasse ; fixe, il tourne sans fin"
+  },
+  {
+   "nom": "CON_009_PRISE",
+   "parent": "CON_009",
+   "centre_m": [
+    0.0,
+    -0.0083,
+    -0.0102
+   ],
+   "taille_m": [
+    0.023,
+    0.0226,
+    0.0124
+   ],
+   "prend": "le bout de la garde"
+  },
+  {
+   "nom": "DRO_007_PRISE",
+   "parent": "DRO_007",
+   "centre_m": [
+    -0.0016,
+    -0.00845,
+    0.00565
+   ],
+   "taille_m": [
+    0.0222,
+    0.0075,
+    0.0357
+   ],
+   "prend": "le bas de la tirette"
+  },
+  {
+   "nom": "GAU_017_PRISE",
+   "parent": "GAU_017",
+   "centre_m": [
+    0.0,
+    -0.0101,
+    -0.00665
+   ],
+   "taille_m": [
+    0.0198,
+    0.0252,
+    0.0111
+   ],
+   "prend": "la face du cache"
+  },
+  {
+   "nom": "GAU_029_PRISE",
+   "parent": "GAU_029",
+   "centre_m": [
+    -0.00175,
+    0.0051,
+    -0.0296
+   ],
+   "taille_m": [
+    0.0173,
+    0.035,
+    0.0196
+   ],
+   "prend": "la roue du levier"
+  },
+  {
+   "nom": "VOL_011_PRISE",
+   "parent": "VOL_011",
+   "centre_m": [
+    -0.00555,
+    0.0174,
+    0.0007
+   ],
+   "taille_m": [
+    0.0777,
+    0.0418,
+    0.0146
+   ],
+   "prend": "la pince"
+  },
+  {
+   "nom": "SIE_006_01_PRISE",
+   "parent": "SIE_006_01",
+   "centre_m": [
+    -0.0054,
+    0.12515,
+    -0.03985
+   ],
+   "taille_m": [
+    0.0412,
+    0.2963,
+    0.0449
+   ],
+   "prend": "le dessus de l'accoudoir"
+  },
+  {
+   "nom": "SIE_006_02_PRISE",
+   "parent": "SIE_006_02",
+   "centre_m": [
+    0.0054,
+    0.12515,
+    -0.03985
+   ],
+   "taille_m": [
+    0.0412,
+    0.2963,
+    0.0449
+   ],
+   "prend": "le dessus de l'accoudoir"
+  },
+  {
+   "nom": "SIE_019_01_PRISE",
+   "parent": "SIE_019_01",
+   "centre_m": [
+    0.01175,
+    -0.0005,
+    0.0005
+   ],
+   "taille_m": [
+    0.0095,
+    0.011,
+    0.011
+   ],
+   "prend": "PRESS TO TEST, un peu devant le bouton EMERGENCY qui l'entoure"
+  },
+  {
+   "nom": "SIE_019_02_PRISE",
+   "parent": "SIE_019_02",
+   "centre_m": [
+    -0.01175,
+    -0.0005,
+    0.0005
+   ],
+   "taille_m": [
+    0.0095,
+    0.011,
+    0.011
+   ],
+   "prend": "PRESS TO TEST, un peu devant le bouton EMERGENCY qui l'entoure"
+  },
+  {
+   "nom": "SIE_023_01_PRISE",
+   "parent": "SIE_023_01",
+   "centre_m": [
+    0.04665,
+    -0.0013,
+    0.0547
+   ],
+   "taille_m": [
+    0.0087,
+    0.0606,
+    0.0738
+   ],
+   "prend": "le bord de la coupelle"
+  },
+  {
+   "nom": "SIE_023_02_PRISE",
+   "parent": "SIE_023_02",
+   "centre_m": [
+    -0.04665,
+    -0.0013,
+    0.0547
+   ],
+   "taille_m": [
+    0.0087,
+    0.0606,
+    0.0738
+   ],
+   "prend": "le bord de la coupelle"
+  },
+  {
+   "nom": "SIE_023_01_MASQUE_PRISE",
+   "parent": "SIE_023_01_MASQUE",
+   "centre_m": [
+    -0.0406,
+    -0.0766,
+    -0.1494
+   ],
+   "taille_m": [
+    0.0482,
+    0.0256,
+    0.2138
+   ],
+   "prend": "le dessous du masque"
+  },
+  {
+   "nom": "SIE_023_02_MASQUE_PRISE",
+   "parent": "SIE_023_02_MASQUE",
+   "centre_m": [
+    0.0406,
+    -0.0766,
+    -0.1494
+   ],
+   "taille_m": [
+    0.0482,
+    0.0256,
+    0.2138
+   ],
+   "prend": "le dessous du masque"
+  }
+ ]
+}

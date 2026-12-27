@@ -1,0 +1,67 @@
+<ModelBehaviors Compiled="True" Version="2" Revision="1">
+	<Components Count="6">
+		<Component ID="TRAIN_AVANT_RELEVAGE">
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="TRAIN_AVANT_ORIENTATION">
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="TRAIN_AVANT_ROUES">
+			<Components Count="2"/>
+			<Animations Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="ROUE_DETAIL" Node="ROUE_DETAIL" OwnerID="2">
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="ROUE_FLOUE" Node="ROUE_FLOUE" OwnerID="2">
+			<PartIDs Count="0"/>
+		</Component>
+		<Component ID="TRAIN_AVANT_PHARE">
+			<UpdateCodes Count="1"/>
+			<PartIDs Count="0"/>
+		</Component>
+	</Components>
+	<Animations Count="3">
+		<Animation OwnerID="0" Name="TRAIN_AVANT" Guid="{ADC82A00-0F00-A721-0036-84840081B7E1}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="13909504136247867361"/>
+			</Parameter>
+		</Animation>
+		<Animation OwnerID="1" Name="TRAIN_AVANT_DIRECTION" Guid="{AB357700-7F00-8524-F256-39010088506E}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="4741797128351031364"/>
+			</Parameter>
+		</Animation>
+		<Animation OwnerID="2" Name="TRAIN_AVANT_ROUE" Guid="{226EE7C0-B080-7576-00BD-5A5A008A0F97}" Length="100.000000" Autoplay="True" Type="Sim">
+			<Parameter>
+				<Code StringID="13858261928036400611"/>
+			</Parameter>
+		</Animation>
+	</Animations>
+	<VisibilityCodes Count="2">
+		<Visibility OwnerID="3">
+			<Parameter>
+				<Code StringID="5540270011584221113"/>
+			</Parameter>
+		</Visibility>
+		<Visibility OwnerID="4">
+			<Parameter>
+				<Code StringID="14484488925473563295"/>
+			</Parameter>
+		</Visibility>
+	</VisibilityCodes>
+	<UpdateCodes Count="1">
+		<Update OwnerID="5" StringID="3513079415782106887" Frequency="4.000000"/>
+	</UpdateCodes>
+	<Strings Count="6">
+		<3513079415782106887>(A:LIGHT LANDING:&apos;CircuitAtterrissage&apos;_n, Bool) (L:1:TBM960_PHARE_ATTERRISSAGE) != if{ (A:LIGHT LANDING:&apos;CircuitAtterrissage&apos;_n, Bool) (&gt;L:1:TBM960_PHARE_ATTERRISSAGE) &apos;CircuitPhareTrain&apos;_n (A:LIGHT LANDING:&apos;CircuitAtterrissage&apos;_n, Bool) (&gt;K:2:TAXI_LIGHTS_SET) }</3513079415782106887>
+		<4741797128351031364>(A:GEAR CENTER STEER ANGLE, degrees) (A:GEAR CENTER POSITION, percent) 70 - 30 / 0 max 1 min * dnor 360 / 100 *</4741797128351031364>
+		<14484488925473563295>(A:WHEEL RPM:0, rpm) 400 &gt;</14484488925473563295>
+		<5540270011584221113>(A:WHEEL RPM:0, rpm) 400 &lt;</5540270011584221113>
+		<13909504136247867361>(A:GEAR ANIMATION POSITION:0, Percent)</13909504136247867361>
+		<13858261928036400611>(A:WHEEL ROTATION ANGLE:0, Degrees) dnor 360 / 100 *</13858261928036400611>
+	</Strings>
+</ModelBehaviors>

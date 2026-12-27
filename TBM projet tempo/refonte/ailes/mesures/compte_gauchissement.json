@@ -1,0 +1,464 @@
+[
+{
+"nom": "AILERON_BANDE",
+"atlas": "Y",
+"tri": 188,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "AILERON_BANDE_RIVETS",
+"atlas": "Y",
+"tri": 280,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "AILERON_BRAS",
+"atlas": "X",
+"tri": 564,
+"avant": 908,
+"vus_avant": 297
+},
+{
+"nom": "AILERON_BRAS_VIS",
+"atlas": "X",
+"tri": 400,
+"avant": 432,
+"vus_avant": 5
+},
+{
+"nom": "AILERON_CARTER",
+"atlas": "Y",
+"tri": 284,
+"avant": 284,
+"vus_avant": 245
+},
+{
+"nom": "AILERON_CARTER_SEMELLE",
+"atlas": "Y",
+"tri": 103,
+"avant": 103,
+"vus_avant": 103
+},
+{
+"nom": "AILERON_CARTER_VIS",
+"atlas": "Y",
+"tri": 171,
+"avant": 372,
+"vus_avant": 336
+},
+{
+"nom": "AILERON_CORPS_D",
+"atlas": "Y",
+"tri": 884,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "AILERON_CORPS_G",
+"atlas": "Y",
+"tri": 932,
+"avant": 932,
+"vus_avant": 923
+},
+{
+"nom": "AILERON_GUIGNOL",
+"atlas": "X",
+"tri": 228,
+"avant": 336,
+"vus_avant": 155
+},
+{
+"nom": "AILERON_GUIGNOL_VIS",
+"atlas": "X",
+"tri": 168,
+"avant": 248,
+"vus_avant": 58
+},
+{
+"nom": "AILERON_JOINT_NOIR",
+"atlas": "X",
+"tri": 188,
+"avant": 188,
+"vus_avant": 178
+},
+{
+"nom": "AILERON_MECHE_D",
+"atlas": "Y",
+"tri": 396,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "AILERON_PASSAGE",
+"atlas": "X",
+"tri": 73,
+"avant": 73,
+"vus_avant": 47
+},
+{
+"nom": "AILERON_TOURILLON",
+"atlas": "X",
+"tri": 110,
+"avant": 140,
+"vus_avant": 120
+},
+{
+"nom": "AILERON_TRAPPE",
+"atlas": "Y",
+"tri": 172,
+"avant": 172,
+"vus_avant": 172
+},
+{
+"nom": "AILERON_TRAPPE_JOINT",
+"atlas": "Y",
+"tri": 76,
+"avant": 76,
+"vus_avant": 76
+},
+{
+"nom": "AILERON_TRAPPE_VIS",
+"atlas": "Y",
+"tri": 456,
+"avant": 992,
+"vus_avant": 921
+},
+{
+"nom": "AILERON_TRESSE",
+"atlas": "X",
+"tri": 172,
+"avant": 236,
+"vus_avant": 222
+},
+{
+"nom": "COMMANDE_ATTACHES",
+"atlas": "X",
+"tri": 152,
+"avant": 248,
+"vus_avant": 163
+},
+{
+"nom": "COMMANDE_AXE",
+"atlas": "X",
+"tri": 90,
+"avant": 120,
+"vus_avant": 41
+},
+{
+"nom": "COMMANDE_BAIE_VIS",
+"atlas": "X",
+"tri": 348,
+"avant": 384,
+"vus_avant": 213
+},
+{
+"nom": "COMMANDE_BIELLE_EN_I",
+"atlas": "X",
+"tri": 220,
+"avant": 436,
+"vus_avant": 36
+},
+{
+"nom": "COMMANDE_BIELLE_POUSSANTE",
+"atlas": "X",
+"tri": 492,
+"avant": 864,
+"vus_avant": 58
+},
+{
+"nom": "COMMANDE_BIELLETTE_S",
+"atlas": "X",
+"tri": 374,
+"avant": 632,
+"vus_avant": 489
+},
+{
+"nom": "COMMANDE_CABLES",
+"atlas": "X",
+"tri": 602,
+"avant": 602,
+"vus_avant": 170
+},
+{
+"nom": "COMMANDE_CHAPES",
+"atlas": "X",
+"tri": 288,
+"avant": 600,
+"vus_avant": 370
+},
+{
+"nom": "COMMANDE_CHAPES_VIS",
+"atlas": "X",
+"tri": 384,
+"avant": 384,
+"vus_avant": 262
+},
+{
+"nom": "COMMANDE_CLOISON",
+"atlas": "X",
+"tri": 176,
+"avant": 216,
+"vus_avant": 137
+},
+{
+"nom": "COMMANDE_EQUERRES",
+"atlas": "X",
+"tri": 220,
+"avant": 220,
+"vus_avant": 8
+},
+{
+"nom": "COMMANDE_FAISCEAU",
+"atlas": "X",
+"tri": 384,
+"avant": 438,
+"vus_avant": 237
+},
+{
+"nom": "COMMANDE_FOND",
+"atlas": "X",
+"tri": 512,
+"avant": 512,
+"vus_avant": 273
+},
+{
+"nom": "COMMANDE_FOND_RIVETS",
+"atlas": "X",
+"tri": 372,
+"avant": 1116,
+"vus_avant": 970
+},
+{
+"nom": "COMMANDE_JOUE_AR",
+"atlas": "X",
+"tri": 932,
+"avant": 1532,
+"vus_avant": 512
+},
+{
+"nom": "COMMANDE_JOUE_AV",
+"atlas": "X",
+"tri": 992,
+"avant": 1568,
+"vus_avant": 268
+},
+{
+"nom": "COMMANDE_MAILLON_S",
+"atlas": "X",
+"tri": 220,
+"avant": 396,
+"vus_avant": 149
+},
+{
+"nom": "COMMANDE_NOIX_S",
+"atlas": "X",
+"tri": 292,
+"avant": 632,
+"vus_avant": 405
+},
+{
+"nom": "COMMANDE_PASSE_CABLES",
+"atlas": "X",
+"tri": 192,
+"avant": 256,
+"vus_avant": 63
+},
+{
+"nom": "COMMANDE_PATTES",
+"atlas": "X",
+"tri": 104,
+"avant": 104,
+"vus_avant": 72
+},
+{
+"nom": "COMMANDE_POULIES",
+"atlas": "X",
+"tri": 512,
+"avant": 592,
+"vus_avant": 223
+},
+{
+"nom": "COMMANDE_RAIDISSEUR",
+"atlas": "X",
+"tri": 80,
+"avant": 80,
+"vus_avant": 46
+},
+{
+"nom": "COMMANDE_RAIDISSEUR_RIVETS",
+"atlas": "X",
+"tri": 156,
+"avant": 468,
+"vus_avant": 444
+},
+{
+"nom": "COMMANDE_RENVOI_EXT",
+"atlas": "X",
+"tri": 380,
+"avant": 640,
+"vus_avant": 34
+},
+{
+"nom": "COMMANDE_RENVOI_S",
+"atlas": "X",
+"tri": 838,
+"avant": 1636,
+"vus_avant": 476
+},
+{
+"nom": "COMMANDE_SUPPORT_E",
+"atlas": "X",
+"tri": 504,
+"avant": 560,
+"vus_avant": 232
+},
+{
+"nom": "COMMANDE_TAMBOUR_AR",
+"atlas": "X",
+"tri": 904,
+"avant": 1412,
+"vus_avant": 430
+},
+{
+"nom": "COMMANDE_TAMBOUR_AV",
+"atlas": "X",
+"tri": 1384,
+"avant": 2164,
+"vus_avant": 418
+},
+{
+"nom": "COMMANDE_TAMBOUR_EXT",
+"atlas": "X",
+"tri": 596,
+"avant": 884,
+"vus_avant": 390
+},
+{
+"nom": "COMMANDE_U_BOUT",
+"atlas": "X",
+"tri": 36,
+"avant": 84,
+"vus_avant": 62
+},
+{
+"nom": "COMMANDE_VISSERIE",
+"atlas": "X",
+"tri": 316,
+"avant": 608,
+"vus_avant": 264
+},
+{
+"nom": "SPOILER_APPUI",
+"atlas": "X",
+"tri": 804,
+"avant": 1316,
+"vus_avant": 1096
+},
+{
+"nom": "SPOILER_BOULONS",
+"atlas": "X",
+"tri": 888,
+"avant": 888,
+"vus_avant": 493
+},
+{
+"nom": "SPOILER_FERRURE",
+"atlas": "X",
+"tri": 660,
+"avant": 1092,
+"vus_avant": 785
+},
+{
+"nom": "SPOILER_JOINT_NOIR",
+"atlas": "X",
+"tri": 68,
+"avant": 68,
+"vus_avant": 55
+},
+{
+"nom": "SPOILER_LANGUETTE",
+"atlas": "Y",
+"tri": 38,
+"avant": 38,
+"vus_avant": 35
+},
+{
+"nom": "SPOILER_PLAQUE",
+"atlas": "Y",
+"tri": 256,
+"avant": 256,
+"vus_avant": 230
+},
+{
+"nom": "TAB_BIELLETTE_1",
+"atlas": "X",
+"tri": 332,
+"avant": 728,
+"vus_avant": 529
+},
+{
+"nom": "TAB_BIELLETTE_2",
+"atlas": "X",
+"tri": 332,
+"avant": 728,
+"vus_avant": 525
+},
+{
+"nom": "TAB_BOULONS",
+"atlas": "X",
+"tri": 192,
+"avant": 432,
+"vus_avant": 283
+},
+{
+"nom": "TAB_CHARNIERE",
+"atlas": "X",
+"tri": 316,
+"avant": 316,
+"vus_avant": 268
+},
+{
+"nom": "TAB_CORPS",
+"atlas": "Y",
+"tri": 236,
+"avant": 236,
+"vus_avant": 236
+},
+{
+"nom": "TAB_GUIGNOL",
+"atlas": "X",
+"tri": 180,
+"avant": 180,
+"vus_avant": 136
+},
+{
+"nom": "TAB_MECHE",
+"atlas": "Y",
+"tri": 396,
+"avant": 396,
+"vus_avant": 341
+},
+{
+"nom": "TAB_VERIN",
+"atlas": "X",
+"tri": 404,
+"avant": 524,
+"vus_avant": 0
+},
+{
+"nom": "TOLE_AILERON_FIXATIONS",
+"atlas": "H",
+"tri": 18,
+"avant": 0,
+"vus_avant": 0
+},
+{
+"nom": "TOLE_TAB_FIXATIONS",
+"atlas": "H",
+"tri": 6,
+"avant": 0,
+"vus_avant": 0
+}
+]

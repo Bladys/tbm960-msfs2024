@@ -1,0 +1,430 @@
+{
+"m_hub_g": {
+"cam": {
+"centre": [
+25,
+19,
+-185
+],
+"dir": [
+1,
+0.15,
+0.1
+],
+"large": 26,
+"focale": 50
+},
+"taille": "1400x1000"
+},
+"g_hub_f1": {
+"cam": {
+"centre": [
+25,
+23,
+-156
+],
+"dir": [
+1,
+0.1,
+0.12
+],
+"large": 9,
+"focale": 50
+},
+"taille": "1400x1000"
+},
+"p_hub_d": {
+"cam": {
+"photo": "n961pg",
+"centre": [
+-24,
+18,
+-205
+],
+"large": 60
+}
+},
+"p_hublot23": {
+"cam": {
+"photo": "n330kt",
+"centre": [
+24,
+18,
+-195
+],
+"large": 40
+}
+},
+"h_joint1705_bas": {
+"cam": {
+"centre": [
+25.5,
+-7.5,
+-170.5
+],
+"dir": [
+1,
+0.12,
+0.12
+],
+"large": 16,
+"focale": 35
+},
+"taille": "1400x1000"
+},
+"h_joint1961_bas_d": {
+"cam": {
+"centre": [
+-25.5,
+-8,
+-196.1
+],
+"dir": [
+-1,
+0.12,
+-0.12
+],
+"large": 16,
+"focale": 35
+},
+"taille": "1400x1000"
+},
+"h_joint1461_bas": {
+"cam": {
+"centre": [
+25.5,
+-7.5,
+-146.1
+],
+"dir": [
+1,
+0.12,
+0.12
+],
+"large": 16,
+"focale": 35
+},
+"taille": "1400x1000"
+},
+"g_joint_toit": {
+"cam": {
+"centre": [
+13.2,
+34,
+-170.5
+],
+"dir": [
+0.4,
+0.85,
+0.3
+],
+"large": 9,
+"focale": 50
+},
+"taille": "1400x1000"
+},
+"g_joint_flanc": {
+"cam": {
+"centre": [
+26,
+2,
+-146
+],
+"dir": [
+1,
+0.1,
+0.15
+],
+"large": 9,
+"focale": 50
+},
+"taille": "1400x1000"
+},
+"g_pb_bas_c": {
+"cam": {
+"centre": [
+0,
+20.8,
+-97.5
+],
+"dir": [
+0.1,
+0.65,
+0.75
+],
+"large": 9,
+"focale": 50
+},
+"taille": "1400x1000"
+},
+"g_coin_pb_g": {
+"cam": {
+"centre": [
+23.5,
+15.8,
+-126.5
+],
+"dir": [
+0.85,
+0.45,
+0.25
+],
+"large": 9,
+"focale": 50
+},
+"taille": "1400x1000"
+},
+"g_fen_pil_ar": {
+"cam": {
+"centre": [
+25,
+11.5,
+-140
+],
+"dir": [
+1,
+0.2,
+-0.1
+],
+"large": 9,
+"focale": 50
+},
+"taille": "1400x1000"
+},
+"m_pb_face": {
+"cam": {
+"centre": [
+0,
+25,
+-108
+],
+"dir": [
+0,
+0.75,
+0.65
+],
+"large": 40,
+"focale": 50
+},
+"taille": "1400x1000"
+},
+"g_kar_nez_g": {
+"cam": {
+"centre": [
+25,
+-13,
+-126
+],
+"dir": [
+0.7,
+0.25,
+0.68
+],
+"large": 12,
+"focale": 50
+},
+"taille": "1400x1000"
+},
+"m_cone": {
+"cam": {
+"centre": [
+8,
+8,
+-350
+],
+"dir": [
+0.9,
+0.3,
+-0.3
+],
+"large": 26,
+"focale": 50
+},
+"taille": "1400x1000"
+},
+"h_cone_plaque": {
+"cam": {
+"centre": [
+8,
+8,
+-350
+],
+"dir": [
+0.9,
+0.3,
+-0.3
+],
+"large": 12,
+"focale": 35
+},
+"taille": "1400x1000"
+},
+"kar_vis": {
+"cam": {
+"centre": [
+27,
+-11.5,
+-165
+],
+"dir": [
+1,
+0.3,
+0.3
+],
+"large": 9,
+"focale": 60
+},
+"taille": "1400x1000"
+},
+"griffe_miroir": {
+"cam": {
+"centre": [
+28,
+-12,
+-165
+],
+"dir": [
+1,
+0.45,
+0.1
+],
+"large": 16,
+"focale": 35
+},
+"taille": "1400x1000",
+"mode": "miroir"
+},
+"griffe_sans_aile": {
+"cam": {
+"centre": [
+28,
+-12,
+-165
+],
+"dir": [
+1,
+0.45,
+0.1
+],
+"large": 16,
+"focale": 35
+},
+"taille": "1400x1000",
+"mode": "miroir",
+"garde": "PEAU_,KARMAN_,VITRE_"
+},
+"griffe_vecteur": {
+"cam": {
+"centre": [
+28,
+-12,
+-165
+],
+"dir": [
+1,
+0.45,
+0.1
+],
+"large": 16,
+"focale": 35
+},
+"taille": "1400x1000",
+"mode": "zebre"
+},
+"griffe_miroir_d": {
+"cam": {
+"centre": [
+-28,
+-12,
+-165
+],
+"dir": [
+-1,
+0.45,
+0.1
+],
+"large": 16,
+"focale": 35
+},
+"taille": "1400x1000",
+"mode": "miroir"
+},
+"griffe_sans_aile_d": {
+"cam": {
+"centre": [
+-28,
+-12,
+-165
+],
+"dir": [
+-1,
+0.45,
+0.1
+],
+"large": 16,
+"focale": 35
+},
+"taille": "1400x1000",
+"mode": "miroir",
+"garde": "PEAU_,KARMAN_,VITRE_"
+},
+"capot_jeu": {
+"cam": {
+"centre": [
+25,
+3,
+-76
+],
+"dir": [
+1,
+0.15,
+0.35
+],
+"large": 26,
+"focale": 50
+},
+"taille": "1400x1000"
+},
+"capot_zebre": {
+"cam": {
+"centre": [
+25,
+3,
+-76
+],
+"dir": [
+1,
+0.15,
+0.35
+],
+"large": 26,
+"focale": 50
+},
+"taille": "1400x1000",
+"mode": "zebre"
+},
+"av_coffre": {
+"cam": {
+"centre": [
+24,
+8,
+-88
+],
+"dir": [
+1,
+0.35,
+0.3
+],
+"large": 44,
+"focale": 35
+},
+"taille": "1400x1000",
+"mode": "zebre"
+},
+"joueur1_ferme": {
+"cam": "user1"
+},
+"joueur2": {
+"cam": "user2"
+}
+}

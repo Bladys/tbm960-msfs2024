@@ -1,0 +1,8 @@
+{"_quoi": "freins : nouveau modele de contact, seulement a l'arret",
+ "BRAKES/toe_brakes_scale": 0.42,
+ "FLIGHT_TUNING/ground_new_contact_model_gear_flex": "0.00017",
+ "FLIGHT_TUNING/ground_new_contact_model_gear_flex_damping": 60,
+ "FLIGHT_TUNING/ground_new_contact_model_up_to_speed_longitudinal": 1,
+ "FLIGHT_TUNING/ground_new_contact_model_up_to_speed_lateral": 1,
+ "FLIGHT_TUNING/ground_new_contact_model_up_to_speed_lateral_steering": "0.1",
+ "FLIGHT_TUNING/enable_high_accuracy_integration": 1}

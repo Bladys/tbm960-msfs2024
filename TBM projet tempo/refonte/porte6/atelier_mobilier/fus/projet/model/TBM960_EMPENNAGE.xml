@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{f4777aaf-8d97-4a95-b8a7-9d800cb09573}" version="1.1">
+	<LODS>
+		<LOD minSize="11.6" ModelFile="TBM960_EMPENNAGE_LOD0.gltf"/>
+		<LOD minSize="6.5" ModelFile="TBM960_EMPENNAGE_LOD1.gltf"/>
+		<LOD minSize="2.8" ModelFile="TBM960_EMPENNAGE_LOD2.gltf"/>
+		<LOD minSize="0.9" ModelFile="TBM960_EMPENNAGE_LOD3.gltf"/>
+		<LOD minSize="0" ModelFile="TBM960_EMPENNAGE_LOD4.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Direction : 0 = 26 degres a gauche, 50 = neutre, 100 = 35 degres a droite -->
+		<Component ID="DIRECTION">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>GOUVERNE_DIRECTION</ANIM_NAME>
+				<ANIM_CODE>(A:RUDDER DEFLECTION PCT, percent) 100 + 2 /</ANIM_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Profondeur : 0 = 10 degres a piquer, 50 = neutre, 100 = 30 degres a cabrer -->
+		<Component ID="PROFONDEUR">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>GOUVERNE_PROFONDEUR</ANIM_NAME>
+				<ANIM_CODE>(A:ELEVATOR DEFLECTION PCT, percent) 100 + 2 /</ANIM_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Compensateur de direction : 9,5 degres pour virer a droite, 13,5 a gauche -->
+		<Component ID="COMPENSATEUR_LACET">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>COMPENSATEUR_DIRECTION</ANIM_NAME>
+				<ANIM_CODE>(A:RUDDER TRIM, degrees) neg s0 0 &lt; if{ l0 9.5 / } els{ l0 13.5 / } 50 * 50 + 0 max 100 min</ANIM_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Compensateurs de profondeur : 15 degres vers le bas pour cabrer, 20 vers le haut pour piquer -->
+		<Component ID="COMPENSATEUR_TANGAGE">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>COMPENSATEUR_PROFONDEUR</ANIM_NAME>
+				<ANIM_CODE>(A:ELEVATOR TRIM POSITION, degrees) neg s0 0 &lt; if{ l0 15 / } els{ l0 20 / } 50 * 50 + 0 max 100 min</ANIM_CODE>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

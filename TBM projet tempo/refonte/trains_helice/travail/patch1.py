@@ -1,0 +1,12 @@
+p = "vus.py"; s = open(p, encoding="utf-8").read()
+def r(a, b):
+    global s; assert s.count(a) == 1, a; s = s.replace(a, b)
+r("cercle(c, 1.5, (SOL + .30, SOL + .75, SOL + 1.55), 12) + cercle(np.array((0., -.55, -1.7)), .75, (SOL + .12, SOL + .35), 10, .2, .6) + cercle(np.array((0, -1.1, -1.2)), .7, (SOL + .25, SOL + .6), 8, .1, .5)", "cercle(c, 1.3, (SOL + .30, SOL + .9), 8) + cercle(np.array((0., -.55, -1.7)), .75, (SOL + .12,), 8, .2, .6) + cercle(np.array((0, -1.1, -1.2)), .7, (SOL + .4,), 6, .1, .5)")
+r("cercle(c, 1.2, (-1.6, -1.1), 10, .1, .5) + [regarde((0.02, -1.9, -1.75), c, .5)]))\n        c = np.array((0., -.40", "cercle(c, 1.2, (-1.4,), 8, .1, .5) + [regarde((0.02, -1.9, -1.75), c, .5)]))\n        c = np.array((0., -.40")
+r("cercle(c, 1.5, (.1, .7), 12, .13, .5)", "cercle(c, 1.4, (.3,), 10, .13, .5)")
+r("cercle(c, 1.4, (SOL + .30, SOL + .8), 14) + cercle(np.array((1.6, -.45, -4.0)), .8, (SOL + .12, SOL + .35), 10, .2, .6)", "cercle(c, 1.2, (SOL + .35,), 14) + cercle(np.array((1.6, -.45, -4.0)), .8, (SOL + .12,), 10, .2, .6)")
+r("cercle(c, 1.2, (-1.5, -1.0), 10, .1, .5) + [regarde((1.5, -1.9, -4.02), c, .5)]", "cercle(c, 1.1, (-1.4,), 8, .1, .5) + [regarde((1.5, -1.9, -4.02), c, .5)]")
+r("1.1, (-1.5,), 8, .1, .5)", "1.1, (-1.5,), 6, .1, .5)")
+r("cone(1.0, (-.5, 0, .5), 9, .5) + cone(2.2, (-.25, .25), 7, .55)", "cone(.9, (-.45, .35), 8, .5) + cone(1.8, (0.,), 6, .6)")
+open(p, "w", encoding="utf-8").write(s)
+p = "vus_lots.py"; s = open(p, encoding="utf-8").read(); r("axis=1) < 2.4]", "axis=1) < 1.7]"); open(p, "w", encoding="utf-8").write(s)

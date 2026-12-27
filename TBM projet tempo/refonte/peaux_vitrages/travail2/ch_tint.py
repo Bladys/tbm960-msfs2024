@@ -1,0 +1,1 @@
+L = [("Bleu sombre comme sur F-HAHF ; claire", "Ardoise sombre, presque noire, comme sur F-HAHF et N961PG ; seule la vitre interieure la porte, la glace du dehors est claire ; claire"), ("(39, 66, 118, 115)", "(40, 46, 56, 148)")]

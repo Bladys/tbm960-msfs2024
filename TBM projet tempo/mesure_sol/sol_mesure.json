@@ -1,0 +1,326 @@
+{
+ "repere": "H, pouces : x gauche, y haut, a avant ; ecart = sol mesure - Y_SOL(a)",
+ "points": [
+  {
+   "point": "p1 AV_D flanc",
+   "nb": 16,
+   "x": 128.71,
+   "a": -30.47,
+   "y_sol": -51.365,
+   "y_prevu": -54.085,
+   "ecart_po": 2.72,
+   "ecart_mm": 69,
+   "dispersion_po": 0.024
+  },
+  {
+   "point": "p1 AV_D bande",
+   "nb": 39,
+   "x": 131.87,
+   "a": -24.28,
+   "y_sol": -51.241,
+   "y_prevu": -54.118,
+   "ecart_po": 2.88,
+   "ecart_mm": 73,
+   "dispersion_po": 0.025
+  },
+  {
+   "point": "p1 AR_D flanc",
+   "nb": 12,
+   "x": 128.11,
+   "a": -83.94,
+   "y_sol": -52.012,
+   "y_prevu": -53.799,
+   "ecart_po": 1.79,
+   "ecart_mm": 45,
+   "dispersion_po": 0.043
+  },
+  {
+   "point": "p1 AR_D bande",
+   "nb": 29,
+   "x": 131.53,
+   "a": -79.58,
+   "y_sol": -51.841,
+   "y_prevu": -53.822,
+   "ecart_po": 1.98,
+   "ecart_mm": 50,
+   "dispersion_po": 0.023
+  },
+  {
+   "point": "p1 AV_G flanc",
+   "nb": 38,
+   "x": 164.7,
+   "a": -29.84,
+   "y_sol": -50.484,
+   "y_prevu": -54.088,
+   "ecart_po": 3.6,
+   "ecart_mm": 92,
+   "dispersion_po": 0.012
+  },
+  {
+   "point": "p1 AV_G bande",
+   "nb": 34,
+   "x": 167.92,
+   "a": -23.48,
+   "y_sol": -50.399,
+   "y_prevu": -54.122,
+   "ecart_po": 3.72,
+   "ecart_mm": 95,
+   "dispersion_po": 0.02
+  },
+  {
+   "point": "p1 cable sortie D",
+   "nb": 12,
+   "x": 144.51,
+   "a": -6.69,
+   "y_sol": -50.88,
+   "y_prevu": -54.212,
+   "ecart_po": 3.33,
+   "ecart_mm": 85,
+   "dispersion_po": 0.038
+  },
+  {
+   "point": "p1 cable sortie G",
+   "nb": 13,
+   "x": 145.99,
+   "a": -5.57,
+   "y_sol": -50.853,
+   "y_prevu": -54.218,
+   "ecart_po": 3.36,
+   "ecart_mm": 85,
+   "dispersion_po": 0.03
+  },
+  {
+   "point": "p2 AV_G",
+   "nb": 77,
+   "x": 171.21,
+   "a": -31.82,
+   "y_sol": -50.38,
+   "y_prevu": -54.077,
+   "ecart_po": 3.7,
+   "ecart_mm": 94,
+   "dispersion_po": 0.017
+  },
+  {
+   "point": "p2 AR_G",
+   "nb": 80,
+   "x": 171.94,
+   "a": -85.28,
+   "y_sol": -50.778,
+   "y_prevu": -53.792,
+   "ecart_po": 3.01,
+   "ecart_mm": 77,
+   "dispersion_po": 0.048
+  },
+  {
+   "point": "p2 roue principale gauche",
+   "nb": 30,
+   "x": 79.13,
+   "a": -159.74,
+   "y_sol": -53.487,
+   "y_prevu": -53.394,
+   "ecart_po": -0.09,
+   "ecart_mm": -2,
+   "dispersion_po": 0.013
+  },
+  {
+   "point": "p3 cale arriere du nez",
+   "nb": 55,
+   "x": 6.27,
+   "a": -49.63,
+   "y_sol": -54.501,
+   "y_prevu": -53.982,
+   "ecart_po": -0.52,
+   "ecart_mm": -13,
+   "dispersion_po": 0.005
+  },
+  {
+   "point": "p1 cable brin gauche, bord gauche u 640-665",
+   "nb": 25,
+   "x": 87.41,
+   "a": -70.24,
+   "y_sol": -53.166,
+   "y_prevu": -53.872,
+   "ecart_po": 0.71,
+   "ecart_mm": 18,
+   "dispersion_po": 0.013
+  },
+  {
+   "point": "p1 cable brin gauche, bord gauche u 665-690",
+   "nb": 25,
+   "x": 90.31,
+   "a": -67.59,
+   "y_sol": -53.027,
+   "y_prevu": -53.886,
+   "ecart_po": 0.86,
+   "ecart_mm": 22,
+   "dispersion_po": 0.014
+  },
+  {
+   "point": "p1 cable brin gauche, bord gauche u 690-712",
+   "nb": 23,
+   "x": 92.97,
+   "a": -64.26,
+   "y_sol": -52.9,
+   "y_prevu": -53.904,
+   "ecart_po": 1.0,
+   "ecart_mm": 26,
+   "dispersion_po": 0.015
+  },
+  {
+   "point": "p1 cable brin gauche, bord gauche u 728-738",
+   "nb": 13,
+   "x": 96.31,
+   "a": -55.92,
+   "y_sol": -52.585,
+   "y_prevu": -53.949,
+   "ecart_po": 1.36,
+   "ecart_mm": 35,
+   "dispersion_po": 0.014
+  },
+  {
+   "point": "p1 cable brin gauche, bord gauche u 738-744",
+   "nb": 18,
+   "x": 96.91,
+   "a": -49.51,
+   "y_sol": -52.433,
+   "y_prevu": -53.983,
+   "ecart_po": 1.55,
+   "ecart_mm": 39,
+   "dispersion_po": 0.016
+  },
+  {
+   "point": "p1 cable brin gauche, bord droit",
+   "nb": 19,
+   "x": 98.01,
+   "a": -50.48,
+   "y_sol": -52.29,
+   "y_prevu": -53.978,
+   "ecart_po": 1.69,
+   "ecart_mm": 43,
+   "dispersion_po": 0.092
+  },
+  {
+   "point": "p1 cable brin droit, bord gauche",
+   "nb": 19,
+   "x": 98.63,
+   "a": -51.9,
+   "y_sol": -52.435,
+   "y_prevu": -53.97,
+   "ecart_po": 1.54,
+   "ecart_mm": 39,
+   "dispersion_po": 0.007
+  },
+  {
+   "point": "p1 cable brin droit, bord droit",
+   "nb": 17,
+   "x": 99.62,
+   "a": -52.49,
+   "y_sol": -52.264,
+   "y_prevu": -53.967,
+   "ecart_po": 1.7,
+   "ecart_mm": 43,
+   "dispersion_po": 0.015
+  },
+  {
+   "point": "p1 cable debut enfoncement",
+   "nb": 27,
+   "x": 80.98,
+   "a": -73.61,
+   "y_sol": -53.483,
+   "y_prevu": -53.854,
+   "ecart_po": 0.37,
+   "ecart_mm": 9,
+   "dispersion_po": 0.013
+  }
+ ],
+ "plan_chariot": {
+  "y0": -51.14563665476357,
+  "par_x": 0.025475802172911913,
+  "par_a": 0.009774511637375083,
+  "origine": [
+   150,
+   -58.4
+  ]
+ },
+ "cameras": {
+  "convention": "pouces, repere H ; vecteur de rotation en radians (cam.py) ; pixels, u vers la droite, v vers le bas",
+  "p1_cable.png": {
+   "oeil_x": 86.15241,
+   "oeil_y": -9.45957,
+   "oeil_a": 130.52819,
+   "rot_1": -2.97457,
+   "rot_2": -0.01273,
+   "rot_3": -0.14748,
+   "focale_px": 1705.57829,
+   "cx": 812.00605,
+   "cy": 241.9176
+  },
+  "p2_groupe.png": {
+   "oeil_x": 292.19293,
+   "oeil_y": 16.58781,
+   "oeil_a": -38.25759,
+   "rot_1": -2.25934,
+   "rot_2": -0.31724,
+   "rot_3": 1.81333,
+   "focale_px": 1706.51904,
+   "cx": 840.57643,
+   "cy": 472.23941
+  },
+  "p3_cale.png": {
+   "oeil_x": 46.24315,
+   "oeil_y": -14.42392,
+   "oeil_a": -38.33724,
+   "rot_1": -2.05651,
+   "rot_2": -0.55734,
+   "rot_3": 1.58273,
+   "focale_px": 1706.05,
+   "cx": 784.93339,
+   "cy": 516.15127
+  }
+ },
+ "train": {
+  "TRAIN_AVANT_s": 10.959,
+  "AMORTISSEUR_PRINCIPAL_G_s": 1.2623,
+  "prevu": {
+   "TRAIN_AVANT_s": 11.24,
+   "AMORTISSEUR_PRINCIPAL_s": 1.3336
+  }
+ },
+ "corrections_mesurees_sur_ce_parking": {
+  "chariot": {
+   "hauteur_po": 2.79,
+   "roulis_deg_gauche_haute": 1.46,
+   "tangage_deg_nez_haut": 0.87,
+   "pivot_H": [
+    150,
+    -53.94,
+    -58.4
+   ],
+   "par_roue_po": {
+    "AV_G": 3.66,
+    "AR_G": 2.85,
+    "AV_D": 2.75,
+    "AR_D": 1.9
+   }
+  },
+  "cable_fixe": {
+   "relevement_a_la_jonction_84_-76_po": 0.53,
+   "par_pouce_vers_l_avant": 0.0466,
+   "par_pouce_vers_la_gauche": -0.0068,
+   "ecart_restant_max_po": 0.19
+  },
+  "cales_avant": {
+   "noeud": "CALES_POINT",
+   "translation_actuelle_m": [
+    0,
+    -0.38569,
+    -0.034552
+   ],
+   "translation_abaissee_5mm_m": [
+    0,
+    -0.390529,
+    -0.035812
+   ]
+  }
+ }
+}

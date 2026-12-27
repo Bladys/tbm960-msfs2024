@@ -1,0 +1,4 @@
+# Coordinateur, 17 h 58, sur coin13_* : FORME ACCEPTÉE (fente, prise de main, garniture haute). Ne plus toucher à la géométrie.
+Une seule finition avant de rendre : dans coin13_coin et coin13_prise, quatre petites taches d'ombre rompent la limite clair/sombre (une en triangle sous le voyant haut, trois « becs » le long de la bosse).
+Cherche d'abord laquelle des deux causes : normales personnalisées irrégulières (rendre avec un matériau uni, sans cartes) ou carte d'occlusion cuite sur quelques gros triangles (rendre sans l'occlusion). Puis lisse les normales de la zone (moyenne sur 10 mm de la surface exacte) ou adoucis l'occlusion. 20 minutes au plus ; au-delà, rends la porte et dis-le.
+Dernières images attendues, en 2048 : coin, prise, gros, large, bas, ouverte, tourne, et les trois angles des photos du joueur.

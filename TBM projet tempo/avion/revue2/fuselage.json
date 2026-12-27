@@ -1,0 +1,243 @@
+{
+ "noeuds": {
+  "PORTE_CABINE": "cabine",
+  "ESCALIER": "cabine",
+  "RAMPE": "cabine",
+  "PORTE_PILOTE": "pilote",
+  "PORTE_SOUTE": "soute",
+  "ISSUE": "issue",
+  "ISSUE_CACHE": "issue",
+  "ISSUE_POIGNEE_INT": "issue",
+  "ISSUE_POIGNEE_EXT": "issue",
+  "PC_LEVIER_EXT": "cabine",
+  "PC_LEVIER_INT": "cabine",
+  "PC_BOUTON_INT": "cabine",
+  "PC_CROCHETS": "cabine",
+  "PC_REPERES": "cabine",
+  "PC_PENE_AV": "cabine",
+  "PC_PENE_AR": "cabine",
+  "VERIN_CAB_AV_CORPS": "cabine",
+  "VERIN_CAB_AV_TIGE": "cabine",
+  "VERIN_CAB_AR_CORPS": "cabine",
+  "VERIN_CAB_AR_TIGE": "cabine",
+  "ESC_MARCHE_MI": "cabine",
+  "ESC_MARCHE_BAS": "cabine",
+  "ESC_BARRES": "cabine",
+  "RAMPE_BIELLE": "cabine",
+  "RAMPE_BARRE": "cabine",
+  "MP_HAUT": "pilote",
+  "MP_BAS": "pilote",
+  "PP_LEVIER_EXT": "pilote",
+  "PP_LEVIER_INT": "pilote",
+  "PP_BOUTON": "pilote",
+  "PP_PENE_AR": "pilote",
+  "PP_PENE_HAUT": "pilote",
+  "PP_PENE_AV": "pilote",
+  "PP_PENE_BAS": "pilote",
+  "SOUTE_LOQUET_AV": "soute",
+  "SOUTE_GACHETTE_AV": "soute",
+  "SOUTE_PENE_AV": "soute",
+  "SOUTE_LOQUET_AR": "soute",
+  "SOUTE_GACHETTE_AR": "soute",
+  "SOUTE_PENE_AR": "soute",
+  "SOUTE_VERIN_CORPS": "soute",
+  "SOUTE_VERIN_TIGE": "soute",
+  "GPU_TRAPPE": "gpu",
+  "GPU_LOQUET": "gpu",
+  "GPU_GACHETTE": "gpu",
+  "QUEUE_DIRECTION": "direction",
+  "QUEUE_TAB_DIR": "tab_dir",
+  "QUEUE_PROFONDEUR_G": "profondeur",
+  "QUEUE_TAB_PROF_G": "tab_prof",
+  "QUEUE_BIELLES_PROF_G": "tab_prof",
+  "QUEUE_PROFONDEUR_D": "profondeur",
+  "QUEUE_TAB_PROF_D": "tab_prof",
+  "QUEUE_BIELLES_PROF_D": "tab_prof",
+  "KARMAN_PORTE_OXY": "oxygene"
+ },
+ "feux": [
+  {
+   "nom": "FEU_GIVRE",
+   "genre": "givre",
+   "p": [
+    26.0,
+    -5.4,
+    -128.43
+   ],
+   "dir": [
+    0.75,
+    -0.1,
+    -0.65
+   ],
+   "piece": "PP_PHARE_DIODES",
+   "module": "porte_pilote",
+   "maille": "PP_PHARE_DIODES"
+  },
+  {
+   "nom": "FEU_SOUTE",
+   "genre": "coffre",
+   "p": [
+    22.287413801029064,
+    7.102265254702647,
+    -83.41831688040595
+   ],
+   "dir": [
+    -0.05034479588374333,
+    -0.9987318967207487,
+    -0.0
+   ],
+   "piece": "SOUTE_ECLAIRAGE",
+   "module": "coffre",
+   "maille": "SOUTE_ECLAIRAGE"
+  },
+  {
+   "nom": "CABINE_FEU_ACCES_D",
+   "genre": "cabine",
+   "p": [
+    -6.835871217513878,
+    31.34247509625989,
+    -165.99290073227644
+   ],
+   "dir": [
+    0.1493060625372349,
+    -0.9886528726708849,
+    0.016528673547346908
+   ],
+   "piece": "CABINE_PLAFONNIERS",
+   "module": "cabine",
+   "maille": "CABINE_PLAFONNIERS"
+  },
+  {
+   "nom": "CABINE_FEU_SOUTE_D",
+   "genre": "cabine",
+   "p": [
+    -18.057901414654673,
+    16.789868996562543,
+    -256.6642398270878
+   ],
+   "dir": [
+    0.972966449365849,
+    -0.20878530053982308,
+    0.09871669912891427
+   ],
+   "piece": "CABINE_PLAFONNIERS",
+   "module": "cabine",
+   "maille": "CABINE_PLAFONNIERS"
+  },
+  {
+   "nom": "CABINE_FEU_POSTE_D",
+   "genre": "cabine",
+   "p": [
+    -7.5,
+    31.8269437747736,
+    -140.26228728024083
+   ],
+   "dir": [
+    6.653478087777384e-18,
+    -0.9613224504527614,
+    0.27542543951837994
+   ],
+   "piece": "CABINE_PLAFONNIERS",
+   "module": "cabine",
+   "maille": "CABINE_PLAFONNIERS"
+  },
+  {
+   "nom": "CABINE_FEU_ACCES_G",
+   "genre": "cabine",
+   "p": [
+    6.835871217513882,
+    31.34247509625989,
+    -165.99290073227644
+   ],
+   "dir": [
+    -0.14930606253723497,
+    -0.9886528726708848,
+    0.016528673547346797
+   ],
+   "piece": "CABINE_PLAFONNIERS",
+   "module": "cabine",
+   "maille": "CABINE_PLAFONNIERS"
+  },
+  {
+   "nom": "CABINE_FEU_SOUTE_G",
+   "genre": "cabine",
+   "p": [
+    18.057901414654673,
+    16.789868996562543,
+    -256.6642398270878
+   ],
+   "dir": [
+    -0.972966449365849,
+    -0.20878530053982308,
+    0.09871669912891427
+   ],
+   "piece": "CABINE_PLAFONNIERS",
+   "module": "cabine",
+   "maille": "CABINE_PLAFONNIERS"
+  },
+  {
+   "nom": "CABINE_FEU_POSTE_G",
+   "genre": "cabine",
+   "p": [
+    7.5,
+    31.8269437747736,
+    -140.26228728024083
+   ],
+   "dir": [
+    7.820429744524212e-18,
+    -0.9613224504527614,
+    0.27542543951837994
+   ],
+   "piece": "CABINE_PLAFONNIERS",
+   "module": "cabine",
+   "maille": "CABINE_PLAFONNIERS"
+  },
+  {
+   "nom": "FEU_QUEUE",
+   "genre": "nav",
+   "p": [
+    0.0,
+    19.999,
+    -403.583
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "piece": "QUEUE_FEU_DIODES",
+   "module": "empennage",
+   "maille": "QUEUE_FEU_DIODES"
+  },
+  {
+   "nom": "FEU_ECLATS_QUEUE",
+   "genre": "strobe",
+   "p": [
+    0.0,
+    19.999,
+    -403.583
+   ],
+   "dir": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "piece": "QUEUE_FEU_DIODES",
+   "module": "empennage",
+   "maille": "QUEUE_FEU_DIODES"
+  }
+ ],
+ "cable": true,
+ "animations": [
+  "COMPENSATEUR_DIRECTION",
+  "COMPENSATEUR_PROFONDEUR",
+  "GOUVERNE_DIRECTION",
+  "GOUVERNE_PROFONDEUR",
+  "ISSUE_SECOURS",
+  "PORTE_CABINE",
+  "PORTE_COFFRE",
+  "PORTE_PILOTE",
+  "TRAPPE_GPU",
+  "TRAPPE_OXYGENE"
+ ]
+}

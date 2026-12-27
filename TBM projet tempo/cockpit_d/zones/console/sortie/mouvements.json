@@ -1,0 +1,418 @@
+[
+ {
+  "noeud": "CON_001",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   0.0,
+   -1.24,
+   -120.03
+  ],
+  "positions": {
+   "REV": -23.4,
+   "IDLE": 0.0,
+   "MAX": 30.9
+  },
+  "rappel": false
+ },
+ {
+  "noeud": "CON_001_TOILE",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   0.0,
+   -1.24,
+   -120.03
+  ],
+  "positions": {
+   "REV": -8.2,
+   "IDLE": 0.0,
+   "MAX": 30.9
+  },
+  "rappel": false,
+  "suit": {
+   "noeud": "CON_001",
+   "bornes": [
+    -8.2,
+    30.9
+   ],
+   "note": "meme angle que la manette, arrete a la borne : il attend sous la tige quand la manette va plus loin dans l'inversion"
+  }
+ },
+ {
+  "noeud": "CON_002",
+  "genre": "translation",
+  "axe": [
+   0.0,
+   0.965926,
+   -0.258819
+  ],
+  "pivot": [
+   0.0,
+   -1.24,
+   -120.03
+  ],
+  "positions": {
+   "RELACHEE": 0,
+   "LEVEE": 6.0
+  },
+  "rappel": true,
+  "attache": "CON_001"
+ },
+ {
+  "noeud": "CON_003",
+  "genre": "translation",
+  "axe": [
+   0.994301,
+   -0.106503,
+   0.00484
+  ],
+  "pivot": [
+   1.30386,
+   5.17078,
+   -121.11194
+  ],
+  "positions": {
+   "RELACHE": 0,
+   "APPUYE": -1.0
+  },
+  "rappel": true,
+  "attache": "CON_001"
+ },
+ {
+  "noeud": "CON_004",
+  "genre": "translation",
+  "axe": [
+   -0.062404,
+   0.25691,
+   0.964418
+  ],
+  "pivot": [
+   -0.64961,
+   5.55749,
+   -120.36874
+  ],
+  "positions": {
+   "RELACHE": 0,
+   "APPUYE": -1.5
+  },
+  "rappel": true,
+  "attache": "CON_001"
+ },
+ {
+  "noeud": "CON_005",
+  "genre": "rotation",
+  "axe": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   -2.73622,
+   -2.85149,
+   -120.14944
+  ],
+  "positions": {
+   "UP": 0.0,
+   "TO": 8.024,
+   "LDG": 15.647
+  },
+  "rappel": false
+ },
+ {
+  "noeud": "CON_005",
+  "genre": "translation",
+  "axe": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   -2.73622,
+   -2.85149,
+   -120.14944
+  ],
+  "positions": {
+   "CRAN": 0,
+   "PASSAGE": 5.9
+  },
+  "rappel": false,
+  "suit": {
+   "noeud": "CON_005",
+   "genre": "rotation",
+   "note": "ecart de cote (mm) selon l'angle du levier (degres), pour suivre la grille en zigzag sans toucher la tole ; entre deux points : en ligne droite",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.09,
+     3.3
+    ],
+    [
+     1.15,
+     5.2
+    ],
+    [
+     2.31,
+     5.5
+    ],
+    [
+     6.09,
+     2.2
+    ],
+    [
+     7.26,
+     1.8
+    ],
+    [
+     8.02,
+     0.0
+    ],
+    [
+     8.02,
+     3.1
+    ],
+    [
+     9.06,
+     5.6
+    ],
+    [
+     10.14,
+     5.9
+    ],
+    [
+     14.71,
+     0.9
+    ],
+    [
+     15.65,
+     0.0
+    ]
+   ]
+  }
+ },
+ {
+  "noeud": "CON_006",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   3.48819,
+   -0.5,
+   -117.5
+  ],
+  "positions": {
+   "REPOS": 0
+  },
+  "rappel": false
+ },
+ {
+  "noeud": "CON_007",
+  "genre": "rotation",
+  "axe": [
+   0.0,
+   0.16203,
+   0.986786
+  ],
+  "pivot": [
+   2.27953,
+   -0.87621,
+   -121.72656
+  ],
+  "positions": {
+   "L": -5.0,
+   "NEUTRE": 0,
+   "R": 5.0
+  },
+  "rappel": true
+ },
+ {
+  "noeud": "CON_008",
+  "genre": "translation",
+  "axe": [
+   0.0,
+   0.612727,
+   -0.790295
+  ],
+  "pivot": [
+   1.48031,
+   3.49038,
+   -116.27112
+  ],
+  "positions": {
+   "RELACHE": 0,
+   "APPUYE": -1.2
+  },
+  "rappel": true
+ },
+ {
+  "noeud": "CON_009",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   1.48031,
+   3.89846,
+   -116.08425
+  ],
+  "positions": {
+   "FERMEE": 0,
+   "OUVERTE": 95.0
+  },
+  "rappel": false
+ },
+ {
+  "noeud": "CON_010",
+  "genre": "rotation",
+  "axe": [
+   -0.0,
+   -0.08651,
+   0.996251
+  ],
+  "pivot": [
+   0.0,
+   -2.76,
+   -123.94655
+  ],
+  "positions": {
+   "L": 0.0,
+   "R": 114.0,
+   "OFF": 237.0
+  },
+  "rappel": false
+ },
+ {
+  "noeud": "CON_010",
+  "genre": "translation",
+  "axe": [
+   0.0,
+   0.08651,
+   -0.996251
+  ],
+  "pivot": [
+   0.0,
+   -2.76,
+   -123.94655
+  ],
+  "positions": {
+   "ENFONCE": 0,
+   "TIRE": 6.0
+  },
+  "rappel": false
+ },
+ {
+  "noeud": "SOL_001",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   0.0,
+   -15.6,
+   -115.7315
+  ],
+  "positions": {
+   "EN_PLACE": 0,
+   "LEVEE": 12.0
+  },
+  "rappel": false,
+  "note": "ordre : lever (0 a 12 degres), glisser (0 a 272 mm), puis rabattre (12 a 0) ; ne se referme que tirette SOL_003 a 0 et levier SOL_004 couche"
+ },
+ {
+  "noeud": "SOL_001",
+  "genre": "translation",
+  "axe": [
+   0.0,
+   0.022053,
+   -0.999757
+  ],
+  "pivot": [
+   0.0,
+   -15.6,
+   -115.7315
+  ],
+  "positions": {
+   "EN_PLACE": 0,
+   "POSEE": 272.0
+  },
+  "rappel": false,
+  "note": "ordre : lever (0 a 12 degres), glisser (0 a 272 mm), puis rabattre (12 a 0) ; ne se referme que tirette SOL_003 a 0 et levier SOL_004 couche"
+ },
+ {
+  "noeud": "SOL_002",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   -1.35,
+   -15.6,
+   -116.95
+  ],
+  "positions": {
+   "FERME": 0,
+   "TIRE": 35.0
+  },
+  "rappel": true,
+  "attache": "SOL_001"
+ },
+ {
+  "noeud": "SOL_003",
+  "genre": "translation",
+  "axe": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "pivot": [
+   1.1811,
+   -17.25354,
+   -117.32795
+  ],
+  "positions": {
+   "NORMAL": 0,
+   "SECOURS": 22.0
+  },
+  "rappel": false
+ },
+ {
+  "noeud": "SOL_004",
+  "genre": "rotation",
+  "axe": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "pivot": [
+   -0.07874,
+   -17.64724,
+   -117.20984
+  ],
+  "positions": {
+   "COUCHE": 0,
+   "POMPAGE_BAS": 35.0,
+   "POMPAGE_HAUT": 68.0
+  },
+  "rappel": false
+ }
+]

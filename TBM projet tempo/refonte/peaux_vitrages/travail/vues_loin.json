@@ -1,0 +1,42 @@
+{
+ "loin_8": {
+  "cam": {
+   "oeil": [
+    268,
+    6,
+    7
+   ],
+   "vise": [
+    0,
+    5,
+    -150
+   ],
+   "focale": 45
+  },
+  "mode": "jeu",
+  "taille": "1600x900"
+ },
+ "loin_13": {
+  "cam": {
+   "oeil": [
+    435,
+    6,
+    106
+   ],
+   "vise": [
+    0,
+    5,
+    -150
+   ],
+   "focale": 45
+  },
+  "mode": "jeu",
+  "taille": "1600x900"
+ },
+ "joueur2": {
+  "cam": "user2",
+  "dedans": 1,
+  "expo": 0.8,
+  "taille": "929x1179"
+ }
+}

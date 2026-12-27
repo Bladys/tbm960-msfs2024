@@ -1,0 +1,1 @@
+Demarrage : pompe arretee | FUELSYSTEM_PUMP_SET | 1 | 0 | FUELSYSTEM PUMP SWITCH:1;Bool | 0 | .1 | 3

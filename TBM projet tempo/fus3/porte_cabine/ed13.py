@@ -1,0 +1,2 @@
+exec(open("C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/fus3/porte_cabine/ed2.py", encoding="utf-8").read().split("\ned(")[0])
+ed("pieces_fus_porte_cabine.py", ("return T.tole(\"PC_TOLE\", k, C1, trous=tr, maille=(2.2, 4.6), bord=(1.25, 3.0), aretes=[c - 1.0 * w])", "return T.tole(\"PC_TOLE\", k, C1, trous=tr, maille=(2.2, 4.6), bord=(1.25, 3.0), aretes=[c - 1.0 * w], fin_dos=\"interieur_noir\")      # dos noir : aucun vert d'appret ne se voit au bord des garnitures [P] N2PD, D-FFUN"))

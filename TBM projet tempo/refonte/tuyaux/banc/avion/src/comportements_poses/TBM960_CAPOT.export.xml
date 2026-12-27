@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{887f9089-c9c5-4570-8b58-8c3cca32ef36}" version="1.1">
+	<LODS>
+		<LOD minSize="47.6" ModelFile="TBM960_CAPOT_LOD0.gltf"/>
+		<LOD minSize="18" ModelFile="TBM960_CAPOT_LOD1.gltf"/>
+		<LOD minSize="7" ModelFile="TBM960_CAPOT_LOD2.gltf"/>
+		<LOD minSize="2" ModelFile="TBM960_CAPOT_LOD3.gltf"/>
+		<LOD minSize="0" ModelFile="TBM960_CAPOT_LOD4.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Réglages communs des interactions, à charger avant les gabarits de clic -->
+		<Component ID="CONFIG">
+			<Parameters Type="Override">
+				<UseParametersFn Name="ASOBO_Configure_Global_Parameters"/>
+			</Parameters>
+		</Component>
+		<!-- Capot moteur gauche : clic sur la porte. Au sol, moteur arrêté, hélice immobile ; ne se referme que bouchon d'huile remis en place -->
+		<Component ID="CAPOT_MOTEUR_GAUCHE">
+			<UseTemplate Name="ASOBO_CT_Toggle_Interaction_Template">
+				<IN_BASE_NAME>PORTE_G_MESH</IN_BASE_NAME>
+				<IE_NAME>CAPOT_MOTEUR_GAUCHE</IE_NAME>
+				<ANIM_NAME>CAPOT_PORTE_G</ANIM_NAME>
+				<VAR_NAME>TBM960_CAPOT_GAUCHE_OUVERT</VAR_NAME>
+				<VAR_SCOPE>L:1</VAR_SCOPE>
+				<SET_CONDITION>(A:SIM ON GROUND, Bool) (A:GENERAL ENG COMBUSTION:1, Bool) ! and (A:PROP RPM:1, rpm) 10 &lt; and</SET_CONDITION>
+				<RESET_CONDITION>(L:1:Anim_Oil_Cap_Position_Progression) 0.001 &lt;</RESET_CONDITION>
+				<LERP_MANUALLY>True</LERP_MANUALLY>
+				<PROGRESS_VAR_NAME>TBM960_CAPOT_GAUCHE_POSITION</PROGRESS_VAR_NAME>
+				<PROGRESS_PER_SECOND>0.42</PROGRESS_PER_SECOND>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Capot moteur gauche'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Capot moteur droit : clic sur la porte. Au sol, moteur arrêté, hélice immobile -->
+		<Component ID="CAPOT_MOTEUR_DROIT">
+			<UseTemplate Name="ASOBO_CT_Toggle_Interaction_Template">
+				<IN_BASE_NAME>PORTE_D_MESH</IN_BASE_NAME>
+				<IE_NAME>CAPOT_MOTEUR_DROIT</IE_NAME>
+				<ANIM_NAME>CAPOT_PORTE_D</ANIM_NAME>
+				<VAR_NAME>TBM960_CAPOT_DROIT_OUVERT</VAR_NAME>
+				<VAR_SCOPE>L:1</VAR_SCOPE>
+				<SET_CONDITION>(A:SIM ON GROUND, Bool) (A:GENERAL ENG COMBUSTION:1, Bool) ! and (A:PROP RPM:1, rpm) 10 &lt; and</SET_CONDITION>
+				<LERP_MANUALLY>True</LERP_MANUALLY>
+				<PROGRESS_VAR_NAME>TBM960_CAPOT_DROIT_POSITION</PROGRESS_VAR_NAME>
+				<PROGRESS_PER_SECOND>0.42</PROGRESS_PER_SECOND>
+				<SaveParameters ID="Interaction_Parameters">
+					<TOOLTIPS_TITLE>'Capot moteur droit'</TOOLTIPS_TITLE>
+					<TOOLTIPS_TITLE_IS_DYNAMIC>True</TOOLTIPS_TITLE_IS_DYNAMIC>
+				</SaveParameters>
+				<IE_TOOLTIP_DESCRIPTION_ID>@TT_Package.ACTION.OPEN_CLOSE</IE_TOOLTIP_DESCRIPTION_ID>
+				<NO_TOOLTIP_VALUE/>
+			</UseTemplate>
+		</Component>
+		<!-- Air chaud des deux échappements, dès l'allumage ; aucune fumée, comme sur les films. Nœuds écrits par noeuds_effets.py : axe Y dans le sens des gaz -->
+		<Component ID="ECHAPPEMENT_CHALEUR">
+			<UseTemplate Name="ASOBO_ET_FX_HEAT_EXHAUST">
+				<FX_NODE>FX_ECH_G</FX_NODE>
+				<FX_GRAPH_PARAM_0>exhaustDiameter, 0.2</FX_GRAPH_PARAM_0>
+				<FX_GRAPH_PARAM_1>aircraftType, 0</FX_GRAPH_PARAM_1>
+			</UseTemplate>
+			<UseTemplate Name="ASOBO_ET_FX_HEAT_EXHAUST">
+				<FX_NODE>FX_ECH_D</FX_NODE>
+				<FX_GRAPH_PARAM_0>exhaustDiameter, 0.2</FX_GRAPH_PARAM_0>
+				<FX_GRAPH_PARAM_1>aircraftType, 0</FX_GRAPH_PARAM_1>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

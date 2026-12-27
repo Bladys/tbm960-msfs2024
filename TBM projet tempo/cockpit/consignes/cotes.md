@@ -1,0 +1,8 @@
+# Domaine cotes
+
+Ton domaine : LES COTES ET LES VOLUMES DU POSTE.
+1. Le volume disponible : à partir de "C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/avion/src/fuselage/cotes_fuselage.py" et du modèle déjà exporté (glTF lisible en Python : positions des pièces KARMAN, CABINE, VITRE, PARE_BRISE, PORTE_PILOTE...), donne la largeur et la hauteur intérieures tous les 5 pouces entre a = -90 et a = -240, la place du pare-brise, des vitres latérales, de la porte pilote, du plancher et de ce que la cabine contient déjà (nomme les pièces).
+2. Les cotes officielles : manuel (cabine, sièges, réglages, centrage, bras des sièges), brochure et fiches Daher, certificat de type.
+3. Les appareils du commerce présents dans ce poste, avec leurs vraies cotes tirées des notices d'installation : écrans Garmin (modèle exact de ceux du 960), contrôleurs tactiles GTC, boîtier d'autopilote GMC, instrument de secours MidContinent MD302, compas, ELT, interrupteurs, molettes, disjoncteurs (Klixon ou équivalent), prises, volants, buses d'air, haut-parleurs. Référence du fabricant, dimensions en millimètres, masse si utile, adresse.
+4. Avec les figures du manuel et les écrans comme étalon, mesure la planche de bord, le panneau supérieur, la console et le panneau de disjoncteurs : largeur, hauteur, place de chaque élément à quelques millimètres, et place de la planche dans le repère H (a, y). Donne l'incertitude.
+Écris faits_cotes.json avec ces positions.

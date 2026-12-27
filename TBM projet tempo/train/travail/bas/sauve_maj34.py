@@ -1,0 +1,676 @@
+# -*- coding: utf-8 -*-
+"""Module bas du train avant : tube et collier tournants, index de braquage, amortisseur, deux compas, demi-fourche, essieu, boulons, mastic, tresse de masse, freinage.
+Tout est decrit dans le repere T de la jambe (X gauche de l'avion, Y le long de la jambe vers le haut, Z vers l'avant), en pouces, dans l'etat statique.
+Formes relevees sur le TBM 960 de 2024 vu de face (camera recalee sur les cotes confirmees de cote), sur N961PG et F-HAHF vus de cote, sur la photo officielle "Warranties"
+et sur les pieces demontees d'un TBM 700. Les deux compas sont decrits dans leur propre repere : x = X, s le long de la branche vers le genou, w vers la face aux pastilles (dessous)."""
+import math
+import bmesh
+import bpy
+import numpy as np
+from geo import *
+from formes import *
+import finitions
+import fonte as fd
+from fonte import boule, capsule, cylindre, pave, prisme, tourne, plan, boudin, union, moins, inter, gonfle, place, miroir, coule
+import cotes_train as K
+
+UX, UY, UZ = (1.0, 0, 0), (0, 1.0, 0), (0, 0, 1.0); O = (0.0, 0, 0)
+AXEY = repere(O, UY, UX)                          # revolution autour de la jambe : z local = Y
+PYZ = repere(O, UX, UY)                           # contour (Y, Z) extrude suivant X ; dans le repere d'un compas : contour (s, w)
+YH, ZH = K.COMPAS_HAUT_T[1:]; YB, ZB = K.COMPAS_BAS_T[1:]; YG, ZG = K.COMPAS_GENOU_T[1:]; YE, ZE = K.AXE[1:]
+Y0C, Y1C = K.Y_COLLIER; Y0F, Y1F = K.FOURCHE["tete_y"]; Y0F += .085; RT = K.R_TIGE         # dessous de la tete lu a 7,885 sur la photo de face, camera recalee : contours avant et arriere, anneau noir [P]
+R_COLLIER, R_TETE = 1.46, 1.54                    # [P] collier 1,44 a 1,47 ; tete 1,54
+R_AXE, R_AXE_B = .405, .362                       # axes creux des pivots, superieur et inferieur [P]
+X_PIED = (1.21, 1.90)                             # |X| des pieds des compas [P]
+X_FACE = 1.912                                    # |X| de leurs faces exterieures, usinees planes
+TRESSE = "tresse_claire" if "tresse_claire" in finitions.F else "soute_kaki"            # torons ternis, kaki clair ; finitions absentes de la palette commune : les plus proches des couleurs mesurees, en attendant [P]
+LISIERE = "tresse_brune" if "tresse_brune" in finitions.F else "joint_brun"             # bords et creux de la tresse, brun sombre [P]
+COSSE = "tresse_metal"                            # ses cosses serties sont restees claires [P]
+
+
+def revx(profil, y, z, n, fin, **k):
+    """Revolution autour d'un axe parallele a X ; profil [(X, rayon)]."""
+    return revolution(profil, n, fin, **k).T(repere((0, y, z), UX, UY))
+
+
+def revy(profil, n, fin, **k):
+    """Revolution autour de la jambe ; profil [(Y, rayon)]."""
+    return revolution(profil, n, fin, **k).T(AXEY)
+
+
+# ================================================================== fonderies : aretes nettes, mastic bossele
+def _aretes(f, V, F, pas, tours=3):
+    """Ramene les sommets voisins d'une arete vive sur cette arete : point le plus proche des plans tangents des faces voisines."""
+    n = len(V)
+    for _ in range(tours):
+        C = fd._projette(f, V[F].mean(1), 2, pas); N = fd.gradient(f, C, .003); d = (N * C).sum(1); A = np.zeros((n, 3, 3)); b = np.zeros((n, 3)); k = np.bincount(F.ravel(), minlength=n).astype(float)
+        for i in range(3):
+            for p in range(3):
+                b[:, p] += np.bincount(F[:, i], N[:, p] * d, n)
+                for q in range(3): A[:, p, q] += np.bincount(F[:, i], N[:, p] * N[:, q], n)
+        l = .02 * np.maximum(k, 1); A[:, [0, 1, 2], [0, 1, 2]] += l[:, None]; W = np.linalg.solve(A, (b + l[:, None] * V)[..., None])[..., 0]; D = W - V; m = np.linalg.norm(D, axis=1, keepdims=True); V = V + D * np.minimum(1, .7 * pas / np.maximum(m, 1e-9))
+    return V
+
+
+def _normales(o, f, M, vif=.022, angle=50):
+    """Normales relues sur le champ un peu a l'interieur de chaque face, puis moyennees autour de chaque sommet entre faces qui font moins de angle degres ; les faces larges commandent, les petits pans prennent le degrade : grandes faces planes, aretes vives nettes."""
+    me = o.data; W = np.diag([IN, IN, IN, 1.0]) @ np.array(VERS_BLENDER) @ np.array(M, float); I = np.linalg.inv(W); V = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", V); V = V.reshape(-1, 3) @ I[:3, :3].T + I[:3, 3]
+    F = np.empty(len(me.loops), np.int32); me.loops.foreach_get("vertex_index", F); F = F.reshape(-1, 3); C = V[F].mean(1); d = C[:, None] - V[F]; l = np.maximum(np.linalg.norm(d, axis=2, keepdims=True), 1e-9)
+    N = fd.gradient(f, fd._projette(f, (V[F] + d * np.minimum(vif / l, .34)).reshape(-1, 3), 1, .03), .003); a, b, c = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]; G = np.cross(b - a, c - a); A = np.linalg.norm(G, axis=1); G = np.repeat(G / np.maximum(A, 1e-12)[:, None], 3, 0); h = A / np.maximum(np.linalg.norm(np.stack([b - a, c - b, a - c]), axis=2).max(0), 1e-9); A = np.repeat(A * (h * h + 1e-6), 3)
+    k = (N * G).sum(1) < .35; N[k] = G[k]; R = N.copy(); v = F.ravel(); o1 = np.lexsort((-A, v)); deb = np.r_[0, np.nonzero(np.diff(v[o1]))[0] + 1, len(v)]; seuil = math.cos(math.radians(angle))
+    for i, j in zip(deb[:-1], deb[1:]):
+        t = o1[i:j]; Q = N[t]; reste = np.ones(len(t), bool)
+        while reste.any():
+            q = np.nonzero(reste)[0]; g = q[Q[q] @ Q[q[0]] > seuil]; g = g if len(g) else q[:1]; m = (Q[g] * (A[t[g]] + 1e-15)[:, None]).sum(0); R[t[g]] = m / max(np.linalg.norm(m), 1e-12); reste[g] = False
+    RN = W[:3, :3] / IN; me.normals_split_custom_set((R @ RN.T).tolist()); me.update(); return o
+
+
+def _coque(V, F):
+    """Garde les grandes coques d'un maillage : un copeau laisse entre deux coupes disparait."""
+    e = np.arange(len(V))
+    while True:
+        m = np.repeat(e[F].min(1), 3); q = e.copy(); np.minimum.at(q, F.ravel(), m); q = q[q]
+        if (q == e).all(): break
+        e = q
+    c = e[F[:, 0]]; u, n = np.unique(c, return_counts=True); F = F[np.isin(c, u[n > .03 * n.max()])]; g = np.unique(F); t = np.zeros(len(V), np.int64); t[g] = np.arange(len(g)); return V[g], t[F]
+
+
+def _reduit(V, F, n, soin=(), force=.002):
+    """Reduction d'un maillage ferme a n triangles ; soin : boules [(centre, rayon)] dont les petits contours sont menages."""
+    if n >= len(F): return V, F
+    me = bpy.data.meshes.new("r"); me.from_pydata(V.tolist(), [], F.tolist()); o = bpy.data.objects.new("r", me); bpy.context.scene.collection.objects.link(o); m = o.modifiers.new("d", "DECIMATE"); m.ratio = n / len(F); m.use_collapse_triangulate = True
+    if len(soin):
+        g = o.vertex_groups.new(name="s"); w = np.ones(len(V))
+        for c, q in soin: w = np.minimum(w, np.clip((np.linalg.norm(V - np.array(c, float), axis=1) - q) / (.3 * q), 0, 1) * .5 + .5)
+        g.add(np.nonzero(w >= 1)[0].tolist(), 1.0, "REPLACE")
+        for i in np.nonzero(w < 1)[0]: g.add([int(i)], float(w[i]), "REPLACE")
+        m.vertex_group = "s"; m.vertex_group_factor = force
+    dg = bpy.context.evaluated_depsgraph_get(); dg.update(); q = o.evaluated_get(dg).to_mesh(); A = np.empty(len(q.vertices) * 3); q.vertices.foreach_get("co", A); q.calc_loop_triangles(); B = np.empty(len(q.loop_triangles) * 3, np.int32); q.loop_triangles.foreach_get("vertices", B); bpy.data.objects.remove(o); bpy.data.meshes.remove(me); return A.reshape(-1, 3), B.reshape(-1, 3).astype(np.int64)
+
+
+def _triangles(p):
+    """Sommets et triangles d'une Piece."""
+    from mathutils.geometry import tessellate_polygon
+    F = []
+    for f in p.f:
+        if len(f) == 3: F.append(f); continue
+        n = sum((np.cross(p.v[f[i]] - p.v[f[0]], p.v[f[i + 1]] - p.v[f[0]]) for i in range(1, len(f) - 1)), np.zeros(3))
+        for t in tessellate_polygon([[tuple(p.v[i]) for i in f]]):
+            a, b, c = (f[i] for i in t); F.append((a, b, c) if np.cross(p.v[b] - p.v[a], p.v[c] - p.v[a]) @ n > 0 else (a, c, b))
+    return p.v, np.array(F, np.int64)
+
+
+def _taille(V, F, outils):
+    """Retire d'un maillage ferme les outils d'usinage, Pieces fermees : cercles et chanfreins exacts, poses apres la reduction."""
+    T = []
+    for v, t in [(V, F)] + [_triangles(q) for q in outils]:
+        me = bpy.data.meshes.new("u"); me.from_pydata(np.asarray(v, float).tolist(), [], np.asarray(t).tolist()); o = bpy.data.objects.new("u", me); bpy.context.scene.collection.objects.link(o); T.append(o)
+    booleen(T[0], T[1:]); jette(*T[1:]); me = T[0].data; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.004); bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=.002); bmesh.ops.dissolve_limit(bm, angle_limit=math.radians(1.0), verts=bm.verts, edges=bm.edges); bmesh.ops.triangulate(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); me.calc_loop_triangles(); A = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", A); B = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get("vertices", B); jette(T[0]); return A.reshape(-1, 3), B.reshape(-1, 3).astype(np.int64)
+
+
+def foret(profil, M, n):
+    """Usinage de revolution : profil [(z, rayon)] ferme par l'axe Z du repere M. Rend (Piece, champ)."""
+    return revolution(profil, n, "train_blanc").T(M), tourne(profil, M)
+
+
+def poche(c, M, fond, g, ch=.02, bas=.03, haut=.60):
+    """Usinage d'une poche : contour c du plan XY de M, fond plat a z = fond, ouverte vers +z a travers la surface g = 0 ; pan coupe au pied, chanfrein du bord qui suit la surface. Rend (Piece, champ)."""
+    M = np.array(M, float); C = [tuple(q) for q in c]; C = C if aire(C) > 0 else C[::-1]; n = len(C); I = np.linalg.inv(M); pol = fd._polygone(C); Z = fond + np.linspace(0, haut, 121)
+
+    def leve(D, cible):                                                                               # hauteur ou la surface decalee de cible passe au-dessus de chaque point
+        H = np.stack([g(np.c_[np.array(D), np.full(n, z)] @ M[:3, :3].T + M[:3, 3]) - cible for z in Z], 1); k = np.clip((H > 0).argmax(1), 1, len(Z) - 1); i = np.arange(n); a, b = H[i, k - 1], H[i, k]; return Z[k - 1] + (Z[k] - Z[k - 1]) * np.clip(-a / np.maximum(b - a, 1e-9), 0, 1)
+    D, E = rentre(C, -ch), rentre(C, -3 * ch); z1 = np.maximum(leve(C, -ch), fond + bas + .002); z2 = np.maximum(leve(D, 0.0), z1 + .002); z3 = np.maximum(leve(E, 2 * ch), z2 + .002); e = np.ones(n); zh = float(z3.max()) + .20
+    V = np.vstack([np.c_[np.array(q), z] for q, z in ((rentre(C, bas), fond * e), (C, (fond + bas) * e), (C, z1), (D, z2), (E, z3), (E, zh * e))]); F = [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for k in range(5) for i in range(n)] + [tuple(range(n))[::-1], tuple(5 * n + i for i in range(n))]
+
+    def f(P):
+        q = P @ I[:3, :3].T + I[:3, 3]; d, z = pol(q[:, :2]), q[:, 2]; return np.maximum(np.minimum(np.maximum(np.maximum(d, fond - z), (d + bas + fond - z) * .7071), np.maximum((d - ch - g(P)) * .7071, fond - z)), z - zh)
+    return Piece().ajoute(V, F, [[(0.0, 0.0)] * len(q) for q in F], "train_blanc").T(M), f
+
+
+def coulee(L, nom, fin="train_blanc", M=None, pas=.045, zones=(), nettes=True, plaques=(), soin=(), force=.006, biais=None, outils=(), angle=50):
+    """Piece de fonderie en un ou plusieurs volumes : [(champ, lo, hi, triangles)]. Chaque volume a sa boite et son budget ; outils : usinages exacts [(Piece, champ)] retires au premier volume apres sa reduction ; plaques : [(Piece, champ)] ajoutees telles quelles. Aretes usinees nettes.
+    biais : matrice 3x3 qui incline la grille de calcul pour qu'elle suive une nervure oblique (triangles longs et reguliers)."""
+    m0 = fd.maille; M = K.T2H if M is None else M; f = union(moins(L[0][0], *[q[1] for q in outils]), *[q[0] for q in L[1:]], *[q[1] for q in plaques])
+
+    def m1(*_):
+        V, F, k = [], [], 0
+        for g, lo, hi, n in L:
+            if biais is None: v, t = m0(g, lo, hi, pas)
+            else:
+                S = np.array(biais, float); q = np.array([[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]) @ np.linalg.inv(S).T; v, t = m0(lambda Q, g=g: g(Q @ S.T), q.min(0), q.max(0), pas); v = v @ S.T
+            v, t = _coque(v, t); v, t = _reduit(_aretes(g, v, t, pas) if nettes else v, t, n, soin, force); v, t = _taille(v, t, [q for q, _g in outils]) if outils and not k else (v, t); V.append(v); F.append(t + k); k += len(v)
+        for q, _g in plaques:
+            v, t = _triangles(q); V.append(v); F.append(t + k); k += len(v)
+        return np.vstack(V), np.vstack(F)
+    fd.maille = m1
+    try:
+        return _normales(coule(f, None, None, nom, 0, fin, M, pas, zones=zones, vif=.03), f, M, angle=angle)
+    finally:
+        fd.maille = m0
+
+
+def _onde(P, k, g):
+    x, y, z = (np.asarray(P, float) * k).T
+    return np.sin(x + 1.3 * np.sin(.9 * y + g) + g) * np.sin(1.1 * y + .7 * np.sin(1.3 * z + 2 * g) + .5 * g) + .6 * np.sin(1.9 * z + .8 * np.sin(1.7 * x) + 3 * g) * np.sin(2.1 * x + 1.1 * y + g)
+
+
+def bosse(f, a, k, g=0.0):
+    """Surface irreguliere, posee a la spatule : f deplacee de a pouces environ, k = frequence (radians par pouce), g = graine."""
+    return lambda P: f(P) - a * _onde(P, k, g)
+
+
+def froisse(p, a, k, g, fixe=None):
+    """Deplace les sommets d'une revolution par la meme onde (cordons de joint)."""
+    n = p.v - (p.v * [0, 1, 0]); n = n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9); w = _onde(p.v, k, g)[:, None]; m = np.ones(len(p.v)) if fixe is None else (~fixe(p.v)).astype(float); p.v = p.v + (n * w * a + np.array([0, 1.0, 0]) * a * .8 * _onde(p.v, k * 1.1, g + 2)[:, None]) * m[:, None]; return p
+
+
+def colonne(contour, niveaux, fins):
+    """Prisme a chanfreins le long de Z : contour convexe du plan XY, niveaux [(z, retrait)], une finition par etage ; ferme par deux couvercles."""
+    C = [tuple(q) for q in contour]; C = C if aire(C) > 0 else C[::-1]; m = len(C); V, F, UV, M = [], [], [], []; h = 0.0
+    for z, d in niveaux:
+        V += [(x, y, z) for x, y in (rentre(C, d) if d else C)]
+    for k in range(len(niveaux) - 1):
+        dz = max(abs(niveaux[k + 1][0] - niveaux[k][0]), abs(niveaux[k + 1][1] - niveaux[k][1])); arc = 0.0
+        for i in range(m):
+            j = (i + 1) % m; l = math.dist(C[i], C[j]); F.append((k * m + i, k * m + j, (k + 1) * m + j, (k + 1) * m + i)); UV.append([(arc, h), (arc + l, h), (arc + l, h + dz), (arc, h + dz)]); M.append(fins[k]); arc += l
+        h += dz
+    n = (len(niveaux) - 1) * m; F.append(tuple(range(m))[::-1]); UV.append([(50 - V[i][0], V[i][1]) for i in F[-1]]); M.append(fins[0]); F.append(tuple(n + i for i in range(m))); UV.append([(80 + V[i][0], V[i][1]) for i in F[-1]]); M.append(fins[-1])
+    return Piece().ajoute(V, F, UV, M)
+
+
+# ================================================================== 1. tube tournant, 2. collier, index, joint, 3. tube chrome
+def tube_tournant():
+    """Tube interieur du collier 22554 : gris clair, deux portees de bronze, quatre trous de fixation de la bague de tete (caches dans le corps)."""
+    r = K.TUBE_TOURNANT["r"]; y0, y1 = K.TUBE_TOURNANT["y"]; e = .012; b0, b1 = (14.60, 16.50), (27.20, 28.75)      # portees de bronze
+    P = [(y0, 1.05), (y0, r), (b0[0], r), (b0[0], r + e), (b0[1], r + e), (b0[1], r), (b1[0], r), (b1[0], r + e), (b1[1], r + e), (b1[1], r), (y1 - .03, r), (y1, r - .03), (y1, 1.05)]
+    fins = ["bronze" if (abs(P[i][1] - r - e) < 1e-6 and abs(P[(i + 1) % len(P)][1] - r - e) < 1e-6) else "alu_brut" for i in range(len(P))]
+    o = objet(revy(P, 20, "alu_brut", ferme=True, fins=fins).T(K.T2H), "tube"); T = [objet(tige(-2, 2, .25, 8, "alu_brut").T(K.T2H @ repere((0, 29.2, 0), (math.cos(a), 0, math.sin(a)))), "t%d" % i) for i, a in enumerate((math.pi / 4, 3 * math.pi / 4))]
+    booleen(o, T); jette(*T); nettoie(o); deplie(o); return o
+
+
+def champ_collier():
+    """Collier, bride cachee dans la jupe, patte avant du compas superieur : bloc central, epaules courbes, bouts de barillet."""
+    f = union(cylindre((0, Y0C, 0), (0, Y1C + .1, 0), R_COLLIER, .05), tourne([(13.98, 0), (13.98, 1.90), (14.02, 1.94), (14.38, 1.94), (14.42, 1.90), (14.42, 0)], AXEY))
+    haut, av = YH + .82, ZH + .88                                                                                                     # dessus de la patte sous la jupe ; face avant [C]
+    c = adouci([(haut, .5), (haut, av), (YH - .23, av), (YH - .72, ZH + .29), (YH - .72, .5)], [0, .06, .30, .30, 0], 15)
+    patte = prisme(c, PYZ, -.79, .79, .035); baril = cylindre((-1.05, YH, ZH), (1.05, YH, ZH), .655, .035)
+    face = adouci([(-1.05, YH - .50), (1.05, YH - .50), (1.05, haut - .03), (-1.05, haut - .03)], [.05, .05, .30, .30], 12)            # epaules vues de face : grand rayon en haut
+    prof = adouci([(YH - .60, .4), (haut - .03, .4), (haut - .03, ZH + .48), (YH + .55, ZH + .67), (YH - .20, ZH + .67), (YH - .60, ZH + .1)], [0, 0, .15, .2, .2, .1], 15)
+    ailes = inter(prisme(face, np.eye(4), .3, 3.0, .02), prisme(prof, PYZ, -1.2, 1.2, .02), r=.05)
+    p = union(union(patte, ailes, r=.045), baril, r=.05); return union(f, p, r=.20)
+
+
+PRESSION = dict(y=13.25, z=-.14, l=1.93, h=.93)      # etiquette de pression, cote droit du collier [P]
+
+
+def support_etiquette():
+    """Mince support cylindrique sous l'etiquette, facettes aux colonnes de la grille du decor : l'etiquette ne s'enfonce nulle part. Piece et champ."""
+    n = max(2, round(PRESSION["l"] / .28)); z = [PRESSION["z"] + (i / n - .5) * (PRESSION["l"] - .006) for i in range(n + 1)]; z = [z[0] - .012] + z + [z[-1] + .012]; y0, y1 = (PRESSION["y"] + c * (PRESSION["h"] / 2 + .010) for c in (-1, 1))
+    arc = lambda q, Z: [(-math.sqrt(q * q - a * a), -a) for a in Z]; c = arc(R_COLLIER + .012, z) + arc(R_COLLIER - .03, z[::-1]); return extrusion(c, y0, y1, fin="train_blanc").T(AXEY), prisme(c, AXEY, y0, y1, 0)
+
+
+def collier():
+    f = champ_collier()
+    f = moins(f, cylindre((0, 10, 0), (0, 16, 0), 1.05, 0), cylindre((0, 10, 0), (0, Y0C + .18, 0), 1.345, 0), r=.012)
+    f = moins(f, cylindre((-3, YH, ZH), (3, YH, ZH), R_AXE + .012, 0))
+    for s in (1, -1):                                                                                                                  # deux fentes de la clef centrale, remplies de mastic
+        f = moins(f, pave(repere((s * .395, 13.6, ZH + .88), UZ, UX), .225, 1.62, .24, .02), r=.015)
+    return coulee([(f, (-1.98, 12.25, -1.98), (1.98, 14.45, 3.08), 3240)], "BAS_COLLIER", plaques=[support_etiquette()])
+
+
+def index():
+    """Butee mobile : bloc blanc, dessus et haut de la face avant peints en rouge. Haut lu a 14,92 sur la photo de face du TBM 960 (cotes : 15,25)."""
+    x, z0, z1, y0, y1 = .315, 2.53, 2.97, 13.95, 14.92; c = rect(2 * x, z1 - z0, .035, 0, -(z0 + z1) / 2, 45)
+    return colonne(c, [(y0, 0), (y1 - .56, 0), (y1 - .03, 0), (y1, .03)], ["train_blanc", "rouge_vif", "rouge_vif"]).T(AXEY)
+
+
+def joint_noir():
+    """Joint racleur sous le collier : mastic noir irregulier au ras du bord, levre claire contre le tube chrome."""
+    a = revy([(12.44, 1.325), (12.31, 1.325), (12.255, 1.27), (12.20, 1.17), (12.195, 1.07), (12.25, 1.0), (12.44, 1.0)], 32, "mastic_noir", ferme=True)
+    a = froisse(a, .013, 7.5, .4, lambda v: v[:, 1] > 12.4); b = froisse(revy([(12.40, .985), (12.235, .985), (12.215, .965), (12.23, RT + .012), (12.40, RT + .012)], 28, "mastic_creme", ferme=True), .004, 6, 1.0, lambda v: v[:, 1] > 12.38)
+    return a + b
+
+
+def piston():
+    """Tube chrome de l'amortisseur ; son fond clair affleure sous la tete de fourche."""
+    y0, y1 = K.PISTON_Y; P = [(Y0F - .005, 0), (Y0F - .005, .53), (Y0F + .03, .565), (y0, .565), (y0, RT), (y1 - .03, RT), (y1, RT - .03), (y1, 0)]
+    return revy(P, 48, "chrome", fins=["alu_brut"] * 4 + ["chrome"] * 3)
+
+
+# ================================================================== 4 et 5. compas
+def repere_compas(P, G):
+    """Repere d'une branche : x = X, y = s vers le genou, z = w, cote des pastilles (dessous)."""
+    s = norme(np.array(G) - np.array(P)); return repere(P, (0, -s[2], s[1]), UX)
+
+
+MB, MH = repere_compas(K.COMPAS_BAS_T, K.COMPAS_GENOU_T), repere_compas(K.COMPAS_HAUT_T, K.COMPAS_GENOU_T)
+LB, LH = (float(np.linalg.norm(np.array(K.COMPAS_GENOU_T) - np.array(P))) for P in (K.COMPAS_BAS_T, K.COMPAS_HAUT_T))
+R_OEIL = .53
+TROU = (-.56, 2.93)                               # trou de l'ame ou passe le collier de la tresse [P]
+S_E = [.7, 1.1, 1.9, 2.6, 3.2, 6]                 # abscisses ou sont donnees les demi-epaisseurs des bords, comptees depuis le plan des axes [P] flancs deplies sur trois photos nettes
+E_BAS = ([.42, .42, .415, .415, .42, .44], [.32, .315, .295, .28, .275, .275])          # compas inferieur : devant, derriere
+E_HAUT = ([.30, .30, .29, .285, .28, .28], [.33, .35, .435, .445, .445, .445])          # compas superieur : dessus, dessous
+EP, WC, AME = .095, .015, .105                    # ceinture de bavure du compas inferieur : demi-largeur ; decalage de la ceinture et de l'ame vers l'avant [P] ; demi-epaisseur de l'ame [E]
+EPH, WCH = .088, .05                              # la meme sur le compas superieur : decalage vers le dessous [P]
+ARCHE = [(-1.21, .50), (-1.17, .76), (-1.05, .965), (-.85, 1.09), (-.50, 1.215), (-.20, 1.315), (.04, 1.34), (.28, 1.315), (.60, 1.185), (.88, 1.067), (1.08, .925), (1.17, .77), (1.21, .50)]      # passage entre les pieds, releve face depliee [P]
+OEIL_B, OEIL_H = (-.64, -.12), (.05, .585)                                                                                              # yeux du genou, suivant X [P]
+
+
+X_TRESSE = .42                                    # la tresse passe le genou sous l'oeil du compas superieur [P] [E]
+PASTILLE = (.25, .56, .312)                       # grandes pastilles du compas inferieur : s et w du dessus, rayon [P]
+
+
+def _i2r(a, b, r):
+    """Intersection arrondie, rayon variable d'un point a l'autre."""
+    return np.minimum(-r, np.maximum(a, b)) + np.hypot(np.maximum(r + a, 0), np.maximum(r + b, 0))
+
+
+def arche(ang):
+    """Courbe lisse du passage entre les pieds, un sommet tous les ang degres."""
+    return [(x, y) for x, y, _ in allege(souple([(x, y, 0.0) for x, y in ARCHE], .04), ang)]
+
+
+def forge(L, oeil, col, gauche, ep, em, wc, dc, plaque, pied=(.51, .585, 0, -.12), ra=R_AXE_B, trou=False, pave_=False, haut=False):
+    """Forgeage commun aux deux branches, decrit pour l'inferieure (la superieure est la meme piece retournee d'un demi-tour autour de s) : plaque en A a bords releves en boudin des deux cotes, section en I. Rend le champ du corps et le contour de la ceinture de bavure.
+    L : entraxe ; oeil : bouts de l'oeil du genou ; col : bord vertical du col ; gauche : x du bord oblique a s = 4,42 ; ep, em : hauteur des bords du cote w > 0 et du cote w < 0 ; wc, dc : plan et demi-largeur de la ceinture ; plaque : dessus des deux plaques sous l'oeil (w < 0, w > 0) ;
+    pied : rayon du bossage du cote w > 0, puis rayon et centre (s, w) du cote oppose ; ra : rayon de l'axe."""
+    k = (gauche + 1.885) / 2.95; g = lambda s: gauche + k * (s - 4.42); D = 3.49                                                      # bord gauche presque droit ; diagonale x + s = 3,49
+    E = [(X_PIED[1], -.30), (1.94, 1.55), (col, D - col), (col, 5.2), (g(5.2), 5.2), (-1.885, 1.47), (-X_PIED[1], -.30), (-X_PIED[0], -.30)] + arche(5) + [(X_PIED[0], -.30)]
+    RE = [0, 1.3, .40, 0, 0, .7] + [0] * (len(E) - 6); ext = fd._polygone(adouci(E, RE, 7))
+    u0, u1, v = L - .615, L - .50, X_TRESSE; bout = [(col, u0), (.12 - v, u0), (.12 - v, L - .69), (-.12 - v, L - .69), (-.12 - v, u1), (g(u1), u1)] if haut else [(col, u0), (g(u1) + .2, u0), (g(u1) + .2, u1), (g(u1), u1)]                       # encoche devant la rainure de la tresse
+    C = [(1.905, .38), (1.94, 1.55), (col, D - col)] + bout + [(-1.885, 1.47), (-1.89, .38), (-1.26, .38)] + [q for q in arche(9.5) if q[1] > .70] + [(1.26, .38)]; ceinture = adouci(C, [0, 1.3, .40] + [0] * len(bout) + [.7] + [0] * (len(C) - 4 - len(bout)), 9)
+    d, d2 = (.42, .325) if haut else (.325, .325); xp = col - (.13 if haut else .16); t = L - .72; fond = [(1.02, 1.205), (.70, 1.368), (.30, 1.565), (0, 1.625), (-.30, 1.58), (-.756, 1.396), (-1.06, 1.19)]                 # poche : contour releve face depliee ; angles du bas arrondis au-dessus des pieds [P]
+    haut_g = [(-.665, L - .985), (-.44, t)]; Q = [(xp, t), (xp, D - d - xp), (1.505, D - d2 - 1.505), (1.50, 1.12)] + fond + [(-1.53, 1.09), (-1.55, 1.75)] + haut_g; poche = devant = fd._polygone(adouci(Q, [.05, .30, .14, .24] + [.30] * 7 + [.24, .14, .10, .08], 8))
+    if haut:                                                                                                                           # dessus du compas superieur : la levre file jusqu'au flanc et l'avant du pied descend dans la poche [P]
+        Q = [(xp, t), (xp, D - d - xp), (2.10, D - d2 - 2.10), (2.10, .33), (1.11, .33), (1.11, 1.13)] + fond + [(-1.11, 1.13), (-1.11, .33), (-2.10, .33), (-2.10, .97), (-1.55, 1.78)] + haut_g; devant = fd._polygone(adouci(Q, [.05, .30, 0, 0, 0, .14] + [.30] * 7 + [.14, 0, 0, 0, .20, .10, .08], 8))
+    tan, td = math.tan(math.radians(14.0)), math.tan(math.radians(22.0))                                                               # depouille des flancs, depouille des poches [P]
+
+    def flanc(P, fin=.64):                                                                                                             # flancs en depouille, en retrait de la ceinture de bavure, qui se fond dans le bossage des pieds ; fin : abscisse ou la depouille est entiere [P]
+        q, k = (t * t * (3 - 2 * t) for t in (np.clip((P[:, 1] - .50) / (u - .50), 0, 1) for u in (.64, fin))); return (ext(P[:, :2]) - .004 + .026 * q + tan * k * np.maximum(np.abs(P[:, 2] - wc) - dc, 0)) / np.hypot(1, tan * k)
+
+    def corps(P):
+        x, s, w = P.T; a = np.abs(w - wc); G = np.stack([x, s], 1); lat = flanc(P); vif = haut & (w > wc); dalle = _i2r(lat, np.maximum(w - np.interp(s, S_E, ep), -w - np.interp(s, S_E, em)), np.where(vif, .06, .14))      # bords en boudin, plus vifs sur le dessus du compas superieur [P]
+        h = np.where(w > wc, np.interp(s, S_E, ep) - wc, np.interp(s, S_E, em) + wc); dp = (np.where(w > wc, devant(G), poche(G)) + td * np.maximum(h - a, 0)) / math.hypot(1, td); return _i2r(dalle, -fd._i2(dp, AME - a, .18), np.where(vif, .05, .09))                                         # la poche existe des deux cotes de l'ame
+    f = corps; x0, x1 = X_PIED; xm = (x0 + x1) / 2; r1, rp, sp, wp = pied; plaques = []
+    for c in (1, -1):                                                                                                                  # pieds : bossage rond autour de l'axe, une grande pastille ronde usinee du cote w > 0 [P]
+        bos = union(cylindre((c * x0, 0, 0), (c * x1, 0, 0), r1, .06), cylindre((c * x0, sp, wp), (c * x1, sp, wp), rp, .06), r=.05)
+        if haut:
+            bos = inter(bos, plan((0, -.692 * .60, -.722 * .60), (0, -.692, -.722)), r=.03); a, b = sorted((c * x0, c * (x1 + .02)))                              # arriere dans le prolongement de l'oreille
+            large = lambda P: flanc(P, .98); f = inter(union(f, inter(prisme([(0, 0), (1.62, 0), (1.62, .03), (.42, .56), (0, .56)], PYZ, a, b, .08), large, r=.10), r=.10), large, r=.012); f = union(f, bos, r=.14); s0, w0, n = .13, .568, 18; q = .265
+        else:
+            a, b = sorted((c * x0, c * x1)); large = lambda P: flanc(P, 1.0); f = inter(union(f, inter(prisme([(0, 0), (1.0, 0), (1.0, ep[1] - .01), (0, .42)], PYZ, a, b, .05), large, r=.06), r=.10), large, r=.012); f = union(f, bos, r=.14); s0, w0, q = PASTILLE; n = 28
+            f = (lambda A, B: lambda P: (lambda u, v, k: np.maximum(k, np.minimum(u, v)) - np.hypot(np.maximum(k - u, 0), np.maximum(k - v, 0)))(A(P), B(P), np.interp(P[:, 1], [s0 - .05, s0 + .15], [.02, .11])))(f, cylindre((c * xm, s0, .1), (c * xm, s0, w0 - .012), q - .004, 0))       # conge au-dessus de la pastille, arete nette dessous
+        z = w0 - .05; plaques.append((revolution([(z, 0), (z, q), (w0 - .012, q), (w0, q - .012), (w0, 0)], n, "train_blanc", seuil=30).T(repere((c * xm, s0, 0), UZ, UX)), cylindre((c * xm, s0, z), (c * xm, s0, w0), q, .0)))
+    ox = (oeil[0] + oeil[1]) / 2; f = union(f, cylindre((oeil[0], L, 0), (oeil[1], L, 0), R_OEIL, .03), r=.06)
+    a, b = oeil[0] - .005, oeil[1] - .05; f = moins(f, prisme([(-1.3, L - .79), (a - .012, L - .79), (a - .012, 7), (-1.3, 7)], np.eye(4), .285, 1.6, .05), r=.03)                       # bout de la nervure abattu a plat devant la rondelle [P]
+    c = enveloppe([(a + .15, L - .42, .15), (b - .15, L - .42, .15), (b - .23, L - .78, .17), (a + .175, L - .785, .165)], 20); f = union(f, prisme(c, np.eye(4), plaque[0], 0, .04), r=.03); z, z1 = wc + AME - .02, plaque[1]                      # plaque plate sous l'oeil, en relief sur les deux faces, plus etroite et plus ronde du bas [P]
+    plaques.append((colonne(c, [(z, 0), (z1 - .034, 0), (z1 - .010, .010), (z1, .034)], ["train_blanc"] * 3), prisme(c, np.eye(4), z, z1, .034)))
+    if pave_:
+        c, z = rect(1.04, .68, .08, -.485, 2.235, 45), wc + AME - .012; plaques.append((colonne(c, [(z, 0), (PAVE, .062)], ["train_blanc"]), prisme(c, np.eye(4), z, PAVE, 0, 1.0)))                                       # pave de la marque de forge, bords en pente douce [P]
+    f = moins(f, inter(cylindre((oeil[0] - .17, L, 0), (oeil[0], L, 0), .60, 0), plan((oeil[0] - .015, L - .60, 0), norme((-1.0, -.3, 0)))), r=.012)      # coin ouvert entre le bout de la nervure et l'oeil, rempli de mastic [P]
+    for a, b, q in ((-3.0, oeil[0] - .07, .505), (oeil[1], 3.0, .60)):                                  # degagement autour des rondelles, des joints du genou et de l'oeil de l'autre branche
+        f = moins(f, cylindre((a, L, 0), (b, L, 0), q, 0), r=.015)
+    f = moins(f, cylindre((-3, 0, 0), (3, 0, 0), ra + .012, 0), cylindre((-3, L, 0), (3, L, 0), .30, 0))
+    if trou:
+        f = moins(f, cylindre((TROU[0], TROU[1], -1), (TROU[0], TROU[1], 1), .098, 0), r=.01)
+    return f, ceinture, plaques
+
+
+PAVE = WC + AME + .05                             # dessus du pave qui porte la marque de forge
+
+
+def ceinture(C, haut=False):
+    """Plaque de la ceinture de bavure, qui depasse des flancs de 0,022 : piece et champ."""
+    S, c, e = (np.diag([-1.0, 1, -1, 1]), -WCH, EPH) if haut else (np.eye(4), WC, EP); return extrusion(C, c - e, c + e, [cercle(*TROU, .115, 12)], "train_blanc").T(S), prisme(C, S, c - e, c + e, 0)
+
+
+def dresse(f):
+    """Faces des pieds usinees planes autour des axes, dehors et dedans."""
+    return lambda P: np.maximum(np.maximum(f(P), np.abs(P[:, 0]) - X_FACE - .07 * np.maximum(P[:, 1] - .52, 0)), X_PIED[0] - .004 - np.abs(P[:, 0]) - 1.5 * np.maximum(P[:, 1] - .50, 0))
+
+
+def champ_bas():
+    f, C, q = forge(LB, OEIL_B, -.035, -.93, *E_BAS, WC, EP, (-.345, .50), trou=True, pave_=True); return dresse(f), [ceinture(C)] + q
+
+
+
+
+def champ_haut():
+    m, C, q = forge(LH, (-OEIL_H[1], -OEIL_H[0]), -.01, -.88, *E_HAUT, -WCH, EPH, (-.475, .445), (.552, .64, -.045, -.07), R_AXE, trou=True, haut=True); S = np.diag([-1.0, 1, -1, 1]); f = lambda P: m(P * [-1.0, 1.0, -1.0])                 # demi-tour autour de s : grandes pastilles dessus
+    o = inter(prisme(enveloppe([(0, 0, .595), (.44, .83, .30)], 40), PYZ, 1.47, X_PIED[1], .035), plan((0, 0, 0), (0, 0, -1)))              # oreille percee, dans le prolongement du pied gauche seulement [P]
+    f = union(f, o, r=.20); f = moins(f, cylindre((1, .43, .82), (3, .43, .82), .115, 0), r=.012); f = moins(f, cylindre((-3, 0, 0), (3, 0, 0), R_AXE + .012, 0))
+
+    def rainure(P):                                                                                                                    # gorge derriere l'oeil : la tresse y tourne autour du boulon quand le genou se ferme [E]
+        x, s, w = P.T; u = LH - s; return np.maximum(np.maximum(np.abs(x - X_TRESSE) - .085, np.abs(np.hypot(u, w) - .584) - .050), -(w * .809 + u * .588))
+    return dresse(moins(f, rainure, r=.012)), [ceinture(C, True)] + [(a.T(S), place(b, S)) for a, b in q]
+
+
+def compas(haut):
+    f, q = champ_haut() if haut else champ_bas(); L, w = (LH, -1) if haut else (LB, 1); k = w * .33 / 1.33; soin = [((-w * abs(TROU[0]), TROU[1], 0), .16), ((-w * .80, L - .66, w * .20), .34)] + ([((1.68, .43, .85), .36), ((X_TRESSE, LH - .45, .15), .22)] if haut else [((1.27, 1.41, .36), .26), ((-1.30, 1.38, .36), .26)])
+    return coulee([(f, (-1.97, -.78, -.80), (1.97, L + .58, 1.22 if haut else .60), 3260 if haut else 3120)], "BAS_COMPAS_HAUT" if haut else "BAS_COMPAS_BAS", M=K.T2H @ (MH if haut else MB), plaques=q, soin=soin, biais=[[1, k, 0], [0, 1 / 1.33, 0], [0, 0, 1]])
+
+
+# ================================================================== 6. boulons des compas
+def axe_pivot(y, z, ra, x0, x1, xi, rj, off, rc, pas, bord):
+    """Axe creux d'un pivot : bouts a deux diametres, graisseur au fond du trou gauche [E], mastic au ras de la face ; entre les pieds et la piece centrale (demi-largeur xi), rondelle d'acier entre deux cordons noirs (rayon rj, decales de off).
+    ra : rayon de l'axe ; rc : rayon du mastic ; pas : profondeur du premier diametre ; bord : (retrait, rayon) de l'arete du mastic au bout de l'axe. Releve sur la photo de cote la plus nette."""
+    m, a, n = "mastic_noir", "acier_nu", "acier_phosphate"; ri = ra - .09; t = .212
+    p = revx([(x0 + .5, 0), (x0 + .5, t), (x0 + pas, t), (x0 + pas, ri - .008), (x0, ri), (x0, ra - .025), (x0 + .025, ra), (x1 - .025, ra), (x1, ra - .025), (x1, ri), (x1 - pas, ri - .008), (x1 - pas, t), (x1 - .5, t), (x1 - .5, 0)], y, z, 20, a, fins=[n, n] + [a] * 9 + [n, n])
+    p = p + graisseur((x1 - .51, y, z), UX); b0, b1 = xi + .008, X_PIED[0] - .008; d = b1 - b0
+    P = [(b0, ra + .01), (b0, rj), (b0 + .34 * d, rj - .026), (b0 + .66 * d, rj - .026), (b1, rj - .004), (b1, ra + .01)]
+    for c in (1, -1):
+        j = revx([(c * u, q) for u, q in P][::c], y, z, 20, m, ferme=True, fins=[m, m, a, m, m, m]); e = j.v - [0, y, z]; R = np.hypot(e[:, 1], e[:, 2]); h = R > ra + .04; w = 1 + np.where(h, .014 * _onde(j.v, 9.0, c + y), 0)
+        j.v = np.stack([j.v[:, 0], y + e[:, 1] * w + h * off[0], z + e[:, 2] * w + h * off[1]], 1); p = p + j
+        u1 = max(X_FACE + .008, (x1 if c > 0 else -x0) + bord[0]); p = p + revx([(c * u, q) for u, q in ((X_FACE - .018, rc), (X_FACE + .006, rc - .003), (u1, bord[1]), (u1, bord[1] - .02))][::c], y, z, 24, m, ferme=True)
+    return p
+
+
+def boulon_haut(): return axe_pivot(YH, ZH, R_AXE, -X_FACE - .012, 1.985, 1.05, .67, (0, 0), .50, .10, (-.03, R_AXE + .004))
+
+
+def boulon_bas(): return axe_pivot(YB, ZB, R_AXE_B, -X_FACE - .012, 1.97, 1.10, .60, (.078, -.045), .425, .04, (.004, R_AXE_B - .012))
+
+
+def ecrou6(plat, h, fin, n=6):
+    """Six pans plein, ferme, arete haute cassee."""
+    R = plat / math.sqrt(3); return colonne([polaire(R, 60 * i) for i in range(n)], [(0, 0), (h - .04, 0), (h, .04)], [fin] * 2)
+
+
+def boulon_genou():
+    """Boulon commun : tete ronde a droite, bague entre les deux yeux, rondelles et ecrou a gauche sous le mastic."""
+    p = revx([(-.86, 0), (-.86, .40), (-.835, .43), (-.745, .43), (-.745, .475), (-.695, .475), (-.695, .28), (.645, .28), (.645, .455), (.722, .455), (.728, .435), (.737, .435), (.743, .455), (.82, .455), (.82, .29), (.98, .27), (.98, 0)], YG, ZG, 26, "acier_nu", seuil=20)
+    return p + revx([(-.088, .285), (-.088, .475), (.022, .475), (.022, .285)], YG, ZG, 26, "acier_nu", ferme=True)
+
+
+# ================================================================== 7. demi-fourche
+XB = K.FOURCHE["bras_x"] + .19; RB = K.FOURCHE["bras_d"] / 2 + .015; X0M, X1M = K.MOYEU["entretoise_x"][0] + .03, K.FOURCHE["bout_x"]; R_MOYEU = 1.025      # moyeu long de 2,68 : ses deux bouts affleurent le rebord de jante et la fourche [P]
+BOULON_AR = (0.0, 8.92)                           # boulon a l'arriere de la tete [P] [V]
+FENETRE = [(-.533, 8.750), (.553, 8.750), (.553, 9.290), (-.533, 9.290)], [.115, .215, .235, .100], 2.900      # poche avant de la tete : coins, rayons, fond ; contour releve a la camera de face [P], profondeur [E]
+
+
+def ligne_bras(n=16):
+    """Ligne moyenne du bras, du centre de la tete au moyeu, et ses rayons."""
+    A = np.array([(0, 8.86, 0), (1.15, 8.86, 0), (1.50, 8.875, 0), (1.90, 8.90, 0), (2.44, 8.80, 0), (3.06, 8.48, .0), (3.46, 8.09, .01), (3.70, 7.69, .02), (3.86, 7.23, .03), (XB - .02, 6.75, .045), (XB, 6.2, .07), (XB, 5.0, .14), (XB, 3.4, .21), (XB, 1.7, .27), (XB, .75, ZE)]); r = [1.0, 1.0, 1.0, 1.0, .985, .955, .945, .94, .94, .935, .935, RB, RB, RB, RB]
+    P = souple(A, .22); L0, L = longueur(A), longueur(P); return P, np.interp(L / L[-1], L0 / L0[-1], r)
+
+
+def champ_fourche():
+    """Corps moule de la demi-fourche ; percages et poches rondes sont retires ensuite, exacts."""
+    tete = inter(cylindre((0, Y0F, 0), (0, Y1F + 1, 0), R_TETE, .06), cylindre((0, Y0F - 1, 0), (0, Y1F, 0), R_TETE + .001, .20)); a = np.radians(np.arange(100, -1, -14)); y0 = 8.258                        # dessous du nez : plan usine puis arrondi du barillet [P]
+    nez = adouci([(Y1F - .02, .4), (Y1F - .04, .95), (9.64, 2.42), (9.36, 2.95)] + [(YB - (YB - y0) * math.cos(t), ZB + .63 * math.sin(t)) for t in a] + [(y0, 2.40), (y0, .4)], [0, .3, .32, .35] + [0] * (len(a) + 2), 12)
+    bec = prisme(enveloppe([(0, 0, R_TETE - .01), (1.43, 0, .24)], 44), AXEY, Y0F, Y0F + .40, .06)                                       # la face du dessous finit en pointe sous le bras [P]
+    t2, nz = union(tete, bec, r=.03), prisme(nez, PYZ, -1.10, 1.10, .04)
+
+    def f(Q):                                                                                                                          # le nez : petit conge sur ses flancs, raccord vif sous le croissant [P]
+        a, b = t2(Q), nz(Q); q = .045 * np.clip((Q[:, 1] - 8.30) / .12, 0, 1); return np.maximum(q, np.minimum(a, b)) - np.hypot(np.maximum(q - a, 0), np.maximum(q - b, 0))
+    P, r = ligne_bras(); g, bras = f, boudin(P, r)
+
+    def f(Q):                                                                                                                          # raccord du bras : vallee nette devant, large conge derriere et dessus [P]
+        a, b = g(Q), bras(Q); q = np.interp(.82 * -Q[:, 2] + .57 * (Q[:, 1] - 8.9), [-.35, .45], [.12, .40]); u = np.maximum(q, np.minimum(a, b)) - np.hypot(np.maximum(q - a, 0), np.maximum(q - b, 0)); return np.maximum(u, Q[:, 1] - Y1F)        # rase au plan du dessus
+    evase = capsule((XB, 3.6, .20), (XB + .08, .85, ZE), RB - .02, .97)                                                                   # le bras s'elargit vers l'exterieur au-dessus du moyeu
+    evase = inter(evase, plan((0, 0, ZE + .925), (0, 0, 1)), r=.0); f = union(f, evase, r=.0)
+    f = union(f, cylindre((X0M, YE, ZE), (X1M + .3, YE, ZE), R_MOYEU, .03), r=.52)
+    f = union(f, pave(repere((3.01, YE - .03, ZE + .84), UZ, UX), 1.22, .65, .42, .03), r=.015)                                          # meplat en relief, deux lignes de texte
+    f = moins(f, plan((X1M, 0, 0), (-1, 0, 0)), r=.035)                                                                                 # face usinee du bout
+    f = moins(f, inter(plan((X0M, 0, 0), (1, 0, 0)), plan((0, 1.36, 0), (0, 1, 0))), r=.025)
+    x, y = BOULON_AR; c = [(.285 * math.cos(t) - x, y + .285 * math.sin(t)) for t in np.radians(np.arange(-105, 91, 15))]; a = adouci(c + [(-x - .20, y + .272), (-x - .41, y + .03), (-x - .17, y - .245)], [0] * len(c) + [.05, .09, .06], 15)
+    creux = inter(prisme(a, repere(O, (0, 0, -1.0), (-1.0, 0, 0)), 1.24, 3, .04), plan((x + .10, y, -1.24), norme((.579, 0, .816))), r=.03)      # logement de l'ecrou arriere : rond, ouvert en pente du cote du bras [P]
+    return moins(f, creux)
+
+
+def croissant():
+    """Portee plate en croissant sous le nez de la tete, a peine en relief, entre la paroi et l'arrondi du barillet [P] : piece et champ."""
+    c = [(1.095 * math.cos(t), 1.28 + 1.095 * math.sin(t)) for t in np.radians(np.linspace(-14, 194, 27))]; M = np.array([[1.0, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]]); return colonne(c, [(-8.36, 0), (-8.241, 0), (-8.235, .006)], ["train_blanc"] * 2).T(M), prisme(c, M, -8.36, -8.235, 0)
+
+
+def fourche():
+    g = champ_fourche(); c, rc, zf = FENETRE; c = adouci(c, rc, 15); ra = K.MOYEU["axe_r"] + .015; AXEX = repere((0, YE, ZE), UX, UY); fond = prisme(rentre(c, .01), np.eye(4), zf - .02, zf + .015, 0)
+    outils = [poche(c, np.eye(4), zf, g, .02, .045),                                                                                    # fenetre du boulon de tete
+              foret([(Y0F - .3, 0), (Y0F - .3, 1.05), (Y0F + .10, 1.05), (Y0F + .10, 0)], AXEY, 32),                                       # dessous ouvert, bord noye sous l'anneau noir
+              foret([(Y1F - .07, 0), (Y1F - .07, 1.335), (Y1F - .035, 1.335), (Y1F + .30, 1.67), (Y1F + .30, 0)], AXEY, 44),                 # lamage ou se loge le joint racleur en butee
+              foret([(X0M - .3, 0), (X0M - .3, ra + .32), (X0M + .02, ra), (X1M - .02, ra), (X1M + .3, ra + .32), (X1M + .3, 0)], AXEX, 26),          # alesage de l'essieu
+              poche([(4.47 + .425 * math.cos(t), YE + .04 + .425 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 26, endpoint=False)], np.eye(4), ZE + .965, g, .015, .02)]      # lamage du boulon d'essieu
+    return coulee([(g, (-1.613, YE - R_MOYEU - .037, -1.587), (X1M + .02, Y1F + .05, 3.18), 4500)], "BAS_FOURCHE", pas=.05, plaques=[croissant()], outils=outils, force=.012, zones=[(fond, "soute_blanc")], soin=[((.06, 8.92, -1.45), .50)], angle=72)
+
+
+def boulon_tete():
+    """Boulon traversant de la tete : ecrou et rondelle dans le creux arriere."""
+    x, y = BOULON_AR; M = repere((x, y, -1.24), (0, 0, -1.0), UX)
+    fil = cable([(x + .17, y + .05, -1.40), (x + .30, y + .02, -1.47), (x + .38, y - .03, -1.38)], .016, 5, "inox", .1)
+    return tige(-.02, .05, .27, 20, "acier_nu").T(M) + ecrou6(.40, .17, "acier_phosphate").T(M @ tra(0, 0, .045) @ rot("Z", 12)) + tige(.2, .345, .10, 10, "acier_nu").T(M) + fil
+
+
+# ================================================================== 8. essieu
+def essieu():
+    """Essieu tubulaire fixe."""
+    r = K.MOYEU["axe_r"]; a, b = K.MOYEU["axe_x"]
+    return revx([(a + .10, .47), (a + .10, r - .03), (a + .13, r), (b - .10, r), (b - .07, r - .03), (b - .07, .50), (b - .10, .47)], YE, ZE, 26, "acier_nu", ferme=True)
+
+
+def entretoise():
+    """Entretoise doree : collerette contre le moyeu de la fourche, fut contre le roulement [P] piece demontee, raccourcie a la place laissee par la roue."""
+    e = X0M - .015; ri = K.MOYEU["axe_r"] + .012
+    return revx([(1.895, ri), (1.895, .70), (1.955, .71), (1.99, .76), (e - .15, .955), (e - .135, .985), (e - .02, .985), (e, .965), (e, ri)], YE, ZE, 20, "or_verin", ferme=True)
+
+
+def ecrou_essieu():
+    """Ecrou d'aluminium en coupelle, deux crans, vis de blocage dans l'un d'eux [P] piece demontee ; memes cercles sur N961PG vu de droite."""
+    a = K.MOYEU["axe_x"][0]; ri = K.MOYEU["axe_r"] + .012; t0 = .6
+    o = objet(revx([(-1.925, ri), (-1.925, .85), (-2.06, .85), (-2.075, .82), (-2.09, .975), (-2.105, .99), (a + .02, .99), (a, .97), (a, .88), (a + .21, .87), (a + .21, .70), (a + .17, .69), (a + .17, ri)], YE, ZE, 26, "alu_brut", ferme=True).T(K.T2H), "BAS_ECROU_ESSIEU")
+    R = [K.T2H @ repere((0, YE, ZE), (0, math.sin(t), math.cos(t)), UX) for t in (t0, t0 + math.pi)]
+    T = [objet(boite((a - .1, a + .19), (-.15, .15), (.80, 1.1), "alu_brut").T(m), "c%d" % i) for i, m in enumerate(R)]; booleen(o, T); jette(*T)
+    v = objet((tige(.80, .955, .075, 10, "visserie") + ecrou6(.20, .05, "visserie").T(tra(0, 0, .945))).T(R[0] @ tra(a + .10, 0, 0)), "v"); booleen(o, [v], "UNION"); jette(v); nettoie(o); deplie(o); return o
+
+
+def boulon_essieu():
+    """Boulon qui retient l'essieu, a l'avant du moyeu, noye sous un dome de mastic sombre."""
+    M = repere((4.47, YE + .04, ZE + .90), UZ, UX); f = inter(cylindre((0, 0, 0), (0, 0, .42), .41, .02), boule((0, 0, -.60), 1.01), r=.06)
+    return coulee([(bosse(f, .010, 6.0, 1.0), (-.50, -.50, -.05), (.50, .50, .48), 380)], "BAS_BOULON_ESSIEU", "mastic_noir", K.T2H @ M, .035, nettes=False)
+
+
+# ================================================================== mastic noir
+def mastic_collier():
+    """Mastic noir du groupe tournant : dome plisse sur le boulon de l'index, cordons des deux fentes."""
+    e = lambda P: (np.linalg.norm((P - [0.01, 13.735, 3.09]) / [.365, .295, .33], axis=1) - 1) * .30
+    dome = bosse(bosse(inter(e, plan((0, 0, 2.98), (0, 0, -1)), r=.02), .020, 7.5, .7), .011, 17.0, 1.7); L = [dome]
+    for c in (1, -1): L.append(bosse(pave(repere((c * .395, 13.45, 2.985), UZ, UX), .235, 1.16, .13, .03), .012, 11.0, 1.1 + c))
+    return coulee([(union(*L, r=.03), (-.62, 12.6, 2.8), (.62, 14.4, 3.5), 900)], "BAS_MASTIC_COLLIER", "mastic_noir", pas=.03, nettes=False)
+
+
+def mastic_genou():
+    """Mastic noir du genou : cone bossele sur l'ecrou, cordons entre les yeux et les rondelles."""
+    y, z = YG, ZG
+    droit = tourne([(.795, 0), (.795, .415), (.87, .415), (1.0, .39), (1.13, .335), (1.25, .26), (1.34, .17), (1.395, .085), (1.41, 0)], repere((0, y, z), UX, UY), .0); d = .62; cone = lambda P: droit(P + np.stack([0 * P[:, 0], .09 * np.clip((P[:, 0] - .87) / .5, 0, 1) ** 1.5, 0 * P[:, 0]], 1))      # le bout pique du nez [P]
+    L = [(bosse(bosse(cone, .020, 6.5, 1.9), .009, 15.0, .6), (.72, y - d, z - d), (1.47, y + d, z + d), 560)]
+    for a, b, q, g, m in ((-.722, -.615, .578, .2, 216), (-.135, -.074, .572, .9, 148), (.006, .060, .572, 1.6, 148), (.566, .664, .572, 2.4, 176)):
+        L.append((moins(bosse(cylindre((a, y, z), (b, y, z), q, .012), .014, 8.0, g), cylindre((-3, y, z), (3, y, z), .42, 0)), (a - .06, y - d, z - d), (b + .06, y + d, z + d), m))
+    return coulee(L, "BAS_MASTIC_GENOU", "mastic_noir", pas=.025, nettes=False)
+
+
+def mastic_tete():
+    """Mastic noir du groupe coulissant : boulon noye dans la fenetre de la tete, anneau du dessous autour du fond clair, coulure du nez, cordon du dessus autour du tube."""
+    e = inter(lambda P: (np.linalg.norm((P - [.012, 9.015, 3.06]) / [.338, .315, .33], axis=1) - 1) * .29, plan((0, 8.722, 0), (0, -1.0, .0)), plan((0, 0, 2.89), (0, 0, -1.0)), r=.05)               # arase au bas de la fenetre [P]
+    dome = bosse(union(e, cylindre((.012, 9.0, 2.885), (.012, 9.0, 3.05), .24, .0), r=.04), .014, 7.0, .5); dome = bosse(dome, .005, 16.0, 2.9); cos = bosse(union(boule((.15, 9.44, 2.985), .135), boule((-.05, 9.45, 2.98), .105), r=.03), .022, 14.0, .9)
+    an = bosse(bosse(tourne([(Y0F + .02, .82), (Y0F - .012, .75), (Y0F + .0, .65), (Y0F + .05, .555), (Y0F + .09, .545), (Y0F + .09, 1.04), (Y0F + .02, 1.04), (Y0F + .012, 1.075), (Y0F - .008, 1.055), (Y0F - .016, .95)], AXEY, .0), .012, 7.0, 1.2), .007, 15.0, .5)
+    goutte = bosse(boudin([(1.10, 8.55, 3.00), (1.11, 8.38, 2.87), (1.10, 8.255, 2.69)], [.032, .040, .050]), .010, 14.0, .2); fil = boudin([(-1.105, 8.56, 3.00), (-1.115, 8.42, 2.905), (-1.112, 8.31, 2.79)], [.030, .028, .024])
+    cordon = bosse(tourne([(Y1F - .10, RT + .006), (Y1F - .10, 1.045), (Y1F - .066, 1.03), (Y1F - .046, .98), (Y1F - .046, RT + .006)], AXEY, .0), .004, 6.0, .4)
+    return coulee([(union(dome, cos, r=.02), (-.45, 8.55, 2.8), (.5, 9.6, 3.5), 560), (an, (-1.1, Y0F - .06, -1.1), (1.1, Y0F + .15, 1.1), 420), (goutte, (1.0, 8.15, 2.55), (1.2, 8.65, 3.1), 64), (fil, (-1.2, 8.2, 2.6), (-1.0, 8.65, 3.1), 40), (cordon, (-1.1, Y1F - .2, -1.1), (1.1, Y1F, 1.1), 220)], "BAS_MASTIC_TETE", "mastic_noir", pas=.03, nettes=False)
+
+
+# ================================================================== 9. tresse de masse
+def tresse(points, l=.12, e=.045, tol=.010, n=6, k=None):
+    """Tresse plate etamee : section aplatie le long d'une courbe lisse, grand axe suivant X au depart ; les points qui n'apportent rien sont retires. k : grossissement a chaque point donne. Milieu clair, lisieres sombres [P]."""
+    P = souple(points, .10); garde = [0, len(P) - 1]; pile = [(0, len(P) - 1)]
+    while pile:
+        a, b = pile.pop()
+        if b - a < 2: continue
+        t = norme(P[b] - P[a]); q = P[a + 1:b] - P[a]; d = np.linalg.norm(q - np.outer(q @ t, t), axis=1); i = int(d.argmax())
+        if d[i] > tol: garde.append(a + 1 + i); pile += [(a, a + 1 + i), (a + 1 + i, b)]
+    garde = sorted(garde); a, b = longueur(np.array(points, float)), longueur(P); p = balaye(P[garde], 1.0 if k is None else np.interp(b[garde] / b[-1], a / a[-1], k), n, TRESSE, aplat=(l / 2, e / 2, UX))
+    p.m = [m if len(f) == 4 and i % n in (1, 4) else LISIERE for i, (f, m) in enumerate(zip(p.f, p.m))]; return p
+
+
+def arc_t(c, q, a0, a1, x, n):
+    """Arc autour d'un pivot c = (Y, Z) de la jambe ; angles au-dessus de l'horizontale, vers l'avant."""
+    return [(x, c[0] + q * math.sin(a), c[1] + q * math.cos(a)) for a in np.radians(np.linspace(a0, a1, n))]
+
+
+def cosse(p, u, n, l=.42, d=.10, fin=COSSE, lf=.165, hf=.185, creux=((-.035, 0, .030, .105), (.035, 0, .030, .105))):
+    """Cosse sertie : anneau autour du boulon p, fut serti suivant u, large de lf et haut de hf, posee sur un plan de normale n ; creux : empreintes sombres du fut (x, y, largeur, hauteur) [P]."""
+    M = repere(p, n, u); c = l * .55 + .12; q = extrusion(enveloppe([(0, 0, .15), (l * .55, 0, .07)], 16), 0, .035, [cercle(0, 0, d, 12)], fin)
+    s = colonne(rect(hf, lf, .025, c, 0, 45), [(-.012, .01), (.0, 0), (.078, 0), (.098, .024)], [fin] * 3)
+    return (q + s + somme([boite((c + y - h / 2, c + y + h / 2), (x - w / 2, x + w / 2), (.09, .1005), LISIERE) for x, y, w, h in creux])).T(M)
+
+
+def arc_n(c, q, a0, a1, x, n):
+    """Comme arc_t, avec la normale de chaque point."""
+    return [((x, c[0] + q * math.sin(a), c[1] + q * math.cos(a)), (0, math.sin(a), math.cos(a))) for a in np.radians(np.linspace(a0, a1, n))]
+
+
+def torons(A, l, e=.045):
+    """Tresse vue de pres, a la sortie d'une cosse : trois torons clairs separes par des creux sombres [P]. A : [(point, normale)] ; l : largeurs."""
+    S = [(.5, 0), (.43, .5), (.21, .5), (.14, .05), (.075, .5), (-.09, .5), (-.155, .05), (-.225, .5), (-.43, .5), (-.5, 0), (-.41, -.5), (.41, -.5)]; c, o = TRESSE, LISIERE
+    return ruban([a for a, _ in A], [n for _, n in A], l, e, [o, c, o, o, c, o, o, c, o, o, c, o], .12, S)
+
+
+# La tresse est faite de quatre morceaux rigides, un par groupe. Autour de chaque pivot et du genou, deux morceaux voisins suivent le meme arc, centre sur l'axe : elle reste continue sur toute la course.
+def tresse_collier():
+    """Depart de la tresse : cosse sous l'ecrou noye de l'index, puis arc devant la patte, centre sur le pivot superieur."""
+    return revolution([(0, 0), (0, .16), (.09, .16), (.11, .14), (.11, 0)], 14, "acier_phosphate").T(repere((0, 13.44, 3.02), UZ, UX)) + cosse((0, 13.60, 3.12), (0, -1.0, 0), UZ) + torons([((.0, 13.30, 3.163), UZ), ((.0, 13.155, 3.166), UZ)] + arc_n((YH, ZH), 1.07, -14, -62, .02, 7), [.115, .125, .15, .175, .19, .19, .19, .19, .19])
+
+
+def ph(x, s, w): return tuple((MH @ np.array([x, s, w, 1.0]))[:3])
+def pb(x, s, w): return tuple((MB @ np.array([x, s, w, 1.0]))[:3])
+
+
+def _oeil(L, x, f, q=.55, bas=False):
+    """Point de la tresse autour du genou, a l'angle f (degres) mesure depuis la branche, du cote de l'autre branche."""
+    a = math.radians(f); return pb(x, L - q * math.cos(a), -q * math.sin(a)) if bas else ph(x, L - q * math.cos(a), q * math.sin(a))
+
+
+def tresse_haut():
+    """Tresse sous le compas superieur : arc du pivot, ventre, collier translucide du bras gauche, puis retour en biais derriere le genou."""
+    a = [ph(.04, 1.085 * math.cos(t), 1.085 * math.sin(t)) for t in np.radians(np.linspace(0, 44, 6))]
+    return tresse(a + [ph(.06, .78, .87), ph(.08, .88, .96), ph(.09, 1.05, 1.0), ph(.14, 1.35, .98), ph(.24, 1.70, .84), ph(.40, 2.05, .66), ph(.62, 2.42, .43), ph(.80, 2.75, .31), ph(.92, 3.03, .265), ph(.86, 3.30, .24), ph(.72, 3.56, .22), ph(.56, 3.83, .26), ph(.44, 4.04, .38), ph(.36, 4.24, .51), ph(X_TRESSE, 4.50, .522), ph(X_TRESSE, 4.76, .522)] + [_oeil(LH, X_TRESSE, f, .565) for f in (60, 67)], e=.036, k=[1.5] * 6 + [1.4, 1.35, 1.3, 1.2, 1.1] + [1.0] * 13)
+
+
+def tresse_bas():
+    """Suite de la tresse : du genou elle descend en biais derriere le compas inferieur jusqu'au collier du bord droit, puis forme une boucle gainee de noir et revient devant la tete de fourche, en arc autour du pivot inferieur."""
+    x = X_TRESSE; a = np.radians([56, 40, 24, 8, -8, -22, -34]); A = [((x, LB - .5535 * math.cos(t), -.5535 * math.sin(t)), (0, -math.cos(t), -math.sin(t))) for t in a]                       # arc autour du genou
+    A += [((x, LB - u, w), n) for x, u, w, n in ((.32, .585, .285, (0, -.924, .377)), (.207, .705, .25, (0, -.998, .003)), (.085, .845, .195, (0, -.913, -.404)), (-.010, .970, .137, (0, -.695, -.716)),
+        (-.018, 1.07, .050, (-.75, -.45, -.48)), (-.030, 1.20, -.07, (-1, -.1, -.1)), (-.045, 1.32, -.16, (-1, 0, 0)), (-.062, 1.42, -.215, (-1, 0, 0)), (-.112, 1.55, -.258, (-.7, 0, .7)), (-.22, 1.64, -.303, (0, 0, 1)), (-.30, 1.68, -.30, (0, 0, 1)), (-.38, 1.70, -.262, (0, 0, 1)))]      # vue par la tranche au bas de l'oeil, de face au bord du col [P], puis glissee le long du col, passe derriere lui
+    R = MB[:3, :3]
+    G = [pb(*q) for q in ((-.33, 3.77, -.285), (-.46, 3.60, -.218), (-.66, 3.36, -.203), (-.86, 3.16, -.228), (-1.04, 3.03, -.315), (-1.22, 2.93, -.372), (-1.385, 2.80, -.375), (-1.46, 2.64, -.372), (-1.43, 2.46, -.385), (-1.30, 2.27, -.46), (-1.12, 2.08, -.62), (-.93, 1.90, -.84), (-.76, 1.72, -1.04), (-.62, 1.55, -1.19), (-.49, 1.40, -1.27))]
+    F = [pb(*q) for q in ((-.55, 1.47, -1.235), (-.41, 1.31, -1.285), (-.30, 1.15, -1.25), (-.21, .97, -1.18), (-.13, .80, -1.11), (-.07, .685, -1.01), (-.03, .635, -.895))] + [pb(x_, 1.018 * math.cos(t), -1.018 * math.sin(t)) for x_, t in zip(np.linspace(0, .03, 5), np.radians(np.linspace(50.3, 22.3, 5)))]
+    l = [.11] * 7 + [.105, .12, .135, .14, .13] + [.11] * 7; c, o = TRESSE, LISIERE; q = ruban([pb(*q) for q, _ in A], [R @ np.array(n, float) for _, n in A], l, .032, [o, c, o, o, c, o], .10, [(.5, 0), (.27, .5), (-.27, .5), (-.5, 0), (-.27, -.5), (.27, -.5)], 11)
+    return q + tresse(F, e=.036) + balaye(allege(souple(G, .10), 9, .5), .092, 8, "caoutchouc_noir")
+
+
+def tresse_tete():
+    """Arrivee de la tresse : seconde cosse, sur l'ecrou noye dans la fenetre de la tete, et arc centre sur le pivot inferieur."""
+    return cosse((.03, 9.06, 3.09), (0, 1.0, -.10), (0, .10, 1.0), lf=.19, hf=.24, creux=((0, .055, .115, .07),)) + torons([((.03, 9.36, 3.105), (0, .1, 1.0)), ((.03, 9.532, 3.088), (0, .1, 1.0))] + arc_n((YB, ZB), 1.0, 50, 86, .03, 6), [.12] * 8)
+
+
+# ================================================================== 10. petites pieces : colliers translucides, graisseurs, freinage
+def graisseur(p, d, fin="cadmium_jaune"):
+    """Graisseur droit."""
+    return revolution([(0, 0), (0, .115), (.05, .115), (.05, .075), (.12, .075), (.14, .055), (.17, .06), (.20, .045), (.215, 0)], 8, fin, seuil=25).T(repere(p, d))
+
+
+def ruban(P, N, l, e, fins, pas=.17, S=None, ang=None):
+    """Ruban souple : points de sa ligne moyenne et normales de la surface qui le porte ; largeur l et epaisseur e, fixes ou donnees a chaque point ; S : section (u, v) pour une largeur et une epaisseur de 1 ; fins : une finition, ou une par cote ;
+    ang : retire les points ou il tourne de moins de ang degres."""
+    S = S or [(.5, -.10), (.40, .5), (-.40, .5), (-.5, -.10), (-.42, -.5), (.42, -.5)]; P, N = np.array(P, float), np.array(N, float); Q = souple(P, pas); Q = Q if ang is None else allege(Q, ang, .32)
+    a, b = longueur(P), longueur(Q); t = lambda y: np.interp(b / b[-1], a / a[-1], np.broadcast_to(np.asarray(y, float), len(P))); N = np.stack([t(N[:, i]) for i in range(3)], 1); l, e = t(l), t(e)
+    T = np.gradient(Q, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N -= (N * T).sum(1)[:, None] * T; N /= np.linalg.norm(N, axis=1)[:, None]; U = np.cross(N, T); V = [q + u * l[i] * U[i] + v * e[i] * N[i] for i, q in enumerate(Q) for u, v in S]; m, n = len(S), len(Q)
+    s = [(u * l.mean(), v * e.mean()) for u, v in S]; arc = np.r_[0, np.cumsum([math.dist(s[i], s[(i + 1) % m]) for i in range(m)])]; fins = [fins] * m if isinstance(fins, str) else fins; F, UV, M = [], [], []
+    for k in range(n - 1):
+        for i in range(m):
+            j = (i + 1) % m; F.append((k * m + i, k * m + j, (k + 1) * m + j, (k + 1) * m + i)); UV.append([(arc[i], b[k]), (arc[i + 1], b[k]), (arc[i + 1], b[k + 1]), (arc[i], b[k + 1])]); M.append(fins[i])
+    for k, sens in ((0, -1), (n - 1, 1)):
+        F.append(tuple(k * m + i for i in range(m))[::sens]); UV.append([(20 + 5 * k + s[i % m][0], s[i % m][1]) for i in F[-1]]); M.append(fins[0])
+    return Piece().ajoute([tuple(v) for v in V], F, UV, M)
+
+
+def pose(champ, L, e):
+    """Trajet d'une bande serree autour d'un forgeage : [(point, normale)] ; normale None : point ramene sur la surface, une demi-epaisseur au-dessus."""
+    A = []
+    for q, n in L:
+        q = np.array(q, float)
+        if n is None: P = fd._projette(champ, q[None], 14, .05); n = fd.gradient(champ, P, .03)[0]; q = P[0] + n * (e / 2 + .003)
+        A.append((q, norme(n)))
+    return A
+
+
+def bord(s, haut=False):
+    """|x| du bord exterieur du bras oblique, a l'abscisse s."""
+    g = -.88 if haut else -.93; return -(g + (g + 1.885) / 2.95 * (s - 4.42))
+
+
+def colliers_haut():
+    """Collier translucide du compas superieur : il sort du trou de l'ame, passe sur le bras gauche et serre la tresse contre l'ame ; grosse tete ronde a l'exterieur [P]."""
+    c, C = champ_haut(); c = union(c, C[0][1]); x = bord(3.22, True); xs, ys = -TROU[0], TROU[1]
+    A = pose(c, [((xs, ys, .05), (-1, 0, 0)), ((xs + .035, ys + .012, -.10), (-.6, .3, -.8)), ((.78, 3.02, -.255), (-.35, .5, -.8)), ((.97, 3.10, -.335), (-.1, .5, -.85)), ((1.12, 3.155, -.335), (.15, .4, -.9)), ((1.26, 3.21, -.24), None),
+        ((bord(3.25, True) + .038, 3.25, .05), (.947, .3225, 0)), ((1.24, 3.27, .41), None), ((1.09, 3.24, .47), None), ((.90, 3.16, .472), (0, 0, 1)), ((.72, 3.045, .37), (-.45, 0, .9)), ((xs + .035, ys + .012, .20), (-.8, 0, .6)), ((xs, ys, .08), (-1, 0, 0))], .05)
+    tete = revolution([(0, 0), (0, .10), (.05, .15), (.12, .155), (.18, .11), (.21, 0)], 12, "teflon", seuil=60).T(repere((x + .01, 3.23, -.13), (.93, .33, -.10), UZ)); return (ruban([a for a, _ in A], [n for _, n in A], .15, .05, "teflon", .05, None, 10) + tete).T(MH)
+
+
+def colliers_bas():
+    """Collier translucide du compas inferieur : du trou de l'ame, la bande traverse la poche, monte sur le bord droit, longe son chant en tournant, puis passe derriere et serre la tresse gainee [P]."""
+    c, C = champ_bas(); c = union(c, C[0][1]); g = lambda s: -bord(s); xs, ys = TROU
+    A = pose(c, [((xs, ys, -.01), (1, 0, 0)), ((xs - .03, ys + .01, .13), (.7, 0, .7)), ((-.78, 3.02, .27), (.4, -.1, .9)), ((-1.0, 3.125, .42), None), ((-1.13, 3.20, .43), None), ((g(3.275) + .055, 3.275, .38), None), ((g(3.40) - .034, 3.40, .03), (-.951, .308, 0)),
+        ((g(3.49) + .05, 3.49, -.25), None), ((g(3.50) + .16, 3.50, -.312), (0, 0, -1)), ((-.93, 3.48, -.342), (0, 0, -1)), ((-.79, 3.42, -.352), (0, 0, -1)), ((-.675, 3.305, -.342), (0, 0, -1)), ((-.60, 3.155, -.29), (0, 0, -1)), ((-.565, 3.02, -.18), (0, -.45, -.9)), ((xs, ys + .005, -.05), (0, -1, -.1))], .05)
+    return (ruban([a for a, _ in A], [n for _, n in A], .165, .05, "teflon", .05, None, 10) + bloc(rect(.24, .20, .03), 0, .12, .02, "teflon").T(repere((-.735, 3.35, -.395), (0, 0, -1.0), (.74, -.67, 0)))).T(MB)
+
+
+_A = [((0, 0), (.022, 0), (.034, .037), (.078, .037), (.090, 0), (.112, 0), (.068, .13), (.044, .13)), ((.041, .057), (.071, .057), (.056, .105))]
+_R = [((0, 0), (.022, 0), (.022, .052), (.045, .052), (.078, 0), (.104, 0), (.068, .056), (.090, .070), (.096, .092), (.088, .117), (.066, .13), (0, .13)), ((.022, .072), (.060, .072), (.073, .083), (.073, .100), (.060, .111), (.022, .111))]
+_7 = [((.018, 0), (.042, 0), (.086, .112), (.086, .13), (0, .13), (0, .110), (.060, .110))]
+
+
+def marque_forge():
+    """« AR77 » en relief sur le pave du compas inferieur, lu la tete en bas de l'avion [P]."""
+    p = Piece()
+    for u, G in ((0, _A), (.125, _R), (.245, _7), (.350, _7)):
+        p = p + extrusion([(x + u - .218, y - .065) for x, y in G[0]], -.02, .013, [[(x + u - .218, y - .065) for x, y in h] for h in G[1:]], "train_blanc")
+    return p.T(MB @ repere((-.475, 2.31, PAVE), UZ, (-1.0, 0, 0)))
+
+
+# ================================================================== liste des pieces
+def pieces():
+    T, H, B, C = "TOURNANT", "COMPAS_HAUT", "COMPAS_BAS", "COULISSANT"
+    L = [
+        ("BAS_TUBE_TOURNANT", T, tube_tournant(), "Tube tournant : il transmet le braquage du collier à la bague de tête, dans le corps", "[C] [E]", (0, -9, 0), dict(densite=.6, niv=2)),
+        ("BAS_COLLIER", T, collier(), "Collier tournant et sa patte, où s'articule le compas supérieur", "[P] [C]", (0, -7.5, 0), dict(densite=1.2)),
+        ("BAS_INDEX", T, index(), "Index de braquage : ses faces rouges montrent la butée à ne pas dépasser au tractage", "[P]", (0, -5.5, 4), dict(densite=1.3)),
+        ("BAS_JOINT_NOIR", T, joint_noir(), "Joint racleur : il essuie le tube chromé", "[P]", (0, -9.5, 0), {}),
+        ("BAS_MASTIC_COLLIER", T, mastic_collier(), "Mastic d'étanchéité du boulon de l'index et de ses fentes", "[P]", (0, -5.5, 7), {}),
+        ("BAS_PISTON", C, piston(), "Tige chromée de l'amortisseur, et son fond visible sous la tête de fourche", "[P] [C]", (0, -12, 0), dict(densite=.8)),
+        ("BAS_COMPAS_HAUT", H, compas(True), "Compas supérieur, forgé : il empêche la fourche de tourner dans le corps", "[P] [V] [E]", (0, -4, 11), dict(densite=1.2)),
+        ("BAS_COMPAS_BAS", B, compas(False), "Compas inférieur, forgé, articulé sur la tête de fourche", "[P]", (0, -13, 11), dict(densite=1.2)),
+        ("BAS_BOULON_HAUT", T, boulon_haut(), "Axe creux du compas supérieur, son graisseur et ses joints", "[P] [C]", (6, -7.5, 0), {}),
+        ("BAS_BOULON_GENOU", H, boulon_genou(), "Boulon du genou, commun aux deux compas", "[P]", (-5, -8, 13), {}),
+        ("BAS_BOULON_BAS", C, boulon_bas(), "Axe creux du compas inférieur, son graisseur et ses joints", "[P]", (6, -15, 0), {}),
+        ("BAS_MASTIC_GENOU", H, mastic_genou(), "Mastic d'étanchéité de l'écrou et des joints du genou", "[P]", (4, -8, 13), {}),
+        ("BAS_FOURCHE", C, fourche(), "Demi-fourche : un seul bras, à gauche de la roue", "[P]", (0, -15, 0), dict(densite=1.1)),
+        ("BAS_BOULON_TETE", C, boulon_tete(), "Boulon qui fixe la tige chromée dans la tête de fourche", "[P] [V]", (0, -15, -5), {}),
+        ("BAS_MASTIC_TETE", C, mastic_tete(), "Mastic d'étanchéité de la tête de fourche", "[P]", (0, -15, 5), {}),
+        ("BAS_ESSIEU", C, essieu(), "Essieu fixe : la roue tourne autour, sur ses deux roulements", "[P] [C]", (-9, -15, 0), {}),
+        ("BAS_ENTRETOISE", C, entretoise(), "Entretoise dorée, entre la fourche et le roulement gauche", "[P] [E]", (-3, -15, 0), {}),
+        ("BAS_ECROU_ESSIEU", C, ecrou_essieu(), "Écrou d'essieu à crans et sa vis de blocage", "[P]", (-13, -15, 0), {}),
+        ("BAS_BOULON_ESSIEU", C, boulon_essieu(), "Boulon qui retient l'essieu dans la fourche", "[P] [V]", (0, -15, 4), dict(densite=1.3)),
+        ("BAS_TRESSE_COLLIER", T, tresse_collier(), "Tresse de masse : cosse sur l'index", "[P]", (0, -5.5, 9), dict(niv=1)),
+        ("BAS_TRESSE_HAUT", H, tresse_haut(), "Tresse de masse, portée par le compas supérieur", "[P] [E]", (0, -7, 11), dict(niv=1)),
+        ("BAS_TRESSE_BAS", B, tresse_bas(), "Tresse de masse, portée par le compas inférieur", "[P] [V] [E]", (0, -11, 9), dict(niv=1)),
+        ("BAS_TRESSE_TETE", C, tresse_tete(), "Tresse de masse : cosse sur la tête de fourche", "[P]", (0, -14, 7), dict(niv=1)),
+        ("BAS_FREINAGE_HAUT", H, colliers_haut(), "Collier translucide du compas supérieur, qui tient la tresse", "[P] [E]", (0, -4, 13), dict(niv=1)),
+        ("BAS_FREINAGE_BAS", B, colliers_bas() + marque_forge(), "Collier translucide et marque de forge du compas inférieur", "[P] [E]", (0, -13, 13), dict(niv=1)),
+    ]
+    return [dict(dict(p=p.T(K.T2H) if isinstance(p, Piece) else p, nom=n, os_=g, libelle=l, ref=r, eclate=e), **k) for n, g, p, l, r, e, k in L]
+
+
+# ================================================================== etiquettes
+DECORS = [
+    dict(nom="bas_pression", sur="BAS_COLLIER", o=K.t(-R_COLLIER, PRESSION["y"], PRESSION["z"]), n=K.dt(-1, 0, 0), x=K.dt(0, 0, 1), l=PRESSION["l"], h=PRESSION["h"], forme="rect", libelle="Étiquette de pression du pneu", ref="[P] [C]"),
+    dict(nom="bas_reference", sur="BAS_FOURCHE", o=K.t(XB + .20, 4.50, ZE + .85), n=K.dt(.22, 0, 1), x=K.dt(0, -1, 0), l=1.24, h=.22, forme="rect", libelle="Référence de la demi-fourche", ref="[P]"),
+]

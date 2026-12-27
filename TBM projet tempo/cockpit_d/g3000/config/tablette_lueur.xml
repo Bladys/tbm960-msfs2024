@@ -1,0 +1,8 @@
+		<!-- Lumière de la vitre : la même règle que les écrans de l'avion. L:1:TBM960_LUM_ECRANS, écrite par le poste d'après le capteur de lumière du jeu, vaut 0,0032 la nuit (64 cd/m²) et 1 en plein soleil (20 000 cd/m²). Le réglage « Brightness » de la tablette s'y ajoute, dans sa page. Sans cette règle, la vitre éclaire à 20 000 cd/m² jour et nuit -->
+		<Component ID="TABLETTE_ECRAN_LUEUR">
+			<UseTemplate Name="ASOBO_GT_Component_Emissive_Template">
+				<NODE_ID>TBM960_ECRAN_T</NODE_ID>
+				<COMPONENT_ID>LUEUR_TBM960_ECRAN_T</COMPONENT_ID>
+				<EMISSIVE_CODE>(L:1:TBM960_LUM_ECRANS, number) 0.0032 max</EMISSIVE_CODE>
+			</UseTemplate>
+		</Component>

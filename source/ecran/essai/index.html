@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Essai de l'écran du TBM 960</title>
+<link rel="icon" href="data:,">
+<style>
+html, body { margin: 0; background: #20262c; font-family: "Segoe UI", Arial, sans-serif; }
+#cadre { position: relative; width: 1280px; height: 800px; overflow: hidden; background: #000; }
+#cadre.plein { width: 100vw; height: 100vh; }
+#outils { display: none; padding: 10px; color: #fff; font-size: 16px; }
+#outils button, #outils select { font-size: 16px; margin-right: 6px; padding: 4px 10px; }
+</style>
+</head>
+<body>
+<div id="cadre"></div>
+<div id="outils"></div>
+<script>if (/[?&]plein=1/.test(location.search)) { document.getElementById("cadre").className = "plein"; }</script>
+<script src="page_livree.js"></script>
+<script src="faux_msfs.js"></script>
+<script src="vol.js"></script>
+<script src="revue.js"></script>
+<script src="banc.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+{
+ "tableau": [
+  [
+   "Vitesse maximale en palier, 5 000 ft, 6 650 lb",
+   "230 kt",
+   "231 kt",
+   "−0,6 %"
+  ],
+  [
+   "Vitesse propre à pleine puissance, 28 000 ft, 7 100 lb",
+   "316 kt",
+   "326 kt",
+   "−3,1 %"
+  ],
+  [
+   "Montée à 124 kt, train et volets rentrés, 5 000 ft",
+   "2 347 ft/min",
+   "2 327 ft/min",
+   "+0,9 %"
+  ],
+  [
+   "Couple pour tenir 120 kt en palier",
+   "28,2 %",
+   "26,5 %",
+   "+6,4 %"
+  ],
+  [
+   "Couple pour tenir 150 kt en palier",
+   "34,2 %",
+   "35,5 %",
+   "−3,7 %"
+  ],
+  [
+   "Couple pour tenir 200 kt en palier",
+   "64,3 %",
+   "66,7 %",
+   "−3,6 %"
+  ],
+  [
+   "Décrochage, volets rentrés, 6 650 lb",
+   "76 kt",
+   "75 kt",
+   "+0,7 %"
+  ],
+  [
+   "Décrochage, volets TO",
+   "71 kt",
+   "71 kt",
+   "−0,4 %"
+  ],
+  [
+   "Décrochage, volets LDG",
+   "62 kt",
+   "61 kt",
+   "+1,0 %"
+  ],
+  [
+   "Finesse, sans l’effet de l’hélice, vers 115 kt",
+   "13,9",
+   "13,7",
+   "+1,5 %"
+  ],
+  [
+   "Roulage au décollage, 7 390 lb",
+   "525 m",
+   "523 m",
+   "+0,2 %"
+  ],
+  [
+   "Passage de 15 m au décollage, 7 390 lb",
+   "730 m",
+   "742 m",
+   "−1,6 %"
+  ],
+  [
+   "Roulage au décollage, 6 585 lb",
+   "408 m",
+   "385 m",
+   "+5,8 %"
+  ],
+  [
+   "Vitesse au toucher, 7 107 lb",
+   "78 kt",
+   "78 kt",
+   "+0,1 %"
+  ],
+  [
+   "Demi-tour au sol, entre bouts d'aile",
+   "24,2 m",
+   "24,0 m",
+   "+0,8 %"
+  ],
+  [
+   "Régime de l'hélice, du décollage à la croisière",
+   "1 921 tr/min",
+   "1 925 tr/min",
+   "−0,2 %"
+  ],
+  [
+   "Consommation au décollage, niveau de la mer",
+   "591 lb/h",
+   "593 lb/h",
+   "−0,3 %"
+  ],
+  [
+   "Consommation en croisière maximale, 28 000 ft",
+   "435 lb/h",
+   "437 lb/h",
+   "−0,5 %"
+  ],
+  [
+   "Consommation à 200 kt, 10 000 ft",
+   "412 lb/h",
+   "405 lb/h",
+   "+1,7 %"
+  ]
+ ],
+ "texte": "Conditions : temps calme, atmosphère standard, essais automatiques répétables. Sur les huit mesures de performance en vol, l'écart moyen est de 2,1 %. Le manuel ne chiffre pas la vivacité des commandes, la tenue au sol ni le freinage : ils ont été placés entre le PC-12 et le TBM 930 du simulateur, mesurés de la même façon.\n\nCe qui reste moins juste :",
+ "reste": [
+  "À 28 000 ft, il manque 3 % de vitesse : 316 kt au lieu de 326.",
+  "En finale, il demande 27 à 32 % de couple au lieu d'environ 24 % : l'hélice simulée ralentit à faible puissance.",
+  "Léger (6 250 lb), il touche à 73 kt au lieu de 65, et il s'arrête plus court que dans le manuel : 430 m au lieu de 560 avec la moitié des freins, à 7 107 lb.",
+  "Consommation à faible puissance : 287 lb/h au lieu de 259 à 120 kt et 10 000 ft. Au ralenti au sol, c'est l'inverse : 80 lb/h au lieu d'environ 147.",
+  "Température de turbine : le calcul du jeu monte trop lentement et finirait trop haut. Les écrans du poste calculent donc la leur, calée sur des films du vrai avion : 17 °C d'écart en moyenne au démarrage, à la mise en puissance et à l'atterrissage. La fenêtre de mise au point du jeu et l'enregistreur montrent l'autre valeur, moins juste."
+ ],
+ "essais_faits": "Le vol, le roulage, le freinage, le moteur et 59 ordres du poste ont été essayés dans le jeu pendant la nuit du 23 au 24 décembre 2026 ; les mesures sont plus bas."
+}

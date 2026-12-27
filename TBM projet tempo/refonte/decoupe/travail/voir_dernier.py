@@ -1,0 +1,14 @@
+# images du dernier niveau (temoin, carreaux, reduction) sous quatre angles, ombrees par l'orientation des faces ; rouge : ciel a la place de l'avion ; orange : plus profond de 25 cm
+#   python voir_dernier.py <essai.npz> <image.png>
+import sys; sys.path.insert(0, "refonte/decoupe/travail"); import banc_dernier as B; from banc_dernier import *; from PIL import Image
+z = np.load(sys.argv[1]); X = np.concatenate([z[m] for m in DC.MODELES]).astype(float); qui = np.concatenate([np.full(len(z[m]), k) for k, m in enumerate(DC.MODELES)]); CAR = np.concatenate([np.load(D2 + "/carreaux_%s.npy" % m) for m in DC.MODELES]); H = 520
+vues_ = [((9, 1.5, -9.5), (0, .7, -7.6), 2.6), ((-7, 3, -12), (0, .7, -7.6), 2.6), ((10, 2, -4), (0, .3, -5), 3.6), ((3, 2, 10), (0, .3, -4), 2.6), ((2, -8, -7), (0, .3, -6), 4.4)]
+C = np.array([VU.camera(np.array([o], float) * 1.0, np.array([v], float), 1.0)[0] for o, v, _ in vues_])
+for c, (o, v, r) in zip(C, vues_): d = np.array(o, float) - np.array(v); d /= np.linalg.norm(d); c[:3] = np.array(v) + 60 * d; c[9] = r / 60
+def rend(X):
+    B.L = H; a = [os.path.join(D2, "v%d.%s" % (os.getpid(), e)) for e in ("tri", "drap", "sortie", "cam")]; open(a[0], "wb").write(np.array([len(X)], "<i4").tobytes() + np.ascontiguousarray(X, "<f4").tobytes()); np.zeros(len(X), np.uint8).tofile(a[1]); open(a[3], "wb").write(np.array([len(C)], "<i4").tobytes() + np.ascontiguousarray(C, "<f4").tobytes()); r = subprocess.run([OUTIL, "image"] + a + ["%dx%d" % (H, H), "6", "0"], capture_output=True, text=True); assert r.returncode == 0, r.stdout + r.stderr; R = np.fromfile(a[2], "<f4").reshape(len(C), H, H, 4); [os.remove(x) for x in a]; return R
+n = lambda X: (lambda n: n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12))(np.cross(X[:, 1] - X[:, 0], X[:, 2] - X[:, 0])); TEINTE = np.array([(200, 200, 205), (150, 190, 230), (230, 190, 130), (170, 220, 160)], float); lum = np.array([.4, .8, .45])
+def image(R, X, q=None):
+    t = R[..., 0].astype(int); N = n(X)[np.maximum(t, 0)]; e = (.45 + .55 * np.abs(N @ lum))[..., None]; co = (TEINTE[q][np.maximum(t, 0)] if q is not None else np.full(3, 205.)) * e; return np.where((t >= 0)[..., None], co, (120, 160, 210)).astype(np.uint8)
+qr = np.array([DC.MODELES.index(x) for x in g.modele[g.vu & OP]]); qc = np.concatenate([np.full(len(np.load(D2 + "/carreaux_%s.npy" % m)), k) for k, m in enumerate(DC.MODELES)]); a, b, c = rend(REF), rend(CAR), rend(X); da, dc = np.where(a[..., 0] >= 0, a[..., 3], 1e6), np.where(c[..., 0] >= 0, c[..., 3], 1e6); d = image(c, X, qui) // 2 + 60; d[(da < 1e5) & (dc > 1e5)] = (255, 0, 0); d[(da < 1e5) & (dc < 1e5) & (dc > da + .25)] = (255, 140, 0); L_ = [np.concatenate(list(v), 0) for v in (image(a, REF, qr), image(b, CAR, qc), image(c, X, qui), d)]
+im = Image.fromarray(np.concatenate(L_, 1)); im.thumbnail((1500, 1900)); im.save(sys.argv[2]); print(im.size)

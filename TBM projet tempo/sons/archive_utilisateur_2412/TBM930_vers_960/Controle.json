@@ -1,0 +1,428 @@
+{
+  "format": "WAV PCM 16 bits, 48 kHz, stéréo",
+  "fichiers_WAV": 48,
+  "maximum_dBTP": -4.4,
+  "boucles": 17,
+  "ecart_max_somme_pistes_demarrage_pas_PCM": 3,
+  "XML": [
+    {
+      "chemin": "MSFS2024/common/sound/sound.xml",
+      "sons": 11,
+      "boucles": 7
+    },
+    {
+      "chemin": "MSFS2024/Profil_A30/sound.xml",
+      "sons": 11,
+      "boucles": 7
+    }
+  ],
+  "verification": "Contrôles des fichiers seuls. Aucun essai dans le simulateur.",
+  "mixage_demarrage": "Sons/Demarrage/TBM960_Demarrage_cockpit.wav + in_lo",
+  "source_demarrage": "https://www.youtube.com/watch?v=WNnnKuvnjEw",
+  "mesures": {
+    "in_lo": {
+      "secondes": 6.064145833333333,
+      "echantillons": 291079,
+      "LUFS_I": -24.8,
+      "dBTP": -13.4,
+      "saut_raccord_PCM": 9,
+      "p99_PCM": 210,
+      "pic_Hz": 90.0,
+      "multiple": 1,
+      "empreinte_sha256": "ac18dfa3679520c826c8ce12817c8a4aecd8b02d61e495e0e2ba70ee8765803d"
+    },
+    "in_lo_a30": {
+      "secondes": 6.064145833333333,
+      "echantillons": 291079,
+      "LUFS_I": -38.3,
+      "dBTP": -27.0,
+      "saut_raccord_PCM": 5,
+      "p99_PCM": 65,
+      "pic_Hz": 90.0,
+      "multiple": 1,
+      "empreinte_sha256": "e7dc4c35eca9ea490a43c16aa07ee2ac04f10568907a01e72c805d76446ce0f1"
+    },
+    "in_md": {
+      "secondes": 3.5153125,
+      "echantillons": 168735,
+      "LUFS_I": -22.0,
+      "dBTP": -10.0,
+      "saut_raccord_PCM": 12,
+      "p99_PCM": 234,
+      "pic_Hz": 145.0,
+      "multiple": 1,
+      "empreinte_sha256": "256d50b7c6f9dd95f3a952d31d120d7d0e1fc99c9dbb90b42efebd386ffeb465"
+    },
+    "in_md_a30": {
+      "secondes": 3.5153125,
+      "echantillons": 168735,
+      "LUFS_I": -36.9,
+      "dBTP": -25.5,
+      "saut_raccord_PCM": 20,
+      "p99_PCM": 70,
+      "pic_Hz": 145.0,
+      "multiple": 1,
+      "empreinte_sha256": "ea7cfc26169d4a7f9864f42f4695d299d20b35c4b251bb5346b615a13af73c7e"
+    },
+    "in_hi": {
+      "secondes": 5.657895833333333,
+      "echantillons": 271579,
+      "LUFS_I": -18.9,
+      "dBTP": -8.0,
+      "saut_raccord_PCM": 5,
+      "p99_PCM": 365,
+      "pic_Hz": 160.5,
+      "multiple": 1,
+      "empreinte_sha256": "f742d283947efc251e0fdab68e382b681e4b7886643de870fcacfa93e2e987d0"
+    },
+    "in_hi_a30": {
+      "secondes": 5.657895833333333,
+      "echantillons": 271579,
+      "LUFS_I": -34.2,
+      "dBTP": -22.8,
+      "saut_raccord_PCM": 27,
+      "p99_PCM": 106,
+      "pic_Hz": 321.0,
+      "multiple": 2,
+      "empreinte_sha256": "297a7798791597a32c60a24b876df2b72251299ee355430da927a4f12342b320"
+    },
+    "in_rv": {
+      "secondes": 2.8505625,
+      "echantillons": 136827,
+      "LUFS_I": -19.0,
+      "dBTP": -7.6,
+      "saut_raccord_PCM": 9,
+      "p99_PCM": 460,
+      "pic_Hz": 316.5,
+      "multiple": 2,
+      "empreinte_sha256": "17e0e4b612188d51f9f422968498049c061dde4f18bec5b5b920553c88d3b341"
+    },
+    "in_rv_a30": {
+      "secondes": 2.8505625,
+      "echantillons": 136827,
+      "LUFS_I": -31.4,
+      "dBTP": -21.3,
+      "saut_raccord_PCM": 23,
+      "p99_PCM": 159,
+      "pic_Hz": 316.5,
+      "multiple": 2,
+      "empreinte_sha256": "1193fff955992f81af260bcebdb936753e19cb51ee3239826e32878781166e34"
+    },
+    "alt_beta": {
+      "secondes": 5.216895833333333,
+      "echantillons": 250411,
+      "LUFS_I": -23.0,
+      "dBTP": -12.3,
+      "saut_raccord_PCM": 21,
+      "p99_PCM": 335,
+      "pic_Hz": 96.0,
+      "multiple": 1,
+      "empreinte_sha256": "5676c0b1f022b4ba9df0c4221a26b063e47cff5bef135380840e6141f672c9f3"
+    },
+    "alt_beta_a30": {
+      "secondes": 5.216895833333333,
+      "echantillons": 250411,
+      "LUFS_I": -33.5,
+      "dBTP": -22.7,
+      "saut_raccord_PCM": 27,
+      "p99_PCM": 122,
+      "pic_Hz": 289.75,
+      "multiple": 3,
+      "empreinte_sha256": "f9ffbd5b5f400a25794ed4228890f35e7598cf5446869e07fe9405ccbdabc542"
+    },
+    "out_lo": {
+      "secondes": 12.698104166666667,
+      "echantillons": 609509,
+      "LUFS_I": -20.0,
+      "dBTP": -9.9,
+      "saut_raccord_PCM": 10,
+      "p99_PCM": 2072,
+      "pic_Hz": 180.0,
+      "multiple": 2,
+      "empreinte_sha256": "ff5491bee538e8a2ecd753701212f6b225cf91cad0a772b32444de7d124ea0ec"
+    },
+    "out_md": {
+      "secondes": 2.9621666666666666,
+      "echantillons": 142184,
+      "LUFS_I": -18.2,
+      "dBTP": -7.4,
+      "saut_raccord_PCM": 16,
+      "p99_PCM": 2036,
+      "pic_Hz": 144.5,
+      "multiple": 1,
+      "empreinte_sha256": "a2d21e5888fc629feec564fc07b4785ea2a93fb9e1fe89d345e94a1003c3dc77"
+    },
+    "out_hi": {
+      "secondes": 9.370166666666666,
+      "echantillons": 449768,
+      "LUFS_I": -16.6,
+      "dBTP": -5.8,
+      "saut_raccord_PCM": 21,
+      "p99_PCM": 1727,
+      "pic_Hz": 160.5,
+      "multiple": 1,
+      "empreinte_sha256": "9c6e16ff77e753c9fab702e4333483fdb71ba42f137fb02f390e1033ae5c1712"
+    },
+    "alt_face": {
+      "secondes": 2.314604166666667,
+      "echantillons": 111101,
+      "LUFS_I": -16.4,
+      "dBTP": -6.4,
+      "saut_raccord_PCM": 29,
+      "p99_PCM": 2297,
+      "pic_Hz": 160.0,
+      "multiple": 1,
+      "empreinte_sha256": "6cc9a78bb9740a95101ed72df480051790cc746e787cdf93338203b7d66b7fe5"
+    },
+    "alt_trois": {
+      "secondes": 3.618895833333333,
+      "echantillons": 173707,
+      "LUFS_I": -20.4,
+      "dBTP": -9.2,
+      "saut_raccord_PCM": 6,
+      "p99_PCM": 1637,
+      "pic_Hz": 180.0,
+      "multiple": 2,
+      "empreinte_sha256": "e6bb64c7e276173899271f3c065f033465cb114b3e847592778bbf33cede7f78"
+    },
+    "rv_air": {
+      "secondes": 2.8505625,
+      "echantillons": 136827,
+      "LUFS_I": -22.6,
+      "dBTP": -11.7,
+      "saut_raccord_PCM": 57,
+      "p99_PCM": 470,
+      "pic_Hz": 316.5,
+      "multiple": 2,
+      "empreinte_sha256": "d67271f23ebd8eefed390103a3686427c497de311976ce063ce2b3ce1c6bcd4d"
+    },
+    "rv_air_a30": {
+      "secondes": 2.8505625,
+      "echantillons": 136827,
+      "LUFS_I": -31.0,
+      "dBTP": -20.8,
+      "saut_raccord_PCM": 32,
+      "p99_PCM": 185,
+      "pic_Hz": 316.5,
+      "multiple": 2,
+      "empreinte_sha256": "8f521b4096b68788abf9c21341f90fadb842b1eb7bbae062a57773f961a14228"
+    },
+    "up": {
+      "secondes": 15.86,
+      "echantillons": 761280,
+      "LUFS_I": -21.2,
+      "dBTP": -7.4,
+      "empreinte_sha256": "ff9f7d9a6a23c24c0e2980a69bd3dd2afad4bbff5c0ce9d71a9006746719a82b"
+    },
+    "up_a30": {
+      "secondes": 15.86,
+      "echantillons": 761280,
+      "LUFS_I": -36.5,
+      "dBTP": -22.3,
+      "empreinte_sha256": "9ffb396231d02039a94028f1a0450ad3cf7e66876f226cc69a6549579c212517"
+    },
+    "up_ref": {
+      "secondes": 15.86,
+      "echantillons": 761280,
+      "LUFS_I": -21.6,
+      "dBTP": -7.1,
+      "empreinte_sha256": "40e45557bca0dad6df8abc96b957c4689a9175191be84a9d2ce1252b37484c7c"
+    },
+    "down": {
+      "secondes": 16.18,
+      "echantillons": 776640,
+      "LUFS_I": -24.1,
+      "dBTP": -11.4,
+      "empreinte_sha256": "23a12511a08520f59bd786799b91e4119040160d8928dcfc052300e9b230b9e4"
+    },
+    "down_a30": {
+      "secondes": 16.18,
+      "echantillons": 776640,
+      "LUFS_I": -39.0,
+      "dBTP": -27.2,
+      "empreinte_sha256": "823e3718c109c6b0dff8d2d22c4553130155a03c90f2d00fa0c62a5de9659c8e"
+    },
+    "rv1": {
+      "secondes": 17.72,
+      "echantillons": 850560,
+      "LUFS_I": -21.7,
+      "dBTP": -9.2,
+      "empreinte_sha256": "101389003a5c47c28518fd42d4d0d1e85acb41946246bc0811bf52514ebc8a34"
+    },
+    "rv1_a30": {
+      "secondes": 17.72,
+      "echantillons": 850560,
+      "LUFS_I": -33.4,
+      "dBTP": -20.6,
+      "empreinte_sha256": "afbdb1ad70281345399e60bfe263577539216d02609e12ef6f16d11209d60d11"
+    },
+    "rv1_ref": {
+      "secondes": 17.72,
+      "echantillons": 850560,
+      "LUFS_I": -21.9,
+      "dBTP": -8.6,
+      "empreinte_sha256": "629dacb088abfb856e2119d317a5fc95e64d21642a2abfe807c62de965b6582d"
+    },
+    "rv2": {
+      "secondes": 31.5,
+      "echantillons": 1512000,
+      "LUFS_I": -21.7,
+      "dBTP": -8.2,
+      "empreinte_sha256": "86fd4be9328fd30eb8802fb2cd5eb646ef4f1eaa103222a7c075dca89dcb934c"
+    },
+    "rv2_a30": {
+      "secondes": 31.5,
+      "echantillons": 1512000,
+      "LUFS_I": -33.0,
+      "dBTP": -20.1,
+      "empreinte_sha256": "3477356ac6e7846051b7ad54991fa1147d04e983ff89b39f62dca9d20422dfbf"
+    },
+    "power": {
+      "secondes": 16.4,
+      "echantillons": 787200,
+      "LUFS_I": -20.8,
+      "dBTP": -7.2,
+      "empreinte_sha256": "587048759becd68f3f09f5275a0b1f9278bf8a2c3cbc8a4e0bbb2d544ca039f9"
+    },
+    "power_a30": {
+      "secondes": 16.4,
+      "echantillons": 787200,
+      "LUFS_I": -36.1,
+      "dBTP": -23.3,
+      "empreinte_sha256": "7f9bffc9cbcf6f7059f57ae11114798a6a2ac8813b8ec1a72a2fdf5393486be0"
+    },
+    "rise": {
+      "secondes": 9.52,
+      "echantillons": 456960,
+      "LUFS_I": -17.2,
+      "dBTP": -4.5,
+      "empreinte_sha256": "834215b2036973e67e05d416c7899d7cdf56720246c5631a652077ab1133f6c4"
+    },
+    "fall": {
+      "secondes": 10.68,
+      "echantillons": 512640,
+      "LUFS_I": -18.2,
+      "dBTP": -4.4,
+      "empreinte_sha256": "1f5cdf9a68582961fff95b231d88c3fddaf6acb8126adbac291033727b69d1f3"
+    },
+    "side": {
+      "secondes": 11.25,
+      "echantillons": 540000,
+      "LUFS_I": -17.3,
+      "dBTP": -6.4,
+      "empreinte_sha256": "defa8e0c7465a8eeaa9cbceb1b3ef88241f368ae5a20c6984f7210212d545cc1"
+    },
+    "side_ref": {
+      "secondes": 11.25,
+      "echantillons": 540000,
+      "LUFS_I": -17.2,
+      "dBTP": -5.9,
+      "empreinte_sha256": "ad74a64fc652bcd3c174ae36bb773191a429631210b7a616fdfb5914bc6ada0d"
+    },
+    "tax": {
+      "secondes": 7.99,
+      "echantillons": 383520,
+      "LUFS_I": -21.1,
+      "dBTP": -9.3,
+      "empreinte_sha256": "18f08a34b2b7906881b497dcbff770a84bcab5dacbc0e26f8a7b44fdfdb4ffe1"
+    },
+    "start": {
+      "secondes": 55.0,
+      "echantillons": 2640000,
+      "LUFS_I": -25.4,
+      "dBTP": -10.9,
+      "empreinte_sha256": "0187fd4e0e4e781fc9bd30dd78089660310aec52e0a60f6ac2762a79ffd32a95"
+    },
+    "start_a30": {
+      "secondes": 55.0,
+      "echantillons": 2640000,
+      "LUFS_I": -38.9,
+      "dBTP": -25.8,
+      "empreinte_sha256": "4d0def236a486f8d9e37818a3f1df0a7aa388afd6f02c3e2c714e63a2d15c554"
+    },
+    "solo": {
+      "secondes": 55.0,
+      "echantillons": 2640000,
+      "LUFS_I": -26.5,
+      "dBTP": -12.3,
+      "empreinte_sha256": "247dddf483eb3e9fa4d0825fdbd6f67b7484e7fe17688739cb251bc4abe668db"
+    },
+    "body": {
+      "secondes": 55.0,
+      "echantillons": 2640000,
+      "LUFS_I": -26.9,
+      "dBTP": -13.4,
+      "empreinte_sha256": "1a16b8d0fcf06a4e0097059e002e2407d6474021a91d5418c71213af3c47981f"
+    },
+    "starter": {
+      "secondes": 7.0,
+      "echantillons": 336000,
+      "LUFS_I": -29.0,
+      "dBTP": -16.4,
+      "empreinte_sha256": "7a6874909e3910359e9632ec4802c3fe2ee5040f4a73a1d5538b7438ca159eb1"
+    },
+    "combustion_start": {
+      "secondes": 39.8,
+      "echantillons": 1910400,
+      "LUFS_I": -26.2,
+      "dBTP": -12.3,
+      "empreinte_sha256": "246572df9f67b7fd12daa25cff17628b7897bb0f0b00099284d831056639f0b2"
+    },
+    "starter_a30": {
+      "secondes": 7.0,
+      "echantillons": 336000,
+      "LUFS_I": -38.6,
+      "dBTP": -25.8,
+      "empreinte_sha256": "68e1e47bd9c3f202e936d32ccc281a2d3e733b075f4a9eb8e482df1c966d0ea0"
+    },
+    "combustion_start_a30": {
+      "secondes": 39.8,
+      "echantillons": 1910400,
+      "LUFS_I": -40.2,
+      "dBTP": -27.6,
+      "empreinte_sha256": "5d671de80ee1daddb15575f597dbb2e414480fcfe35b4ea2727728925d3f7f7b"
+    },
+    "full": {
+      "secondes": 105.88,
+      "echantillons": 5082240,
+      "LUFS_I": -23.3,
+      "dBTP": -7.4,
+      "empreinte_sha256": "10261f5125733af4704b01402b5f8c4043a1120685b36bfde88d1b1daf9cbf6d"
+    },
+    "full_a30": {
+      "secondes": 105.88,
+      "echantillons": 5082240,
+      "LUFS_I": -36.9,
+      "dBTP": -20.6,
+      "empreinte_sha256": "3633fbc150d2d4e9c9cb30234e2f98f9193baf3a0fcbe86d71c9de5b5222f5c7"
+    },
+    "ext": {
+      "secondes": 29.628895833333335,
+      "echantillons": 1422187,
+      "LUFS_I": -18.1,
+      "dBTP": -4.5,
+      "empreinte_sha256": "34371bd8a783286a79e7d8ca25495f0dd65c9d398384117637d2c5e4008d2a35"
+    },
+    "ex_start": {
+      "secondes": 55.0,
+      "echantillons": 2640000,
+      "LUFS_I": -21.7,
+      "dBTP": -9.9,
+      "empreinte_sha256": "722e2ff13a02fefbdaa4959b0f4f12df88be866f520539cfebba989dcab9a2dd"
+    },
+    "ex_st": {
+      "secondes": 7.0,
+      "echantillons": 336000,
+      "LUFS_I": -27.5,
+      "dBTP": -14.8,
+      "empreinte_sha256": "6f81e644a417c45b093614de63ca11274ed2e741fa73d3763c0ed8fa770045e8"
+    },
+    "ex_ig": {
+      "secondes": 30.8,
+      "echantillons": 1478400,
+      "LUFS_I": -25.9,
+      "dBTP": -12.2,
+      "empreinte_sha256": "d3545af21236b442d4b2e22ee1dcb8639adf60fbf45ed794b32eeb6447cd21a7"
+    }
+  }
+}

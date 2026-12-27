@@ -1,0 +1,205 @@
+{
+ "2026-12-24_003645_PC_12_NGX_VIP.csv": {
+  "avion": "PC-12 NGX VIP",
+  "mesures": [
+   {
+    "theme": "avion",
+    "quoi": "masse au depart",
+    "mesure": 7829.141999999999,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "lb",
+    "hors_tableau": false,
+    "detail": "",
+    "n": 1
+   },
+   {
+    "theme": "avion",
+    "quoi": "centrage",
+    "mesure": 5.420432999999999,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "% de corde",
+    "hors_tableau": false,
+    "detail": "",
+    "n": 1
+   },
+   {
+    "theme": "avion",
+    "quoi": "inertie en roulis",
+    "mesure": 21805.705263157888,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "slug.ft2",
+    "hors_tableau": false,
+    "detail": "",
+    "n": 1
+   },
+   {
+    "theme": "avion",
+    "quoi": "inertie en tangage",
+    "mesure": 32978.009999999995,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "slug.ft2",
+    "hors_tableau": false,
+    "detail": "",
+    "n": 1
+   },
+   {
+    "theme": "avion",
+    "quoi": "inertie en lacet",
+    "mesure": 38111.428947368426,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "slug.ft2",
+    "hors_tableau": false,
+    "detail": "",
+    "n": 1
+   },
+   {
+    "theme": "sol",
+    "quoi": "enfoncement au repos, roue avant",
+    "mesure": 79.88531448742748,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "%",
+    "hors_tableau": false,
+    "detail": "modele : avant 50 % de detente restante, principaux 80 %",
+    "n": 1
+   },
+   {
+    "theme": "sol",
+    "quoi": "enfoncement au repos, roue gauche",
+    "mesure": 46.752528588007735,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "%",
+    "hors_tableau": false,
+    "detail": "modele : avant 50 % de detente restante, principaux 80 %",
+    "n": 1
+   },
+   {
+    "theme": "sol",
+    "quoi": "enfoncement au repos, roue droite",
+    "mesure": 47.28244671179884,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "%",
+    "hors_tableau": false,
+    "detail": "modele : avant 50 % de detente restante, principaux 80 %",
+    "n": 1
+   },
+   {
+    "theme": "sol",
+    "quoi": "assiette au repos",
+    "mesure": -0.16663688719535782,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "deg",
+    "hors_tableau": false,
+    "detail": "",
+    "n": 1
+   },
+   {
+    "theme": "decollage",
+    "quoi": "vitesse au decollage",
+    "mesure": 117.6596,
+    "manuel": 90.0,
+    "ecart_pct": 30.732888888888887,
+    "unite": "KIAS",
+    "hors_tableau": false,
+    "detail": "7823 lb, 10 ft, volets TO, couple 157 %",
+    "n": 1
+   },
+   {
+    "theme": "decollage",
+    "quoi": "distance de roulage",
+    "mesure": 3079.6660276080747,
+    "manuel": 1825.4244690765072,
+    "ecart_pct": 68.7095839778074,
+    "unite": "ft",
+    "hors_tableau": false,
+    "detail": "7823 lb, 10 ft, volets TO, couple 157 %",
+    "n": 1
+   },
+   {
+    "theme": "decollage",
+    "quoi": "distance jusqu'a 50 ft",
+    "mesure": 3903.8884139253414,
+    "manuel": 2563.269979162813,
+    "ecart_pct": 52.30110154843645,
+    "unite": "ft",
+    "hors_tableau": false,
+    "detail": "7823 lb, 10 ft, volets TO, couple 157 %",
+    "n": 1
+   },
+   {
+    "theme": "decollage",
+    "quoi": "vitesse a 50 ft",
+    "mesure": 123.4283,
+    "manuel": 99.0,
+    "ecart_pct": 24.675050505050496,
+    "unite": "KIAS",
+    "hors_tableau": false,
+    "detail": "7823 lb, 10 ft, volets TO, couple 157 %",
+    "n": 1
+   },
+   {
+    "theme": "atterrissage",
+    "quoi": "vitesse a 50 ft",
+    "mesure": 110.7099,
+    "manuel": 84.08788761934757,
+    "ecart_pct": 31.6597468843147,
+    "unite": "KIAS",
+    "hors_tableau": false,
+    "detail": "7790 lb, 16 ft, volets LDG",
+    "n": 1
+   },
+   {
+    "theme": "atterrissage",
+    "quoi": "vitesse au toucher",
+    "mesure": 91.30712,
+    "manuel": 75.40701175006298,
+    "ecart_pct": 21.08571587830324,
+    "unite": "KIAS",
+    "hors_tableau": false,
+    "detail": "7790 lb, 16 ft, volets LDG",
+    "n": 1
+   },
+   {
+    "theme": "atterrissage",
+    "quoi": "vario au toucher",
+    "mesure": -192.0387,
+    "manuel": NaN,
+    "ecart_pct": NaN,
+    "unite": "ft/min",
+    "hors_tableau": false,
+    "detail": "7790 lb, 16 ft, volets LDG",
+    "n": 1
+   },
+   {
+    "theme": "atterrissage",
+    "quoi": "roulage jusqu'a l'arret",
+    "mesure": 3577.3052595393897,
+    "manuel": 1789.00092258762,
+    "ecart_pct": 99.96106286883058,
+    "unite": "ft",
+    "hors_tableau": false,
+    "detail": "7790 lb, 16 ft, volets LDG. Le manuel suppose freinage maximal et inversion",
+    "n": 1
+   },
+   {
+    "theme": "moteur",
+    "quoi": "couple maximal",
+    "mesure": 157.4938574938575,
+    "manuel": 100.0,
+    "ecart_pct": 57.49385749385749,
+    "unite": "%",
+    "hors_tableau": false,
+    "detail": "120 ft, Np 1708 tr/min, debit 671 lb/h, ITT 626, traction 2462 lb",
+    "n": 1
+   }
+  ]
+ }
+}

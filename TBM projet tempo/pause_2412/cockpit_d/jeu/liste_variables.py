@@ -1,0 +1,12 @@
+# ecrit cockpit_d/jeu/variables.txt : une variable par ligne "NOM;unite", toutes celles des commandes du poste + les grandeurs du jeu qu'elles changent
+import json, re
+J = json.load(open('cockpit_d/comportements/commandes.json', encoding='utf-8')); L = []
+for c in J['commandes']:
+    v = c.get('variable')
+    if v and re.match(r'^L:1:TBM960_\w+$', v) and not c.get('noeud', '').startswith('DIS_') and v + ';number' not in L: L.append(v + ';number')
+S = ['L:1:TBM960_ROUGES;number', 'L:1:TBM960_ROUGES_VUS;number', 'L:1:TBM960_AMBRES;number', 'L:1:TBM960_AMBRES_VUS;number', 'L:1:TBM960_SYS_ETAT;number',
+ 'LIGHT LANDING:1;bool', 'LIGHT LANDING:2;bool', 'LIGHT TAXI:1;bool', 'LIGHT NAV;bool', 'LIGHT STROBE;bool', 'LIGHT PANEL;bool', 'LIGHT CABIN;bool', 'LIGHT LOGO;bool', 'LIGHT RECOGNITION;bool',
+ 'ELECTRICAL BUS VOLTAGE:1;volts', 'ELECTRICAL MASTER BATTERY:1;bool', 'EXTERNAL POWER ON:1;bool', 'GENERAL ENG GENERATOR SWITCH:1;bool', 'GENERAL ENG MASTER ALTERNATOR:1;bool', 'GENERAL ENG STARTER:1;bool', 'TURB ENG IGNITION SWITCH EX1:1;enum', 'GENERAL ENG COMBUSTION:1;bool', 'TURB ENG N1:1;percent', 'PROP RPM:1;rpm', 'TURB ENG ITT:1;celsius', 'ENG TORQUE:1;foot pounds',
+ 'GENERAL ENG THROTTLE LEVER POSITION:1;percent', 'FLAPS HANDLE INDEX;number', 'ELEVATOR TRIM POSITION;degrees', 'AILERON TRIM PCT;percent', 'RUDDER TRIM PCT;percent', 'GEAR HANDLE POSITION;bool', 'BRAKE PARKING POSITION;bool', 'PITOT HEAT;bool', 'STRUCTURAL DEICE SWITCH;bool', 'PROP DEICE SWITCH:1;bool', 'WINDSHIELD DEICE SWITCH;bool', 'ENG ANTI ICE:1;bool',
+ 'AUTOPILOT MASTER;bool', 'AUTOPILOT FLIGHT DIRECTOR ACTIVE:1;bool', 'AUTOPILOT YAW DAMPER;bool', 'AUTOPILOT HEADING LOCK;bool', 'AUTOPILOT NAV1 LOCK;bool', 'AUTOPILOT APPROACH HOLD;bool', 'AUTOPILOT BACKCOURSE HOLD;bool', 'AUTOPILOT ALTITUDE LOCK;bool', 'AUTOPILOT VERTICAL HOLD;bool', 'AUTOPILOT FLIGHT LEVEL CHANGE;bool', 'AUTOPILOT MAX BANK ID;number', 'AUTOPILOT HEADING LOCK DIR:1;degrees', 'AUTOPILOT ALTITUDE LOCK VAR:1;feet', 'AUTOPILOT AIRSPEED HOLD VAR;knots', 'AUTOPILOT VERTICAL HOLD VAR;feet per minute', 'NAV OBS:1;degrees', 'NAV OBS:2;degrees', 'KOHLSMAN SETTING MB:1;millibars', 'KOHLSMAN SETTING MB:2;millibars', 'KOHLSMAN SETTING MB:3;millibars', 'COM ACTIVE FREQUENCY:1;MHz', 'COM STANDBY FREQUENCY:1;MHz', 'TRANSPONDER CODE:1;number', 'TRANSPONDER STATE:1;enum', 'AUTOPILOT AIRSPEED HOLD;bool', 'TRANSPONDER IDENT:1;bool']
+open('cockpit_d/jeu/variables.txt', 'w', encoding='utf-8', newline='\n').write('\n'.join(L + S) + '\n'); print(len(L), 'du poste +', len(S), 'du jeu')

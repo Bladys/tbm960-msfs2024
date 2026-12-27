@@ -1,0 +1,217 @@
+{
+ "zone": "volants",
+ "triangles": 34896,
+ "budget": 35000,
+ "noeuds": 40,
+ "triangles_par_noeud": {
+  "VOL_001": 11584,
+  "VOL_001_COLONNE": 222,
+  "VOL_002": 894,
+  "VOL_003": 118,
+  "VOL_004": 98,
+  "VOL_007": 118,
+  "VOL_009": 118,
+  "VOL_010": 98,
+  "VOL_005": 146,
+  "VOL_006": 146,
+  "VOL_011": 556,
+  "VOL_001_FIXE": 610,
+  "PAL_001": 268,
+  "PAL_002": 396,
+  "PAL_001_FIXE": 540,
+  "PAL_006_FIXE": 540,
+  "PAL_005_FIXE": 246,
+  "PAL_005": 508,
+  "PAL_010_FIXE": 246,
+  "PAL_010": 508,
+  "VOL_012": 11584,
+  "VOL_012_COLONNE": 222,
+  "VOL_013": 894,
+  "VOL_014": 118,
+  "VOL_015": 98,
+  "VOL_018": 118,
+  "VOL_020": 118,
+  "VOL_021": 98,
+  "VOL_016": 146,
+  "VOL_017": 146,
+  "VOL_022": 556,
+  "VOL_012_FIXE": 610,
+  "PAL_003": 268,
+  "PAL_004": 396,
+  "PAL_006": 268,
+  "PAL_007": 396,
+  "PAL_008": 268,
+  "PAL_009": 396
+ },
+ "ngones": {},
+ "aretes_libres": {
+  "VOL_001": 616,
+  "VOL_001_COLONNE": 32,
+  "VOL_002": 64,
+  "VOL_003": 24,
+  "VOL_004": 20,
+  "VOL_007": 24,
+  "VOL_009": 24,
+  "VOL_010": 20,
+  "VOL_005": 20,
+  "VOL_006": 20,
+  "VOL_001_FIXE": 36,
+  "PAL_001": 14,
+  "PAL_001_FIXE": 94,
+  "PAL_006_FIXE": 94,
+  "PAL_005_FIXE": 50,
+  "PAL_005": 18,
+  "PAL_010_FIXE": 50,
+  "PAL_010": 18,
+  "VOL_012": 616,
+  "VOL_012_COLONNE": 32,
+  "VOL_013": 64,
+  "VOL_014": 24,
+  "VOL_015": 20,
+  "VOL_018": 24,
+  "VOL_020": 24,
+  "VOL_021": 20,
+  "VOL_016": 20,
+  "VOL_017": 20,
+  "VOL_012_FIXE": 36,
+  "PAL_003": 14,
+  "PAL_006": 14,
+  "PAL_008": 14
+ },
+ "aretes_multiples": {},
+ "sens_contraire": {},
+ "doublons": {},
+ "faces_nulles": {},
+ "faces_fines": {
+  "VOL_001": 7,
+  "VOL_011": 13,
+  "VOL_001_FIXE": 36,
+  "PAL_001": 7,
+  "PAL_002": 7,
+  "PAL_001_FIXE": 6,
+  "PAL_006_FIXE": 6,
+  "PAL_005": 2,
+  "PAL_010": 2,
+  "VOL_012": 7,
+  "VOL_022": 13,
+  "VOL_012_FIXE": 36,
+  "PAL_003": 7,
+  "PAL_004": 7,
+  "PAL_006": 7,
+  "PAL_007": 7,
+  "PAL_008": 7,
+  "PAL_009": 7
+ },
+ "vues_de_dos": {
+  "VOL_002": [
+   2,
+   848
+  ],
+  "VOL_001_FIXE": [
+   6328,
+   7759
+  ],
+  "VOL_012_FIXE": [
+   6845,
+   7834
+  ]
+ },
+ "confondues": {
+  "VOL_012 / VOL_012": 1
+ },
+ "textures": {
+  "part": 0.0,
+  "remplie": 0.6993837356567383,
+  "paires": {},
+  "hors_carre": []
+ },
+ "densite_px_mm": {
+  "VOL_001": 7.93,
+  "VOL_001_COLONNE": 3.17,
+  "VOL_002": 7.94,
+  "VOL_003": 7.97,
+  "VOL_004": 7.99,
+  "VOL_007": 7.97,
+  "VOL_009": 7.98,
+  "VOL_010": 7.99,
+  "VOL_005": 7.94,
+  "VOL_006": 7.94,
+  "VOL_011": 7.93,
+  "VOL_001_FIXE": 2.38,
+  "PAL_001": 4.9,
+  "PAL_002": 4.94,
+  "PAL_001_FIXE": 4.13,
+  "PAL_005_FIXE": 3.17,
+  "PAL_005": 4.71
+ },
+ "collisions": {
+  "en_mouvement": {},
+  "au_repos": {
+   "VOL_001 / VOL_001_COLONNE": {
+    "0": 39
+   },
+   "VOL_005 / VOL_001": {
+    "0": 62
+   },
+   "VOL_006 / VOL_001": {
+    "0": 64
+   },
+   "VOL_011 / VOL_001": {
+    "0": 54
+   },
+   "VOL_012 / VOL_012_COLONNE": {
+    "0": 39
+   },
+   "VOL_016 / VOL_012": {
+    "0": 62
+   },
+   "VOL_017 / VOL_012": {
+    "0": 64
+   },
+   "VOL_022 / VOL_012": {
+    "0": 54
+   }
+  },
+  "dans_leur_trou": {
+   "VOL_004 / VOL_001": {
+    "-1": 54,
+    "-0.75": 54,
+    "-0.5": 54
+   },
+   "VOL_010 / VOL_001": {
+    "-1": 52,
+    "-0.75": 52,
+    "-0.5": 52
+   },
+   "VOL_015 / VOL_012": {
+    "-1": 54,
+    "-0.75": 54,
+    "-0.5": 54
+   },
+   "VOL_021 / VOL_012": {
+    "-1": 52,
+    "-0.75": 52,
+    "-0.5": 52
+   }
+  }
+ },
+ "matieres": [
+  "CKP_GRAVURES",
+  "alu_anodise_noir",
+  "alu_poignee",
+  "caoutchouc",
+  "capot_palonnier",
+  "corps_volant",
+  "cuir_poignee",
+  "fond_joint",
+  "metal_palonnier",
+  "noir_brillant",
+  "noir_mat",
+  "noir_satin",
+  "noir_verin",
+  "palonnier",
+  "platine",
+  "rouge_vif"
+ ],
+ "noms_interdits": []
+}

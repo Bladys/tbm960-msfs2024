@@ -1,0 +1,97 @@
+ias | - | 0 | 0 | AIRSPEED INDICATED;knots | -99999 | .1 | .1
+couple | - | 0 | 0 | ENG TORQUE:1;foot pounds | -99999 | .1 | .1
+itt | - | 0 | 0 | TURB ENG ITT:1;celsius | -99999 | .1 | .1
+ng | - | 0 | 0 | TURB ENG N1:1;percent | -99999 | .1 | .1
+np | - | 0 | 0 | PROP RPM:1;rpm | -99999 | .1 | .1
+debit | - | 0 | 0 | ENG FUEL FLOW GPH:1;gallons per hour | -99999 | .1 | .1
+huileP | - | 0 | 0 | GENERAL ENG OIL PRESSURE:1;psi | -99999 | .1 | .1
+huileT | - | 0 | 0 | GENERAL ENG OIL TEMPERATURE:1;celsius | -99999 | .1 | .1
+combustion | - | 0 | 0 | GENERAL ENG COMBUSTION:1;bool | -99999 | .1 | .1
+demarreur | - | 0 | 0 | GENERAL ENG STARTER:1;bool | -99999 | .1 | .1
+allumage | - | 0 | 0 | TURB ENG IS IGNITING:1;bool | -99999 | .1 | .1
+manette | - | 0 | 0 | GENERAL ENG THROTTLE LEVER POSITION:1;percent | -99999 | .1 | .1
+gauche | - | 0 | 0 | FUELSYSTEM TANK QUANTITY:1;gallons | -99999 | .1 | .1
+droite | - | 0 | 0 | FUELSYSTEM TANK QUANTITY:2;gallons | -99999 | .1 | .1
+robinet | - | 0 | 0 | FUELSYSTEM VALVE SWITCH:1;bool | -99999 | .1 | .1
+pompe | - | 0 | 0 | FUELSYSTEM PUMP ACTIVE:1;bool | -99999 | .1 | .1
+auSol | - | 0 | 0 | SIM ON GROUND;bool | -99999 | .1 | .1
+hauteur | - | 0 | 0 | PLANE ALT ABOVE GROUND MINUS CG;feet | -99999 | .1 | .1
+vs | - | 0 | 0 | VERTICAL SPEED;feet per minute | -99999 | .1 | .1
+vsol | - | 0 | 0 | GROUND VELOCITY;knots | -99999 | .1 | .1
+voletsIndex | - | 0 | 0 | FLAPS HANDLE INDEX;number | -99999 | .1 | .1
+voletsAngle | - | 0 | 0 | TRAILING EDGE FLAPS LEFT ANGLE;degrees | -99999 | .1 | .1
+trainAv | - | 0 | 0 | GEAR CENTER POSITION;percent over 100 | -99999 | .1 | .1
+trainG | - | 0 | 0 | GEAR LEFT POSITION;percent over 100 | -99999 | .1 | .1
+trainD | - | 0 | 0 | GEAR RIGHT POSITION;percent over 100 | -99999 | .1 | .1
+trainLevier | - | 0 | 0 | GEAR HANDLE POSITION;percent over 100 | -99999 | .1 | .1
+trimTangage | - | 0 | 0 | ELEVATOR TRIM PCT EX2;percent | -99999 | .1 | .1
+trimRoulis | - | 0 | 0 | AILERON TRIM PCT;percent | -99999 | .1 | .1
+trimLacet | - | 0 | 0 | RUDDER TRIM PCT;percent | -99999 | .1 | .1
+freinParc | - | 0 | 0 | BRAKE PARKING POSITION;bool | -99999 | .1 | .1
+freinG | - | 0 | 0 | BRAKE LEFT POSITION EX1;percent | -99999 | .1 | .1
+freinD | - | 0 | 0 | BRAKE RIGHT POSITION EX1;percent | -99999 | .1 | .1
+battV | - | 0 | 0 | ELECTRICAL BATTERY VOLTAGE:1;volts | -99999 | .1 | .1
+battA | - | 0 | 0 | ELECTRICAL BATTERY LOAD:1;amperes | -99999 | .1 | .1
+busV | - | 0 | 0 | ELECTRICAL BUS VOLTAGE:1;volts | -99999 | .1 | .1
+geneV | - | 0 | 0 | ELECTRICAL GENERATOR VOLTAGE:1;volts | -99999 | .1 | .1
+geneA | - | 0 | 0 | ELECTRICAL GENERATOR AMPS:1;amperes | -99999 | .1 | .1
+geneOk | - | 0 | 0 | ELECTRICAL GENERATOR ACTIVE:1;bool | -99999 | .1 | .1
+battOk | - | 0 | 0 | ELECTRICAL MASTER BATTERY:1;bool | -99999 | .1 | .1
+parcOk | - | 0 | 0 | EXTERNAL POWER ON:1;bool | -99999 | .1 | .1
+porteCabine | - | 0 | 0 | INTERACTIVE POINT OPEN EX1:0;percent over 100 | -99999 | .1 | .1
+portePilote | - | 0 | 0 | INTERACTIVE POINT OPEN EX1:1;percent over 100 | -99999 | .1 | .1
+coffre | - | 0 | 0 | INTERACTIVE POINT OPEN EX1:2;percent over 100 | -99999 | .1 | .1
+issue | - | 0 | 0 | INTERACTIVE POINT OPEN EX1:3;percent over 100 | -99999 | .1 | .1
+prise | - | 0 | 0 | INTERACTIVE POINT OPEN EX1:4;percent over 100 | -99999 | .1 | .1
+masse | - | 0 | 0 | TOTAL WEIGHT;pounds | -99999 | .1 | .1
+calageMb | - | 0 | 0 | KOHLSMAN SETTING MB:1;millibars | -99999 | .1 | .1
+calageHg | - | 0 | 0 | KOHLSMAN SETTING HG:1;inches of mercury | -99999 | .1 | .1
+calageStd | - | 0 | 0 | KOHLSMAN SETTING STD:1;bool | -99999 | .1 | .1
+tangage | - | 0 | 0 | PLANE PITCH DEGREES;degrees | -99999 | .1 | .1
+roulis | - | 0 | 0 | PLANE BANK DEGREES;degrees | -99999 | .1 | .1
+altitude | - | 0 | 0 | INDICATED ALTITUDE:1;feet | -99999 | .1 | .1
+cap | - | 0 | 0 | PLANE HEADING DEGREES MAGNETIC;degrees | -99999 | .1 | .1
+bille | - | 0 | 0 | TURN COORDINATOR BALL;number | -99999 | .1 | .1
+g | - | 0 | 0 | G FORCE;gforce | -99999 | .1 | .1
+tas | - | 0 | 0 | AIRSPEED TRUE;knots | -99999 | .1 | .1
+route | - | 0 | 0 | GPS GROUND MAGNETIC TRACK;degrees | -99999 | .1 | .1
+declinaison | - | 0 | 0 | MAGVAR;degrees | -99999 | .1 | .1
+vent | - | 0 | 0 | AMBIENT WIND VELOCITY;knots | -99999 | .1 | .1
+ventDe | - | 0 | 0 | AMBIENT WIND DIRECTION;degrees | -99999 | .1 | .1
+air | - | 0 | 0 | AMBIENT TEMPERATURE;celsius | -99999 | .1 | .1
+decrochage | - | 0 | 0 | STALL WARNING;bool | -99999 | .1 | .1
+qnh | - | 0 | 0 | SEA LEVEL PRESSURE;millibars | -99999 | .1 | .1
+geneInter | - | 0 | 0 | ELECTRICAL GENERATOR SWITCH:1;bool | -99999 | .1 | .1
+selecteur | - | 0 | 0 | FUELSYSTEM JUNCTION SETTING:1;number | -99999 | .1 | .1
+separateur | - | 0 | 0 | ENG ANTI ICE:1;bool | -99999 | .1 | .1
+pitot | - | 0 | 0 | PITOT HEAT;bool | -99999 | .1 | .1
+feuxNav | - | 0 | 0 | LIGHT NAV;bool | -99999 | .1 | .1
+eclats | - | 0 | 0 | LIGHT STROBE;bool | -99999 | .1 | .1
+phares | - | 0 | 0 | LIGHT LANDING;bool | -99999 | .1 | .1
+phareRoulage | - | 0 | 0 | LIGHT TAXI;bool | -99999 | .1 | .1
+roueAv | - | 0 | 0 | GEAR CENTER STEER ANGLE PCT;percent over 100 | -99999 | .1 | .1
+poste | - | 0 | 0 | GENERAL ENG STARTER ACTIVE:1;Bool | -99999 | .1 | .1
+poste | - | 0 | 0 | TURB ENG IGNITION SWITCH EX1:1;Enum | -99999 | .1 | .1
+poste | - | 0 | 0 | PROP FEATHER SWITCH:1;Bool | -99999 | .1 | .1
+poste | - | 0 | 0 | AVIONICS MASTER SWITCH:1;Bool | -99999 | .1 | .1
+poste | - | 0 | 0 | EXTERNAL POWER AVAILABLE:1;Bool | -99999 | .1 | .1
+poste | - | 0 | 0 | FUELSYSTEM PUMP SWITCH:1;Bool | -99999 | .1 | .1
+poste | - | 0 | 0 | AMBIENT LIGHT SENSOR;Number | -99999 | .1 | .1
+generatrice 0 | ALTERNATOR_OFF | 1 | 0 | ELECTRICAL GENERATOR SWITCH:1;Bool | 0 | .1 | 2
+attente | - | 0 | 0 | ELECTRICAL GENERATOR SWITCH:1;Bool | -1 | .1 | 2
+generatrice a 0 | - | 0 | 0 | ELECTRICAL GENERATOR ACTIVE:1;Bool | -99999 | .1 | .1
+generatrice a 0 | - | 0 | 0 | ELECTRICAL GENERATOR VOLTAGE:1;volts | -99999 | .1 | .1
+generatrice a 0 | - | 0 | 0 | ELECTRICAL GENERATOR AMPS:1;amperes | -99999 | .1 | .1
+generatrice a 0 | - | 0 | 0 | ELECTRICAL BUS VOLTAGE:1;volts | -99999 | .1 | .1
+generatrice a 0 | - | 0 | 0 | ELECTRICAL BUS AMPS:1;amperes | -99999 | .1 | .1
+generatrice a 0 | - | 0 | 0 | ELECTRICAL BATTERY LOAD:1;amperes | -99999 | .1 | .1
+generatrice a 0 | - | 0 | 0 | ELECTRICAL BATTERY VOLTAGE:1;volts | -99999 | .1 | .1
+generatrice 1 | ALTERNATOR_ON | 1 | 0 | ELECTRICAL GENERATOR SWITCH:1;Bool | 1 | .1 | 2
+attente | - | 0 | 0 | ELECTRICAL GENERATOR SWITCH:1;Bool | -1 | .1 | 2
+generatrice a 1 | - | 0 | 0 | ELECTRICAL GENERATOR ACTIVE:1;Bool | -99999 | .1 | .1
+generatrice a 1 | - | 0 | 0 | ELECTRICAL GENERATOR VOLTAGE:1;volts | -99999 | .1 | .1
+generatrice a 1 | - | 0 | 0 | ELECTRICAL GENERATOR AMPS:1;amperes | -99999 | .1 | .1
+generatrice a 1 | - | 0 | 0 | ELECTRICAL BUS VOLTAGE:1;volts | -99999 | .1 | .1
+generatrice a 1 | - | 0 | 0 | ELECTRICAL BUS AMPS:1;amperes | -99999 | .1 | .1
+generatrice a 1 | - | 0 | 0 | ELECTRICAL BATTERY LOAD:1;amperes | -99999 | .1 | .1
+generatrice a 1 | - | 0 | 0 | ELECTRICAL BATTERY VOLTAGE:1;volts | -99999 | .1 | .1

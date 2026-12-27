@@ -1,0 +1,1 @@
+cd "/h/TBM 980/TBM 960/TBM projet tempo"; L=refonte/retours_copie6/lumiere; until grep -q "fini soir" $L/journaux/suite2.txt; do sleep 5; done; for e in final5 sansq; do rm -f $L/ombres/${e}_*suivi.json; bash $L/ombres_essai.sh $e; done

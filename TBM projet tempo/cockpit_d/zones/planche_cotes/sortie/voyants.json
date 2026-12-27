@@ -1,0 +1,330 @@
+[
+ {
+  "noeud": "GAU_001_LUM",
+  "code": "GAU_001",
+  "inscription_ou_couleur": "ROUGE",
+  "cellule": "ROUGE",
+  "couleur": "ROUGE",
+  "ce_qui_l_allume": "retroeclairage, des que le reseau de bord est alimente ; mode composite quand la commande est pressee"
+ },
+ {
+  "noeud": "GAU_012_LUM_BLANC",
+  "code": "GAU_012",
+  "inscription_ou_couleur": "BLANC",
+  "cellule": "BLANC",
+  "couleur": "BLANC",
+  "ce_qui_l_allume": "commande sur OFF, reseau de bord alimente"
+ },
+ {
+  "noeud": "GAU_012_LUM_VERT",
+  "code": "GAU_012",
+  "inscription_ou_couleur": "VERT",
+  "cellule": "VERT",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "reglette des disjoncteurs allumee (ON) [E : couleur ou condition non donnee par le manuel]"
+ },
+ {
+  "noeud": "GAU_003_LUM_BLANC",
+  "code": "GAU_003",
+  "inscription_ou_couleur": "BLANC",
+  "cellule": "BLANC",
+  "couleur": "BLANC",
+  "ce_qui_l_allume": "commande sur OFF, reseau de bord alimente"
+ },
+ {
+  "noeud": "GAU_003_LUM_VERT",
+  "code": "GAU_003",
+  "inscription_ou_couleur": "VERT",
+  "cellule": "VERT",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "chauffage des sieges autorise (ON)"
+ },
+ {
+  "noeud": "GAU_038_LUM_OFF",
+  "code": "GAU_038",
+  "inscription_ou_couleur": "OFF",
+  "cellule": "BLANC",
+  "couleur": "BLANC",
+  "ce_qui_l_allume": "commande ANCILL. sur OFF [E : couleur ou condition non donnee par le manuel]"
+ },
+ {
+  "noeud": "GAU_038_LUM_ON",
+  "code": "GAU_038",
+  "inscription_ou_couleur": "ON",
+  "cellule": "VERT",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "commande ANCILL. sur ON [E : couleur ou condition non donnee par le manuel]"
+ },
+ {
+  "noeud": "GAU_016_LUM_MICRO",
+  "code": "GAU_016",
+  "inscription_ou_couleur": "MICRO",
+  "cellule": "VERT",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "micro du casque choisi"
+ },
+ {
+  "noeud": "GAU_016_LUM_MASK",
+  "code": "GAU_016",
+  "inscription_ou_couleur": "MASK",
+  "cellule": "BLANC",
+  "couleur": "BLANC",
+  "ce_qui_l_allume": "micro du masque choisi [E : couleur ou condition non donnee par le manuel]"
+ },
+ {
+  "noeud": "GAU_018_LUM_BLANC",
+  "code": "GAU_018",
+  "inscription_ou_couleur": "BLANC",
+  "cellule": "BLANC",
+  "couleur": "BLANC",
+  "ce_qui_l_allume": "commande sur OFF, reseau de bord alimente"
+ },
+ {
+  "noeud": "GAU_018_LUM_VERT",
+  "code": "GAU_018",
+  "inscription_ou_couleur": "VERT",
+  "cellule": "VERT",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "phare de givre allume (ON)"
+ },
+ {
+  "noeud": "GAU_019_LUM_MAN",
+  "code": "GAU_019",
+  "inscription_ou_couleur": "MAN",
+  "cellule": "VERT",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "mode MAN, ou panne de la carte du panneau"
+ },
+ {
+  "noeud": "GAU_019_LUM_AUTO",
+  "code": "GAU_019",
+  "inscription_ou_couleur": "AUTO",
+  "cellule": "BLEU_CLAIR",
+  "couleur": "BLEU",
+  "ce_qui_l_allume": "mode AUTO"
+ },
+ {
+  "noeud": "GAU_020_LUM_ON_VERT",
+  "code": "GAU_020",
+  "inscription_ou_couleur": "ON_VERT",
+  "cellule": "VERT",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "separateur sur ON en mode MAN"
+ },
+ {
+  "noeud": "GAU_020_LUM_ON_BLEU",
+  "code": "GAU_020",
+  "inscription_ou_couleur": "ON_BLEU",
+  "cellule": "BLEU_CLAIR",
+  "couleur": "BLEU",
+  "ce_qui_l_allume": "separateur sur ON en mode AUTO"
+ },
+ {
+  "noeud": "GAU_020_LUM_OFF",
+  "code": "GAU_020",
+  "inscription_ou_couleur": "OFF",
+  "cellule": "BLANC",
+  "couleur": "BLANC",
+  "ce_qui_l_allume": "separateur inertiel sur OFF"
+ },
+ {
+  "noeud": "GAU_021_LUM_BLANC",
+  "code": "GAU_021",
+  "inscription_ou_couleur": "BLANC",
+  "cellule": "BLANC",
+  "couleur": "BLANC",
+  "ce_qui_l_allume": "commande sur OFF, reseau de bord alimente"
+ },
+ {
+  "noeud": "GAU_021_LUM_BLEU",
+  "code": "GAU_021",
+  "inscription_ou_couleur": "BLEU",
+  "cellule": "BLEU",
+  "couleur": "BLEU",
+  "ce_qui_l_allume": "degivrage voilure en marche, mode AUTO"
+ },
+ {
+  "noeud": "GAU_021_LUM_VERT",
+  "code": "GAU_021",
+  "inscription_ou_couleur": "VERT",
+  "cellule": "VERT",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "degivrage voilure en marche, mode MAN"
+ },
+ {
+  "noeud": "GAU_021_LUM_ROUGE",
+  "code": "GAU_021",
+  "inscription_ou_couleur": "ROUGE",
+  "cellule": "ROUGE",
+  "couleur": "ROUGE",
+  "ce_qui_l_allume": "panne du degivrage voilure"
+ },
+ {
+  "noeud": "GAU_022_LUM_BLANC",
+  "code": "GAU_022",
+  "inscription_ou_couleur": "BLANC",
+  "cellule": "BLANC",
+  "couleur": "BLANC",
+  "ce_qui_l_allume": "commande sur OFF, reseau de bord alimente"
+ },
+ {
+  "noeud": "GAU_022_LUM_BLEU",
+  "code": "GAU_022",
+  "inscription_ou_couleur": "BLEU",
+  "cellule": "BLEU",
+  "couleur": "BLEU",
+  "ce_qui_l_allume": "degivrage helice en marche, mode AUTO"
+ },
+ {
+  "noeud": "GAU_022_LUM_VERT",
+  "code": "GAU_022",
+  "inscription_ou_couleur": "VERT",
+  "cellule": "VERT",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "degivrage helice en marche, mode MAN"
+ },
+ {
+  "noeud": "GAU_022_LUM_ROUGE",
+  "code": "GAU_022",
+  "inscription_ou_couleur": "ROUGE",
+  "cellule": "ROUGE",
+  "couleur": "ROUGE",
+  "ce_qui_l_allume": "panne du degivrage helice"
+ },
+ {
+  "noeud": "GAU_023_LUM_BLANC",
+  "code": "GAU_023",
+  "inscription_ou_couleur": "BLANC",
+  "cellule": "BLANC",
+  "couleur": "BLANC",
+  "ce_qui_l_allume": "commande sur OFF, reseau de bord alimente"
+ },
+ {
+  "noeud": "GAU_023_LUM_BLEU",
+  "code": "GAU_023",
+  "inscription_ou_couleur": "BLEU",
+  "cellule": "BLEU",
+  "couleur": "BLEU",
+  "ce_qui_l_allume": "pare-brise chauffant en marche, mode AUTO"
+ },
+ {
+  "noeud": "GAU_023_LUM_VERT",
+  "code": "GAU_023",
+  "inscription_ou_couleur": "VERT",
+  "cellule": "VERT",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "pare-brise chauffant en marche, mode MAN"
+ },
+ {
+  "noeud": "GAU_024_LUM_ON",
+  "code": "GAU_024",
+  "inscription_ou_couleur": "ON",
+  "cellule": "VERT",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "rechauffage des pitots et de la sonde de decrochage en marche"
+ },
+ {
+  "noeud": "GAU_024_LUM_OFF",
+  "code": "GAU_024",
+  "inscription_ou_couleur": "OFF",
+  "cellule": "BLANC",
+  "couleur": "BLANC",
+  "ce_qui_l_allume": "rechauffage coupe [E : couleur ou condition non donnee par le manuel]"
+ },
+ {
+  "noeud": "GAU_025_LUM",
+  "code": "GAU_025",
+  "inscription_ou_couleur": "VERT",
+  "cellule": "TRAIN_N",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "train avant verrouille bas ; clignote a 16 Hz (CHECK DOWN), a 1 Hz (LIGHT TEST)"
+ },
+ {
+  "noeud": "GAU_026_LUM",
+  "code": "GAU_026",
+  "inscription_ou_couleur": "VERT",
+  "cellule": "TRAIN_L",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "train gauche verrouille bas ; clignote a 16 Hz (CHECK DOWN), a 1 Hz (LIGHT TEST)"
+ },
+ {
+  "noeud": "GAU_027_LUM",
+  "code": "GAU_027",
+  "inscription_ou_couleur": "VERT",
+  "cellule": "TRAIN_R",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "train droit verrouille bas ; clignote a 16 Hz (CHECK DOWN), a 1 Hz (LIGHT TEST)"
+ },
+ {
+  "noeud": "GAU_028_LUM",
+  "code": "GAU_028",
+  "inscription_ou_couleur": "ROUGE",
+  "cellule": "GEAR_UNSAFE",
+  "couleur": "ROUGE",
+  "ce_qui_l_allume": "train ni haut ni bas verrouille ; clignote a 1 Hz (LIGHT TEST)"
+ },
+ {
+  "noeud": "GAU_030_LUM",
+  "code": "GAU_030",
+  "inscription_ou_couleur": "AMBRE",
+  "cellule": "AMBRE",
+  "couleur": "AMBRE",
+  "ce_qui_l_allume": "clignote pendant que la pompe hydraulique du train tourne ; clignote a 1 Hz (LIGHT TEST)"
+ },
+ {
+  "noeud": "CEN_040_LUM_NORM",
+  "code": "CEN_040",
+  "inscription_ou_couleur": "NORM",
+  "cellule": "VERT",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "regulation normale de la cabine"
+ },
+ {
+  "noeud": "CEN_040_LUM_DUMP",
+  "code": "CEN_040",
+  "inscription_ou_couleur": "DUMP",
+  "cellule": "AMBRE",
+  "couleur": "AMBRE",
+  "ce_qui_l_allume": "vidange de la cabine pressee [E : couleur ou condition non donnee par le manuel]"
+ },
+ {
+  "noeud": "CEN_045_LUM_BLANC",
+  "code": "CEN_045",
+  "inscription_ou_couleur": "BLANC",
+  "cellule": "BLANC",
+  "couleur": "BLANC",
+  "ce_qui_l_allume": "la cabine garde ses propres reglages [E : couleur ou condition non donnee par le manuel]"
+ },
+ {
+  "noeud": "CEN_045_LUM_VERT",
+  "code": "CEN_045",
+  "inscription_ou_couleur": "VERT",
+  "cellule": "VERT",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "le poste impose ses reglages a la cabine [E : couleur ou condition non donnee par le manuel]"
+ },
+ {
+  "noeud": "CEN_046_LUM_BLANC",
+  "code": "CEN_046",
+  "inscription_ou_couleur": "BLANC",
+  "cellule": "BLANC",
+  "couleur": "BLANC",
+  "ce_qui_l_allume": "desembuage coupe"
+ },
+ {
+  "noeud": "CEN_046_LUM_VERT",
+  "code": "CEN_046",
+  "inscription_ou_couleur": "VERT",
+  "cellule": "VERT",
+  "couleur": "VERT",
+  "ce_qui_l_allume": "desembuage en marche (10 min au plus) [E : couleur ou condition non donnee par le manuel]"
+ },
+ {
+  "noeud": "DRO_004_LUM",
+  "code": "DRO_004",
+  "inscription_ou_couleur": "ROUGE",
+  "cellule": "ROUGE",
+  "couleur": "ROUGE",
+  "ce_qui_l_allume": "retroeclairage, des que le reseau de bord est alimente ; mode composite quand la commande est pressee"
+ }
+]

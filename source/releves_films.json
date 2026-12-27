@@ -1,0 +1,4829 @@
+{
+ "titre": "TBM 960 : hélice et moteur, tableaux relevés et réglages proposés",
+ "date": "2026-12-23",
+ "legende": {
+  "D": "document officiel",
+  "M": "mesuré sur vidéo",
+  "E": "estimé",
+  "null": "non lu ou non affiché",
+  "vitesse_ng": "pour cent de 37 468 tr/min",
+  "ng_corrige_7C": "Ng / racine(T/288,15), air supposé à 7 °C (ITT avant démarrage)",
+  "calage": "degrés à la station 30 in"
+ },
+ "sources": {
+  "V1": "https://www.youtube.com/watch?v=Gt0LAkOTWjw",
+  "V2": "https://www.youtube.com/watch?v=r_LIsSvm-tE",
+  "V3": "https://www.youtube.com/watch?v=uPAzKxq-JRY",
+  "V4": "https://www.youtube.com/watch?v=R0ANsPfTNiI",
+  "V5": "https://www.youtube.com/watch?v=V0XP2xJzegQ",
+  "EASA_moteur": "https://www.easa.europa.eu/en/downloads/7787/en",
+  "EASA_helice": "https://www.easa.europa.eu/en/downloads/22165/en",
+  "AOPA": "https://www.aopa.org/news-and-media/all-news/2022/june/pilot/tbm-960-takes-off",
+  "TBM": "https://tbm.aero/page/tbm960",
+  "SDK_engines": "https://docs.flightsimulator.com/msfs2024/retail/content-configuration/cfg-files/engines.cfg/",
+  "SDK_variables": "https://docs.flightsimulator.com/msfs2024/retail/programming-apis/simvars/aircraft-simvars/aircraft-engine-variables/"
+ },
+ "precision": {
+  "temps_s": 0.1,
+  "ng_pct": 0.3,
+  "itt_c": 1,
+  "np_affiche": 5,
+  "huile_psi": 1,
+  "calage_v3_deg": 5,
+  "np_v3": 1,
+  "np_v2": "2 %"
+ },
+ "demarrage_froid_V1": {
+  "t0_video_s": 228.0,
+  "premier_mouvement_helice_video_s": 230.9,
+  "points": [
+   {
+    "video_s": 228.0,
+    "chrono_s": null,
+    "couple_pct": 0.0,
+    "ng_pct": 0.0,
+    "itt_c": 7.0,
+    "np_affiche": 0.0,
+    "huile_psi": 1.0,
+    "remarque": null,
+    "np_retenu": 0.0,
+    "np_source": "M image",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 0.0
+   },
+   {
+    "video_s": 229.0,
+    "chrono_s": 1,
+    "couple_pct": 0.0,
+    "ng_pct": 0.0,
+    "itt_c": 7.0,
+    "np_affiche": 0.0,
+    "huile_psi": 1.0,
+    "remarque": null,
+    "np_retenu": 0.0,
+    "np_source": "M image",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 0.0
+   },
+   {
+    "video_s": 230.0,
+    "chrono_s": 2,
+    "couple_pct": 0.0,
+    "ng_pct": 0.0,
+    "itt_c": 7.0,
+    "np_affiche": 0.0,
+    "huile_psi": 1.0,
+    "remarque": null,
+    "np_retenu": 0.0,
+    "np_source": "M image",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 0.0
+   },
+   {
+    "video_s": 230.5,
+    "chrono_s": 2,
+    "couple_pct": 0.0,
+    "ng_pct": 5.3,
+    "itt_c": 7.0,
+    "np_affiche": 0.0,
+    "huile_psi": 1.0,
+    "remarque": "ng_pct : douteux",
+    "np_retenu": 0.0,
+    "np_source": "M image",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 5.4
+   },
+   {
+    "video_s": 231.0,
+    "chrono_s": 3,
+    "couple_pct": 0.0,
+    "ng_pct": 7.0,
+    "itt_c": 7.0,
+    "np_affiche": 0.0,
+    "huile_psi": 1.0,
+    "remarque": null,
+    "np_retenu": 1,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 7.1
+   },
+   {
+    "video_s": 231.5,
+    "chrono_s": null,
+    "couple_pct": 0.0,
+    "ng_pct": 8.2,
+    "itt_c": 7.0,
+    "np_affiche": 0.0,
+    "huile_psi": 2.0,
+    "remarque": null,
+    "np_retenu": 5,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 8.3
+   },
+   {
+    "video_s": 232.0,
+    "chrono_s": 4,
+    "couple_pct": 0.0,
+    "ng_pct": 9.3,
+    "itt_c": 7.0,
+    "np_affiche": 0.0,
+    "huile_psi": 3.0,
+    "remarque": null,
+    "np_retenu": 8,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 9.4
+   },
+   {
+    "video_s": 232.5,
+    "chrono_s": null,
+    "couple_pct": 0.0,
+    "ng_pct": 10.4,
+    "itt_c": 7.0,
+    "np_affiche": 0.0,
+    "huile_psi": 5.0,
+    "remarque": null,
+    "np_retenu": 12,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 10.5
+   },
+   {
+    "video_s": 233.0,
+    "chrono_s": 5,
+    "couple_pct": 0.0,
+    "ng_pct": 11.2,
+    "itt_c": 7.0,
+    "np_affiche": 0.0,
+    "huile_psi": 8.0,
+    "remarque": null,
+    "np_retenu": 16,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 11.4
+   },
+   {
+    "video_s": 234.0,
+    "chrono_s": 6,
+    "couple_pct": 0.0,
+    "ng_pct": 12.5,
+    "itt_c": 7.0,
+    "np_affiche": 0.0,
+    "huile_psi": 13.0,
+    "remarque": null,
+    "np_retenu": 22,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 12.7
+   },
+   {
+    "video_s": 235.0,
+    "chrono_s": 7,
+    "couple_pct": 0.0,
+    "ng_pct": 13.5,
+    "itt_c": 7.0,
+    "np_affiche": 0.0,
+    "huile_psi": 18.0,
+    "remarque": null,
+    "np_retenu": 28,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 13.7
+   },
+   {
+    "video_s": 236.0,
+    "chrono_s": 8,
+    "couple_pct": 0.0,
+    "ng_pct": 14.1,
+    "itt_c": 7.0,
+    "np_affiche": 0.0,
+    "huile_psi": 22.0,
+    "remarque": null,
+    "np_retenu": 33,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 14.3
+   },
+   {
+    "video_s": 237.0,
+    "chrono_s": 9,
+    "couple_pct": 0.0,
+    "ng_pct": 14.5,
+    "itt_c": 7.0,
+    "np_affiche": 0.0,
+    "huile_psi": 32.0,
+    "remarque": null,
+    "np_retenu": 39,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 14.7
+   },
+   {
+    "video_s": 238.0,
+    "chrono_s": 10,
+    "couple_pct": 0.0,
+    "ng_pct": 14.8,
+    "itt_c": 7.0,
+    "np_affiche": 0.0,
+    "huile_psi": 38.0,
+    "remarque": null,
+    "np_retenu": 47,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 15.0
+   },
+   {
+    "video_s": 239.0,
+    "chrono_s": 11,
+    "couple_pct": 0.0,
+    "ng_pct": 16.1,
+    "itt_c": 75.0,
+    "np_affiche": 0.0,
+    "huile_psi": 42.0,
+    "remarque": null,
+    "np_retenu": 56,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 16.3
+   },
+   {
+    "video_s": 240.0,
+    "chrono_s": 12,
+    "couple_pct": 0.0,
+    "ng_pct": 17.7,
+    "itt_c": 203.0,
+    "np_affiche": 0.0,
+    "huile_psi": 48.0,
+    "remarque": null,
+    "np_retenu": 65,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 18.0
+   },
+   {
+    "video_s": 240.5,
+    "chrono_s": null,
+    "couple_pct": 0.0,
+    "ng_pct": 18.6,
+    "itt_c": 258.0,
+    "np_affiche": 0.0,
+    "huile_psi": 52.0,
+    "remarque": null,
+    "np_retenu": 71,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 18.9
+   },
+   {
+    "video_s": 241.0,
+    "chrono_s": 13,
+    "couple_pct": 0.0,
+    "ng_pct": 19.1,
+    "itt_c": 299.0,
+    "np_affiche": 0.0,
+    "huile_psi": 56.0,
+    "remarque": null,
+    "np_retenu": 76,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 19.4
+   },
+   {
+    "video_s": 241.5,
+    "chrono_s": null,
+    "couple_pct": 0.0,
+    "ng_pct": 19.7,
+    "itt_c": 338.0,
+    "np_affiche": 0.0,
+    "huile_psi": 58.0,
+    "remarque": null,
+    "np_retenu": 81,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 20.0
+   },
+   {
+    "video_s": 242.0,
+    "chrono_s": 14,
+    "couple_pct": 0.0,
+    "ng_pct": 20.3,
+    "itt_c": 367.0,
+    "np_affiche": 0.0,
+    "huile_psi": 63.0,
+    "remarque": null,
+    "np_retenu": 85,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 20.6
+   },
+   {
+    "video_s": 243.0,
+    "chrono_s": 15,
+    "couple_pct": 0.0,
+    "ng_pct": 21.3,
+    "itt_c": 418.0,
+    "np_affiche": 0.0,
+    "huile_psi": 71.0,
+    "remarque": null,
+    "np_retenu": 94,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 21.6
+   },
+   {
+    "video_s": 244.0,
+    "chrono_s": 16,
+    "couple_pct": 2.0,
+    "ng_pct": 22.5,
+    "itt_c": 462.0,
+    "np_affiche": 0.0,
+    "huile_psi": 78.0,
+    "remarque": null,
+    "np_retenu": 105,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 22.8
+   },
+   {
+    "video_s": 245.0,
+    "chrono_s": 17,
+    "couple_pct": 2.0,
+    "ng_pct": 23.7,
+    "itt_c": 504.0,
+    "np_affiche": 0.0,
+    "huile_psi": 85.0,
+    "remarque": null,
+    "np_retenu": 114,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 24.0
+   },
+   {
+    "video_s": 246.0,
+    "chrono_s": 18,
+    "couple_pct": 2.0,
+    "ng_pct": 25.0,
+    "itt_c": 548.0,
+    "np_affiche": 0.0,
+    "huile_psi": 91.0,
+    "remarque": null,
+    "np_retenu": 123,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 25.4
+   },
+   {
+    "video_s": 247.0,
+    "chrono_s": 19,
+    "couple_pct": 3.0,
+    "ng_pct": 26.4,
+    "itt_c": 591.0,
+    "np_affiche": 0.0,
+    "huile_psi": 96.0,
+    "remarque": null,
+    "np_retenu": 132,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 26.8
+   },
+   {
+    "video_s": 248.0,
+    "chrono_s": 20,
+    "couple_pct": 4.0,
+    "ng_pct": 27.8,
+    "itt_c": 623.0,
+    "np_affiche": 0.0,
+    "huile_psi": 98.0,
+    "remarque": null,
+    "np_retenu": 140,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 28.2
+   },
+   {
+    "video_s": 249.0,
+    "chrono_s": 21,
+    "couple_pct": 4.0,
+    "ng_pct": 29.2,
+    "itt_c": 638.0,
+    "np_affiche": 0.0,
+    "huile_psi": 101.0,
+    "remarque": null,
+    "np_retenu": 146,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 29.6
+   },
+   {
+    "video_s": 250.0,
+    "chrono_s": 22,
+    "couple_pct": 4.0,
+    "ng_pct": 30.4,
+    "itt_c": 639.0,
+    "np_affiche": 0.0,
+    "huile_psi": 103.0,
+    "remarque": "itt_c : pic",
+    "np_retenu": 153,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 30.8
+   },
+   {
+    "video_s": 251.0,
+    "chrono_s": 23,
+    "couple_pct": 5.0,
+    "ng_pct": 31.5,
+    "itt_c": 631.0,
+    "np_affiche": 0.0,
+    "huile_psi": 105.0,
+    "remarque": null,
+    "np_retenu": 161,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 31.9
+   },
+   {
+    "video_s": 252.0,
+    "chrono_s": 24,
+    "couple_pct": 5.0,
+    "ng_pct": 32.8,
+    "itt_c": 626.0,
+    "np_affiche": 0.0,
+    "huile_psi": 106.0,
+    "remarque": null,
+    "np_retenu": 172,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 33.3
+   },
+   {
+    "video_s": 253.0,
+    "chrono_s": 25,
+    "couple_pct": 6.0,
+    "ng_pct": 34.2,
+    "itt_c": 625.0,
+    "np_affiche": 0.0,
+    "huile_psi": 107.0,
+    "remarque": null,
+    "np_retenu": 184,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 34.7
+   },
+   {
+    "video_s": 254.0,
+    "chrono_s": 26,
+    "couple_pct": 6.0,
+    "ng_pct": 35.6,
+    "itt_c": 624.0,
+    "np_affiche": 0.0,
+    "huile_psi": 108.0,
+    "remarque": null,
+    "np_retenu": 192,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 36.1
+   },
+   {
+    "video_s": 255.0,
+    "chrono_s": 27,
+    "couple_pct": 7.0,
+    "ng_pct": 37.0,
+    "itt_c": 618.0,
+    "np_affiche": 0.0,
+    "huile_psi": 109.0,
+    "remarque": null,
+    "np_retenu": 202,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 37.5
+   },
+   {
+    "video_s": 256.0,
+    "chrono_s": 28,
+    "couple_pct": 7.0,
+    "ng_pct": 38.3,
+    "itt_c": 613.0,
+    "np_affiche": 0.0,
+    "huile_psi": 110.0,
+    "remarque": null,
+    "np_retenu": 215,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 38.8
+   },
+   {
+    "video_s": 257.0,
+    "chrono_s": 29,
+    "couple_pct": 8.0,
+    "ng_pct": 40.3,
+    "itt_c": 613.0,
+    "np_affiche": 0.0,
+    "huile_psi": 111.0,
+    "remarque": null,
+    "np_retenu": 227,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 40.9
+   },
+   {
+    "video_s": 258.0,
+    "chrono_s": 30,
+    "couple_pct": 10.0,
+    "ng_pct": 42.5,
+    "itt_c": 617.0,
+    "np_affiche": 0.0,
+    "huile_psi": 112.0,
+    "remarque": null,
+    "np_retenu": 239,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 43.1
+   },
+   {
+    "video_s": 258.5,
+    "chrono_s": null,
+    "couple_pct": 11.0,
+    "ng_pct": 43.4,
+    "itt_c": 612.0,
+    "np_affiche": 0.0,
+    "huile_psi": 112.0,
+    "remarque": null,
+    "np_retenu": 244,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 44.0
+   },
+   {
+    "video_s": 259.0,
+    "chrono_s": 31,
+    "couple_pct": 11.0,
+    "ng_pct": 44.4,
+    "itt_c": 606.0,
+    "np_affiche": 0.0,
+    "huile_psi": 112.0,
+    "remarque": null,
+    "np_retenu": 253,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 45.0
+   },
+   {
+    "video_s": 259.5,
+    "chrono_s": null,
+    "couple_pct": 11.0,
+    "ng_pct": 45.3,
+    "itt_c": 601.0,
+    "np_affiche": 0.0,
+    "huile_psi": 113.0,
+    "remarque": null,
+    "np_retenu": 259,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 45.9
+   },
+   {
+    "video_s": 260.0,
+    "chrono_s": 32,
+    "couple_pct": 13.0,
+    "ng_pct": 46.2,
+    "itt_c": 599.0,
+    "np_affiche": 260.0,
+    "huile_psi": 113.0,
+    "remarque": null,
+    "np_retenu": 260.0,
+    "np_source": "M afficheur",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau",
+    "ng_corrige_7C": 46.9
+   },
+   {
+    "video_s": 260.5,
+    "chrono_s": null,
+    "couple_pct": 13.0,
+    "ng_pct": 47.2,
+    "itt_c": 607.0,
+    "np_affiche": 270.0,
+    "huile_psi": 113.0,
+    "remarque": null,
+    "np_retenu": 270.0,
+    "np_source": "M afficheur",
+    "calage_deg": 85,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 47.9
+   },
+   {
+    "video_s": 261.0,
+    "chrono_s": 33,
+    "couple_pct": 15.0,
+    "ng_pct": 48.3,
+    "itt_c": 612.0,
+    "np_affiche": 275.0,
+    "huile_psi": 114.0,
+    "remarque": null,
+    "np_retenu": 275.0,
+    "np_source": "M afficheur",
+    "calage_deg": 85,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 49.0
+   },
+   {
+    "video_s": 261.5,
+    "chrono_s": null,
+    "couple_pct": 16.0,
+    "ng_pct": 49.5,
+    "itt_c": 616.0,
+    "np_affiche": 285.0,
+    "huile_psi": 114.0,
+    "remarque": null,
+    "np_retenu": 285.0,
+    "np_source": "M afficheur",
+    "calage_deg": 83,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 50.2
+   },
+   {
+    "video_s": 262.0,
+    "chrono_s": 34,
+    "couple_pct": 16.0,
+    "ng_pct": 50.8,
+    "itt_c": 617.0,
+    "np_affiche": 295.0,
+    "huile_psi": 114.0,
+    "remarque": null,
+    "np_retenu": 295.0,
+    "np_source": "M afficheur",
+    "calage_deg": 82,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 51.5
+   },
+   {
+    "video_s": 262.5,
+    "chrono_s": null,
+    "couple_pct": 18.0,
+    "ng_pct": 51.8,
+    "itt_c": 616.0,
+    "np_affiche": 305.0,
+    "huile_psi": 115.0,
+    "remarque": null,
+    "np_retenu": 305.0,
+    "np_source": "M afficheur",
+    "calage_deg": 80,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 52.5
+   },
+   {
+    "video_s": 263.0,
+    "chrono_s": 35,
+    "couple_pct": 18.0,
+    "ng_pct": 52.9,
+    "itt_c": 612.0,
+    "np_affiche": 320.0,
+    "huile_psi": 115.0,
+    "remarque": null,
+    "np_retenu": 320.0,
+    "np_source": "M afficheur",
+    "calage_deg": 79,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 53.6
+   },
+   {
+    "video_s": 263.5,
+    "chrono_s": null,
+    "couple_pct": 19.0,
+    "ng_pct": 54.0,
+    "itt_c": 607.0,
+    "np_affiche": 330.0,
+    "huile_psi": 115.0,
+    "remarque": null,
+    "np_retenu": 330.0,
+    "np_source": "M afficheur",
+    "calage_deg": 79,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 54.8
+   },
+   {
+    "video_s": 264.0,
+    "chrono_s": 36,
+    "couple_pct": 21.0,
+    "ng_pct": 55.2,
+    "itt_c": 602.0,
+    "np_affiche": 345.0,
+    "huile_psi": 115.0,
+    "remarque": null,
+    "np_retenu": 345.0,
+    "np_source": "M afficheur",
+    "calage_deg": 77,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 56.0
+   },
+   {
+    "video_s": 264.5,
+    "chrono_s": null,
+    "couple_pct": 23.0,
+    "ng_pct": 56.8,
+    "itt_c": 599.0,
+    "np_affiche": 355.0,
+    "huile_psi": 116.0,
+    "remarque": null,
+    "np_retenu": 355.0,
+    "np_source": "M afficheur",
+    "calage_deg": 76,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 57.6
+   },
+   {
+    "video_s": 265.0,
+    "chrono_s": null,
+    "couple_pct": 24.0,
+    "ng_pct": 58.0,
+    "itt_c": null,
+    "np_affiche": 370.0,
+    "huile_psi": 116.0,
+    "remarque": "cadran central passe d'ITT à couple",
+    "np_retenu": 370.0,
+    "np_source": "M afficheur",
+    "calage_deg": 72,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 58.8
+   },
+   {
+    "video_s": 265.5,
+    "chrono_s": null,
+    "couple_pct": 24.0,
+    "ng_pct": 58.1,
+    "itt_c": null,
+    "np_affiche": 375.0,
+    "huile_psi": null,
+    "remarque": null,
+    "np_retenu": 375.0,
+    "np_source": "M afficheur",
+    "calage_deg": 71,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 58.9
+   },
+   {
+    "video_s": 266.0,
+    "chrono_s": null,
+    "couple_pct": 23.0,
+    "ng_pct": 57.9,
+    "itt_c": 553.0,
+    "np_affiche": 380.0,
+    "huile_psi": 116.0,
+    "remarque": "itt_c : approché",
+    "np_retenu": 380.0,
+    "np_source": "M afficheur",
+    "calage_deg": 70,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 58.7
+   },
+   {
+    "video_s": 267.0,
+    "chrono_s": null,
+    "couple_pct": 23.0,
+    "ng_pct": 57.9,
+    "itt_c": null,
+    "np_affiche": 385.0,
+    "huile_psi": 117.0,
+    "remarque": null,
+    "np_retenu": 385.0,
+    "np_source": "M afficheur",
+    "calage_deg": 69,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 58.7
+   },
+   {
+    "video_s": 268.0,
+    "chrono_s": null,
+    "couple_pct": 22.0,
+    "ng_pct": 57.9,
+    "itt_c": null,
+    "np_affiche": 390.0,
+    "huile_psi": null,
+    "remarque": null,
+    "np_retenu": 390.0,
+    "np_source": "M afficheur",
+    "calage_deg": 67,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 58.7
+   },
+   {
+    "video_s": 269.0,
+    "chrono_s": null,
+    "couple_pct": 22.0,
+    "ng_pct": 57.8,
+    "itt_c": null,
+    "np_affiche": 400.0,
+    "huile_psi": null,
+    "remarque": null,
+    "np_retenu": 400.0,
+    "np_source": "M afficheur",
+    "calage_deg": 65,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 58.6
+   },
+   {
+    "video_s": 270.0,
+    "chrono_s": null,
+    "couple_pct": 21.0,
+    "ng_pct": 57.8,
+    "itt_c": null,
+    "np_affiche": 410.0,
+    "huile_psi": 117.0,
+    "remarque": null,
+    "np_retenu": 410.0,
+    "np_source": "M afficheur",
+    "calage_deg": 63,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 58.6
+   },
+   {
+    "video_s": 272.0,
+    "chrono_s": null,
+    "couple_pct": 20.0,
+    "ng_pct": 57.8,
+    "itt_c": null,
+    "np_affiche": 430.0,
+    "huile_psi": 118.0,
+    "remarque": null,
+    "np_retenu": 430.0,
+    "np_source": "M afficheur",
+    "calage_deg": 57,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 58.6
+   },
+   {
+    "video_s": 274.0,
+    "chrono_s": null,
+    "couple_pct": 18.0,
+    "ng_pct": 57.7,
+    "itt_c": null,
+    "np_affiche": 475.0,
+    "huile_psi": null,
+    "remarque": "np_affiche : approché",
+    "np_retenu": 475.0,
+    "np_source": "M afficheur",
+    "calage_deg": 48,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 58.5
+   },
+   {
+    "video_s": 276.0,
+    "chrono_s": null,
+    "couple_pct": 17.0,
+    "ng_pct": 57.7,
+    "itt_c": null,
+    "np_affiche": 525.0,
+    "huile_psi": null,
+    "remarque": "np_affiche : approché",
+    "np_retenu": 525.0,
+    "np_source": "M afficheur",
+    "calage_deg": 42,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 58.5
+   },
+   {
+    "video_s": 278.0,
+    "chrono_s": null,
+    "couple_pct": 14.0,
+    "ng_pct": 57.7,
+    "itt_c": null,
+    "np_affiche": 615.0,
+    "huile_psi": 117.0,
+    "remarque": null,
+    "np_retenu": 615.0,
+    "np_source": "M afficheur",
+    "calage_deg": 36,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 58.5
+   },
+   {
+    "video_s": 280.0,
+    "chrono_s": null,
+    "couple_pct": 8.0,
+    "ng_pct": 57.8,
+    "itt_c": null,
+    "np_affiche": 780.0,
+    "huile_psi": 117.0,
+    "remarque": null,
+    "np_retenu": 780.0,
+    "np_source": "M afficheur",
+    "calage_deg": 24,
+    "calage_source": "E V3 reporté par Np",
+    "ng_corrige_7C": 58.6
+   },
+   {
+    "video_s": 283.0,
+    "chrono_s": null,
+    "couple_pct": 4.0,
+    "ng_pct": 57.8,
+    "itt_c": null,
+    "np_affiche": 1010.0,
+    "huile_psi": 118.0,
+    "remarque": null,
+    "np_retenu": 1010.0,
+    "np_source": "M afficheur",
+    "calage_deg": 11,
+    "calage_source": "M V3 ±5",
+    "ng_corrige_7C": 58.6
+   },
+   {
+    "video_s": 286.0,
+    "chrono_s": null,
+    "couple_pct": 4.0,
+    "ng_pct": 57.9,
+    "itt_c": null,
+    "np_affiche": 1070.0,
+    "huile_psi": 119.0,
+    "remarque": null,
+    "np_retenu": 1070.0,
+    "np_source": "M afficheur",
+    "calage_deg": 11,
+    "calage_source": "M V3 ±5",
+    "ng_corrige_7C": 58.7
+   },
+   {
+    "video_s": 290.0,
+    "chrono_s": null,
+    "couple_pct": 4.0,
+    "ng_pct": 57.8,
+    "itt_c": null,
+    "np_affiche": 1085.0,
+    "huile_psi": 119.0,
+    "remarque": "np_affiche : approché",
+    "np_retenu": 1085.0,
+    "np_source": "M afficheur",
+    "calage_deg": 11,
+    "calage_source": "M V3 ±5",
+    "ng_corrige_7C": 58.6
+   },
+   {
+    "video_s": 295.0,
+    "chrono_s": null,
+    "couple_pct": 3.0,
+    "ng_pct": 57.8,
+    "itt_c": null,
+    "np_affiche": 1090.0,
+    "huile_psi": 119.0,
+    "remarque": "np_affiche : approché",
+    "np_retenu": 1090.0,
+    "np_source": "M afficheur",
+    "calage_deg": 11,
+    "calage_source": "M V3 ±5",
+    "ng_corrige_7C": 58.6
+   },
+   {
+    "video_s": 300.0,
+    "chrono_s": null,
+    "couple_pct": 3.0,
+    "ng_pct": 57.9,
+    "itt_c": null,
+    "np_affiche": 1100.0,
+    "huile_psi": 119.0,
+    "remarque": null,
+    "np_retenu": 1100.0,
+    "np_source": "M afficheur",
+    "calage_deg": 11,
+    "calage_source": "M V3 ±5",
+    "ng_corrige_7C": 58.7
+   },
+   {
+    "video_s": 310.0,
+    "chrono_s": null,
+    "couple_pct": 3.0,
+    "ng_pct": 57.8,
+    "itt_c": 503.0,
+    "np_affiche": 1100.0,
+    "huile_psi": null,
+    "remarque": null,
+    "np_retenu": 1100.0,
+    "np_source": "M afficheur",
+    "calage_deg": 11,
+    "calage_source": "M V3 ±5",
+    "ng_corrige_7C": 58.6
+   },
+   {
+    "video_s": 335.0,
+    "chrono_s": null,
+    "couple_pct": 3.0,
+    "ng_pct": 57.8,
+    "itt_c": 512.0,
+    "np_affiche": 1105.0,
+    "huile_psi": 119.0,
+    "remarque": null,
+    "np_retenu": 1105.0,
+    "np_source": "M afficheur",
+    "calage_deg": 11,
+    "calage_source": "M V3 ±5",
+    "ng_corrige_7C": 58.6
+   }
+  ]
+ },
+ "demarrage_chaud_V4": {
+  "t0_video_s": 27.75,
+  "premier_mouvement_helice_video_s": 30.7,
+  "points": [
+   {
+    "video_s": 29.5,
+    "chrono_s": 1,
+    "couple_pct": 0.0,
+    "ng_pct": 0.0,
+    "itt_c": 133.0,
+    "np_affiche": 0.0,
+    "huile_psi": 1.0,
+    "remarque": null,
+    "np_retenu": 0.0,
+    "np_source": "M image",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 30.5,
+    "chrono_s": 2,
+    "couple_pct": 0.0,
+    "ng_pct": 5.0,
+    "itt_c": 132.0,
+    "np_affiche": 0.0,
+    "huile_psi": 1.0,
+    "remarque": null,
+    "np_retenu": 0.0,
+    "np_source": "M image",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 31.0,
+    "chrono_s": 3,
+    "couple_pct": 0.0,
+    "ng_pct": 7.2,
+    "itt_c": 130.0,
+    "np_affiche": 0.0,
+    "huile_psi": 1.0,
+    "remarque": null,
+    "np_retenu": 2,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 31.5,
+    "chrono_s": null,
+    "couple_pct": 0.0,
+    "ng_pct": 8.5,
+    "itt_c": 129.0,
+    "np_affiche": 0.0,
+    "huile_psi": 1.0,
+    "remarque": null,
+    "np_retenu": 6,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 32.0,
+    "chrono_s": 4,
+    "couple_pct": 0.0,
+    "ng_pct": 9.9,
+    "itt_c": 126.0,
+    "np_affiche": 0.0,
+    "huile_psi": 1.0,
+    "remarque": null,
+    "np_retenu": 10,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 32.5,
+    "chrono_s": null,
+    "couple_pct": 0.0,
+    "ng_pct": 10.9,
+    "itt_c": 123.0,
+    "np_affiche": 0.0,
+    "huile_psi": 2.0,
+    "remarque": null,
+    "np_retenu": 14,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 33.0,
+    "chrono_s": 5,
+    "couple_pct": 0.0,
+    "ng_pct": 11.9,
+    "itt_c": 121.0,
+    "np_affiche": 0.0,
+    "huile_psi": 3.0,
+    "remarque": null,
+    "np_retenu": 18,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 33.5,
+    "chrono_s": null,
+    "couple_pct": 0.0,
+    "ng_pct": 12.7,
+    "itt_c": 118.0,
+    "np_affiche": 0.0,
+    "huile_psi": 5.0,
+    "remarque": null,
+    "np_retenu": 21,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 34.0,
+    "chrono_s": 6,
+    "couple_pct": 0.0,
+    "ng_pct": 13.4,
+    "itt_c": 115.0,
+    "np_affiche": 0.0,
+    "huile_psi": 6.0,
+    "remarque": null,
+    "np_retenu": 23,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 34.5,
+    "chrono_s": null,
+    "couple_pct": 0.0,
+    "ng_pct": 14.1,
+    "itt_c": 112.0,
+    "np_affiche": 0.0,
+    "huile_psi": 8.0,
+    "remarque": null,
+    "np_retenu": 26,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 35.0,
+    "chrono_s": 7,
+    "couple_pct": 0.0,
+    "ng_pct": 14.6,
+    "itt_c": 109.0,
+    "np_affiche": 0.0,
+    "huile_psi": 10.0,
+    "remarque": null,
+    "np_retenu": 29,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 35.5,
+    "chrono_s": null,
+    "couple_pct": 0.0,
+    "ng_pct": 15.2,
+    "itt_c": 107.0,
+    "np_affiche": 0.0,
+    "huile_psi": 12.0,
+    "remarque": null,
+    "np_retenu": 32,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 36.0,
+    "chrono_s": 8,
+    "couple_pct": 0.0,
+    "ng_pct": 15.6,
+    "itt_c": 104.0,
+    "np_affiche": 0.0,
+    "huile_psi": 12.0,
+    "remarque": null,
+    "np_retenu": 35,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 37.0,
+    "chrono_s": 9,
+    "couple_pct": 0.0,
+    "ng_pct": 16.2,
+    "itt_c": 99.0,
+    "np_affiche": 0.0,
+    "huile_psi": 15.0,
+    "remarque": null,
+    "np_retenu": 41,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 38.0,
+    "chrono_s": 10,
+    "couple_pct": 0.0,
+    "ng_pct": 17.1,
+    "itt_c": 109.0,
+    "np_affiche": 0.0,
+    "huile_psi": 18.0,
+    "remarque": null,
+    "np_retenu": 49,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 39.0,
+    "chrono_s": 11,
+    "couple_pct": 0.0,
+    "ng_pct": 19.0,
+    "itt_c": 290.0,
+    "np_affiche": null,
+    "huile_psi": null,
+    "remarque": null,
+    "np_retenu": 58,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 40.0,
+    "chrono_s": 12,
+    "couple_pct": 0.0,
+    "ng_pct": 20.5,
+    "itt_c": 422.0,
+    "np_affiche": null,
+    "huile_psi": null,
+    "remarque": null,
+    "np_retenu": 68,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 42.0,
+    "chrono_s": 14,
+    "couple_pct": 2.0,
+    "ng_pct": 24.3,
+    "itt_c": 583.0,
+    "np_affiche": null,
+    "huile_psi": null,
+    "remarque": null,
+    "np_retenu": 87,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 44.0,
+    "chrono_s": 16,
+    "couple_pct": 3.0,
+    "ng_pct": 27.2,
+    "itt_c": 643.0,
+    "np_affiche": null,
+    "huile_psi": null,
+    "remarque": null,
+    "np_retenu": 106,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 46.0,
+    "chrono_s": 18,
+    "couple_pct": 3.0,
+    "ng_pct": 29.5,
+    "itt_c": 654.0,
+    "np_affiche": 0.0,
+    "huile_psi": 62.0,
+    "remarque": null,
+    "np_retenu": 125,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 48.0,
+    "chrono_s": 20,
+    "couple_pct": 4.0,
+    "ng_pct": 32.0,
+    "itt_c": 659.0,
+    "np_affiche": null,
+    "huile_psi": null,
+    "remarque": null,
+    "np_retenu": 141,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 50.0,
+    "chrono_s": 22,
+    "couple_pct": 5.0,
+    "ng_pct": 34.8,
+    "itt_c": 665.0,
+    "np_affiche": 0.0,
+    "huile_psi": 87.0,
+    "remarque": null,
+    "np_retenu": 154,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 52.0,
+    "chrono_s": 24,
+    "couple_pct": 6.0,
+    "ng_pct": 37.5,
+    "itt_c": 666.0,
+    "np_affiche": 0.0,
+    "huile_psi": 97.0,
+    "remarque": "itt_c : pic",
+    "np_retenu": 174,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 54.0,
+    "chrono_s": 26,
+    "couple_pct": 7.0,
+    "ng_pct": 40.5,
+    "itt_c": 660.0,
+    "np_affiche": 0.0,
+    "huile_psi": 102.0,
+    "remarque": null,
+    "np_retenu": 194,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 55.0,
+    "chrono_s": 27,
+    "couple_pct": 8.0,
+    "ng_pct": 42.1,
+    "itt_c": 655.0,
+    "np_affiche": 0.0,
+    "huile_psi": 105.0,
+    "remarque": null,
+    "np_retenu": 205,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 56.0,
+    "chrono_s": 28,
+    "couple_pct": 9.0,
+    "ng_pct": 43.8,
+    "itt_c": 649.0,
+    "np_affiche": 0.0,
+    "huile_psi": 107.0,
+    "remarque": null,
+    "np_retenu": 218,
+    "np_source": "E reporté de V2",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 57.0,
+    "chrono_s": 29,
+    "couple_pct": 10.0,
+    "ng_pct": 45.4,
+    "itt_c": 639.0,
+    "np_affiche": 250.0,
+    "huile_psi": 108.0,
+    "remarque": null,
+    "np_retenu": 250.0,
+    "np_source": "M afficheur",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 58.0,
+    "chrono_s": 30,
+    "couple_pct": 10.0,
+    "ng_pct": 46.5,
+    "itt_c": 634.0,
+    "np_affiche": 260.0,
+    "huile_psi": 110.0,
+    "remarque": null,
+    "np_retenu": 260.0,
+    "np_source": "M afficheur",
+    "calage_deg": 86,
+    "calage_source": "D+M drapeau"
+   },
+   {
+    "video_s": 59.0,
+    "chrono_s": 31,
+    "couple_pct": 12.0,
+    "ng_pct": 49.2,
+    "itt_c": 665.0,
+    "np_affiche": 285.0,
+    "huile_psi": 111.0,
+    "remarque": null,
+    "np_retenu": 285.0,
+    "np_source": "M afficheur",
+    "calage_deg": 83,
+    "calage_source": "E V3 reporté par Np"
+   },
+   {
+    "video_s": 60.0,
+    "chrono_s": 32,
+    "couple_pct": 13.0,
+    "ng_pct": 51.2,
+    "itt_c": 664.0,
+    "np_affiche": 310.0,
+    "huile_psi": 112.0,
+    "remarque": null,
+    "np_retenu": 310.0,
+    "np_source": "M afficheur",
+    "calage_deg": 80,
+    "calage_source": "E V3 reporté par Np"
+   },
+   {
+    "video_s": 61.0,
+    "chrono_s": 33,
+    "couple_pct": 15.0,
+    "ng_pct": 53.2,
+    "itt_c": 654.0,
+    "np_affiche": 345.0,
+    "huile_psi": 112.0,
+    "remarque": null,
+    "np_retenu": 345.0,
+    "np_source": "M afficheur",
+    "calage_deg": 77,
+    "calage_source": "E V3 reporté par Np"
+   },
+   {
+    "video_s": 63.0,
+    "chrono_s": 35,
+    "couple_pct": 16.0,
+    "ng_pct": 55.3,
+    "itt_c": 641.0,
+    "np_affiche": 380.0,
+    "huile_psi": 114.0,
+    "remarque": null,
+    "np_retenu": 380.0,
+    "np_source": "M afficheur",
+    "calage_deg": 70,
+    "calage_source": "E V3 reporté par Np"
+   }
+  ]
+ },
+ "regime_demarrage_V2": [
+  {
+   "t_depuis_premier_mouvement_s": 2.1,
+   "np": 16.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 2.75,
+   "np": 21.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 3.3,
+   "np": 23.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 5.7,
+   "np": 37.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 6.7,
+   "np": 43.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 7.7,
+   "np": 53.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 8.7,
+   "np": 61.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 9.7,
+   "np": 72.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 10.7,
+   "np": 82.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 11.7,
+   "np": 90.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 12.7,
+   "np": 101.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 13.7,
+   "np": 110.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 14.7,
+   "np": 120.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 15.7,
+   "np": 128.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 16.7,
+   "np": 137.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 17.7,
+   "np": 144.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 18.7,
+   "np": 149.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 19.7,
+   "np": 158.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 20.7,
+   "np": 166.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 21.7,
+   "np": 180.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 22.7,
+   "np": 190.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 23.7,
+   "np": 196.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 24.7,
+   "np": 211.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 25.7,
+   "np": 222.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 26.7,
+   "np": 235.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 27.7,
+   "np": 245.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 28.7,
+   "np": 266.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 29.7,
+   "np": 283.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 30.7,
+   "np": 302.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 31.7,
+   "np": 323.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 32.7,
+   "np": 360.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 34.7,
+   "np": 397.0
+  }
+ ],
+ "regime_demarrage_V3": [
+  {
+   "t_depuis_premier_mouvement_s": 1.0,
+   "np": 12.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 2.0,
+   "np": 21.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 3.0,
+   "np": 31.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 4.0,
+   "np": 41.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 5.0,
+   "np": 48.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 6.0,
+   "np": 62.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 7.0,
+   "np": 76.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 8.0,
+   "np": 89.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 9.0,
+   "np": 103.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 10.0,
+   "np": 116.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 11.0,
+   "np": 121.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 12.0,
+   "np": 128.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 13.0,
+   "np": 137.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 14.0,
+   "np": 143.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 15.0,
+   "np": 152.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 16.0,
+   "np": 160.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 17.0,
+   "np": 168.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 18.0,
+   "np": 175.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 19.0,
+   "np": 186.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 20.0,
+   "np": 195.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 21.0,
+   "np": 205.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 22.0,
+   "np": 219.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 23.0,
+   "np": 232.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 24.0,
+   "np": 245.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 25.0,
+   "np": 259.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 26.0,
+   "np": 281.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 27.0,
+   "np": 307.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 28.0,
+   "np": 331.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 29.0,
+   "np": 360.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 30.0,
+   "np": 391.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 31.0,
+   "np": 422.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 32.0,
+   "np": 430.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 33.0,
+   "np": 445.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 34.0,
+   "np": 476.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 35.0,
+   "np": 503.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 36.0,
+   "np": 533.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 37.0,
+   "np": 561.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 38.0,
+   "np": 599.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 39.0,
+   "np": 654.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 40.0,
+   "np": 728.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 41.0,
+   "np": 818.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 42.0,
+   "np": 917.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 43.0,
+   "np": 999.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 44.0,
+   "np": 1051.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 45.0,
+   "np": 1078.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 46.0,
+   "np": 1093.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 47.0,
+   "np": 1105.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 48.0,
+   "np": 1111.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 49.0,
+   "np": 1115.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 50.0,
+   "np": 1120.0
+  }
+ ],
+ "calage_sortie_drapeau_V3": [
+  {
+   "t_depuis_premier_mouvement_s": 25.0,
+   "t_depuis_coupure_demarreur_s": 0.0,
+   "calage_deg": 86.0,
+   "np": 259.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 26.0,
+   "t_depuis_coupure_demarreur_s": 1.0,
+   "calage_deg": 84.0,
+   "np": 281.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 27.0,
+   "t_depuis_coupure_demarreur_s": 2.0,
+   "calage_deg": 80.0,
+   "np": 307.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 28.0,
+   "t_depuis_coupure_demarreur_s": 3.0,
+   "calage_deg": 79.0,
+   "np": 331.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 29.0,
+   "t_depuis_coupure_demarreur_s": 4.0,
+   "calage_deg": 75.0,
+   "np": 360.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 30.0,
+   "t_depuis_coupure_demarreur_s": 5.0,
+   "calage_deg": 67.0,
+   "np": 391.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 31.0,
+   "t_depuis_coupure_demarreur_s": 6.0,
+   "calage_deg": 61.0,
+   "np": 422.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 32.0,
+   "t_depuis_coupure_demarreur_s": 7.0,
+   "calage_deg": 57.0,
+   "np": 430.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 33.0,
+   "t_depuis_coupure_demarreur_s": 8.0,
+   "calage_deg": 51.0,
+   "np": 445.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 34.0,
+   "t_depuis_coupure_demarreur_s": 9.0,
+   "calage_deg": 48.0,
+   "np": 476.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 35.0,
+   "t_depuis_coupure_demarreur_s": 10.0,
+   "calage_deg": 44.0,
+   "np": 503.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 36.0,
+   "t_depuis_coupure_demarreur_s": 11.0,
+   "calage_deg": 41.0,
+   "np": 533.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 37.0,
+   "t_depuis_coupure_demarreur_s": 12.0,
+   "calage_deg": 38.0,
+   "np": 561.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 38.0,
+   "t_depuis_coupure_demarreur_s": 13.0,
+   "calage_deg": 36.0,
+   "np": 599.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 39.0,
+   "t_depuis_coupure_demarreur_s": 14.0,
+   "calage_deg": 35.0,
+   "np": 654.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 40.0,
+   "t_depuis_coupure_demarreur_s": 15.0,
+   "calage_deg": 30.0,
+   "np": 728.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 41.0,
+   "t_depuis_coupure_demarreur_s": 16.0,
+   "calage_deg": 20.0,
+   "np": 818.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 42.0,
+   "t_depuis_coupure_demarreur_s": 17.0,
+   "calage_deg": 11.0,
+   "np": 917.0
+  },
+  {
+   "t_depuis_premier_mouvement_s": 43.0,
+   "t_depuis_coupure_demarreur_s": 18.0,
+   "calage_deg": 11.0,
+   "np": 999.0
+  }
+ ],
+ "mise_en_puissance_V1": [
+  {
+   "video_s": 561.0,
+   "couple_pct": 3.0,
+   "ng_pct": 58.0,
+   "itt_c": 538.0,
+   "np_affiche": 1120.0,
+   "remarque": null,
+   "ng_corrige_7C": 58.8,
+   "couple_helice_pct": 2.1,
+   "calage_deg": 6,
+   "calage_source": "E calcul, 6 au plus ; V3 mesure 11 ±5 au ralenti"
+  },
+  {
+   "video_s": 561.5,
+   "couple_pct": 4.0,
+   "ng_pct": 59.5,
+   "itt_c": 547.0,
+   "np_affiche": 1135.0,
+   "remarque": null,
+   "ng_corrige_7C": 60.3,
+   "couple_helice_pct": 2.6,
+   "calage_deg": 6,
+   "calage_source": "E calcul, 6 au plus ; V3 mesure 11 ±5 au ralenti"
+  },
+  {
+   "video_s": 562.0,
+   "couple_pct": 4.0,
+   "ng_pct": 61.4,
+   "itt_c": 570.0,
+   "np_affiche": 1165.0,
+   "remarque": null,
+   "ng_corrige_7C": 62.3,
+   "couple_helice_pct": 1.6,
+   "calage_deg": 6,
+   "calage_source": "E calcul, 6 au plus ; V3 mesure 11 ±5 au ralenti"
+  },
+  {
+   "video_s": 562.5,
+   "couple_pct": 6.0,
+   "ng_pct": 64.0,
+   "itt_c": 589.0,
+   "np_affiche": 1210.0,
+   "remarque": null,
+   "ng_corrige_7C": 64.9,
+   "couple_helice_pct": 2.8,
+   "calage_deg": 6,
+   "calage_source": "E calcul, 6 au plus ; V3 mesure 11 ±5 au ralenti"
+  },
+  {
+   "video_s": 563.0,
+   "couple_pct": 7.0,
+   "ng_pct": 67.0,
+   "itt_c": 607.0,
+   "np_affiche": 1265.0,
+   "remarque": null,
+   "ng_corrige_7C": 67.9,
+   "couple_helice_pct": 2.3,
+   "calage_deg": 6,
+   "calage_source": "E calcul, 6 au plus ; V3 mesure 11 ±5 au ralenti"
+  },
+  {
+   "video_s": 563.5,
+   "couple_pct": 10.0,
+   "ng_pct": 71.0,
+   "itt_c": 623.0,
+   "np_affiche": 1360.0,
+   "remarque": null,
+   "ng_corrige_7C": 72.0,
+   "couple_helice_pct": 3.2,
+   "calage_deg": 6,
+   "calage_source": "E calcul, 6 au plus ; V3 mesure 11 ±5 au ralenti"
+  },
+  {
+   "video_s": 564.0,
+   "couple_pct": 13.0,
+   "ng_pct": 75.0,
+   "itt_c": 640.0,
+   "np_affiche": 1480.0,
+   "remarque": null,
+   "ng_corrige_7C": 76.1,
+   "couple_helice_pct": 4.8,
+   "calage_deg": 6,
+   "calage_source": "E calcul, 6 au plus ; V3 mesure 11 ±5 au ralenti"
+  },
+  {
+   "video_s": 564.5,
+   "couple_pct": 14.0,
+   "ng_pct": 79.0,
+   "itt_c": 652.0,
+   "np_affiche": 1620.0,
+   "remarque": null,
+   "ng_corrige_7C": 80.1,
+   "couple_helice_pct": 7.7,
+   "calage_deg": 8,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 565.0,
+   "couple_pct": 12.0,
+   "ng_pct": 79.2,
+   "itt_c": 633.0,
+   "np_affiche": 1680.0,
+   "remarque": null,
+   "ng_corrige_7C": 80.3,
+   "couple_helice_pct": 8.7,
+   "calage_deg": 8,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 565.5,
+   "couple_pct": 12.0,
+   "ng_pct": 79.2,
+   "itt_c": 609.0,
+   "np_affiche": 1725.0,
+   "remarque": null,
+   "ng_corrige_7C": 80.3,
+   "couple_helice_pct": 8.4,
+   "calage_deg": 7,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 566.0,
+   "couple_pct": 14.0,
+   "ng_pct": 80.9,
+   "itt_c": 601.0,
+   "np_affiche": 1795.0,
+   "remarque": null,
+   "ng_corrige_7C": 82.0,
+   "couple_helice_pct": 8.8,
+   "calage_deg": 7,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 566.5,
+   "couple_pct": 18.0,
+   "ng_pct": 83.7,
+   "itt_c": 608.0,
+   "np_affiche": 1890.0,
+   "remarque": null,
+   "ng_corrige_7C": 84.9,
+   "couple_helice_pct": 13.1,
+   "calage_deg": 9,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 567.0,
+   "couple_pct": 42.0,
+   "ng_pct": 87.5,
+   "itt_c": 624.0,
+   "np_affiche": 1950.0,
+   "remarque": null,
+   "ng_corrige_7C": 88.7,
+   "couple_helice_pct": 40.7,
+   "calage_deg": 17,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 567.5,
+   "couple_pct": 40.0,
+   "ng_pct": 87.7,
+   "itt_c": 625.0,
+   "np_affiche": 1930.0,
+   "remarque": null,
+   "ng_corrige_7C": 88.9,
+   "couple_helice_pct": 40.3,
+   "calage_deg": 18,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 568.0,
+   "couple_pct": 45.0,
+   "ng_pct": 88.8,
+   "itt_c": 618.0,
+   "np_affiche": 1940.0,
+   "remarque": null,
+   "ng_corrige_7C": 90.1,
+   "couple_helice_pct": 44.7,
+   "calage_deg": 18,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 568.5,
+   "couple_pct": 59.0,
+   "ng_pct": 90.6,
+   "itt_c": 628.0,
+   "np_affiche": 1940.0,
+   "remarque": null,
+   "ng_corrige_7C": 91.9,
+   "couple_helice_pct": 59.2,
+   "calage_deg": 21,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 569.0,
+   "couple_pct": 64.0,
+   "ng_pct": 91.1,
+   "itt_c": 631.0,
+   "np_affiche": 1935.0,
+   "remarque": null,
+   "ng_corrige_7C": 92.4,
+   "couple_helice_pct": 64.3,
+   "calage_deg": 22,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 569.5,
+   "couple_pct": 65.0,
+   "ng_pct": 91.2,
+   "itt_c": 631.0,
+   "np_affiche": 1930.0,
+   "remarque": null,
+   "ng_corrige_7C": 92.5,
+   "couple_helice_pct": 65.2,
+   "calage_deg": 22,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 570.0,
+   "couple_pct": 66.0,
+   "ng_pct": 91.3,
+   "itt_c": 631.0,
+   "np_affiche": 1930.0,
+   "remarque": null,
+   "ng_corrige_7C": 92.6,
+   "couple_helice_pct": 66.2,
+   "calage_deg": 22,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 570.5,
+   "couple_pct": 68.0,
+   "ng_pct": 91.5,
+   "itt_c": 631.0,
+   "np_affiche": 1925.0,
+   "remarque": null,
+   "ng_corrige_7C": 92.8,
+   "couple_helice_pct": 68.0,
+   "calage_deg": 23,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 571.0,
+   "couple_pct": 74.0,
+   "ng_pct": 92.3,
+   "itt_c": 635.0,
+   "np_affiche": 1930.0,
+   "remarque": null,
+   "ng_corrige_7C": 93.6,
+   "couple_helice_pct": 73.8,
+   "calage_deg": 24,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 571.5,
+   "couple_pct": 78.0,
+   "ng_pct": 92.9,
+   "itt_c": 643.0,
+   "np_affiche": 1930.0,
+   "remarque": null,
+   "ng_corrige_7C": 94.2,
+   "couple_helice_pct": 78.0,
+   "calage_deg": 24,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 572.0,
+   "couple_pct": 80.0,
+   "ng_pct": 93.1,
+   "itt_c": 646.0,
+   "np_affiche": 1930.0,
+   "remarque": null,
+   "ng_corrige_7C": 94.4,
+   "couple_helice_pct": 80.0,
+   "calage_deg": 24,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 577.0,
+   "couple_pct": 100.0,
+   "ng_pct": 95.5,
+   "itt_c": 685.0,
+   "np_affiche": 1925.0,
+   "remarque": null,
+   "ng_corrige_7C": 96.9,
+   "couple_helice_pct": 100.0,
+   "calage_deg": 28,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 580.0,
+   "couple_pct": 100.0,
+   "ng_pct": 95.6,
+   "itt_c": 691.0,
+   "np_affiche": 1925.0,
+   "remarque": null,
+   "ng_corrige_7C": 97.0,
+   "couple_helice_pct": 100.0,
+   "calage_deg": 28,
+   "calage_source": "E calcul ±4"
+  },
+  {
+   "video_s": 590.0,
+   "couple_pct": 100.0,
+   "ng_pct": 95.3,
+   "itt_c": 696.0,
+   "np_affiche": 1925.0,
+   "remarque": null,
+   "ng_corrige_7C": 96.7,
+   "calage_deg": 28,
+   "calage_source": "E calcul (vitesse supposée)"
+  },
+  {
+   "video_s": 600.0,
+   "couple_pct": 100.0,
+   "ng_pct": 95.3,
+   "itt_c": 703.0,
+   "np_affiche": 1925.0,
+   "remarque": null,
+   "ng_corrige_7C": 96.7,
+   "calage_deg": 30,
+   "calage_source": "E calcul (vitesse supposée)"
+  },
+  {
+   "video_s": 640.0,
+   "couple_pct": 100.0,
+   "ng_pct": 95.0,
+   "itt_c": 718.0,
+   "np_affiche": 1925.0,
+   "remarque": null,
+   "ng_corrige_7C": 96.3,
+   "calage_deg": 31,
+   "calage_source": "E calcul (vitesse supposée)"
+  },
+  {
+   "video_s": 860.0,
+   "couple_pct": 100.0,
+   "ng_pct": 94.3,
+   "itt_c": 667.0,
+   "np_affiche": 1925.0,
+   "remarque": null,
+   "ng_corrige_7C": 95.6,
+   "calage_deg": 33,
+   "calage_source": "E calcul (vitesse supposée)"
+  }
+ ],
+ "manette_V1": [
+  {
+   "video_s": 560,
+   "manette_pct": 0
+  },
+  {
+   "video_s": 562,
+   "manette_pct": 18
+  },
+  {
+   "video_s": 564,
+   "manette_pct": 28
+  },
+  {
+   "video_s": 566,
+   "manette_pct": 42
+  },
+  {
+   "video_s": 568,
+   "manette_pct": 47
+  },
+  {
+   "video_s": 570,
+   "manette_pct": 61
+  },
+  {
+   "video_s": 572,
+   "manette_pct": 87
+  },
+  {
+   "video_s": 577,
+   "manette_pct": 100
+  }
+ ],
+ "reduction_atterrissage_V1": [
+  {
+   "video_s": 1740.0,
+   "couple_pct": 12.0,
+   "ng_pct": 81.8,
+   "itt_c": 575.0,
+   "np_affiche": 1875.0,
+   "remarque": null,
+   "calage_deg": 19.5,
+   "calage_source": "D butée petit pas, E sur le moment"
+  },
+  {
+   "video_s": 1741.0,
+   "couple_pct": 12.0,
+   "ng_pct": 80.8,
+   "itt_c": 573.0,
+   "np_affiche": 1850.0,
+   "remarque": null,
+   "calage_deg": 19.5,
+   "calage_source": "D butée petit pas, E sur le moment"
+  },
+  {
+   "video_s": 1742.0,
+   "couple_pct": 9.0,
+   "ng_pct": 75.8,
+   "itt_c": 560.0,
+   "np_affiche": 1810.0,
+   "remarque": null,
+   "calage_deg": 19.5,
+   "calage_source": "D butée petit pas, E sur le moment"
+  },
+  {
+   "video_s": 1743.0,
+   "couple_pct": 3.0,
+   "ng_pct": 70.1,
+   "itt_c": 516.0,
+   "np_affiche": 1620.0,
+   "remarque": null,
+   "calage_deg": 19.5,
+   "calage_source": "D butée petit pas, E sur le moment"
+  },
+  {
+   "video_s": 1744.0,
+   "couple_pct": 3.0,
+   "ng_pct": 70.0,
+   "itt_c": 527.0,
+   "np_affiche": 1570.0,
+   "remarque": null,
+   "calage_deg": 19.5,
+   "calage_source": "D butée petit pas, E sur le moment"
+  },
+  {
+   "video_s": 1745.0,
+   "couple_pct": 4.0,
+   "ng_pct": 69.9,
+   "itt_c": 538.0,
+   "np_affiche": 1540.0,
+   "remarque": null,
+   "calage_deg": 19.5,
+   "calage_source": "D butée petit pas, E sur le moment"
+  },
+  {
+   "video_s": 1746.0,
+   "couple_pct": 4.0,
+   "ng_pct": 70.0,
+   "itt_c": 543.0,
+   "np_affiche": 1515.0,
+   "remarque": null,
+   "calage_deg": 19.5,
+   "calage_source": "D butée petit pas, E sur le moment"
+  },
+  {
+   "video_s": 1748.0,
+   "couple_pct": 5.0,
+   "ng_pct": 70.0,
+   "itt_c": 549.0,
+   "np_affiche": 1480.0,
+   "remarque": null,
+   "calage_deg": 19.5,
+   "calage_source": "D butée petit pas, E sur le moment"
+  },
+  {
+   "video_s": 1750.0,
+   "couple_pct": 5.0,
+   "ng_pct": 70.0,
+   "itt_c": 550.0,
+   "np_affiche": 1465.0,
+   "remarque": null,
+   "calage_deg": 19.5,
+   "calage_source": "D butée petit pas, E sur le moment"
+  },
+  {
+   "video_s": 1751.0,
+   "couple_pct": 6.0,
+   "ng_pct": 70.0,
+   "itt_c": 550.0,
+   "np_affiche": 1445.0,
+   "remarque": null,
+   "calage_deg": 19.5,
+   "calage_source": "D butée petit pas, E sur le moment"
+  },
+  {
+   "video_s": 1753.0,
+   "couple_pct": 6.0,
+   "ng_pct": 70.0,
+   "itt_c": 550.0,
+   "np_affiche": 1435.0,
+   "remarque": null,
+   "calage_deg": 19.5,
+   "calage_source": "D butée petit pas, E sur le moment"
+  },
+  {
+   "video_s": 1757.0,
+   "couple_pct": 4.0,
+   "ng_pct": 70.0,
+   "itt_c": 549.0,
+   "np_affiche": 1430.0,
+   "remarque": null,
+   "calage_deg": 19.5,
+   "calage_source": "D butée petit pas, E sur le moment"
+  },
+  {
+   "video_s": 1758.0,
+   "couple_pct": 5.0,
+   "ng_pct": 70.0,
+   "itt_c": 549.0,
+   "np_affiche": 1460.0,
+   "remarque": null,
+   "calage_deg": 19.5,
+   "calage_source": "D butée petit pas, E sur le moment"
+  },
+  {
+   "video_s": 1759.0,
+   "couple_pct": 0.0,
+   "ng_pct": 63.3,
+   "itt_c": 520.0,
+   "np_affiche": 1385.0,
+   "remarque": null,
+   "calage_deg": null,
+   "calage_source": "inconnu : de 19,5 vers le ralenti sol"
+  },
+  {
+   "video_s": 1759.5,
+   "couple_pct": 0.0,
+   "ng_pct": 61.0,
+   "itt_c": 498.0,
+   "np_affiche": 1320.0,
+   "remarque": "ng_pct : approché",
+   "calage_deg": null,
+   "calage_source": "inconnu : de 19,5 vers le ralenti sol"
+  },
+  {
+   "video_s": 1760.0,
+   "couple_pct": 0.0,
+   "ng_pct": 58.8,
+   "itt_c": 483.0,
+   "np_affiche": 1270.0,
+   "remarque": null,
+   "calage_deg": null,
+   "calage_source": "inconnu : de 19,5 vers le ralenti sol"
+  },
+  {
+   "video_s": 1760.5,
+   "couple_pct": 2.0,
+   "ng_pct": 58.6,
+   "itt_c": 497.0,
+   "np_affiche": 1240.0,
+   "remarque": null,
+   "calage_deg": null,
+   "calage_source": "inconnu : de 19,5 vers le ralenti sol"
+  },
+  {
+   "video_s": 1761.0,
+   "couple_pct": 2.0,
+   "ng_pct": 58.6,
+   "itt_c": 511.0,
+   "np_affiche": 1215.0,
+   "remarque": null,
+   "calage_deg": null,
+   "calage_source": "inconnu : de 19,5 vers le ralenti sol"
+  }
+ ],
+ "arret_V4": {
+  "t0_video_s": 2234.15,
+  "points": [
+   {
+    "video_s": 2231.0,
+    "couple_pct": 2.0,
+    "ng_pct": 59.1,
+    "itt_c": 555.0,
+    "np_affiche": 1130.0,
+    "huile_psi": 115.0,
+    "remarque": null,
+    "t_coupure_s": -3.15,
+    "np_retenu": 1130.0,
+    "np_source": "M afficheur (retard 0,3 s)",
+    "calage_deg": 11,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2234.0,
+    "couple_pct": 2.0,
+    "ng_pct": 59.1,
+    "itt_c": 552.0,
+    "np_affiche": 1130.0,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": -0.15,
+    "np_retenu": 1130.0,
+    "np_source": "M afficheur (retard 0,3 s)",
+    "calage_deg": 11,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2234.25,
+    "couple_pct": 2.0,
+    "ng_pct": 59.1,
+    "itt_c": 552.0,
+    "np_affiche": 1130.0,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": 0.1,
+    "np_retenu": 1130.0,
+    "np_source": "M afficheur (retard 0,3 s)",
+    "calage_deg": 11,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2234.5,
+    "couple_pct": 0.0,
+    "ng_pct": 56.0,
+    "itt_c": 541.0,
+    "np_affiche": 1110.0,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": 0.35,
+    "np_retenu": 1110.0,
+    "np_source": "M afficheur (retard 0,3 s)",
+    "calage_deg": 11,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2234.75,
+    "couple_pct": 2.0,
+    "ng_pct": 51.5,
+    "itt_c": 515.0,
+    "np_affiche": 1080.0,
+    "huile_psi": null,
+    "remarque": "itt_c : approché",
+    "t_coupure_s": 0.6,
+    "np_retenu": 1080.0,
+    "np_source": "M afficheur (retard 0,3 s)",
+    "calage_deg": 11,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2235.0,
+    "couple_pct": 6.0,
+    "ng_pct": 49.0,
+    "itt_c": null,
+    "np_affiche": 1005.0,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": 0.85,
+    "np_retenu": 1005.0,
+    "np_source": "M afficheur (retard 0,3 s)",
+    "calage_deg": 18,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2235.25,
+    "couple_pct": 11.0,
+    "ng_pct": 45.8,
+    "itt_c": 463.0,
+    "np_affiche": 925.0,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": 1.1,
+    "np_retenu": 925.0,
+    "np_source": "M afficheur (retard 0,3 s)",
+    "calage_deg": 25,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2235.5,
+    "couple_pct": 15.0,
+    "ng_pct": 43.5,
+    "itt_c": 437.0,
+    "np_affiche": 805.0,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": 1.35,
+    "np_retenu": 805.0,
+    "np_source": "M afficheur (retard 0,3 s)",
+    "calage_deg": 32,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2235.75,
+    "couple_pct": 15.0,
+    "ng_pct": 40.5,
+    "itt_c": 421.0,
+    "np_affiche": 700.0,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": 1.6,
+    "np_retenu": 700.0,
+    "np_source": "M afficheur (retard 0,3 s)",
+    "calage_deg": 39,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2236.0,
+    "couple_pct": 17.0,
+    "ng_pct": 38.9,
+    "itt_c": 400.0,
+    "np_affiche": 590.0,
+    "huile_psi": null,
+    "remarque": "couple_pct : intervalle 16–18",
+    "t_coupure_s": 1.85,
+    "np_retenu": 590.0,
+    "np_source": "M afficheur (retard 0,3 s)",
+    "calage_deg": 46,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2236.25,
+    "couple_pct": 12.0,
+    "ng_pct": 36.7,
+    "itt_c": 385.0,
+    "np_affiche": 525.0,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": 2.1,
+    "np_retenu": 525.0,
+    "np_source": "M afficheur (retard 0,3 s)",
+    "calage_deg": 53,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2236.5,
+    "couple_pct": 10.0,
+    "ng_pct": 35.4,
+    "itt_c": 368.0,
+    "np_affiche": 455.0,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": 2.35,
+    "np_retenu": 372,
+    "np_source": "M pales",
+    "calage_deg": 60,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2236.75,
+    "couple_pct": 9.0,
+    "ng_pct": 33.5,
+    "itt_c": 358.0,
+    "np_affiche": 415.0,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": 2.6,
+    "np_retenu": 340,
+    "np_source": "M pales",
+    "calage_deg": 67,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2237.0,
+    "couple_pct": 8.0,
+    "ng_pct": 32.2,
+    "itt_c": 344.0,
+    "np_affiche": 355.0,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": 2.85,
+    "np_retenu": 308,
+    "np_source": "M pales",
+    "calage_deg": 74,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2237.25,
+    "couple_pct": 7.0,
+    "ng_pct": 30.7,
+    "itt_c": 335.0,
+    "np_affiche": 330.0,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": 3.1,
+    "np_retenu": 282,
+    "np_source": "M pales",
+    "calage_deg": 81,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2237.5,
+    "couple_pct": 6.0,
+    "ng_pct": 29.8,
+    "itt_c": 322.0,
+    "np_affiche": 295.0,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": 3.35,
+    "np_retenu": 256,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2237.75,
+    "couple_pct": 6.0,
+    "ng_pct": 28.5,
+    "itt_c": 314.0,
+    "np_affiche": 275.0,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": 3.6,
+    "np_retenu": 236,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2238.0,
+    "couple_pct": 5.0,
+    "ng_pct": 27.5,
+    "itt_c": 304.0,
+    "np_affiche": 0.0,
+    "huile_psi": 92.0,
+    "remarque": null,
+    "t_coupure_s": 3.85,
+    "np_retenu": 215,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2238.5,
+    "couple_pct": 4.0,
+    "ng_pct": 25.6,
+    "itt_c": 290.0,
+    "np_affiche": 0.0,
+    "huile_psi": 87.0,
+    "remarque": null,
+    "t_coupure_s": 4.35,
+    "np_retenu": 181,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2239.0,
+    "couple_pct": 4.0,
+    "ng_pct": 24.0,
+    "itt_c": 276.0,
+    "np_affiche": 0.0,
+    "huile_psi": 83.0,
+    "remarque": null,
+    "t_coupure_s": 4.85,
+    "np_retenu": 160,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2239.5,
+    "couple_pct": 3.0,
+    "ng_pct": 22.4,
+    "itt_c": 265.0,
+    "np_affiche": null,
+    "huile_psi": null,
+    "remarque": null,
+    "t_coupure_s": 5.35,
+    "np_retenu": 140,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2240.0,
+    "couple_pct": 3.0,
+    "ng_pct": 21.1,
+    "itt_c": 254.0,
+    "np_affiche": 0.0,
+    "huile_psi": 76.0,
+    "remarque": null,
+    "t_coupure_s": 5.85,
+    "np_retenu": 126,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2240.5,
+    "couple_pct": 3.0,
+    "ng_pct": 19.9,
+    "itt_c": 246.0,
+    "np_affiche": 0.0,
+    "huile_psi": 70.0,
+    "remarque": null,
+    "t_coupure_s": 6.35,
+    "np_retenu": 115,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2241.0,
+    "couple_pct": 2.0,
+    "ng_pct": 18.9,
+    "itt_c": 237.0,
+    "np_affiche": 0.0,
+    "huile_psi": 65.0,
+    "remarque": null,
+    "t_coupure_s": 6.85,
+    "np_retenu": 106,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2241.5,
+    "couple_pct": 2.0,
+    "ng_pct": 17.9,
+    "itt_c": 231.0,
+    "np_affiche": 0.0,
+    "huile_psi": 63.0,
+    "remarque": null,
+    "t_coupure_s": 7.35,
+    "np_retenu": 97,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2242.0,
+    "couple_pct": 2.0,
+    "ng_pct": 17.0,
+    "itt_c": 225.0,
+    "np_affiche": 0.0,
+    "huile_psi": 58.0,
+    "remarque": null,
+    "t_coupure_s": 7.85,
+    "np_retenu": 90,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2242.5,
+    "couple_pct": 2.0,
+    "ng_pct": 16.2,
+    "itt_c": 219.0,
+    "np_affiche": 0.0,
+    "huile_psi": 53.0,
+    "remarque": null,
+    "t_coupure_s": 8.35,
+    "np_retenu": 84,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2243.0,
+    "couple_pct": 2.0,
+    "ng_pct": 15.5,
+    "itt_c": 215.0,
+    "np_affiche": 0.0,
+    "huile_psi": 49.0,
+    "remarque": null,
+    "t_coupure_s": 8.85,
+    "np_retenu": 79,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2243.5,
+    "couple_pct": 0.0,
+    "ng_pct": 14.9,
+    "itt_c": 211.0,
+    "np_affiche": 0.0,
+    "huile_psi": 46.0,
+    "remarque": null,
+    "t_coupure_s": 9.35,
+    "np_retenu": 76,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2244.0,
+    "couple_pct": 0.0,
+    "ng_pct": 14.1,
+    "itt_c": 207.0,
+    "np_affiche": 0.0,
+    "huile_psi": 43.0,
+    "remarque": null,
+    "t_coupure_s": 9.85,
+    "np_retenu": 72,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2244.5,
+    "couple_pct": 0.0,
+    "ng_pct": 13.4,
+    "itt_c": 203.0,
+    "np_affiche": 0.0,
+    "huile_psi": 39.0,
+    "remarque": null,
+    "t_coupure_s": 10.35,
+    "np_retenu": 68,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2245.0,
+    "couple_pct": 0.0,
+    "ng_pct": 12.9,
+    "itt_c": 200.0,
+    "np_affiche": 0.0,
+    "huile_psi": 35.0,
+    "remarque": null,
+    "t_coupure_s": 10.85,
+    "np_retenu": 64,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   },
+   {
+    "video_s": 2245.4,
+    "couple_pct": 0.0,
+    "ng_pct": 12.3,
+    "itt_c": 199.0,
+    "np_affiche": 0.0,
+    "huile_psi": 34.0,
+    "remarque": "ng_pct : approché",
+    "t_coupure_s": 11.25,
+    "np_retenu": 63,
+    "np_source": "M pales",
+    "calage_deg": 86,
+    "calage_source": "E rampe 0,6 à 3,3 s"
+   }
+  ]
+ },
+ "arret_regime_pales_V4": [
+  {
+   "t_coupure_s": 2.35,
+   "np": 372.0
+  },
+  {
+   "t_coupure_s": 2.85,
+   "np": 308.0
+  },
+  {
+   "t_coupure_s": 3.35,
+   "np": 256.0
+  },
+  {
+   "t_coupure_s": 3.85,
+   "np": 215.0
+  },
+  {
+   "t_coupure_s": 4.35,
+   "np": 181.0
+  },
+  {
+   "t_coupure_s": 4.85,
+   "np": 160.0
+  },
+  {
+   "t_coupure_s": 5.35,
+   "np": 140.0
+  },
+  {
+   "t_coupure_s": 5.85,
+   "np": 126.0
+  },
+  {
+   "t_coupure_s": 6.35,
+   "np": 115.0
+  },
+  {
+   "t_coupure_s": 6.85,
+   "np": 106.0
+  },
+  {
+   "t_coupure_s": 7.35,
+   "np": 97.0
+  },
+  {
+   "t_coupure_s": 7.85,
+   "np": 90.0
+  },
+  {
+   "t_coupure_s": 8.35,
+   "np": 84.0
+  },
+  {
+   "t_coupure_s": 8.85,
+   "np": 79.0
+  },
+  {
+   "t_coupure_s": 9.35,
+   "np": 76.0
+  },
+  {
+   "t_coupure_s": 9.85,
+   "np": 72.0
+  },
+  {
+   "t_coupure_s": 10.35,
+   "np": 68.0
+  },
+  {
+   "t_coupure_s": 10.85,
+   "np": 64.0
+  }
+ ],
+ "arret_drapeau_V3": [
+  {
+   "video_s": 337.4,
+   "t_coupure_s": 7.3,
+   "np": 95.7
+  },
+  {
+   "video_s": 338.4,
+   "t_coupure_s": 8.3,
+   "np": 80.6
+  },
+  {
+   "video_s": 339.4,
+   "t_coupure_s": 9.3,
+   "np": 76.2
+  },
+  {
+   "video_s": 340.4,
+   "t_coupure_s": 10.3,
+   "np": 68.3
+  },
+  {
+   "video_s": 341.4,
+   "t_coupure_s": 11.3,
+   "np": 62.9
+  },
+  {
+   "video_s": 342.4,
+   "t_coupure_s": 12.3,
+   "np": 58.9
+  },
+  {
+   "video_s": 343.4,
+   "t_coupure_s": 13.3,
+   "np": 49.2
+  },
+  {
+   "video_s": 344.4,
+   "t_coupure_s": 14.3,
+   "np": 46.4
+  },
+  {
+   "video_s": 345.4,
+   "t_coupure_s": 15.3,
+   "np": 42.7
+  },
+  {
+   "video_s": 346.4,
+   "t_coupure_s": 16.3,
+   "np": 44.5
+  },
+  {
+   "video_s": 347.4,
+   "t_coupure_s": 17.3,
+   "np": 36.2
+  },
+  {
+   "video_s": 348.4,
+   "t_coupure_s": 18.3,
+   "np": 33.6
+  },
+  {
+   "video_s": 349.4,
+   "t_coupure_s": 19.3,
+   "np": 31.0
+  },
+  {
+   "video_s": 350.4,
+   "t_coupure_s": 20.3,
+   "np": 33.8
+  },
+  {
+   "video_s": 351.4,
+   "t_coupure_s": 21.3,
+   "np": 27.5
+  },
+  {
+   "video_s": 352.4,
+   "t_coupure_s": 22.3,
+   "np": 27.8
+  },
+  {
+   "video_s": 353.4,
+   "t_coupure_s": 23.3,
+   "np": 27.4
+  },
+  {
+   "video_s": 354.4,
+   "t_coupure_s": 24.3,
+   "np": 25.5
+  },
+  {
+   "video_s": 355.4,
+   "t_coupure_s": 25.3,
+   "np": 20.8
+  },
+  {
+   "video_s": 356.4,
+   "t_coupure_s": 26.3,
+   "np": 18.1
+  },
+  {
+   "video_s": 357.4,
+   "t_coupure_s": 27.3,
+   "np": 19.1
+  },
+  {
+   "video_s": 358.4,
+   "t_coupure_s": 28.3,
+   "np": 15.7
+  },
+  {
+   "video_s": 359.4,
+   "t_coupure_s": 29.3,
+   "np": 15.8
+  },
+  {
+   "video_s": 360.4,
+   "t_coupure_s": 30.3,
+   "np": 14.5
+  },
+  {
+   "video_s": 361.4,
+   "t_coupure_s": 31.3,
+   "np": 11.7
+  },
+  {
+   "video_s": 362.4,
+   "t_coupure_s": 32.3,
+   "np": 11.1
+  },
+  {
+   "video_s": 363.4,
+   "t_coupure_s": 33.3,
+   "np": 11.6
+  },
+  {
+   "video_s": 364.4,
+   "t_coupure_s": 34.3,
+   "np": 8.2
+  },
+  {
+   "video_s": 365.4,
+   "t_coupure_s": 35.3,
+   "np": 6.5
+  },
+  {
+   "video_s": 366.4,
+   "t_coupure_s": 36.3,
+   "np": 6.4
+  },
+  {
+   "video_s": 367.4,
+   "t_coupure_s": 37.3,
+   "np": 4.0
+  }
+ ],
+ "couple_au_ralenti_selon_np_V1": [
+  {
+   "np": 370,
+   "couple_pct": 24
+  },
+  {
+   "np": 380,
+   "couple_pct": 23
+  },
+  {
+   "np": 395,
+   "couple_pct": 22
+  },
+  {
+   "np": 410,
+   "couple_pct": 21
+  },
+  {
+   "np": 430,
+   "couple_pct": 20
+  },
+  {
+   "np": 475,
+   "couple_pct": 18
+  },
+  {
+   "np": 525,
+   "couple_pct": 17
+  },
+  {
+   "np": 615,
+   "couple_pct": 14
+  },
+  {
+   "np": 780,
+   "couple_pct": 8
+  },
+  {
+   "np": 1010,
+   "couple_pct": 4
+  },
+  {
+   "np": 1100,
+   "couple_pct": 3
+  }
+ ],
+ "loi_couple_ajustee": {
+  "note": "E : couple % = 100 f(Ng corrigé) x g(Np)",
+  "f": [
+   [
+    42.0,
+    0.0012
+   ],
+   [
+    58.6,
+    0.0041
+   ],
+   [
+    71.0,
+    0.0192
+   ],
+   [
+    80.6,
+    0.0797
+   ],
+   [
+    84.9,
+    0.1835
+   ],
+   [
+    88.9,
+    0.3904
+   ],
+   [
+    91.9,
+    0.5944
+   ],
+   [
+    94.4,
+    0.8049
+   ],
+   [
+    96.8,
+    1.0119
+   ]
+  ],
+  "g": [
+   [
+    370.0,
+    56.46
+   ],
+   [
+    475.0,
+    43.1
+   ],
+   [
+    615.0,
+    34.27
+   ],
+   [
+    780.0,
+    19.21
+   ],
+   [
+    1010.0,
+    10.17
+   ],
+   [
+    1200.0,
+    4.36
+   ],
+   [
+    1480.0,
+    2.45
+   ],
+   [
+    1800.0,
+    1.15
+   ],
+   [
+    1925.0,
+    1.0
+   ]
+  ],
+  "ecart_quadratique_pct": 1.0,
+  "nombre_de_points": 84,
+  "points": [
+   [
+    22.8,
+    105.0,
+    2.0,
+    "démarrage"
+   ],
+   [
+    24.0,
+    114.0,
+    2.0,
+    "démarrage"
+   ],
+   [
+    25.4,
+    123.0,
+    2.0,
+    "démarrage"
+   ],
+   [
+    26.8,
+    132.0,
+    3.0,
+    "démarrage"
+   ],
+   [
+    28.2,
+    140.0,
+    4.0,
+    "démarrage"
+   ],
+   [
+    29.6,
+    146.0,
+    4.0,
+    "démarrage"
+   ],
+   [
+    30.8,
+    153.0,
+    4.0,
+    "démarrage"
+   ],
+   [
+    31.9,
+    161.0,
+    5.0,
+    "démarrage"
+   ],
+   [
+    33.3,
+    172.0,
+    5.0,
+    "démarrage"
+   ],
+   [
+    34.7,
+    184.0,
+    6.0,
+    "démarrage"
+   ],
+   [
+    36.1,
+    192.0,
+    6.0,
+    "démarrage"
+   ],
+   [
+    37.5,
+    202.0,
+    7.0,
+    "démarrage"
+   ],
+   [
+    38.8,
+    215.0,
+    7.0,
+    "démarrage"
+   ],
+   [
+    40.9,
+    227.0,
+    8.0,
+    "démarrage"
+   ],
+   [
+    43.1,
+    239.0,
+    10.0,
+    "démarrage"
+   ],
+   [
+    44.0,
+    244.0,
+    11.0,
+    "démarrage"
+   ],
+   [
+    45.0,
+    253.0,
+    11.0,
+    "démarrage"
+   ],
+   [
+    45.9,
+    259.0,
+    11.0,
+    "démarrage"
+   ],
+   [
+    46.9,
+    260.0,
+    13.0,
+    "démarrage"
+   ],
+   [
+    47.9,
+    270.0,
+    13.0,
+    "démarrage"
+   ],
+   [
+    49.0,
+    275.0,
+    15.0,
+    "démarrage"
+   ],
+   [
+    50.2,
+    285.0,
+    16.0,
+    "démarrage"
+   ],
+   [
+    51.5,
+    295.0,
+    16.0,
+    "démarrage"
+   ],
+   [
+    52.5,
+    305.0,
+    18.0,
+    "démarrage"
+   ],
+   [
+    53.6,
+    320.0,
+    18.0,
+    "démarrage"
+   ],
+   [
+    54.8,
+    330.0,
+    19.0,
+    "démarrage"
+   ],
+   [
+    56.0,
+    345.0,
+    21.0,
+    "démarrage"
+   ],
+   [
+    57.6,
+    355.0,
+    23.0,
+    "démarrage"
+   ],
+   [
+    58.8,
+    370.0,
+    24.0,
+    "démarrage"
+   ],
+   [
+    58.9,
+    375.0,
+    24.0,
+    "démarrage"
+   ],
+   [
+    58.7,
+    380.0,
+    23.0,
+    "démarrage"
+   ],
+   [
+    58.7,
+    385.0,
+    23.0,
+    "démarrage"
+   ],
+   [
+    58.7,
+    390.0,
+    22.0,
+    "démarrage"
+   ],
+   [
+    58.6,
+    400.0,
+    22.0,
+    "démarrage"
+   ],
+   [
+    58.6,
+    410.0,
+    21.0,
+    "démarrage"
+   ],
+   [
+    58.6,
+    430.0,
+    20.0,
+    "démarrage"
+   ],
+   [
+    58.5,
+    475.0,
+    18.0,
+    "démarrage"
+   ],
+   [
+    58.5,
+    525.0,
+    17.0,
+    "démarrage"
+   ],
+   [
+    58.5,
+    615.0,
+    14.0,
+    "démarrage"
+   ],
+   [
+    58.6,
+    780.0,
+    8.0,
+    "démarrage"
+   ],
+   [
+    58.6,
+    1010.0,
+    4.0,
+    "démarrage"
+   ],
+   [
+    58.7,
+    1070.0,
+    4.0,
+    "démarrage"
+   ],
+   [
+    58.6,
+    1085.0,
+    4.0,
+    "démarrage"
+   ],
+   [
+    58.6,
+    1090.0,
+    3.0,
+    "démarrage"
+   ],
+   [
+    58.7,
+    1100.0,
+    3.0,
+    "démarrage"
+   ],
+   [
+    58.6,
+    1100.0,
+    3.0,
+    "démarrage"
+   ],
+   [
+    58.6,
+    1105.0,
+    3.0,
+    "démarrage"
+   ],
+   [
+    72.8,
+    1545.0,
+    6.0,
+    "roulage"
+   ],
+   [
+    71.1,
+    1500.0,
+    5.0,
+    "roulage"
+   ],
+   [
+    63.7,
+    1245.0,
+    3.0,
+    "roulage"
+   ],
+   [
+    61.4,
+    1235.0,
+    2.0,
+    "roulage"
+   ],
+   [
+    58.7,
+    1110.0,
+    3.0,
+    "roulage"
+   ],
+   [
+    58.8,
+    1120.0,
+    3.0,
+    "mise en puissance"
+   ],
+   [
+    60.3,
+    1135.0,
+    4.0,
+    "mise en puissance"
+   ],
+   [
+    62.3,
+    1165.0,
+    4.0,
+    "mise en puissance"
+   ],
+   [
+    64.9,
+    1210.0,
+    6.0,
+    "mise en puissance"
+   ],
+   [
+    67.9,
+    1265.0,
+    7.0,
+    "mise en puissance"
+   ],
+   [
+    72.0,
+    1360.0,
+    10.0,
+    "mise en puissance"
+   ],
+   [
+    76.1,
+    1480.0,
+    13.0,
+    "mise en puissance"
+   ],
+   [
+    80.1,
+    1620.0,
+    14.0,
+    "mise en puissance"
+   ],
+   [
+    80.3,
+    1680.0,
+    12.0,
+    "mise en puissance"
+   ],
+   [
+    80.3,
+    1725.0,
+    12.0,
+    "mise en puissance"
+   ],
+   [
+    82.0,
+    1795.0,
+    14.0,
+    "mise en puissance"
+   ],
+   [
+    84.9,
+    1890.0,
+    18.0,
+    "mise en puissance"
+   ],
+   [
+    88.9,
+    1930.0,
+    40.0,
+    "mise en puissance"
+   ],
+   [
+    90.1,
+    1940.0,
+    45.0,
+    "mise en puissance"
+   ],
+   [
+    91.9,
+    1940.0,
+    59.0,
+    "mise en puissance"
+   ],
+   [
+    92.4,
+    1935.0,
+    64.0,
+    "mise en puissance"
+   ],
+   [
+    92.5,
+    1930.0,
+    65.0,
+    "mise en puissance"
+   ],
+   [
+    92.6,
+    1930.0,
+    66.0,
+    "mise en puissance"
+   ],
+   [
+    92.8,
+    1925.0,
+    68.0,
+    "mise en puissance"
+   ],
+   [
+    93.6,
+    1930.0,
+    74.0,
+    "mise en puissance"
+   ],
+   [
+    94.2,
+    1930.0,
+    78.0,
+    "mise en puissance"
+   ],
+   [
+    94.4,
+    1930.0,
+    80.0,
+    "mise en puissance"
+   ],
+   [
+    96.9,
+    1925.0,
+    100.0,
+    "mise en puissance"
+   ],
+   [
+    97.0,
+    1925.0,
+    100.0,
+    "mise en puissance"
+   ],
+   [
+    96.7,
+    1925.0,
+    100.0,
+    "mise en puissance"
+   ],
+   [
+    96.7,
+    1925.0,
+    100.0,
+    "mise en puissance"
+   ],
+   [
+    96.3,
+    1925.0,
+    100.0,
+    "mise en puissance"
+   ],
+   [
+    84.2,
+    1920.0,
+    16.0,
+    "approche (température inconnue)"
+   ],
+   [
+    85.7,
+    1925.0,
+    24.0,
+    "approche (température inconnue)"
+   ],
+   [
+    85.0,
+    1925.0,
+    19.0,
+    "approche (température inconnue)"
+   ],
+   [
+    83.9,
+    1925.0,
+    15.0,
+    "approche (température inconnue)"
+   ],
+   [
+    84.4,
+    1925.0,
+    20.0,
+    "approche (température inconnue)"
+   ]
+  ]
+ },
+ "cibles_couple": [
+  {
+   "moment": "ralenti sol stabilisé, 540 s",
+   "temperature_connue": true,
+   "ng_lu": 58.0,
+   "ng_corrige": 58.8,
+   "np": 1110,
+   "couple_reel": 3,
+   "couple_table_actuelle": 4,
+   "couple_tables_proposees": 3
+  },
+  {
+   "moment": "sortie du drapeau, 265 s",
+   "temperature_connue": true,
+   "ng_lu": 57.8,
+   "ng_corrige": 58.6,
+   "np": 370,
+   "couple_reel": 24,
+   "couple_table_actuelle": 4,
+   "couple_tables_proposees": 23
+  },
+  {
+   "moment": "sortie du drapeau, 278 s",
+   "temperature_connue": true,
+   "ng_lu": 57.8,
+   "ng_corrige": 58.6,
+   "np": 615,
+   "couple_reel": 14,
+   "couple_table_actuelle": 4,
+   "couple_tables_proposees": 14
+  },
+  {
+   "moment": "arrondi stabilisé, 1 750 s ; hors ajustement",
+   "temperature_connue": false,
+   "ng_lu": 70.0,
+   "ng_corrige": 71.0,
+   "np": 1465,
+   "couple_reel": 5,
+   "couple_table_actuelle": 19,
+   "couple_tables_proposees": 5
+  },
+  {
+   "moment": "descente, 1 385 s ; hors ajustement",
+   "temperature_connue": false,
+   "ng_lu": 79.5,
+   "ng_corrige": 80.6,
+   "np": 1925,
+   "couple_reel": 8,
+   "couple_table_actuelle": 46,
+   "couple_tables_proposees": 8
+  },
+  {
+   "moment": "approche, 1 728 s",
+   "temperature_connue": false,
+   "ng_lu": 83.5,
+   "ng_corrige": 84.7,
+   "np": 1925,
+   "couple_reel": 15,
+   "couple_table_actuelle": 57,
+   "couple_tables_proposees": 18
+  },
+  {
+   "moment": "mise en puissance, 567,5 s",
+   "temperature_connue": true,
+   "ng_lu": 87.7,
+   "ng_corrige": 88.9,
+   "np": 1930,
+   "couple_reel": 40,
+   "couple_table_actuelle": 69,
+   "couple_tables_proposees": 39
+  },
+  {
+   "moment": "mise en puissance, 568 s",
+   "temperature_connue": true,
+   "ng_lu": 88.8,
+   "ng_corrige": 90.1,
+   "np": 1940,
+   "couple_reel": 45,
+   "couple_table_actuelle": 72,
+   "couple_tables_proposees": 47
+  },
+  {
+   "moment": "mise en puissance, 568,5 s",
+   "temperature_connue": true,
+   "ng_lu": 90.6,
+   "ng_corrige": 91.9,
+   "np": 1940,
+   "couple_reel": 59,
+   "couple_table_actuelle": 77,
+   "couple_tables_proposees": 59
+  },
+  {
+   "moment": "mise en puissance, 570 s",
+   "temperature_connue": true,
+   "ng_lu": 91.3,
+   "ng_corrige": 92.6,
+   "np": 1930,
+   "couple_reel": 66,
+   "couple_table_actuelle": 79,
+   "couple_tables_proposees": 65
+  },
+  {
+   "moment": "mise en puissance, 572 s",
+   "temperature_connue": true,
+   "ng_lu": 93.1,
+   "ng_corrige": 94.4,
+   "np": 1930,
+   "couple_reel": 80,
+   "couple_table_actuelle": 84,
+   "couple_tables_proposees": 80
+  },
+  {
+   "moment": "plein avant stabilisé, 577 s",
+   "temperature_connue": true,
+   "ng_lu": 95.5,
+   "ng_corrige": 96.9,
+   "np": 1925,
+   "couple_reel": 100,
+   "couple_table_actuelle": 91,
+   "couple_tables_proposees": 100
+  }
+ ],
+ "reglages_dans_l_ordre": [
+  {
+   "etape": "1",
+   "fichier": "engines.cfg",
+   "ligne": "l. 105",
+   "cle": "starter_N1_max_pct",
+   "actuel": "20",
+   "depart": "16",
+   "cible": "Ng 14,8 % au chrono 10 s, sans carburant",
+   "tolerance": "±1",
+   "marque": "M V1 15,2 ; V4 17"
+  },
+  {
+   "etape": "1",
+   "fichier": "engines.cfg",
+   "ligne": "l. 106",
+   "cle": "starter_N1_rate",
+   "actuel": "0.3",
+   "depart": "0.37",
+   "cible": "Ng 7 % au chrono 3 s, 12,5 % à 6 s",
+   "tolerance": "±1,5",
+   "marque": "E : constante mesurée 2,5 à 3 s"
+  },
+  {
+   "etape": "1",
+   "fichier": "engines.cfg",
+   "ligne": "l. 108",
+   "cle": "min_n1_for_starter_cutoff",
+   "actuel": "45",
+   "depart": "46.5",
+   "cible": "STARTER s’éteint à Ng 46–47, chrono 30–33 s",
+   "tolerance": "±1 %",
+   "marque": "M V1, V4"
+  },
+  {
+   "etape": "1",
+   "fichier": "engines.cfg",
+   "ligne": "l. 110",
+   "cle": "n1_start_combustion_max_rate",
+   "actuel": "2",
+   "depart": "1.5",
+   "cible": "Ng de 14,8 à 47 % en 22 s ; 58 % au chrono 37 s",
+   "tolerance": "±3 s",
+   "marque": "E"
+  },
+  {
+   "etape": "1",
+   "fichier": "engines.cfg",
+   "ligne": "l. 107",
+   "cle": "min_n1_for_combustion",
+   "actuel": "8",
+   "depart": "8 (inchangé) ; corriger le commentaire",
+   "cible": "c’est le Ng qui ENTRETIENT la flamme sans démarreur, pas le seuil d’allumage",
+   "tolerance": "—",
+   "marque": "D SDK"
+  },
+  {
+   "etape": "1",
+   "fichier": "engines.cfg",
+   "ligne": "l. 147",
+   "cle": "itt_tc",
+   "actuel": "1",
+   "depart": "0.4",
+   "cible": "ITT 350 à 420 °C trois secondes après l’allumage",
+   "tolerance": "±40 °C",
+   "marque": "E"
+  },
+  {
+   "etape": "1",
+   "fichier": "engines.cfg",
+   "ligne": "l. 148",
+   "cle": "itt_maxcorrection",
+   "actuel": "100",
+   "depart": "350",
+   "cible": "montée jusqu’à 180 °C/s (326 R/s) ; pic 640–665 °C, jamais 850",
+   "tolerance": "±30 °C",
+   "marque": "M V4"
+  },
+  {
+   "etape": "1",
+   "fichier": "engines.cfg",
+   "ligne": "l. 139",
+   "cle": "N1_to_oil_pressure_table",
+   "actuel": "0:0, 0.21:0.88, 0.9:0.954, 1:1",
+   "depart": "0:0, 0.08:0.01, 0.13:0.2, 0.145:0.31, 0.17:0.41, 0.19:0.49, 0.21:0.585, 0.24:0.68, 0.275:0.77, 0.304:0.84, 0.37:0.886, 0.453:0.92, 0.579:0.96, 0.955:0.99, 1:1",
+   "cible": "48 psi à Ng 17,7 ; 103 à 30,4 ; 113 à 45 ; 118 au ralenti ; 122 à pleine puissance",
+   "tolerance": "±6 psi",
+   "marque": "M V1 montée et V4 descente, moyenne"
+  },
+  {
+   "etape": "1",
+   "fichier": "flight_model.cfg",
+   "ligne": null,
+   "cle": "Trigger.1 DemarrageAuto",
+   "actuel": "ouvre la vanne Coupure tout de suite",
+   "depart": "retirer OpenValve.Coupure",
+   "cible": "—",
+   "tolerance": "—",
+   "marque": "D SDK"
+  },
+  {
+   "etape": "1",
+   "fichier": "flight_model.cfg",
+   "ligne": null,
+   "cle": "Trigger.3 AllumageAuto",
+   "actuel": "absent",
+   "depart": "Name:AllumageAuto #Condition:Autostart_Enabled #DelayTrue:9.5 #EffectTrue:OpenValve.Coupure",
+   "cible": "ITT décolle au chrono 9,5–10,5 s",
+   "tolerance": "±1 s",
+   "marque": "D SDK pour DelayTrue, E pour l’effet"
+  },
+  {
+   "etape": "2",
+   "fichier": "engines.cfg",
+   "ligne": "l. 170",
+   "cle": "n1_to_shaft_torque_table",
+   "actuel": "0:0, 66:0.05, 100:1, 110:1.1",
+   "depart": "0:0, 42:0.0012, 58.6:0.0041, 71:0.019, 80.6:0.08, 84.9:0.183, 88.9:0.39, 91.9:0.595, 94.4:0.805, 96.8:1.01",
+   "cible": "tableau 2.3, colonne « réel »",
+   "tolerance": "±3 % de couple",
+   "marque": "M V1, ajusté"
+  },
+  {
+   "etape": "2",
+   "fichier": "engines.cfg",
+   "ligne": "l. 158",
+   "cle": "RPM_on_TP_torque_table",
+   "actuel": "1.0:1.0",
+   "depart": "370:56.5, 475:43.1, 615:34.3, 780:19.2, 1010:10.2, 1200:4.36, 1480:2.45, 1800:1.15, 1925:1, 2100:0.92",
+   "cible": "à Ng 58 : 24 % à 370 tr/min, 14 % à 615, 3 % à 1 100",
+   "tolerance": "±2 %",
+   "marque": "M V1, ajusté ; dernier point E"
+  },
+  {
+   "etape": "2",
+   "fichier": "engines.cfg",
+   "ligne": "—",
+   "cle": "corrected_commanded_Ne_table",
+   "actuel": "absente",
+   "depart": "-2000, 45000 : 0, 0.8 : -0.25, 0, 0.08, 0.16, 0.24, 0.4, 0.6, 0.8, 1 :: 87, 71, 80.6, 83.9, 86, 89, 92, 94.3, 96.7 : 87, 71, 80.6, 83.9, 86, 89, 92, 94.3, 96.7 : 87, 71, 80.6, 83.9, 86, 89, 92, 94.3, 96.7 : 87, 71, 80.6, 83.9, 86, 89, 92, 94.3, 96.7",
+   "cible": "couple = position de la manette, de 8 à 100 %",
+   "tolerance": "±5 %",
+   "marque": "M V1 (45→45, 61→67, 100→100)"
+  },
+  {
+   "etape": "2",
+   "fichier": "engines.cfg",
+   "ligne": "—",
+   "cle": "delta_commanded_Ne_table",
+   "actuel": "absente",
+   "depart": "0, 1, 2 : -0.25, 0, 0.12, 1 :: 0, -12.4, 0, 0 : 0, -12.4, 0, 0 : 0, 0, 0, 0",
+   "cible": "ralenti sol 58,0 lu, ralenti vol 70,0 lu (à 7 °C)",
+   "tolerance": "±0,7 %",
+   "marque": "M V1 ; unité du premier argument à essayer"
+  },
+  {
+   "etape": "2",
+   "fichier": "engines.cfg",
+   "ligne": "—",
+   "cle": "delta_commanded_Ne_control",
+   "actuel": "absente",
+   "depart": "0",
+   "cible": "premier argument = levier de condition",
+   "tolerance": "—",
+   "marque": "D SDK"
+  },
+  {
+   "etape": "2",
+   "fichier": "engines.cfg",
+   "ligne": "—",
+   "cle": "DisableMixtureControls",
+   "actuel": "absente",
+   "depart": "1, section [DISABLED_CONTROLS]",
+   "cible": "le levier de condition répond",
+   "tolerance": "—",
+   "marque": "D SDK"
+  },
+  {
+   "etape": "2",
+   "fichier": "TBM960_HELICE.xml",
+   "ligne": null,
+   "cle": "K:CONDITION_LEVER_1_SET",
+   "actuel": "absent",
+   "depart": "1 au sol (même moteur coupé), 2 en vol ; 0 seulement sur ordre d’arrêt",
+   "cible": "70,0 → 58,8 en 1,5 à 2 s après le toucher",
+   "tolerance": "±1 s",
+   "marque": "M V1"
+  },
+  {
+   "etape": "3",
+   "fichier": "engines.cfg",
+   "ligne": "l. 51",
+   "cle": "beta_forced_prop_pitch_rate",
+   "actuel": "5",
+   "depart": "0",
+   "cible": "l’angle écrit est pris tout de suite",
+   "tolerance": "—",
+   "marque": "D SDK"
+  },
+  {
+   "etape": "3",
+   "fichier": "TBM960_HELICE.xml",
+   "ligne": null,
+   "cle": "composant HELICE_DRAPEAU",
+   "actuel": "absent",
+   "depart": "voir 4.4",
+   "cible": "86,1° au repos ; sortie en 16–17 s dès Ng 46,5 ; entrée en 2,5–3 s à la coupure",
+   "tolerance": "±2 s ; ±0,5 s",
+   "marque": "M V3, V4"
+  },
+  {
+   "etape": "3",
+   "fichier": "engines.cfg",
+   "ligne": "l. 27",
+   "cle": "propeller_moi",
+   "actuel": "6.0",
+   "depart": "13",
+   "cible": "hélice en drapeau : 10 s après le premier mouvement, Np 75 (V2) à 116 tr/min (V3) ; 259 à la coupure du démarreur (25 s sur V3) ; hélice arrêtée 40–41 s après l’arrêt moteur",
+   "tolerance": "±15 % ; ±4 s",
+   "marque": "E : 11 à 15 tirés des mesures ; cibles M V2, V3"
+  },
+  {
+   "etape": "3",
+   "fichier": "attached_objects.cfg",
+   "ligne": null,
+   "cle": "always_execute_model_behavior, section 0",
+   "actuel": "absent (0)",
+   "depart": "1",
+   "cible": "la logique tourne même hélice cachée",
+   "tolerance": "—",
+   "marque": "D SDK"
+  },
+  {
+   "etape": "4",
+   "fichier": "engines.cfg",
+   "ligne": "l. 34",
+   "cle": "minimum_on_ground_beta",
+   "actuel": "10",
+   "depart": "8, puis régler",
+   "cible": "Np 1 117 tr/min au ralenti sol, couple 3 %",
+   "tolerance": "±20 tr/min",
+   "marque": "M V3 ; angle réel 11 ±5"
+  },
+  {
+   "etape": "4",
+   "fichier": "engines.cfg",
+   "ligne": "l. 69",
+   "cle": "prop_mod_aspect_ratio",
+   "actuel": "4.5",
+   "depart": "3.6",
+   "cible": "quatre pales simulées avec la surface de cinq",
+   "tolerance": "à juger au régime et à la poussée",
+   "marque": "E"
+  },
+  {
+   "etape": "4",
+   "fichier": "engines.cfg",
+   "ligne": "—",
+   "cle": "prop_rpm_limiter_ff_governor_max_rpm",
+   "actuel": "absente",
+   "depart": "1900",
+   "cible": "Np 1 900 au plus en inversion",
+   "tolerance": "±20",
+   "marque": "D PIM 7.6.26"
+  },
+  {
+   "etape": "4",
+   "fichier": "engines.cfg",
+   "ligne": "—",
+   "cle": "prop_rpm_limiter_ff_governor_pid",
+   "actuel": "absente",
+   "depart": "200, 50, 0.2",
+   "cible": "pas d’oscillation",
+   "tolerance": "—",
+   "marque": "E"
+  },
+  {
+   "etape": "4",
+   "fichier": "engines.cfg",
+   "ligne": "—",
+   "cle": "prop_rpm_limiter_ff_governor_active_below_throttle_pos",
+   "actuel": "absente",
+   "depart": "0",
+   "cible": "agit manette à IDLE et en arrière seulement",
+   "tolerance": "—",
+   "marque": "D SDK"
+  },
+  {
+   "etape": "5",
+   "fichier": "TBM960_HELICE.xml",
+   "ligne": null,
+   "cle": "L:TBM960_GND_FEATHER",
+   "actuel": "absent",
+   "depart": "au sol ≥ 5 s, moteur tournant, IDLE ≥ 5 s ; annulé dès que la manette quitte IDLE",
+   "cible": "Np 360–380 tr/min, couple 23–24 %",
+   "tolerance": "Np < 400",
+   "marque": "D PIM 7.6.26 et 4.3.7 ; valeurs E"
+  },
+  {
+   "etape": "5",
+   "fichier": "TBM960_CAPOT.xml",
+   "ligne": null,
+   "cle": "condition d’ouverture des capots",
+   "actuel": "au sol et sans combustion",
+   "depart": "ajouter (A:PROP RPM:1, rpm) 1 &lt;",
+   "cible": "capots fermés tant que l’hélice tourne",
+   "tolerance": "—",
+   "marque": "E sécurité"
+  },
+  {
+   "etape": "6",
+   "fichier": "TBM960_CAPOT.xml",
+   "ligne": null,
+   "cle": "ASOBO_ET_FX_EXHAUST_HEAT (deux fois)",
+   "actuel": "absent",
+   "depart": "un nœud vide par échappement, voir 4.7",
+   "cible": "voile de chaleur dès l’allumage, aucune fumée",
+   "tolerance": "—",
+   "marque": "M V3"
+  },
+  {
+   "etape": "6",
+   "fichier": "TBM960_TRAIN.xml",
+   "ligne": null,
+   "cle": "ASOBO_ET_FX_LANDING_REVERSEENGINE_DUST",
+   "actuel": "absent",
+   "depart": "FX_NODE : un nœud vide au sol, sous l’hélice ; FX_CODE : (A:PROP BETA:1, degrees) 0 &lt; (A:PROP RPM:1, rpm) 1200 &gt; and (A:SIM ON GROUND, Bool) and",
+   "cible": "poussière en inversion sur sol meuble",
+   "tolerance": "—",
+   "marque": "E"
+  },
+  {
+   "etape": "7",
+   "fichier": "sound/sound.xml",
+   "ligne": null,
+   "cle": "EngineSoundPresets",
+   "actuel": "absent",
+   "depart": "Starter, CombustionStart, Combustion, JetWhine, Propeller, Shutdown",
+   "cible": "voir 1.10",
+   "tolerance": "—",
+   "marque": "D SDK"
+  }
+ ],
+ "tables_proposees": {
+  "couple_selon_ng_corrige": [
+   [
+    0,
+    0
+   ],
+   [
+    42,
+    0.0012
+   ],
+   [
+    58.6,
+    0.0041
+   ],
+   [
+    71,
+    0.019
+   ],
+   [
+    80.6,
+    0.08
+   ],
+   [
+    84.9,
+    0.183
+   ],
+   [
+    88.9,
+    0.39
+   ],
+   [
+    91.9,
+    0.595
+   ],
+   [
+    94.4,
+    0.805
+   ],
+   [
+    96.8,
+    1.01
+   ]
+  ],
+  "facteur_selon_np": [
+   [
+    370,
+    56.5
+   ],
+   [
+    475,
+    43.1
+   ],
+   [
+    615,
+    34.3
+   ],
+   [
+    780,
+    19.2
+   ],
+   [
+    1010,
+    10.2
+   ],
+   [
+    1200,
+    4.36
+   ],
+   [
+    1480,
+    2.45
+   ],
+   [
+    1800,
+    1.15
+   ],
+   [
+    1925,
+    1
+   ],
+   [
+    2100,
+    0.92
+   ]
+  ],
+  "huile": [
+   [
+    0,
+    0
+   ],
+   [
+    0.08,
+    0.01
+   ],
+   [
+    0.13,
+    0.2
+   ],
+   [
+    0.145,
+    0.31
+   ],
+   [
+    0.17,
+    0.41
+   ],
+   [
+    0.19,
+    0.49
+   ],
+   [
+    0.21,
+    0.585
+   ],
+   [
+    0.24,
+    0.68
+   ],
+   [
+    0.275,
+    0.77
+   ],
+   [
+    0.304,
+    0.84
+   ],
+   [
+    0.37,
+    0.886
+   ],
+   [
+    0.453,
+    0.92
+   ],
+   [
+    0.579,
+    0.96
+   ],
+   [
+    0.955,
+    0.99
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "manette_vers_ng_corrige": [
+   [
+    -0.25,
+    87
+   ],
+   [
+    0,
+    71
+   ],
+   [
+    0.08,
+    80.6
+   ],
+   [
+    0.16,
+    83.9
+   ],
+   [
+    0.24,
+    86.0
+   ],
+   [
+    0.4,
+    89.0
+   ],
+   [
+    0.6,
+    92.0
+   ],
+   [
+    0.8,
+    94.3
+   ],
+   [
+    1.0,
+    96.7
+   ]
+  ],
+  "version_altitude": {
+   "couple_selon_ng_corrige": [
+    [
+     0,
+     0
+    ],
+    [
+     42,
+     0.0012
+    ],
+    [
+     58.6,
+     0.0041
+    ],
+    [
+     71,
+     0.019
+    ],
+    [
+     80.6,
+     0.08
+    ],
+    [
+     84.9,
+     0.183
+    ],
+    [
+     88.9,
+     0.39
+    ],
+    [
+     91.9,
+     0.595
+    ],
+    [
+     96.8,
+     1.01
+    ],
+    [
+     115.7,
+     2.43
+    ]
+   ],
+   "densite": [
+    [
+     0.000225,
+     0.0947
+    ],
+    [
+     0.002377,
+     1
+    ],
+    [
+     0.0026,
+     1.0938
+    ]
+   ],
+   "lignes": [
+    {
+     "altitude_ft": 0,
+     "ng_corrige": [
+      71,
+      80.6,
+      83.9,
+      86.0,
+      89.0,
+      92.0,
+      94.3,
+      96.7
+     ],
+     "ng_lu_isa_plein_gaz": 96.7
+    },
+    {
+     "altitude_ft": 10000,
+     "ng_corrige": [
+      71,
+      81.8,
+      85.6,
+      87.6,
+      91.1,
+      94.5,
+      97.8,
+      101.4
+     ],
+     "ng_lu_isa_plein_gaz": 97.9
+    },
+    {
+     "altitude_ft": 20000,
+     "ng_corrige": [
+      71,
+      83.5,
+      87.2,
+      89.8,
+      93.7,
+      98.3,
+      103.3,
+      108.3
+     ],
+     "ng_lu_isa_plein_gaz": 100.6
+    },
+    {
+     "altitude_ft": 27000,
+     "ng_corrige": [
+      71,
+      85.1,
+      88.8,
+      91.6,
+      96.2,
+      102.5,
+      108.9,
+      115.3
+     ],
+     "ng_lu_isa_plein_gaz": 104.0
+    },
+    {
+     "altitude_ft": 31000,
+     "ng_corrige": [
+      71,
+      85.7,
+      89.7,
+      92.7,
+      98.1,
+      105.5,
+      112.9,
+      115.7
+     ],
+     "ng_lu_isa_plein_gaz": 102.6
+    }
+   ]
+  }
+ },
+ "roulage_et_vol_V1": [
+  {
+   "V1 (s)": 435.0,
+   "Phase": "roulage",
+   "Couple": 6.0,
+   "Ng": 71.8,
+   "ITT": 530.0,
+   "Np": 1545.0
+  },
+  {
+   "V1 (s)": 510.0,
+   "Phase": "roulage",
+   "Couple": 3.0,
+   "Ng": 62.8,
+   "ITT": 520.0,
+   "Np": 1245.0
+  },
+  {
+   "V1 (s)": 530.0,
+   "Phase": "roulage",
+   "Couple": 2.0,
+   "Ng": 60.5,
+   "ITT": 510.0,
+   "Np": 1235.0
+  },
+  {
+   "V1 (s)": 935.0,
+   "Phase": "croisière",
+   "Couple": 29.0,
+   "Ng": 84.8,
+   "ITT": 535.0,
+   "Np": 1925.0
+  },
+  {
+   "V1 (s)": 1185.0,
+   "Phase": "croisière",
+   "Couple": 37.0,
+   "Ng": 86.7,
+   "ITT": 588.0,
+   "Np": 1925.0
+  },
+  {
+   "V1 (s)": 1385.0,
+   "Phase": "descente",
+   "Couple": 8.0,
+   "Ng": 79.5,
+   "ITT": 533.0,
+   "Np": 1925.0
+  },
+  {
+   "V1 (s)": 1435.0,
+   "Phase": "descente, ralenti vol",
+   "Couple": 0.0,
+   "Ng": 71.6,
+   "ITT": 515.0,
+   "Np": 1925.0
+  },
+  {
+   "V1 (s)": 1560.0,
+   "Phase": "palier",
+   "Couple": 53.0,
+   "Ng": 90.6,
+   "ITT": 643.0,
+   "Np": 1925.0
+  },
+  {
+   "V1 (s)": "1 685–1 700",
+   "Phase": "approche",
+   "Couple": 16.0,
+   "Ng": 83.8,
+   "ITT": 586.0,
+   "Np": 1920.0
+  },
+  {
+   "V1 (s)": 1710.0,
+   "Phase": "approche",
+   "Couple": 24.0,
+   "Ng": 85.3,
+   "ITT": 598.0,
+   "Np": 1925.0
+  }
+ ],
+ "angles_par_phase": [
+  {
+   "Phase": "Repos, démarrage jusqu'à Ng 46,5 %",
+   "Angle à 30 in": "86,1°",
+   "Marque": "[D] et [M] V3"
+  },
+  {
+   "Phase": "Ralenti sol",
+   "Angle à 30 in": "11 ±5° à l'image ; 1 à 6° par le calcul",
+   "Marque": "[M] V3 ; [E]"
+  },
+  {
+   "Phase": "Mise en puissance sur freins, 45 %",
+   "Angle à 30 in": "19 ±4°",
+   "Marque": "[E]"
+  },
+  {
+   "Phase": "Pleine puissance, avion arrêté",
+   "Angle à 30 in": "28 ±4°",
+   "Marque": "[E]"
+  },
+  {
+   "Phase": "Montée 124 KIAS, niveau de la mer",
+   "Angle à 30 in": "31 à 33°",
+   "Marque": "[E]"
+  },
+  {
+   "Phase": "Croisière 5 000 ft, 180 KIAS, 41 %",
+   "Angle à 30 in": "34 à 36°",
+   "Marque": "[E]"
+  },
+  {
+   "Phase": "Croisière FL280, 98 %",
+   "Angle à 30 in": "51 à 53°",
+   "Marque": "[E]"
+  },
+  {
+   "Phase": "Approche, arrondi",
+   "Angle à 30 in": "19,5°, en butée",
+   "Marque": "[D] pour la butée, [E] pour le moment"
+  },
+  {
+   "Phase": "Inversion maximale",
+   "Angle à 30 in": "−9,3° ; couple 26 à 28 %, poussée −4,4 à −7,2 kN à 1 900 tr/min",
+   "Marque": "[D] ; efforts [E]"
+  }
+ ],
+ "sons_dB_relatifs_V3": [
+  {
+   "t après premier mouvement": "1 s, démarreur",
+   "20–60 Hz": -32.0,
+   "60–120": -23.0,
+   "120–250": -29.0,
+   "250–500": -34.0,
+   "500–1 k": -36.0,
+   "1–2 k": -41.0,
+   "2–4 k": -43.0,
+   "4–8 k": -48.0,
+   "8–16 k": -57.0
+  },
+  {
+   "t après premier mouvement": "5 s, juste avant l'allumage",
+   "20–60 Hz": -34.0,
+   "60–120": -24.0,
+   "120–250": -34.0,
+   "250–500": -33.0,
+   "500–1 k": -32.0,
+   "1–2 k": -33.0,
+   "2–4 k": -33.0,
+   "4–8 k": -41.0,
+   "8–16 k": -50.0
+  },
+  {
+   "t après premier mouvement": "29 s, moteur seul, hélice encore à 75°",
+   "20–60 Hz": -43.0,
+   "60–120": -32.0,
+   "120–250": -32.0,
+   "250–500": -32.0,
+   "500–1 k": -29.0,
+   "1–2 k": -34.0,
+   "2–4 k": -26.0,
+   "4–8 k": -27.0,
+   "8–16 k": -34.0
+  },
+  {
+   "t après premier mouvement": "41 s, l'hélice mord l'air",
+   "20–60 Hz": -44.0,
+   "60–120": -33.0,
+   "120–250": -31.0,
+   "250–500": -29.0,
+   "500–1 k": -28.0,
+   "1–2 k": -32.0,
+   "2–4 k": -26.0,
+   "4–8 k": -27.0,
+   "8–16 k": -34.0
+  },
+  {
+   "t après premier mouvement": "49 s, ralenti sol",
+   "20–60 Hz": -46.0,
+   "60–120": -33.0,
+   "120–250": -28.0,
+   "250–500": -24.0,
+   "500–1 k": -24.0,
+   "1–2 k": -29.0,
+   "2–4 k": -29.0,
+   "4–8 k": -29.0,
+   "8–16 k": -34.0
+  }
+ ]
+}

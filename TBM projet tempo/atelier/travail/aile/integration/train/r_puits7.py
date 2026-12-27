@@ -1,0 +1,1 @@
+R = [('''[(-.28, -.088), (0, -.088), (.108, .010)], "joint_noir", bord=(1.9, 1.9), **k)''', '''[(-.28, -.088), (0, -.088), (.108, .010), (.012, -.100)], "joint_noir", bord=(1.9, 1.9), **k)      # la levre a deux faces : on la voit aussi par l'interieur pendant la manoeuvre''')]

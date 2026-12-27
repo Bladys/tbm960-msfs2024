@@ -1,0 +1,4 @@
+# pied de la quille, vis relevees et haut du plat, dans le plan de la quille
+from lois import *
+a = np.array([-285, -289, -296, -303, -308, -312, -315.7, -318.6, -321.3, -323.9, -326.6, -329.3, -331.]); y, aa = E.pied_quille(list(a), E.E_QUI); print("a", a.tolist()); print("pied dehors y", np.round(y, 2).tolist()); print("x du plan au pied", np.round(E.X_QUI(y, aa), 2).tolist()); y2, _ = E.pied_quille(list(a), -E.E_QUI); print("pied dedans y", np.round(y2, 2).tolist())
+V = np.array([(-315.7, -3.55), (-318.6, -2.43), (-321.3, -1.73), (-323.9, -0.99), (-326.6, -0.29), (-329.3, 0.35)]); y0, _ = E.pied_quille(list(V[:, 0]), E.E_QUI); print("vis au-dessous du pied (y)", np.round(y0 - V[:, 1], 2).tolist(), "x plan", np.round(E.X_QUI(V[:, 1], V[:, 0]), 2).tolist()); print("bord bas", np.round(E.YB_QUI(V[:, 0]), 2).tolist()); print("normale", E.N_QUI)

@@ -1,0 +1,21 @@
+{
+ "jours": [],
+ "peau": [],
+ "porte": {
+  "levier": {
+   "PORTE_PILOTE_MESH": 285,
+   "PP_LEVIER_INT_MESH": 156
+  },
+  "milieu de la porte": {
+   "PORTE_PILOTE_MESH": 372,
+   "PP_LEVIER_INT_MESH": 69
+  },
+  "accoudoir": {
+   "MP_HAUT_MESH": 2,
+   "PORTE_PILOTE_MESH": 365,
+   "PP_BOUTON_MESH": 8,
+   "PP_LEVIER_INT_MESH": 39,
+   "GAU_034": 6
+  }
+ }
+}

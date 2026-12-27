@@ -1,0 +1,38 @@
+import numpy as np, importlib.util, io, contextlib
+s=importlib.util.spec_from_file_location("fit","fit.py"); f=importlib.util.module_from_spec(s)
+with contextlib.redirect_stdout(io.StringIO()): s.loader.exec_module(f)
+fit=f.fit
+S=0.01296; TE=11.311
+G=1598
+def side(p): return (TE-(2061.0-p[0])*S, (364.5-p[1])*S)
+def rep(name,p,q,tol=1.3):
+    a,b,v,n,r=fit(p,q,tol)
+    A=side(a);B=side(b)
+    ang=np.degrees(np.arctan2(-(b-a)[1],(b-a)[0]))
+    print("%-34s n=%3d rms=%.2f  (arm %.3f, z %.3f) -> (arm %.3f, z %.3f)  len %.3f  angle %.2f deg"%(name,n,r,A[0],A[1],B[0],B[1],np.hypot(B[0]-A[0],B[1]-A[1]),ang))
+    return a,b
+R=lambda x,y:(x+G,y)
+print("SIDE VIEW (arm: firewall 3.000; z above ground, LHF 1.633)")
+le=rep("fin leading edge / boot front",R(279,142),R(380,41))
+br=rep("boot rear edge",R(288,150),R(384,47))
+jl=rep("fillet/fin joint below boot",R(265,175),R(288,150))
+hl=rep("rudder hinge gap line",R(338,176),R(421,46))
+te=rep("rudder trailing edge",R(400,165),R(450,30))
+ho=rep("rudder horn front edge",R(390,46),R(401,30))
+tt=rep("rudder tab hinge line",R(385,164),R(404,122))
+rep("tab top edge",R(404,122),R(416,122))
+rep("rudder bottom edge/ stab top",R(385,166),R(432,170))
+rep("fuselage top under fin",R(140,172),R(328,178))
+rep("tail cone lower line",R(271,248),R(455,193),1.6)
+rep("tail cone panel joint",R(385,198),R(385,215))
+rep("ventral bottom edge",R(222,279),R(315,249))
+rep("ventral front edge",R(213,268),R(222,279))
+rep("ventral joint",R(290,243),R(293,254))
+rep("ventral rear edge",R(315,249),R(322,235))
+rep("belly line above ventral",R(213,268),R(290,244))
+rep("belly line fwd",R(62,293),R(200,274),2.2)
+rep("elevator TE (tip->root)",R(432,170),R(453,192),2.0)
+rep("VOR blade",R(379,60),R(406,60))
+rep("karman top line",(1655,262),(1722,270),1.5)
+rep("karman bottom line",(1660,289),(1722,276),1.5)
+rep("roof line",(1553,170),(1720,171),1.3)

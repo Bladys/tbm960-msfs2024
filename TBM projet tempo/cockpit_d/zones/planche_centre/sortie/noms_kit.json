@@ -1,0 +1,232 @@
+{
+ "source": "cockpit/faits/faits_avionique.md, chapitre 3.6",
+ "regle": "cle : notre noeud ; kit : nom attendu par le gabarit du simulateur ; appui : noeud que le gabarit enfonce (chez nous le meme noeud tourne et s'enfonce)",
+ "noeuds": {
+  "GAU_009_VERRE": {
+   "kit": "AS1000_PFD_1",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "DRO_001_VERRE": {
+   "kit": "AS1000_PFD_2",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "CEN_029_VERRE": {
+   "kit": "AS1000_MFD",
+   "gabarit": "WT_G3000_MFD_Template"
+  },
+  "GAU_010_01": {
+   "kit": "AS3000_Push_L_01",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "GAU_010_02": {
+   "kit": "AS3000_Push_L_02",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "GAU_010_03": {
+   "kit": "AS3000_Push_L_03",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "GAU_010_04": {
+   "kit": "AS3000_Push_L_04",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "GAU_010_05": {
+   "kit": "AS3000_Push_L_05",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "GAU_010_06": {
+   "kit": "AS3000_Push_L_06",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "GAU_010_07": {
+   "kit": "AS3000_Push_L_07",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "GAU_010_08": {
+   "kit": "AS3000_Push_L_08",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "GAU_010_09": {
+   "kit": "AS3000_Push_L_09",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "GAU_010_10": {
+   "kit": "AS3000_Push_L_10",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "GAU_010_11": {
+   "kit": "AS3000_Push_L_11",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "GAU_010_12": {
+   "kit": "AS3000_Push_L_12",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "DRO_002_01": {
+   "kit": "AS3000_Push_R_01",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "DRO_002_02": {
+   "kit": "AS3000_Push_R_02",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "DRO_002_03": {
+   "kit": "AS3000_Push_R_03",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "DRO_002_04": {
+   "kit": "AS3000_Push_R_04",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "DRO_002_05": {
+   "kit": "AS3000_Push_R_05",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "DRO_002_06": {
+   "kit": "AS3000_Push_R_06",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "DRO_002_07": {
+   "kit": "AS3000_Push_R_07",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "DRO_002_08": {
+   "kit": "AS3000_Push_R_08",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "DRO_002_09": {
+   "kit": "AS3000_Push_R_09",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "DRO_002_10": {
+   "kit": "AS3000_Push_R_10",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "DRO_002_11": {
+   "kit": "AS3000_Push_R_11",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "DRO_002_12": {
+   "kit": "AS3000_Push_R_12",
+   "gabarit": "WT_G3000_PFD_Template"
+  },
+  "CEN_030_01": {
+   "kit": "AS3000_Push_M_01",
+   "gabarit": "WT_G3000_MFD_Template"
+  },
+  "CEN_030_02": {
+   "kit": "AS3000_Push_M_02",
+   "gabarit": "WT_G3000_MFD_Template"
+  },
+  "CEN_030_03": {
+   "kit": "AS3000_Push_M_03",
+   "gabarit": "WT_G3000_MFD_Template"
+  },
+  "CEN_030_04": {
+   "kit": "AS3000_Push_M_04",
+   "gabarit": "WT_G3000_MFD_Template"
+  },
+  "CEN_030_05": {
+   "kit": "AS3000_Push_M_05",
+   "gabarit": "WT_G3000_MFD_Template"
+  },
+  "CEN_030_06": {
+   "kit": "AS3000_Push_M_06",
+   "gabarit": "WT_G3000_MFD_Template"
+  },
+  "CEN_030_07": {
+   "kit": "AS3000_Push_M_07",
+   "gabarit": "WT_G3000_MFD_Template"
+  },
+  "CEN_030_08": {
+   "kit": "AS3000_Push_M_08",
+   "gabarit": "WT_G3000_MFD_Template"
+  },
+  "CEN_030_09": {
+   "kit": "AS3000_Push_M_09",
+   "gabarit": "WT_G3000_MFD_Template"
+  },
+  "CEN_030_10": {
+   "kit": "AS3000_Push_M_10",
+   "gabarit": "WT_G3000_MFD_Template"
+  },
+  "CEN_030_11": {
+   "kit": "AS3000_Push_M_11",
+   "gabarit": "WT_G3000_MFD_Template"
+  },
+  "CEN_030_12": {
+   "kit": "AS3000_Push_M_12",
+   "gabarit": "WT_G3000_MFD_Template"
+  },
+  "CEN_022": {
+   "kit": "AUTOPILOT_Knob_Heading",
+   "appui": "AUTOPILOT_Knob_Heading_push",
+   "gabarit": "WT_G3000_Knob_Heading_Template",
+   "crans": 36
+  },
+  "CEN_024": {
+   "kit": "AUTOPILOT_Knob_Altitude",
+   "appui": "AUTOPILOT_Knob_Altitude_Push",
+   "gabarit": "WT_G3000_Knob_Altitude_Template"
+  },
+  "CEN_025": {
+   "kit": "AUTOPILOT_Knob_Speed",
+   "appui": "AUTOPILOT_Knob_Speed_Push",
+   "gabarit": "WT_G3000_Knob_Speed_Template"
+  },
+  "CEN_027": {
+   "kit": "AUTOPILOT_Knob_Speed_Mode",
+   "gabarit": "WT_G3000_Knob_Speed_Template"
+  },
+  "CEN_028": {
+   "kit": "AUTOPILOT_Knob_VerticalSpeed",
+   "zones": [
+    "AUTOPILOT_Knob_VerticalSpeed_UP",
+    "AUTOPILOT_Knob_VerticalSpeed_DN"
+   ],
+   "gabarit": "WT_G3000_Knob_VerticalSpeed_Template",
+   "crans": 36
+  },
+  "CEN_023": {
+   "kit": "AUTOPILOT_Knob_Course_1",
+   "appui": "AUTOPILOT_Knob_Course_1_push",
+   "gabarit": "WT_G3000_Knob_Course_Template",
+   "crans": 72
+  },
+  "CEN_026": {
+   "kit": "AUTOPILOT_Knob_Course_2",
+   "appui": "AUTOPILOT_Knob_Course_2_push",
+   "gabarit": "WT_G3000_Knob_Course_Template",
+   "crans": 72
+  },
+  "CEN_010": {
+   "kit": null,
+   "gabarit": "WT_G3000_Push_Autopilot_Nav_Template"
+  },
+  "CEN_009": {
+   "kit": null,
+   "gabarit": "WT_G3000_Push_Autopilot_Approach_Template"
+  }
+ },
+ "sans_gabarit_dedie": {
+  "CEN_008": "HDG",
+  "CEN_011": "FD",
+  "CEN_012": "AP",
+  "CEN_013": "YD",
+  "CEN_014": "ALT",
+  "CEN_015": "VS",
+  "CEN_016": "FLC",
+  "CEN_017": "AT",
+  "CEN_018": "BC",
+  "CEN_019": "BANK",
+  "CEN_020": "XFR",
+  "CEN_021": "VNV",
+  "CEN_001": "HOMESAFE",
+  "CEN_002": "LVL",
+  "GAU_005": "MASTER WARNING",
+  "GAU_006": "MASTER CAUTION",
+  "GAU_007_01_VERRE": "MD302, assiette",
+  "GAU_007_02_VERRE": "MD302, vitesse et altitude",
+  "GAU_008": "molette du MD302"
+ }
+}

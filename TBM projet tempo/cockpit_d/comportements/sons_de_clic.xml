@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bruits des commandes du poste, écrit par cockpit_d/comportements/outils/fait_sons.py. À mettre dans sound/sound.xml de la pièce du poste, avec les wav de comportements/sons à côté. Jamais essayé dans le jeu. -->
+<SoundInfo Version="1.0">
+	<WwisePackages>
+		<MainPackage Name="Rays_TBM960"/>
+	</WwisePackages>
+	<AnimationSounds>
+		<Sound WwiseData="false" WwiseEvent="CONTROLS_Button_TYPE_3_Backward" FileName="clic_button_03_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="CONTROLS_Button_TYPE_3_Forward" FileName="clic_button_03_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="CONTROLS_Joystick_TYPE_1_Backward" FileName="clic_joystick_01_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="CONTROLS_Joystick_TYPE_1_Forward" FileName="clic_joystick_01_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="CONTROLS_Knob_TYPE_6_Backward" FileName="clic_knob_06_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="CONTROLS_Knob_TYPE_6_Forward" FileName="clic_knob_06_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="CONTROLS_Knob_TYPE_7_Backward" FileName="clic_knob_07_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="CONTROLS_Knob_TYPE_7_Forward" FileName="clic_knob_07_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="CONTROLS_Lever_TYPE_12_Backward" FileName="clic_lever_12_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="CONTROLS_Lever_TYPE_12_Forward" FileName="clic_lever_12_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="CONTROLS_Switch_TYPE_2_Backward" FileName="clic_switch_02_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="CONTROLS_Switch_TYPE_2_Forward" FileName="clic_switch_02_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="OVERHEAD_Button_TYPE_3_Backward" FileName="clic_button_03_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="OVERHEAD_Button_TYPE_3_Forward" FileName="clic_button_03_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="OVERHEAD_Knob_TYPE_5_Backward" FileName="clic_knob_05_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="OVERHEAD_Knob_TYPE_5_Forward" FileName="clic_knob_05_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="OVERHEAD_Knob_TYPE_6_Backward" FileName="clic_knob_06_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="OVERHEAD_Knob_TYPE_6_Forward" FileName="clic_knob_06_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="OVERHEAD_Knob_TYPE_7_Backward" FileName="clic_knob_07_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="OVERHEAD_Knob_TYPE_7_Forward" FileName="clic_knob_07_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="OVERHEAD_Lever_TYPE_1_Backward" FileName="clic_lever_01_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="OVERHEAD_Lever_TYPE_1_Forward" FileName="clic_lever_01_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="OVERHEAD_Switch_TYPE_1_Backward" FileName="clic_switch_01_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="OVERHEAD_Switch_TYPE_1_Forward" FileName="clic_switch_01_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="OVERHEAD_Switch_TYPE_2_Backward" FileName="clic_switch_02_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="OVERHEAD_Switch_TYPE_2_Forward" FileName="clic_switch_02_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Button_TYPE_1_Backward" FileName="clic_button_01_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Button_TYPE_1_Forward" FileName="clic_button_01_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Button_TYPE_3_Backward" FileName="clic_button_03_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Button_TYPE_3_Forward" FileName="clic_button_03_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Button_TYPE_4_Backward" FileName="clic_button_04_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Button_TYPE_4_Forward" FileName="clic_button_04_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Button_TYPE_8_Backward" FileName="clic_button_08_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Button_TYPE_8_Forward" FileName="clic_button_08_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Knob_TYPE_5_Backward" FileName="clic_knob_05_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Knob_TYPE_5_Forward" FileName="clic_knob_05_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Knob_TYPE_6_Backward" FileName="clic_knob_06_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Knob_TYPE_6_Forward" FileName="clic_knob_06_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Knob_TYPE_7_Backward" FileName="clic_knob_07_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Knob_TYPE_7_Forward" FileName="clic_knob_07_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Lever_TYPE_11_Backward" FileName="clic_lever_11_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Lever_TYPE_11_Forward" FileName="clic_lever_11_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Lever_TYPE_12_Backward" FileName="clic_lever_12_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Lever_TYPE_12_Forward" FileName="clic_lever_12_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Switch_TYPE_1_Backward" FileName="clic_switch_01_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PANEL_Switch_TYPE_1_Forward" FileName="clic_switch_01_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Button_TYPE_12_Backward" FileName="clic_button_12_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Button_TYPE_12_Forward" FileName="clic_button_12_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Button_TYPE_3_Backward" FileName="clic_button_03_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Button_TYPE_3_Forward" FileName="clic_button_03_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Knob_TYPE_12_Backward" FileName="clic_knob_12_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Knob_TYPE_12_Forward" FileName="clic_knob_12_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Knob_TYPE_13_Backward" FileName="clic_knob_13_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Knob_TYPE_13_Forward" FileName="clic_knob_13_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Knob_TYPE_7_Backward" FileName="clic_knob_07_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Knob_TYPE_7_Forward" FileName="clic_knob_07_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Lever_TYPE_12_Backward" FileName="clic_lever_12_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Lever_TYPE_12_Forward" FileName="clic_lever_12_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Lever_TYPE_1_Backward" FileName="clic_lever_01_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Lever_TYPE_1_Forward" FileName="clic_lever_01_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Switch_TYPE_1_Backward" FileName="clic_switch_01_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Switch_TYPE_1_Forward" FileName="clic_switch_01_aller" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Switch_TYPE_2_Backward" FileName="clic_switch_02_retour" ViewPoint="Inside"/>
+		<Sound WwiseData="false" WwiseEvent="PEDESTAL_Switch_TYPE_2_Forward" FileName="clic_switch_02_aller" ViewPoint="Inside"/>
+	</AnimationSounds>
+</SoundInfo>

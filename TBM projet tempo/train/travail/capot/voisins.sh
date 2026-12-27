@@ -1,0 +1,3 @@
+# voisins.sh : construit dans voisins/ une copie fraiche de tous les modules du train (sources communes lues, rien d'autre d'ecrit)
+export BLENDER_SYSTEM_SCRIPTS="" PYTHONDONTWRITEBYTECODE=1 PYTHONIOENCODING=utf-8; W="C:/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad"; B52="/c/Program Files/Blender Foundation/Blender 5.2/blender.exe"; O="--background --factory-startup --disable-autoexec -noaudio --offline-mode --python-exit-code 7"
+for m in ${1:-corps bas roue phare trappes verin direction soute}; do timeout 500 "$B52" $O --python "$W/train/src/construire_train.py" -- "$W/train/travail/capot/voisins" brut modules=$m nom=$m.blend < /dev/null 2>&1 | grep -i "error\|enregistre\|Traceback" | tail -2 | sed 's/.*voisins.//' | cut -c1-200; done

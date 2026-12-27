@@ -1,0 +1,8 @@
+# -*- coding: utf-8 -*-
+import numpy as np, avion as A, rendu as R, uvmap as U
+from PIL import Image
+alb = "TBM960_EMPENNAGE_ALBD.png"; L = A.complet(modules=A.FUS, garde=lambda a, b, c, d: d == alb); a, c = np.asarray(Image.open(R.SORTIE + "/" + alb)), np.asarray(Image.open(R.SORTIE + "/" + alb.replace("ALBD", "COMP"))); n = 4096; C = U.remplit(L.UV, n); lo, hi = L.P.min(1), L.P.max(1)
+for nom, (x0, x1, y0, y1, a0, a1) in {"antenne plate": (-21.6, -18.9, -22.8, -19.9, -90.4, -74.2), "grille": (-19.2, -12.0, -10., 0., -291.6, -278.8)}.items():
+    z = (lo[:, 0] > x0) & (hi[:, 0] < x1) & (lo[:, 1] > y0) & (hi[:, 1] < y1) & (lo[:, 2] > a0) & (hi[:, 2] < a1); yy, xx = np.nonzero((C >= 0) & z[np.maximum(C, 0)]); v, q = a[yy, xx].astype(int), c[yy // 2, xx // 2].astype(int); print(nom, z.sum(), "triangles", len(yy), "texels, u %d-%d v %d-%d" % (xx.min(), xx.max(), yy.min(), yy.max()))
+    for s0, s1 in ((0, 45), (45, 120), (120, 186), (186, 256)): m = (v.max(1) >= s0) & (v.max(1) < s1); print("    max %3d-%3d : %7d texels, couleur %s, rugosite %s, metal %s" % (s0, s1, m.sum(), v[m].mean(0).round(0) if m.any() else "", np.percentile(q[m, 1], (5, 50, 95)) if m.any() else "", np.percentile(q[m, 2], (5, 50, 95)) if m.any() else ""))
+S = R.Scene(A.complet(modules=A.FUS, garde=A.dehors), nom="gri"); im, _ = R.rendu(S, R.ortho(False, (-5, -285), 30, 1000, 600), 1000, 600, R.Tex([R.SORTIE, R.TEX]), fond=(.7, .7, .75), soleil=(-.6, .5, .5)); S.ferme(); D = Image.open(A.ANCIEN + "/archive/Raystudio-TBM960-Black-Edition/01_Vues_4K/02_Droite.png").convert("RGB").crop((300, 900, 1500, 1500)); o = Image.new("RGB", (1000, 1110)); o.paste(Image.fromarray(im), (0, 0)); o.paste(D.resize((1000, 500), Image.LANCZOS), (0, 610)); o.save(A.TRAVAIL + "/grille.png")

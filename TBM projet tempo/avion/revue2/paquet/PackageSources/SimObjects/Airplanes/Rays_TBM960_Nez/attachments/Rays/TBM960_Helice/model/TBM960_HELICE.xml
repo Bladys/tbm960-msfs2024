@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInfo guid="{831aa038-9a7d-4c8d-a7b7-c09d38f3dcec}" version="1.1">
+	<LODS>
+		<LOD minSize="60.0" ModelFile="TBM960_HELICE_LOD0.gltf"/>
+		<LOD minSize="25.0" ModelFile="TBM960_HELICE_LOD1.gltf"/>
+		<LOD minSize="8.0" ModelFile="TBM960_HELICE_LOD2.gltf"/>
+		<LOD minSize="2.0" ModelFile="TBM960_HELICE_LOD3.gltf"/>
+		<LOD minSize="0.0" ModelFile="TBM960_HELICE_LOD4.gltf"/>
+	</LODS>
+	<CompileBehaviors version="2">
+		<Include ModelBehaviorFile="Asobo_EX1\Index.xml"/>
+		<Include ModelBehaviorFile="Asobo_EX1\DefaultConfig.xml"/>
+		<Include ModelBehaviorFile="ASOBO_EX1\ExteriorDefs.xml"/>
+		<!-- Au-dessus de 20 tr/min, la version d'un seul maillage et d'un seul matériau (flou de rotation) remplace la version détaillée au cône séparé -->
+		<Component ID="HELICE_VERSIONS">
+			<UseTemplate Name="ASOBO_ET_ENGINE_Propeller_Model_Swap_RPM_Template">
+				<ENG_ID>1</ENG_ID>
+				<RPM_THRESHOLD>20</RPM_THRESHOLD>
+				<NODE_VISIBLE_AT_HIGH_RPM>PROP_ROTATION</NODE_VISIBLE_AT_HIGH_RPM>
+				<NODE_VISIBLE_AT_LOW_RPM>PROP_DETAIL</NODE_VISIBLE_AT_LOW_RPM>
+			</UseTemplate>
+		</Component>
+		<!-- Calage des pales : image = 90 moins l'angle à la station 30 in. Drapeau 86,1° = image 3,9 ; petit pas 19,5° = 70,5 ; inversion -9,3° = 99,3 -->
+		<Component ID="HELICE_CALAGE">
+			<UseTemplate Name="ASOBO_GT_Anim_Template">
+				<ANIM_NAME>PROPELLER_PITCH</ANIM_NAME>
+				<ANIM_CODE>90 (A:PROP BETA:1, degrees) - dnor</ANIM_CODE>
+				<ANIM_LENGTH>360</ANIM_LENGTH>
+				<ANIM_LAG>100</ANIM_LAG>
+				<ANIM_WRAP>True</ANIM_WRAP>
+			</UseTemplate>
+		</Component>
+	</CompileBehaviors>
+</ModelInfo>

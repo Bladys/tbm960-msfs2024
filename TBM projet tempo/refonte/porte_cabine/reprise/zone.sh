@@ -1,0 +1,2 @@
+. "/c/Users/Rays/AppData/Local/Temp/claude/s/422729026642/scratchpad/refonte/env.sh"; D="$R/porte_cabine/reprise"; DP="$RP/porte_cabine/reprise"; B=$D/essai/projet/TBM960_FUSELAGE.blend; X="contexte=$J/TBM960_FUSELAGE.blend remplace=porte_cabine,karman,escalier"
+LIMITE=2400 bl "$R/porte_cabine/vues.py" "$B" "$R/porte_cabine/images/r1_" vues=930_8,930_9,user1,coin_ar,coin_av,crochet,chant_ar,pointe2,levier,gache,niche,poche passes=24 $X > "$DP/zone.log" 2>&1; grep -E "Traceback|Error" "$DP/zone.log"; echo "ZONE FINIE $(date +%H:%M:%S)"

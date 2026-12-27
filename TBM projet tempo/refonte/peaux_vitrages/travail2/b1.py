@@ -1,0 +1,1 @@
+L=[('    NIV = dict(niv=5, part1=.6, part2=.3, part3=.15, garde=1);','    NIV = dict(niv=5, part1=.6, part2=.3, part3=.15, garde=1, ouvert=1);      # ouvert : dos retire, le bord suit la peau du fuselage et l\'aile\n   ')]
