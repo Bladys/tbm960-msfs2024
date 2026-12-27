@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TBM 960 : réglage du G3000 v2 fourni par le simulateur.
+
+  OÙ LE POSER : common/panel/panel.xml (un seul par avion). Une copie vide va dans le préréglage :
+                <PlaneHTMLConfig AutoMerge="1"/>  [D page Modular SimObject XML Properties]
+
+  Marques : [O pNNN] manuel officiel, page du PDF ; [photo] relevé sur le vrai avion ; [930] manuel Garmin du TBM 930 ;
+            [D] documentation ; [E] notre choix, rien ne le tranche.
+  Circuits : noms de systems.cfg, écriture 'Nom'_n [D page Panel XML Properties, <Electric>].
+             Si un écran reste noir, essayer panel_numeros.xml : le même fichier, avec les numéros à la place des noms.
+-->
+<PlaneHTMLConfig>
+
+  <AvionicsType>G3000</AvionicsType>
+
+  <!-- Réglages gardés d'un vol à l'autre. À l'essai : disable="true", pour ne pas enregistrer de valeurs provisoires. -->
+  <PersistentUserSettings disable="false">
+    <AircraftKey>RAYS_TBM960</AircraftKey>
+  </PersistentUserSettings>
+
+  <!-- ============================== CAPTEURS ============================== -->
+  <!-- Deux centrales d'air, deux centrales d'attitude [O p792-807, disjoncteurs ADC 1/2 et AHRS 1/2].
+       Les numéros d'instrument suivent cockpit.cfg : .0 = 1 (gauche), .1 = 2 (droite), .2 = 3 (secours MD302). -->
+  <Sensors adc-count="2" ahrs-count="2">
+    <Adc index="1" airspeed-indicator="1">
+      <Electric><Simvar name="CIRCUIT ON:'Circuit_ADC_1'_n" unit="Boolean"/></Electric>
+    </Adc>
+    <Adc index="2" airspeed-indicator="2">
+      <Electric><Simvar name="CIRCUIT ON:'Circuit_ADC_2'_n" unit="Boolean"/></Electric>
+    </Adc>
+    <Ahrs index="1" attitude-indicator="1" direction-indicator="1">
+      <Electric><Simvar name="CIRCUIT ON:'Circuit_AHRS_1'_n" unit="Boolean"/></Electric>
+    </Ahrs>
+    <Ahrs index="2" attitude-indicator="2" direction-indicator="2">
+      <Electric><Simvar name="CIRCUIT ON:'Circuit_AHRS_2'_n" unit="Boolean"/></Electric>
+    </Ahrs>
+    <!-- Incidence : un seul calculateur, disjoncteur AOA de BUS 3 [O p802]. Angles de décrochage et de portance nulle : ceux du vol simulé. -->
+    <Aoa>
+      <Electric><Simvar name="CIRCUIT ON:'Circuit_AOA'_n" unit="Boolean"/></Electric>
+    </Aoa>
+    <!-- Le récepteur de balises est dans la boîte audio [E] -->
+    <MarkerBeacon>
+      <Electric><Simvar name="CIRCUIT ON:'Circuit_AUDIO'_n" unit="Boolean"/></Electric>
+    </MarkerBeacon>
+    <RadarAltimeter>
+      <Electric><Simvar name="CIRCUIT ON:'Circuit_RADIO_ALTI'_n" unit="Boolean"/></Electric>
+    </RadarAltimeter>
+    <!-- Radar météo GWX : balayage de 90 degrés, palette à seize couleurs [E] -->
+    <WeatherRadar horiz-scan-width="90" colors="extended">
+      <Electric><Simvar name="CIRCUIT ON:'Circuit_WXR'_n" unit="Boolean"/></Electric>
+    </WeatherRadar>
+  </Sensors>
+
+  <!-- Deux boîtiers GIA, chacun son GPS, derrière GPS/NAV 1 et GPS/NAV 2 [O p52 et p800] -->
+  <IauDefs count="2">
+    <Iau index="1">
+      <Gps><Electric><Simvar name="CIRCUIT ON:'Circuit_GPS_1'_n" unit="Boolean"/></Electric></Gps>
+    </Iau>
+    <Iau index="2">
+      <Gps><Electric><Simvar name="CIRCUIT ON:'Circuit_GPS_2'_n" unit="Boolean"/></Electric></Gps>
+    </Iau>
+  </IauDefs>
+
+  <!-- Chaque écran pilote prend d'abord les capteurs de son côté -->
+  <GduDefs>
+    <Pfd index="1" default-adc="1" default-ahrs="1" altimeter-source="1" baro-preselect="false">
+      <FmsPosition gps-receivers="1,2"/>
+    </Pfd>
+    <Pfd index="2" default-adc="2" default-ahrs="2" altimeter-source="2" baro-preselect="false">
+      <FmsPosition gps-receivers="2,1"/>
+    </Pfd>
+  </GduDefs>
+
+  <!-- DME posé sur l'avion copié, ADF absent [photo : trou du disjoncteur ADF bouché, E] -->
+  <Radios dme-count="1" adf-count="0"/>
+
+  <!-- ============================== NAVIGATION ============================== -->
+  <!-- La touche « Active NAV » du vrai écran affiche GPS [photos 16b et 16d] -->
+  <Fms nav-source-label="GPS">
+    <FlightPath max-bank="25" low-bank="12"/>
+    <Approach rnp-ar="false">
+      <!-- Approches à vue : FINAL à 3,5 NM de la piste, STRGHT à 6 NM de la piste, soit 2,5 NM plus loin [O p880] -->
+      <Visual final-dist="3.5" strght-dist="2.5"/>
+    </Approach>
+  </Fms>
+
+  <!-- VNAV avec vitesses du FMS : l'interrupteur SPD du panneau a les positions FMS et MAN [O p51 et p773] -->
+  <VNAV advanced="true">
+    <FmsSpeeds>
+      <GeneralLimits>
+        <!-- 80 kt : plus basse vitesse d'approche des tables [O p. 5.14.3 du manuel]. 266 kt : VMO [O p38] -->
+        <Ias><Minimum>80</Minimum><Maximum>266</Maximum></Ias>
+        <!-- 0,74 : VMO vue en Mach à 31 000 ft, calcul ; l'avion n'a pas de MMO [O p38] -->
+        <Mach><Minimum>0.20</Minimum><Maximum>0.74</Maximum></Mach>
+      </GeneralLimits>
+      <AirframeLimits>
+        <Ias>266</Ias>
+      </AirframeLimits>
+      <!-- Maxima : VFE et VLE [O p38]. Valeurs de départ 8 à 12 kt plus bas, pour garder une marge [E] -->
+      <ConfigurationSpeeds>
+        <Flaps name="Flaps TO" extension="5" min="90" max="178" default="170"/>
+        <Gear name="Gear" extension="10" min="90" max="178" default="170"/>
+        <Flaps name="Flaps LDG" extension="20" min="80" max="122" default="110"/>
+      </ConfigurationSpeeds>
+      <Schedules>
+        <!-- Montées du manuel : 124 kt, ou 170 kt puis M 0,40 [O p358-359] -->
+        <ClimbSchedule name="" default="true"><Ias>124</Ias><Mach>0.40</Mach></ClimbSchedule>
+        <ClimbSchedule name="" default="false"><Ias>170</Ias><Mach>0.40</Mach></ClimbSchedule>
+        <!-- Croisières : la puissance fixe la vitesse, donc sans vitesse visée [O p770-772]. RCR au départ [E] -->
+        <CruiseSchedule name="RCR" default="true"/>
+        <CruiseSchedule name="MXCR"/>
+        <CruiseSchedule name="LRCR"/>
+        <!-- 230 kt : vitesse des tables de descente [O tableau 5.12.1]. M 0,60 et 3 degrés [E] -->
+        <DescentSchedule name="" default="true"><Ias>230</Ias><Mach>0.60</Mach><Fpa>-3</Fpa></DescentSchedule>
+      </Schedules>
+    </FmsSpeeds>
+  </VNAV>
+
+  <!-- ============================== PILOTE AUTOMATIQUE ============================== -->
+  <!-- Le vrai PFD affiche « HDG 209° SYNC MODE » [photo 16b] : la synchronisation de cap existe -->
+  <Autopilot hdg-sync-mode="true">
+    <!-- 20 et 15 degrés : assez pour monter à 124 kt et descendre à 266 kt [E] ; doivent rester sous max_pitch de systems.cfg -->
+    <GlobalPitch max-nose-up-pitch="20" max-nose-down-pitch="15"/>
+    <ROL min-bank="6" max-bank="25"/>
+    <HDG max-bank="25"/>
+    <VOR max-bank="25"/>
+    <LOC max-bank="25"/>
+    <FMS max-bank="25"/>
+    <!-- Touche BANK du panneau GMC 711 : 15 degrés [E, valeur Garmin courante] -->
+    <LowBank max-bank="15"/>
+    <!-- Plafond 31 000 ft [O p63] ; on laisse sélectionner jusque-là, pas plus [E] -->
+    <AltSel min-alt="-1000" max-alt="31000"/>
+  </Autopilot>
+
+  <!-- Automanette du TBM (TO, CLIMB, RCR, MXCR, LRCR, SPD, DESC, PROT [O p766-775]) : greffons/src/55_automanette.js, dans l'écran central.
+       True donne sa place aux annonces AT des écrans pilotes. Dans systems.cfg, autothrottle_available reste à 0 : celle du jeu se battrait avec la nôtre. -->
+  <Autothrottle>True</Autothrottle>
+
+  <!-- Protections ESP [O p252-254 et p766]. Les seuils sont dans greffons/src/91_mfd.js -->
+  <Esp/>
+
+  <!-- ============================== VITESSES REPÈRES ============================== -->
+  <!-- Étiquettes Y, X et AP lues sur le vrai écran : « Y 124, X 100, AP 85 » [photo 16b].
+       Glide 120 kt [O p. 3.5], VR 90 kt à la masse maximale [O tableau 5.9, 50 ft]. Étiquettes G et R [E]. -->
+  <VSpeeds>
+    <Group type="General">
+      <VSpeed name="glide" label="Glide">120</VSpeed>
+    </Group>
+    <Group type="Takeoff" max-ias="200" hide-when-appr-config="true">
+      <VSpeed name="r" label="VR">90</VSpeed>
+      <VSpeed name="x" label="VX">100</VSpeed>
+      <VSpeed name="y" label="VY">124</VSpeed>
+    </Group>
+    <Group type="Landing">
+      <VSpeed name="app" label="VAPP">85</VSpeed>
+    </Group>
+  </VSpeeds>
+
+  <!-- ============================== TRAFIC, TERRAIN, CARTES ============================== -->
+  <!-- Disjoncteur TAS de BUS 2 [O p801] ; réception ADS-B [photo 16d : « ADS-B: N/A » à la mise sous tension] -->
+  <Traffic type="TAS" ads-b="true">
+    <Electric><Simvar name="CIRCUIT ON:'Circuit_TAS'_n" unit="Boolean"/></Electric>
+  </Traffic>
+
+  <!-- TAWS de classe B [E : le manuel dit seulement « TAWS », option, p884]. Classe B : seule annonce de hauteur, 500 ft [D] -->
+  <Terrain type="taws-b">
+    <Modules>
+      <TouchdownCallouts inhibit-500-gs-gp="false">
+        <Callout configurable="false" enabled="true">500</Callout>
+      </TouchdownCallouts>
+    </Modules>
+    <PfdAnnunc omit-test-annunc="false" omit-status-annunc="false" omit-inhibit-annunc="false"/>
+  </Terrain>
+
+  <Map traffic-range-label-radial="135" traffic-range-inner-ring-show="false"/>
+  <Charts/>
+
+  <!-- Les messages CAS restent dans leur liste ; la touche MSG est réservée aux messages Garmin [O p232 et suivantes, E] -->
+  <Message include-cas="false"/>
+
+  <!-- ============================== MASSES ET PERFORMANCES ============================== -->
+  <Performance>
+    <!-- Masses [O p46 et p1.3] en livres. Vide : carburant inutilisable et huile compris -->
+    <Weights>
+      <BasicEmpty unit="lb">4784</BasicEmpty>
+      <MaxZeroFuel unit="lb">6252</MaxZeroFuel>
+      <MaxRamp unit="lb">7650</MaxRamp>
+      <MaxTakeoff unit="lb">7615</MaxTakeoff>
+      <MaxLanding unit="lb">7110</MaxLanding>
+      <!-- Six personnes, pilote compris [O p66] -->
+      <MaxPax>5</MaxPax>
+    </Weights>
+
+    <Airframe>TBM 960</Airframe>
+
+    <!-- Bord d'attaque et corde moyenne : CG % = (bras - 172,93) / 59,45 [O p588]. Fin de corde : 172,93 + 59,45 = 232,38 in.
+         Vide sans aucun siège démontable : 4 784 lb à 186,1 in [O p46, p590], moins deux sièges de 34 lb à 224,8 in
+         et deux de 46,2 lb à 267,1 in [O p588] = 4 623,6 lb à 183,9 in (calcul, refait par outils/verifie_config.py) -->
+    <WeightBalance weight-unit="lb" arm-unit="in" arm-label="CG" lemac="172.93" temac="232.38" empty-weight="4623.6" empty-arm="183.9">
+      <LoadStations min-arm="100" max-arm="320">
+        <!-- Bras et charges maximales [O p46, p66, p588] -->
+        <Station id="fwd-baggage" type="cargo"     name="FWD Baggage" arm="128.0" max-load-weight="110"/>
+        <Station id="pilot"       type="operating" name="Pilot"       arm="178.5" max-load-weight="400"/>
+        <Station id="copilot"     type="passenger" name="Front Pax"   arm="178.5" max-load-weight="400"/>
+        <Station id="inter-l"     type="passenger" name="Inter Left"  arm="224.8" max-load-weight="400" empty-weight="34"   max-empty-weight="60" enabled-editable="true"/>
+        <Station id="inter-r"     type="passenger" name="Inter Right" arm="224.8" max-load-weight="400" empty-weight="34"   max-empty-weight="60" enabled-editable="true"/>
+        <Station id="rear-l"      type="passenger" name="Rear Left"   arm="267.1" max-load-weight="400" empty-weight="46.2" max-empty-weight="60" enabled-editable="true"/>
+        <Station id="rear-r"      type="passenger" name="Rear Right"  arm="267.1" max-load-weight="400" empty-weight="46.2" max-empty-weight="60" enabled-editable="true"/>
+        <!-- Fret à la place de la banquette : 176 lb, seulement quand les sièges arrière sont enlevés [O p588] -->
+        <Station id="rear-cargo"  type="cargo"     name="Rear Cargo"  arm="267.1" max-load-weight="176" enabled="false" enabled-editable="true"/>
+        <Station id="aft-baggage" type="cargo"     name="AFT Baggage" arm="303.0" max-load-weight="220"/>
+      </LoadStations>
+      <FuelStation>
+        <!-- 4,820 m [O p582], 189,8 in [O p588] -->
+        <Arm>189.8</Arm>
+      </FuelStation>
+      <Envelopes default-index="0">
+        <!-- Limites avant et arrière, train sorti et volets rentrés [O p47], en pour cent de la corde.
+             Au-dessus de 7 394 lb, la limite avant suit la masse maximale au décollage : 23,8 % à 7 394 lb, 34,4 % à 7 615 lb [O p46].
+             La ligne « roulage », 35 lb plus haut sur la figure [O p48], n'a pas d'équivalent dans la base : une masse de roulage
+             juste sous sa limite peut donc s'afficher en ambre. C'est du côté prudent. -->
+        <Envelope name="Normal" min-weight="3800" max-weight="7650" use-mac="true">
+          <MinimumArm>[[14, 3800], [14, 4409], [18, 6250], [20.85, 6579], [23.8, 7024], [23.8, 7394], [34.4, 7615], [34.4, 7650]]</MinimumArm>
+          <MaximumArm>[[35.5, 3800], [35.5, 6986], [35, 7394], [34.7, 7615], [34.7, 7650]]</MaximumArm>
+          <GraphScale min-weight="3800" max-weight="7800" min-arm="12" max-arm="38"/>
+        </Envelope>
+      </Envelopes>
+    </WeightBalance>
+
+    <!-- Décollage volets TO, atterrissage volets LDG : les seuls cas chiffrés [O p. 5.9 et 5.14].
+         Le séparateur (INERT SEP) a ses propres tables de décollage : il prend la place de l'option Anti-Ice [E].
+         Le calcul est dans greffons/src/50_perf.js -->
+    <TOLD>
+      <Takeoff>
+        <Flaps default="TO"><Option extension="10">TO</Option></Flaps>
+        <AntiIce/>
+      </Takeoff>
+      <Landing>
+        <Flaps default="LDG"><Option extension="34">LDG</Option></Flaps>
+      </Landing>
+    </TOLD>
+  </Performance>
+
+  <!-- ============================== LISTES DE CONTRÔLE ============================== -->
+  <!-- Rédaction abrégée à nous, d'après les faits du manuel ; ce n'est pas la liste officielle. Le fichier est écrit par outils/ecrit_listes.py
+       et se pose avec les greffons. S'il manque, le bouton Checklist reste gris, rien d'autre [code]. -->
+  <Checklist>
+    <File>coui://html_ui/Pages/VCockpit/Instruments/Rays/TBM960/G3000/TBM960_Checklist.xml</File>
+  </Checklist>
+
+  <!-- ============================== HORIZON ============================== -->
+  <Horizon symbol-color="yellow" director-cue="both" roll-arc="true" roll-pointer="ground" advanced-svt="true">
+    <!-- Repères de roulis de l'ESP, publiés par notre greffon -->
+    <RollLimit>
+      <LeftRoll><Bus>tbm960_esp_roulis_gauche</Bus></LeftRoll>
+      <RightRoll><Bus>tbm960_esp_roulis_droite</Bus></RightRoll>
+    </RollLimit>
+  </Horizon>
+
+  <!-- ============================== SONS ============================== -->
+  <!-- Une seule voix, féminine [E]. La base déclenche seule trafic, terrain, minimums, altitude, début de descente et carillons ; nos wav les jouent
+       (greffons/src/80_sons.js et config/sound_extrait.xml). Décrochage, survitesse et train : déjà joués par le sound.xml de l'avion, essayés en jeu ;
+       on ne les double pas ici. Ordre de priorité de la base : terrain -10, minimums -40, altitude de cabine -50, carillon rouge -70, ambre -110 [code]. -->
+  <AuralAlerts voice="female">
+    <!-- Altitude de cabine au-dessus de 10 000 ft : « Use oxygen mask » [O p840 et p231] -->
+    <Alert uuid="tbm960-oxygene" queue="g3000-aural-primary" priority="-50" continuous="false" requeue="true">
+      <Sequence>aural_use_oxygen_mask_f</Sequence>
+      <CAS uuid="tbm960-USE_OXYGEN_MASK" type="warning" acknowledged="false"/>
+    </Alert>
+    <!-- Alarme rouge : le carillon se répète jusqu'à l'appui sur MASTER WARNING [O p620 et p622]. La base seule ne sonne que deux coups [code] -->
+    <Alert uuid="tbm960-carillon-rouge" queue="g3000-aural-primary" priority="-71" continuous="false" requeue="true">
+      <Sequence>tone_warning</Sequence>
+      <Condition><Simvar name="MASTER WARNING ACTIVE" unit="Bool"/></Condition>
+    </Alert>
+  </AuralAlerts>
+
+  <!-- ============================== ÉLÉMENTS COMMUNS AUX DEUX PFD ============================== -->
+  <!-- Touches sous l'écran ; barre du bas : TAS et GS, OAT et ISA, puis TMR et UTC ; cadres du vent et de la navigation
+       posés près du HSI [photo 16b : même place au pixel près] -->
+  <PfdLayout id="pfd-tbm" softkeys="true" use-banners="true">
+    <BottomInfo><CellA left="speed" right="temperature"/></BottomInfo>
+  </PfdLayout>
+
+  <!-- Bande de vitesse [O p68] : rouge jusqu'à 65, blanc 65 à 122 (demi-largeur à partir de 81), vert 81 à 266, rayures au-delà -->
+  <AirspeedIndicator id="vitesse-tbm">
+    <Scale min="20" max="400" window="60" major-tick-interval="10" minor-tick-factor="2"/>
+    <ColorRanges>
+      <ColorRange width="Full" color="Red">
+        <Minimum><Speed type="Ias">20</Speed></Minimum><Maximum><Speed type="Ias">65</Speed></Maximum>
+      </ColorRange>
+      <ColorRange width="Full" color="White">
+        <Minimum><Speed type="Ias">65</Speed></Minimum><Maximum><Speed type="Ias">81</Speed></Maximum>
+      </ColorRange>
+      <ColorRange width="Full" color="Green">
+        <Minimum><Speed type="Ias">81</Speed></Minimum><Maximum><Speed type="Ias">266</Speed></Maximum>
+      </ColorRange>
+      <ColorRange width="Half" color="White">
+        <Minimum><Speed type="Ias">81</Speed></Minimum><Maximum><Speed type="Ias">122</Speed></Maximum>
+      </ColorRange>
+      <ColorRange width="Full" color="BarberPole">
+        <Minimum><Speed type="Ias">266</Speed></Minimum><Maximum><Speed type="Ias">400</Speed></Maximum>
+      </ColorRange>
+    </ColorRanges>
+    <!-- « M .525 » sous la bande [photo 16b] ; caché sous M 0,30 [E] -->
+    <BottomDisplay mode="Mach" mach-threshold="0.3"/>
+    <TrendVector lookahead="6"/>
+    <VSpeedBugs>
+      <Bug name="glide" label="G"/>
+      <Bug name="r" label="R"/>
+      <Bug name="x" label="X"/>
+      <Bug name="y" label="Y"/>
+      <Bug name="app" label="AP"/>
+    </VSpeedBugs>
+    <VSpeedAnnunc enabled="true"/>
+    <SpeedAlerts>
+      <!-- Chiffres en rouge au-dessus de VMO ; la voix « Overspeed » part à 269 kt, à 3 kt près [O p621] -->
+      <Overspeed><Speed type="Ias">266</Speed></Overspeed>
+      <!-- Incidence de 90 % de celle du décrochage [E] -->
+      <Underspeed><Speed type="Aoa">0.9</Speed></Underspeed>
+    </SpeedAlerts>
+  </AirspeedIndicator>
+
+  <Altimeter id="altitude-tbm">
+    <Scale min="-2000" max="60000" window="1000" major-tick-interval="100" minor-tick-factor="5"/>
+    <TrendVector lookahead="6"/>
+  </Altimeter>
+
+  <!-- Graduée 2 et 4 [photo 16b] -->
+  <Vsi id="vario-tbm">
+    <Scale max="4000" major-tick-interval="2000" minor-tick-factor="2"/>
+  </Vsi>
+
+  <!-- Petit cadran sous la bande de vitesse [photo 16d]. Repère à 0,6 : incidence d'approche (1,3 fois la vitesse de décrochage) [D défaut] -->
+  <AoaIndicator id="incidence-tbm" advanced="false" readout="false">
+    <ReferenceTick><Number>0.6</Number></ReferenceTick>
+    <Warning><Number>0.9</Number></Warning>
+  </AoaIndicator>
+
+  <!-- « KURIR, DIS 101NM, BRG 206° » [photo 16b] -->
+  <NavStatusBox id="nav-tbm" field-1="DIS" field-2="BRG"/>
+
+  <!-- ============================== LES CINQ ÉCRANS ============================== -->
+
+  <Instrument id="WTG3000_PFD_1">
+    <Name>WTG3000_PFD_1</Name>
+    <Electric><Simvar name="CIRCUIT ON:'Circuit_PFD_1'_n" unit="Boolean"/></Electric>
+    <!-- Écran partagé : instruments à gauche, volet à droite, en miroir de l'écran droit [E, défaut de la base ; le droit est vu sur la photo 16b] -->
+    <PfdLayout inherit="pfd-tbm" instrument-side="left"/>
+    <AirspeedIndicator inherit="vitesse-tbm"/>
+    <Altimeter inherit="altitude-tbm"/>
+    <Vsi inherit="vario-tbm"/>
+    <AoaIndicator inherit="incidence-tbm"/>
+    <NavStatusBox inherit="nav-tbm"/>
+    <!-- Pas de <CAS> : le TBM montre ses messages dans la bande moteur, sur l'écran central [photo 16c], et sur le PFD seulement en secours -->
+    <PfdSoftKey include-cas-controls="false"/>
+    <Plugin>coui://html_ui/Pages/VCockpit/Instruments/Rays/TBM960/G3000/TBM960_PFD.js</Plugin>
+  </Instrument>
+
+  <Instrument id="WTG3000_PFD_2">
+    <Name>WTG3000_PFD_2</Name>
+    <Electric><Simvar name="CIRCUIT ON:'Circuit_PFD_2'_n" unit="Boolean"/></Electric>
+    <!-- Instruments à droite, volet à gauche [photo 16b] -->
+    <PfdLayout inherit="pfd-tbm" instrument-side="right"/>
+    <AirspeedIndicator inherit="vitesse-tbm"/>
+    <Altimeter inherit="altitude-tbm"/>
+    <Vsi inherit="vario-tbm"/>
+    <AoaIndicator inherit="incidence-tbm"/>
+    <NavStatusBox inherit="nav-tbm"/>
+    <PfdSoftKey include-cas-controls="false"/>
+    <Plugin>coui://html_ui/Pages/VCockpit/Instruments/Rays/TBM960/G3000/TBM960_PFD.js</Plugin>
+  </Instrument>
+
+  <Instrument id="WTG3000_MFD">
+    <Name>WTG3000_MFD</Name>
+    <Electric><Simvar name="CIRCUIT ON:'Circuit_MFD'_n" unit="Boolean"/></Electric>
+    <!-- Écran d'accueil : la page du jeu attend la confirmation, notre greffon la dessine (45_demarrage.js) -->
+    <StartupScreen airplane="TBM 960"/>
+    <Plugin>coui://html_ui/Pages/VCockpit/Instruments/Rays/TBM960/G3000/TBM960_MFD.js</Plugin>
+  </Instrument>
+
+  <!-- Les deux contrôleurs s'allument sur PFD Home [film de la mise sous tension du 960 ; guide Garmin du TBM 930, figure 1-18]. Contrôleur gauche : commande le PFD 1 et le volet gauche du MFD [vidéo : NAV COM à gauche, MFW Home à droite] -->
+  <Instrument id="WTG3000_GTC_1">
+    <Name>WTG3000_GTC_1</Name>
+    <Electric><Simvar name="CIRCUIT ON:'Circuit_TOUCH_CTRL_1'_n" unit="Boolean"/></Electric>
+    <GtcConfig orientation="horizontal" control-setup="all" default-control-mode="pfd" pfd-control-index="1" pane-control-side="left"/>
+    <Plugin>coui://html_ui/Pages/VCockpit/Instruments/Rays/TBM960/G3000/TBM960_GTC.js</Plugin>
+  </Instrument>
+
+  <!-- Contrôleur droit : commande le PFD 2 et le volet droit du MFD -->
+  <Instrument id="WTG3000_GTC_2">
+    <Name>WTG3000_GTC_2</Name>
+    <Electric><Simvar name="CIRCUIT ON:'Circuit_TOUCH_CTRL_2'_n" unit="Boolean"/></Electric>
+    <GtcConfig orientation="horizontal" control-setup="all" default-control-mode="pfd" pfd-control-index="2" pane-control-side="right"/>
+    <Plugin>coui://html_ui/Pages/VCockpit/Instruments/Rays/TBM960/G3000/TBM960_GTC.js</Plugin>
+  </Instrument>
+
+</PlaneHTMLConfig>
