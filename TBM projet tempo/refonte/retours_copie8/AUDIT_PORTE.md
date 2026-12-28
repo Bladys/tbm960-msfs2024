@@ -78,3 +78,43 @@ Porte posee une premiere fois a 12 h 19. Defauts trouves ensuite et corriges DAN
 - laisses tels quels : prise du montant (forme adoucie demandee par l'utilisateur), fente du coin (deja conforme a p05/p06), pli de la niche (F-HAHF), bouton de deverrouillage (detail, photo floue).
 Lance ensuite : chaine_2812.sh (porte, reunion, lumiere) puis A FAIRE : tout.sh pose, joint_gltf.py dans les 5 dossiers, controles (apres.sh, traverse, controle.py, pose_vol.py), vues de pres, verificateur, planche avant/apres.
 - 14 h 03 : seconde passe POSÉE, contrôlée (vérificateur : COMPILER) et INSTALLÉE (copie 9). Reste : cran de 1 cm au raccord accoudoir/îlot (cran.jpg), pointillé de l'arête arrière (arr.jpg). Planche envoyée : controle/avant_apres_copie9.jpg.
+
+## TROISIEME PASSE (28/12, 14 h 46, retour sur la copie 9 ; dossier `refonte/retours_copie8/rebord/`)
+Photos annotees : photos/c9_p1_rebord.jpg, c9_p2_fente.jpg, c9_p3_ceinture.jpg.
+1. REBORD : la vraie coupe a DEUX PLIS DROITS. F1 = bas de la plaquette arriere / pli de la plaque avant ; F2 = passage clair -> sombre / bord bas de la plaque avant. Mesure en croisant p14 et N964BL (rebord/croise.py) : appui presque plat glace -> F1 (~52 mm en x, 12 mm de chute), bande raide F1 -> F2 (19 mm a l'arriere, 14 a l'avant, ~9 mm en x). Le notre : un seul arrondi, bombe de 18 mm. La glace (exterieur) n'est PAS touchee. Projet : rebord/dessin.py.
+2. FENTE : largeur constante, meme bout en haut et en bas (`_effile` de pieces6_fente.py l'amincissait a 30 %).
+3. CEINTURE (trait orange, recu en cours de travail) : un coude arrondi puis presque droit ; la notre a deux cassures (K._y_ceinture).
+4. Cran de l'accoudoir (deja note).
+5. (15 h 14) Cran de l'accoudoir : `plage()` nait entre a -125,2 et -122,3, conge eteint de 124,0 a 121,9 ; la ligne est continue. Fente du copilote : meme trait constant (CENTRE_F -1 = 2020). Bas de la vitre copilote : arrondi garde comme en copie 9 (aucune photo du vrai 960 ne me le montre assez pour le changer).
+
+### Point 6 de la 3e passe : prise de main plus plate (retour de 15 h 17, écrit à 15 h 31)
+- Demande : « C'est vrai que c'est un peu plus plat tu trouve pas ? », deux photos (p14 et N1253C image 02 ; copies dans photos/c9_p4, c9_p5).
+- Mesures : prise/tri_pli.py croise F-HAHF et p14 (levre a 25 mm environ, mais la camera p14 est fausse de 10 a 30 px, donc +/- 10 mm) ; prise/coins.py donne les coins de la rampe et l'angle bande/face ; prise/cale02d.py cale l'image 02 (vue prise du siege de DROITE).
+- Fait dans pieces6_prise.py (version 12) : levre 24 -> 17 mm (L_H), pli doux de la plaque (P_S, P_H, P_R), la bande contre le montant prolonge la face, rampes plus longues (BOUT_L, BOUT_P, ARR .27), fente nette en haut (colonnes de 0,7 mm autour de F_H), flanc sans creux au depart de la rampe.
+- Reste a savoir : sur l'image 02 la vraie languette deborde un peu plus sur la vitre que la notre ; choix fait pour l'aspect plat demande.
+- Trouve en passant (deja dans la copie 9) : le logement noir du pene haut (PP_FERRURES_PORTE) traversait l'ebrasement de 2,5 mm au-dessus de la prise ; logis() dans pieces6_mecanisme.py : retrait 12,5 -> 17 mm. A verifier apres le montage avec prise/ferrure.py.
+- Sauvegardes : sauve/pieces6_prise_avant_plate_1520.py, sauve/pieces6_mecanisme_1535.py. Planche : prise/avant_apres_prise.jpg.
+
+### Point 6 bis : la face rouge (trace de l'utilisateur, 15 h 38, ecrit a 15 h 41)
+- « La parti en rouge c'est la forme plate » : trace sur la photo F-HAHF (photos/c9_p6_trace_prise.jpg). Recale par prise/trace.py (correlation 0,98), converti en (t, d) par prise/trace_td.py, controle par prise/sur_trace.py (superposition) et prise/plat.py (planeite).
+- La prise a donc QUATRE faces nettes : rampe (oblique, son pied part presque de la glace), plaque PLANE (fonction plane() de Creux), pan contre le montant qui prolonge la face, petite marche en bas. La version g7 (plaque arrondie, P_R .60) etait fausse.
+- Valeurs : levre 15 mm (24 sur la copie 9), pli de plaque 10,2 mm, aretes arrondies sur 4 a 5 mm (ARR .15, P_R .15), fente jusqu'a t 109. Planeite dans le rouge : 71 % des points a moins de 0,2 mm du plan (le reste = arrondis des aretes).
+- Aussi dans la copie 10 : pointille de l'arete arriere ferme (mur_bande, pieces6_porte8.py), logement du pene haut recule (verifie sur la porte montee : ne traverse plus).
+
+### Point 6 ter : les formes du vrai avion (15 h 42, ecrit a 15 h 50)
+- « Mais je veux que les formes soit comme celui du vrai tbm » : la version h3 (envoyee a 15 h 41) n'etait pas assez fidele ; les valeurs du point 6 bis sont remplacees par celles-ci.
+- Contour noir de la vraie fente releve sur la photo F-HAHF pleine definition (prise/contour_fente.py), puis le notre ajuste dessus en boucle (prise/ajuste_fente.py) : puis ligne de la levre lissee a la main (prise/lisse_levre.py). Remesure apres lissage : 0,9 mm au plus, sauf 2 mm tout en haut cote levre et sur une ligne cote glace (tache sur la photo). Planeite de la face rouge : 86 % a moins de 0,2 mm, 96 % a moins de 0,5 mm.
+- Les deux rampes sont de vrais PLANS (Creux.rampes) ; celle du haut passe par deux points de son pied et par le coin haut de la face rouge (PIED_H, COIN_H). Les colonnes du maillage suivent les aretes (Creux.suit).
+- Comparaison sous le soleil de la photo : prise/cote.sh <nom> -> <nom>_cote.jpg. Version retenue : i8. Sauvegardes : sauve/pieces6_prise_{h3,i2,i3,i7}.py.
+- Reste un petit pli au bas de la levre, cote glace, visible seulement en lumiere rasante.
+- Scripts prise/ecrit_faces.py, ecrit_plans*.py, lisse_levre.py : a ne jamais relancer.
+
+### QUATRIEME PASSE : contour de la fenetre et cote copilote (demandes de 16 h 04 et 16 h 05, ecrit a 16 h 13)
+1. Contour de la GLACE (exterieur) : juste a mieux que 1 mm median sur F-HAHF, p14, N964BL une fois la camera affinee (porte/fenetre3.py, fenetre5.py) -> on n'y touche pas.
+2. JOINT NOIR de la glace : 2 fois trop large (notre 7,5 a 13 mm selon l'angle, vrai 4,2 a 9,3) -> `larg` 6.6 -> 3.6 (joint_glace, pieces6_porte.py), porte et glace droite.
+3. BORD ARRIERE de l'ouverture dans la garniture : trop ouvert en haut (F-HAHF -10, N279SF -25 mm vers l 900), juste vers l 1080 -> table de fermeture (contour(), pieces6_prise.py), 14 mm au plus ; mesure : porte/mesure_arriere.py, porte/cale08.py (camera N279SF calee sans la fenetre).
+4. FENTE D'AIR : pilote 3,6 -> 5,4 mm, bord exterieur de plaque 8 -> 5,5 mm (F-HAHF) ; copilote (N1253C, images 05 et 23) : fente de 10 mm CENTREE dans une plaque de 27 mm.
+5. PRISE DU COPILOTE : sur le vrai (05, 06) la poche s'ouvre jusqu'au joint de la glace -> bord cote glace propre au cote droit (G_SD).
+Vues : porte/{fenetre2,arriere,fente_lr,cop05,copilote}.py (SRC, NOM).
+
+**Fait dans les sources (16 h 20)** : joint larg 3.6 h 1.9 (deux glaces) ; `ferme()` + FERM_L/FERM_D dans pieces6_prise.contour() ; `COTES` par cote dans pieces6_fente (pilote LARG 4.8 LONG 76 B1 34.9 ; copilote B_F 18.3 LARG 13 LONG 84 M_A 13 H_P 1.7 B0 1.9 B1 34.7 R_P 20 H_L 2.3 L_INT 3.4, CENTRE_F 2076) ; copilote : poche sombre jusqu'au joint (G_SD), tablette en bas, bord de tole gris (L_BA 4.6, matiere anodise_gris, assemble() garde cette matiere). Camera de l'image 05 : porte/cale05_0.npy (oeil -19,21.8,-133.4, f 972) ; porte/cop05.py = vrai | notre. cale08.py se lance avec SRC=monte (les bagues de neuf.npz sont anciennes). Reste vu tres en biais (F-HAHF) : tranche noire de la tole exterieure derriere la glace, non touchee (fuselage).

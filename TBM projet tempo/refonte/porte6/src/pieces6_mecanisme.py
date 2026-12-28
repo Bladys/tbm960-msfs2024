@@ -243,7 +243,7 @@ PROF_L = 44.0                                                                   
 def logis(N_, k):
     """logement noir d'un pene, plus grand que sa fente (le bras y tourne) : retour sombre derriere le bord, puis boite"""
     l, u = S_PENE[k]; L_, H, r = FENTE[k]; c = _rec(N_, l, u, L_, H, r, DX); px = G_PENE[k]["pivot"][0]; s = 1.0 if N_.M(l, u)[:3, 0] @ (N_.p(l + 1, u)[0] - N_.p(l - 1, u)[0]) > 0 else -1.0; x, y = (c[:, 0] - l) * s, c[:, 1] - u; x0, x1 = px - 16.0, DX + L_ / 2 + 4.0; X_ = x0 + (x - DX + L_ / 2) / L_ * (x1 - x0); Y_ = y / (H / 2) * max(H / 2 + 1.5, 13.0)
-    M = rep_pene(k); pt = lambda a, b, dz: N_.p(l + s * a, u + b) - N_.n(l + s * a, u + b) * (dz / MM); A = pt(x, y, 3.0); B = pt(X_, Y_, 4.2); h = (B - M[:3, 3]) @ M[:3, 2]; hs = 12.5 if k == "PP_PENE_HAUT" else 6.5; Q = _sous_S(B - np.outer(h + PROF_L / MM, M[:3, 2]), M[:3, 1], hs); B = _sous_S(B, M[:3, 1], hs);          # pene haut : la garniture y descend de 8 a 11 mm vers la glace (prise de main), le logement passe dessous
+    M = rep_pene(k); pt = lambda a, b, dz: N_.p(l + s * a, u + b) - N_.n(l + s * a, u + b) * (dz / MM); A = pt(x, y, 3.0); B = pt(X_, Y_, 4.2); h = (B - M[:3, 3]) @ M[:3, 2]; hs = 17.0 if k == "PP_PENE_HAUT" else 6.5; Q = _sous_S(B - np.outer(h + PROF_L / MM, M[:3, 2]), M[:3, 1], hs); B = _sous_S(B, M[:3, 1], hs);          # pene haut : la garniture y descend de 8 a 15 mm vers la glace (prise de main), le logement passe dessous
     return tend(np.stack([A, B], 1), "noir_mat", True, vers=M[:3, 2]) + puits(B, Q, "noir_mat")
 
 

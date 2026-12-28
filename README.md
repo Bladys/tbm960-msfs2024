@@ -13,11 +13,11 @@ Dépôt privé de travail. Projet personnel, sans lien avec Daher, Garmin, Pratt
 | `TBM projet tempo/pause_2412/REPRISE.md` | État du projet et marche à suivre, tenus à jour |
 | `*.blend` à la racine | Fichiers Blender de la première livraison |
 
-## État : copie 9, 28/12/2026
-- Porte pilote refaite d'après des photos du vrai TBM 960, boutons du plafond redressés.
-- Barre ELECTRIC POWER baissée au premier démarrage, position des interrupteurs et des disjoncteurs gardée d'un vol à l'autre.
-- Roulis et lacet plus calmes.
-- Reste à prouver en jeu : cette mémoire, le ressenti en vol, l'automanette, le radar météo et le pilote automatique.
+## État : copie 10, 28/12/2026
+- Porte pilote d'après des photos du vrai TBM 960 : prise de main à face plate, rebord à deux plis sous la vitre, fente d'air de largeur constante, joint de glace plus fin, coin haut arrière de la fenêtre refermé.
+- Côté copilote : prise de main et fente d'air refaites d'après le vrai.
+- Depuis la copie 9 : boutons du plafond redressés, barre ELECTRIC POWER baissée au premier démarrage, position des interrupteurs et des disjoncteurs gardée d'un vol à l'autre, roulis et lacet plus calmes.
+- Reste à prouver en jeu : la porte de la copie 10, cette mémoire, le ressenti en vol, l'automanette, le radar météo et le pilote automatique.
 
 ## Ce qui n'est pas ici, volontairement
 - Essais, caches, sauvegardes et paquets compilés : environ 95 Go, tout se refait.

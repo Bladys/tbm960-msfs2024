@@ -290,7 +290,7 @@ def _bords_porte(q, T):
     l = np.linalg.norm(np.roll(q, -1, 0) - q, axis=1).mean(); s = 1.1 / l; k = int(3.5 * s); g = np.exp(-.5 * (np.arange(-k, k + 1) / s) ** 2); g /= g.sum(); v = np.convolve(np.r_[v[-k:], v, v[:k]], g, "valid"); Q = _sans_boucle(q + np.stack([d[:, 1], -d[:, 0]], 1) * v[:, None], True); return _doux(Courbe(Q, True).q, .35, True)
 
 
-def _y_ceinture(a): return _ip(a, [(-262, 8.6), (-246, 8.9), (-219.6, 9.35), (-193.8, 9.45), (-170, 9.75), (-151.6, 10.3), (-135.5, 10.4), (-131.5, 9.95), (-124.7, 8.8), (-116.6, 7.8), (-110, 7.0), (-96, 5.4)])      # cabine : mesure N960MR (y 9,0 a 9,7) ; poste : limite relevee par `coque`
+def _y_ceinture(a): return _ip(a, [(-262, 8.6), (-246, 8.9), (-219.6, 9.35), (-193.8, 9.45), (-170, 9.75), (-151.6, 10.3), (-140, 10.40), (-137, 10.41), (-136, 10.385), (-135, 10.30), (-134, 10.17), (-133, 10.02), (-132, 9.88), (-130, 9.60), (-124.7, 8.88), (-120, 8.25), (-116.6, 7.8), (-110, 7.0), (-96, 5.4)])      # cabine : mesure N960MR (y 9,0 a 9,7) ; poste : un seul coude arrondi puis une droite, releve sur p14 et N964BL (retour du 28/12, trait orange ; retours_copie8/rebord/ceinture.py)
 def _x_plafond(a): return _ip(a, [(-268, 8.3), (-231, 8.4), (-217, 9.0), (-184, 9.4), (-171, 9.8), (-160, 10.6), (-150, 11.8), (-140, 13.2), (-131, 13.7), (-126, 13.8), (-120, 13.8)])
 def _dc(q, d): c = Courbe(q, True); return c.decale(d)
 

@@ -3,7 +3,7 @@ import os, sys, numpy as np, time; from PIL import Image; t0=time.time(); D="ref
 d=np.load(D+os.environ.get("SRC","neuf")+".npz"); P,N,T,Ob=d["P"].astype(float),d["N"].astype(float),d["T"],d["O"]; no=d["noms"].astype(str); mt=d["mats"].astype(str)
 COL=dict(alu_poli_ext=(.72,.73,.74),acier_sombre=(.3,.3,.31),boitier_beige=(.6,.55,.46),bande=(.08,.08,.08),z_cuir_paroi=(.62,.55,.47),z_sable=(.78,.73,.64),z_moule_paroi=(.66,.60,.52),couture=(.86,.82,.72),noir_mat=(.02,.02,.02),chrome=(.75,.75,.76),inox=(.6,.6,.6),gris_radiateur=(.17,.17,.18),plastique_noir=(.05,.05,.05),rouge_vif=(.7,.05,.05),joint_blanc=(.8,.8,.8),fuselage_ext=(.8,.8,.82))
 noir={"joint_noir","garniture_noire","caoutchouc_noir","noir_brillant","peinture_noire","noir_satin","joint_caoutchouc"}; col=np.array([COL.get(m,(.05,.05,.055) if m in noir else (.45,.45,.45)) for m in mt]); met=np.array([m in ("chrome","inox","acier_poli","alu_poli_ext","alu_brosse","alu_poli_ext") for m in mt])
-cache=[i for i,n in enumerate(no) if n in ("PP6_CAPOT_MARCHEPIED","PP_BAGUE_BOUTON","PP_PLAQUE_PIED","PP_FOND_JOINT_") or (n.endswith("_D") and v!="dr") or n in ("PP_PHARE_VERRE",)]; g=~np.isin(Ob,cache)&~np.isin(mt[T],["vitre","couture"]); P,N,T=P[g],N[g],T[g]
+cache=[i for i,n in enumerate(no) if n in ("PP6_CAPOT_MARCHEPIED","PP_BAGUE_BOUTON","PP_PLAQUE_PIED","PP_FOND_JOINT_") or (n.endswith("_D") and v not in ("dr","coind","prises")) or n in ("PP_PHARE_VERRE",)]; g=~np.isin(Ob,cache)&~np.isin(mt[T],["vitre","couture"]); P,N,T=P[g],N[g],T[g]
 import os
 def ajoute(f,nom):                                                                      # remplace une piece du module par un essai (V, N, F quadrilateres, T matieres)
     global P,N,T,Ob,mt,col,met
@@ -29,6 +29,16 @@ elif v=="n964": I=photo(w2,P2,(380,60,1330,1350),.9)
 elif v=="libre": I=[libre((-3,14,-128),(22,5.0,-124),.9),libre((2,10,-122),(22,5.2,-120.5),1.5)]
 elif v=="bas": I=[libre((-3,6,-134),(22,0.2,-131),1.0),libre((6,14,-128),(22.8,15,-120),1.0)]
 if v=="ech": I=[libre((2,12,-126),(23,-3,-120.5),1.0,900,900),libre((8,3,-128),(23,-4,-120.5),1.0,900,900)]
+if v=="oeil": I=[libre((12.6,22.3,-142.5),(24.5,10.5,-129.5),1.25,1300,900)]
+if v=="coin": I=[libre((8,15,-131),(24,10.8,-119.5),2.0,1000,900),libre((10,17,-133),(24,13.5,-142.5),2.0,1000,900)]
+if v=="bec": I=[libre((9,13,-129),(22.0,4.15,-124.0),9.0,1000,800),libre((14,16,-124),(22.0,4.15,-124.0),9.0,1000,800)]
+if v=="trait": I=photo(w1,P1,(560,640,780,900),4.0)
+if v=="coind": I=[libre((-4,16,-140),(-23,12.5,-121),2.4,1000,900,(.6,.65,-.45)),libre((4,16,-140),(23,12.5,-121),2.4,1000,900)]
+if v=="n02": I=photo(np.load("refonte/retours_copie8/prise/cale02_0.npy"),Image.open("refonte/porte6/refs/video_n1253c/02_porte_vitre_prise_joint.jpg").convert("RGB"),(380,100,1100,700),1.4)
+if v=="prises": I=[libre((12.6,22.3,-142.5),(21.8,20.9,-127.4),3.2,900,800),libre((14,18,-136),(22.2,20.8,-127.4),2.2,900,800),libre((-12.6,22.3,-142.5),(-21.8,20.9,-127.4),3.2,900,800,(.6,.65,-.45))]
+if v=="bosse": I=[libre((12.6,22.3,-142.5),(22.0,21.9,-128.6),9.0,900,800),libre((14,18,-136),(22.0,21.9,-128.6),6.5,900,800)]
+if v=="arete": I=[libre((8,18,-150),(22.4,6.0,-141.2),2.6,900,900),libre((14,20,-146),(22.4,6.0,-141.2),4.0,900,900)]
+if v=="siege": I=[libre((12.6,22.3,-142.5),(21.5,20.8,-127.2),2.2,1000,800),libre((-9,24,-139),(21.5,20.8,-127.2),4.0,1000,800)]
 if v=="p2": I=photo(w1,P1,(0,1150,700,1430),2.0)
 if v=="p34": I=photo(w1,P1,(300,620,780,1340),1.7)
 if v=="b2": I=photo(w2,P2,(330,250,1200,620),1.7)
@@ -44,7 +54,7 @@ if v=="n9": I=photo(w2,P2,(960,380,1440,1000),2.0)
 if v=="dr": I=[libre((-6,14,-146),(-22,22,-127),1.5,900,800,(.6,.65,-.45)),libre((-2,20,-128),(-22,21,-125),1.5,900,800,(.6,.65,-.45)),libre((8,20,-146),(22.5,21.5,-127),1.5,900,800)]
 if v=="eclats": I=[libre((4,-5,-129),(23,1.2,-126.0),2.2,900,800),libre((10,-7,-120),(23,1.0,-125.5),2.0,900,800)]
 if v=="avant": I=[libre((8,4,-108),(23,2.5,-117.0),2.0,900,800),libre((5,-4,-114),(23,1.0,-117.5),2.0,900,800)]
-if v=="cran": I=[libre((8,10,-122),(23,3.95,-124.6),7.0,900,700),libre((12,7,-139),(22.3,2.3,-139.6),7.0,900,700)]
+if v=="cran": I=[libre((9,13,-129),(22,4.6,-122.6),2.4,1000,800),libre((10,9,-121),(22,4.4,-123.2),2.6,1000,800)]
 if v=="face": I=photo(w1,P1,(0,1000,900,2280),.9)[1:]
 if v=="bout": I=photo(w1,P1,(40,1780,340,2080),2.6)+[libre((6,8,-140),(22,3.2,-141),1.6)]
 if v=="pied": I=[libre((8,10,-122),(23,4.2,-123.8),2.2),libre((9,6,-112),(22,4,-117.5),1.5)]

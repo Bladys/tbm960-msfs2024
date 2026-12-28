@@ -58,7 +58,7 @@ def y_dessus(x, a): a = np.asarray(a, float); return _pch(a, YT) + _pch(a, TX) *
 
 
 # ------------------------------------------------------------------ ilot : reunion adoucie du dessus de l'accoudoir, d'une plage contre la paroi et du plan de la bouche d'air
-def plage(a): return -.30 + (PLAGE + .30) * _s(a, -127.2, -122.9)                      # le bord en S nait dans la paroi, puis s'en degage tout doucement (N1253C, image 21 : aucun ressaut)
+def plage(a): return -.30 + (PLAGE + .30) * _s(a, -125.2, -122.3)                      # le bord en S nait dans la paroi, puis s'en degage tout doucement (N1253C, image 21 : aucun ressaut)
 def _axes():
     def f(): C, n, _ = PP.BUSE[1]; n = _n(n); m = _n(n + np.array([-.40, .92, 0.0])); u = _n(np.array([0, 0, 1.0]) - m[2] * m); return C, n, m, u, np.cross(m, u)
     return memo("axes", f)
@@ -97,7 +97,7 @@ def contour_ilot():
 def relief(q):
     """hauteur (mm) du panneau devant S : le creux du levier au-dessus du jonc (bord franc contre la bande arriere, epaulement en pente sous la ceinture), le renfoncement de l'echelle au-dessous"""
     q = K._q(q); P = K.point(q); y, a = P[:, 1], P[:, 2]; d = -K.C("porte_pilote").proche(q)[1]; dc = (K._y_ceinture(a) - y) * IN; xf = _pch(a, PP.XF); yl = y_dessus(xf, a); j = y_jonc(a); av = np.where(a > -127, _s(d, 10, 46), 1.0); dans = a > a_bande(y) - .02
-    b = PP.e_x(q, xf, 1) * _rampe(dc, np.interp(a, [-138, -121], [15, 8]), np.interp(a, [-138, -129, -125.5, -121], [82, 58, 40, 37]), .34) * av * _s(y, j + .06, _pch(a, YT) - .30); t = np.clip((y - yl) / .46, 0, 1); b = b + av * _s(y, j, j + .55) * 7.0 * _s(-b, 3, 14) * (1 - t) ** 2 * _s(-a, 122.5, 124.2)
+    b = PP.e_x(q, xf, 1) * _rampe(dc, np.interp(a, [-138, -121], [15, 8]), np.interp(a, [-138, -129, -125.5, -121], [82, 58, 40, 37]), .34) * av * _s(y, j + .06, _pch(a, YT) - .30); t = np.clip((y - yl) / .46, 0, 1); b = b + av * _s(y, j, j + .55) * 7.0 * _s(-b, 3, 14) * (1 - t) ** 2 * _s(-a, 121.9, 124.0)
     n = -(NICHE_B + (NICHE_E - NICHE_B) * _s(y, -4.2, -3.0)) * _s(a, -125.32, -124.78) * _s(d, 16, 32) * (1 - _s(y, j - .62, j - .12));          # le renfoncement se referme sous l'accoudoir : pas de vide noir entre les deux panneaux
     ab = a_bande(y); yb, yt = _pch(a, YB), _pch(a, YT)
     enf = -13.0 * np.where(y > j, 1.0, _s(a, ab + JOUR - .02, ab + JOUR + .12)) * (1 - _s(a, -136.2, -134.4)) * _s(y, yb + .10, yb + .34) * (1 - _s(y, yt - .52, yt - .26))          # derriere le bout de l'accoudoir, a fleur de la peau : les deux panneaux s'enfoncent, leur joint ne le perce pas
@@ -157,7 +157,7 @@ def mur_bande():
     """flanc droit de la bande, de son chant au fond du creux"""
     c = bande_c(); l = c.stations(8.0, 1.0, .2); P = K.point(c.a(l)); g = (P[:, 1] > 2.12) & (P[:, 1] < K._y_ceinture(P[:, 2]) - .10); l = l[g]; q = c.a(l); s = 1.0 if K.point(q + c.normale(l) * .05)[len(l) // 2, 2] < P[g][len(l) // 2, 2] else -1.0; b = np.minimum(relief(q - s * c.normale(l) * (1.4 / IN)), -.5); Q = q + s * c.normale(l) * (.35 / IN)          # .40 mm devant la retombee de la bande : au meme endroit, les deux parois clignotaient
    
-    return PP.nappe(np.stack([K.point(Q, np.full(len(l), -.9)), K.point(Q, .5 * b - 2.0), K.point(Q, b - 3.0)]), BAS, np.array([0, 0, 1.0]))
+    return PP.nappe(np.stack([K.point(q - s * c.normale(l) * (.45 / IN), np.full(len(l), -1.0)), K.point(Q, np.full(len(l), -1.5)), K.point(Q, .5 * b - 2.3), K.point(Q, b - 3.0)]), BAS, np.array([0, 0, 1.0]))          # le haut passe derriere la retombee : plus de jour en pointille le long de l'arete (vu sur la copie 9)
 
 
 def vide_poche():

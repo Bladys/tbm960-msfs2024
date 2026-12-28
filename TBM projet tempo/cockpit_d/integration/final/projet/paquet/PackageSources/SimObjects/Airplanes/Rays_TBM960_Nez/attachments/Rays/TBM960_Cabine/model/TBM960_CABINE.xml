@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModelInfo guid="{d59c6b14-d8ef-467a-9937-5285ddf54193}" version="1.1">
 	<LODS>
-		<LOD minSize="40.3" ModelFile="TBM960_CABINE_LOD0.gltf"/>
-		<LOD minSize="23" ModelFile="TBM960_CABINE_LOD1.gltf"/>
-		<LOD minSize="8.6" ModelFile="TBM960_CABINE_LOD2.gltf"/>
+		<LOD minSize="40.7" ModelFile="TBM960_CABINE_LOD0.gltf"/>
+		<LOD minSize="23.3" ModelFile="TBM960_CABINE_LOD1.gltf"/>
+		<LOD minSize="8.8" ModelFile="TBM960_CABINE_LOD2.gltf"/>
 		<LOD minSize="2.3" ModelFile="TBM960_CABINE_LOD3.gltf"/>
 		<LOD minSize="0" ModelFile="TBM960_CABINE_LOD4.gltf"/>
 	</LODS>
