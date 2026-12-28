@@ -2,7 +2,7 @@
  "sortie": "H:/TBM 980/TBM 960/TBM projet tempo/cockpit_d/comportements/TBM960_COCKPIT.xml",
  "export": "integration/travail/jeu/",
  "noeuds_de_l_export": 436,
- "composants": 596,
+ "composants": 599,
  "laisses_de_cote": [
   [
    "PORTE_DEVERROUILLAGE",

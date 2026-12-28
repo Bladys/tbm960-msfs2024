@@ -24,8 +24,13 @@ def dit(ok, texte, detail=""):
 
 
 def note(texte): SORTIE.append("  " + texte)
-def vol(seuls=None, autres_pieces=None, **e):
+def vol(seuls=None, autres_pieces=None, memoire=None, **e):
+    """memoire : None = avion range, barre de coupure levee, sans reprise (les bancs d'avant) ; un dictionnaire de variables gardees = vrai debut de vol (banc « memoire »)"""
     v = S.Vol(C, seuls=seuls, autres_pieces=(seuls is None) if autres_pieces is None else autres_pieces, **e); v.banc = BANC[0]; VOLS.append(v)
+    if memoire is not None: v.V.update({"L:TBM960_" + k: float(x) for k, x in memoire.items()})
+    else:
+        v.pose("MEM_T", 1000)
+        if v.A["sol"] and not v.A["comb"]: v.pose("POSTE_PRET", 1); v.pose("BARRE", 1); v.pose("TRIM_AILERONS", 1)
     for i in seuls or (): v.V.update({"L:" + PAR[i]["cache"].split(":")[-1]: 1.0} if PAR.get(i, {}).get("cache") else {})      # une commande essayée seule : son cache est levé
     return v
 

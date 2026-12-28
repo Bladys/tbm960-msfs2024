@@ -1,0 +1,2 @@
+/* 56_table_memoire.js : ecrit par outils/assemble.py depuis comportements/outils/memoire_poste.py, ne pas modifier */
+G.MEM = { version: 1, noms: ["MEM_E1", "MEM_E2", "MEM_E3", "MEM_E4", "MEM_E5", "MEM_E6", "MEM_E7", "MEM_E8", "MEM_E9", "MEM_E10", "MEM_E11", "MEM_E12", "MEM_E13", "MEM_E14", "MEM_E15", "MEM_S1", "MEM_S2", "MEM_S3", "MEM_S4", "MEM_S5", "MEM_S6", "MEM_S7", "MEM_S8", "MEM_S9", "MEM_D1", "MEM_D2", "MEM_D3", "MEM_D4", "MEM_D5", "MEM_D6"] };

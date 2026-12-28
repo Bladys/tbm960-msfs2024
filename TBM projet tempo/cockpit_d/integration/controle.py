@@ -271,6 +271,14 @@ def originaux():
     dit(not mauvais, "%d fichiers lourds partages avec l'avion de depart, %d copies, %d nouveaux ; aucun reglage n'est un lien" % (lies, dif, seuls)); L = [(f, os.path.getmtime(S + "/" + f)) for f in ("model/TBM960_FUSELAGE_LOD0.gltf", "model/TBM960_TABLETTE_LOD0.gltf", "budget.json")]; r = [os.path.relpath(os.path.join(d, f), S) for d, _, F in os.walk(S + "/paquet/PackageSources") for f in F if os.path.getmtime(os.path.join(d, f)) > os.path.getmtime(lieux.TRAVAIL + "/etat.json")]; dit(not r, "l'avion de depart n'a pas change depuis la copie %s" % (["relancer integre.py : "] + r[:4] if r else ""))
 
 
+def modules(racine):
+    """chaque module .wasm nomme dans un panel.cfg doit etre a cote de lui (28/12 : l'integration avait perdu le moteur du radar, et rien ne le disait)"""
+    n, manque = 0, []
+    for p in glob.glob(racine + "/**/panel.cfg", recursive=True):
+        for m in sorted(set(re.findall(r"wasm_module=([\w.\-]+)", re.sub(r"(?m)^\s*;.*$", "", lit(p))))): n += 1; manque += [] if os.path.exists(os.path.join(os.path.dirname(p), m)) else [m + " absent de " + os.path.relpath(os.path.dirname(p), racine)]
+    dit(not manque and n > 0, "moteur du radar (.wasm) a cote de son panel.cfg : %d trouve(s) %s ; sinon relancer cockpit_d/g3000/radar/pose_paquets.py --ecrit" % (n - len(manque), manque[:3] or ""))
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["_une"]: une(a[1], dict(ADAPTE, **COMPILE(a[2] if len(a) > 2 else ""))); sys.exit(0)
@@ -279,12 +287,14 @@ if __name__ == "__main__":
     if a[:1] == ["compile"]:
         K = (a[1] if len(a) > 1 else next(k for k in (lieux.ESSAI + "/paquet/Packages", P + "/paquet/Packages") if os.path.isdir(k) or k.startswith(P))).replace("\\", "/"); c = lance(COMPILE(K), [K])
         for n in c: t = lit("%s/controle_%s.txt" % (J, n)); print("== %s : %s" % (n, t.strip().splitlines()[-1][:200])); [print("   ", l[:260]) for l in t.splitlines() if l.startswith("ECHEC")]
-        sys.exit(0 if not any(c.values()) else 1)
+        modules(K)
+        sys.exit(0 if not any(c.values()) and not fautes else 1)
     print("Copie du", E_.get("heure", "?"), ": ancien poste" if ANCIEN else ": nouveau poste", ", G3000" if E_.get("g3000") else ", ecrans simples"); c = lance(ADAPTE)
     for n in ADAPTE:
         L = lit("%s/controle_%s.txt" % (J, n)).splitlines(); E = [l for l in L if re.match(r"ECHEC|\s+FAUX|.*\bFAUX$|Traceback|.*Error", l)]; dernier = next((l for l in reversed(L) if l.strip()), "vide"); ok = c[n] == 0 and not (n == "noeuds" and not dernier.startswith("PROBLEMES : 0")); dit(ok, "outil %-13s : %s" % (n, dernier.strip()[:180])); [print("          " + l[:330]) for l in E[:14]]
     if not ANCIEN: poste()
     reglages(); None if ANCIEN else sons(); avion(); originaux()
+    if not ANCIEN: print("\n== Radar"); modules(P + "/paquet/PackageSources"); modules(lieux.ESSAI + "/paquet/PackageSources") if E_.get("essai") else None
     if E_.get("essai"): essai()
     if E_.get("g3000"):                                        # le jeu fond en un seul deux freres de meme nom et de memes attributs (trouve en jeu par g3000 le 24/12)
         sys.path.append(D + "/g3000/outils"); import fusion; X_ = [p for d in ("common", "presets") for p in glob.glob(R + "/" + d + "/**/*.xml", recursive=True) if not p.endswith(".png.xml")]; pb = {os.path.relpath(p, R).replace("\\", "/"): c for p in X_ for c in [fusion.controle(p)] if c}; print("\n== Fichiers XML fondus par le jeu"); dit(not pb, "%d fichiers de common et presets ressortent intacts de la fusion %s" % (len(X_), pb or ""))

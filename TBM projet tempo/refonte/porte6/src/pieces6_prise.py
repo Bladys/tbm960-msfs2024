@@ -1,25 +1,30 @@
 # -*- coding: utf-8 -*-
-"""Prises de main des deux montants obliques, VERSION 8 (27/12, 1 h), d'apres le vrai 960 N1253C (refs/video_n1253c, images 02, 24, 20, 05, 06). Versions d'avant : pieces6_prise_v1.py a _v7.py.
-AUCUNE ouverture dans la face interieure du montant. L'arete du montant file droit, sans interruption ; une languette moulee nait SOUS elle, sur l'ebrasement, RETRAIT mm derriere la face, et depasse VERS LA VITRE : en plan, un trapeze (depart haut court, long bord droit parallele au montant, bout bas en pente douce, angles ronds) ; les doigts passent derriere, cote vitre, dans une poche sombre. La meme a droite, sur le montant fixe.
-  contour()          -> Courbe : ouverture de la glace de porte dans la garniture (vitre_porte, elargie au coin avant bas par pieces6_fente). pieces6_porte.vitre_poignee() la rend.
-  ebrasement(cote)   -> Maille : tour complet de la glace (1 : porte ; -1 : glace droite), avec la languette et la fente de desembuage. Memes stations que le panneau, donc bord a bord.
-  etiquette_prise()  -> dict de DECORS (pose_decor), image pp_etiquette_prise : « HANDLE HERE », a plat sur la face CABINE du montant, au-dessus de la languette, pointe vers elle.      dessine(dossier) ecrit l'image (Pillow, hors de Blender).
+"""Prises de main des deux montants obliques, VERSION 10 (audit du 28/12, point 6). Reference choisie par l'utilisateur : F-HAHF (refonte/porte6/refs/01...), verifiee sur p14 et sur les trois vues du N1253C (video 02, 20, 24). Mesures : retours_copie8/porte/{tri_prise,tri_bouts,mesure_pli}.py. Versions d'avant : pieces6_prise_v1.py a _v8.py et retours_copie8/sauve/pieces6_prise_v9_avant_v10.py (un creux : faux).
+Une PLAQUE en trapeze, presque a fleur de la face cabine du montant, nait au pli et avance vers la glace ; ses deux bouts redescendent en biais sur l'ebrasement ; son bord cote glace est une levre arrondie, et SOUS cette levre s'ouvre la fente noire ou passent les doigts. La meme a droite, sur le montant fixe.
+  contour()          -> Courbe : ouverture de la glace de porte dans la garniture (vitre_porte, elargie au pli du montant et au coin avant bas). pieces6_porte.vitre_poignee() la rend.
+  ebrasement(cote)   -> Maille : tour complet de la glace (1 : porte ; -1 : glace droite), avec la prise et la fente de desembuage. Memes stations que le panneau, donc bord a bord.
+  etiquette_prise()  -> dict de DECORS (pose_decor), image pp_etiquette_prise : « HANDLE HERE », a plat sur la face CABINE du montant, au-dessus de la prise, pointe vers elle.      dessine(dossier) ecrit l'image (Pillow, hors de Blender).
   decolle(etiquette, garniture) : ecarte l'etiquette de 0,32 mm au moins de la garniture. APPLIQUE TOUT SEUL : etiquette_prise() branche _branche() sur atlas.pose_decor.
   mesures()          -> chiffres de controle.
-Reperes : x = abscisse mm le long de la courbe commune (a gauche elle croit vers le haut du montant, a droite vers le bas) ; en coupe, w = mm vers la vitre depuis le bord de l'ouverture, d = mm sous la face."""
+Reperes : x = abscisse mm le long de la courbe commune (a gauche elle croit vers le haut du montant, a droite vers le bas) ; t = mm vers le bas du montant ; s = mm sur l'ebrasement depuis le pli du montant, vers la glace ; h = mm au-dessus de l'ebrasement."""
 import math
 import numpy as np
 import peau as K
 from peau import Maille, Courbe, IN
 
-HAUT_X = {1: (465.0, -1), -1: (1597.0, 1)}                                            # x du depart haut de la languette, sens de la descente : 32 % du bord oblique depuis le haut
-LONG, AVANCE = {1: 196.0, -1: 182.0}, {1: 35.5, -1: 32.0}                             # un tiers du bord oblique ; avance comptee du bord de l'ouverture : 6 a 6,5 % de la longueur du bord oblique (fiche : 6 %)
-P_H, P_B = 60.0, 32.0                                                                 # pentes (degres) des deux bouts : haut court, bas doux
-R_L = 5.0                                                                             # mm : arrondi du bord libre ; la languette a deux fois cette epaisseur
-R_C = 4.0                                                                             # conge du fond de la poche
-CREUX = .5                                                                            # leger creux de la face, borde d'un bourrelet
-RETRAIT, K_R = 3.0, 3.5                                                               # la face de la languette est a RETRAIT mm sous celle du montant ; K_R : douceur du pli concave entre l'arete du montant et elle
-RA, RB, RC_, RD = 13, 10, 9, 10                                                        # rangs : face, bord rond, dessous et conge, reste de l'ebrasement
+HAUT_X = {1: (441.0, -1), -1: (1619.0, 1)}                                            # x du haut du creux, sens de la descente
+ECH = {1: 1.0, -1: .93}                                                               # le montant fixe de droite est un peu plus court
+S_L, H_L = 50.0, 24.0                                                                 # bord de la levre : distance au pli, hauteur au-dessus de l'ebrasement
+L_T, L_S, L_H = (7.0, 101.0), (51.5, 45.5), (24.0, 21.5)                               # la levre se rapproche un peu du pli vers le bas : t -> distance au pli, hauteur
+D_P = 8.0                                                                             # ou la plaque quitte l'arrondi du pli
+BOUT_L, BOUT_P = (-18.0, 7.0, 101.0, 121.0), (21.0, 28.0, 134.0, 140.0)                # t des quatre aretes (pied et haut de la rampe du haut, haut et pied de celle du bas) : a la levre, au pli
+ARR = .20                                                                             # arrondi des aretes, en part de la rampe
+E_A, E_B = 6.0, 3.6                                                                   # levre : demi-ellipse (vers la glace, demi-epaisseur)
+S_PIED = 59.0                                                                         # pied du flanc cote glace, la ou la fente est fermee
+G_T, G_S = [-10., 15., 30., 45., 60., 75., 90., 110.], [66., 66., 65., 63.3, 61.9, 60.5, 59.5, 59.]          # bord de la fente cote glace
+F_H, F_B = 1.0, 101.0                                                                  # ses deux bouts
+P_F, R_LG = 7.0, 1.1                                                                  # fond noir sous l'ebrasement ; arrondi du bord cote glace
+T0, T1 = -52.0, 172.0                                                                 # etendue du morceau remplace
 MAT, NOIR = "z_sable", "noir_mat"
 _M = {}
 
@@ -28,8 +33,16 @@ def _s(x, a, b): t = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1); return
 def _u(v): return K._unit(np.asarray(v, float))
 
 
+PLI_L, PLI_D = [-60, 0, 110, 205, 285, 350, 430, 500, 560, 590, 625, 682, 760, 836, 875, 2000], [0, 0, 3, 9, 17, 24, 31, 39, 43, 41, 30, 15, 10, 2, 0, 0]          # le pli cabine du montant et du haut est plus loin de la glace que la courbe commune : mesure sur p14 et F-HAHF (retours_copie8/porte/mesure_pli.py)
+
+
+def pli(l):
+    """elargissement (mm) de l'ouverture dans la garniture, lisse sur 60 mm"""
+    g = np.linspace(-45, 45, 31); w = np.cos(g / 48 * math.pi / 2) ** 2; return (np.interp(np.asarray(l, float)[..., None] + g, PLI_L, PLI_D) * w).sum(-1) / w.sum()
+
+
 def contour():
-    if "ct" not in _M: c = K.C("vitre_porte"); l = c.l[:len(c.q)]; import pieces6_fente as PF; g = PF.recul(l, 1); q = c.q.copy(); k = np.flatnonzero(g > 1e-6); q[k] += c.normale(l[k], 4.0) * (g[k] / IN)[:, None]; q = np.roll(q, -int(np.argmin(abs(l - 1000.0))), 0); _M["ct"] = Courbe(q, True, "vitre_porte6")          # la courbe part du haut arriere : le coin avant bas (fente) et la prise de main sont loin de sa couture
+    if "ct" not in _M: c = K.C("vitre_porte"); l = c.l[:len(c.q)]; import pieces6_fente as PF; g = PF.recul(l, 1) + pli(l) + pli(l - c.longueur_mm); q = c.q.copy(); k = np.flatnonzero(g > 1e-6); q[k] += c.normale(l[k], 4.0) * (g[k] / IN)[:, None]; q = np.roll(q, -int(np.argmin(abs(l - 1000.0))), 0); _M["ct"] = Courbe(q, True, "vitre_porte6")          # la courbe part du haut arriere : le coin avant bas (fente) et la prise de main sont loin de sa cout
     return _M["ct"]
 
 
@@ -41,40 +54,57 @@ def _ordinaire(cote=1):
     return _M[cote]
 
 
-# ------------------------------------------------------------------ languette
-def avance(x, cote):
-    """de 0 a 1 : avance de la languette le long du montant ; trapeze aux angles arrondis par une moyenne glissante de 40 mm (nul net aux deux bouts)"""
-    x0, s = HAUT_X[cote]; A, L = AVANCE[cote], LONG[cote]; t = (np.asarray(x, float) - x0) * s; g = np.linspace(-20, 20, 41); w = np.cos(g / 40 * math.pi) ** 2; w /= w.sum(); u = t[..., None] + g; f = np.interp(u, [0, A / math.tan(math.radians(P_H)), L - A / math.tan(math.radians(P_B)), L], [0, 1, 1, 0]); return (f * w).sum(-1)
+# ------------------------------------------------------------------ plaque, levre et fente
+def _coude(x, w=ARR):
+    """0 avant 0, 1 apres 1, droite entre les deux, coudes arrondis sur 2 w"""
+    g = lambda v: (np.clip(v, -w, w) + w) ** 2 / (4 * w) + np.maximum(v - w, 0); return g(np.asarray(x, float)) - g(np.asarray(x, float) - 1)
 
 
-class Languette:
+class Creux:
     def __init__(s, cote):
         import pieces6_fente as PF
-        m, l, x, n = _ordinaire(cote); s.cote = cote; x0, sg = HAUT_X[cote]; a, b = sorted((x0 - sg * 12, x0 + sg * (LONG[cote] + 12))); co = K.C("vitre_porte" if cote > 0 else "vitre_droite"); s.c = contour() if cote > 0 else PF.contour_droite(); s.G = m.V.reshape(12, n + 1, 3); s.NG = m.N.reshape(12, n + 1, 3); ok = np.flatnonzero((x > a - 120) & (x < b + 120)); assert (np.diff(ok) == 1).all(); s.ia, s.ib = np.flatnonzero(x[ok] <= a)[-1] + ok[0], np.flatnonzero(x[ok] >= b)[0] + ok[0]; s.l, s.x = l, x
-        i0, i1 = s.ia - 3, s.ib + 4; s.N = PF.Nappe(s.G, l, None, i0, i1); assert s.N.e < .02, s.N.e
-        s.lg = np.arange(l[s.ia] - 3, l[s.ib] + 3.1, 1.0); U = np.linspace(0, 1, 90) ** 1.5; W, D, Q = [], [], []          # ebrasement ordinaire en (w, d), colonne par colonne
-        q0, nn = s.c.a(s.lg), -s.c.normale(s.lg)
-        P = np.stack([s.N.p(s.lg, np.full(len(s.lg), u)) for u in U]); q, h = K.vers_carte(P.reshape(-1, 3)); w = -s.c.proche(q)[1].reshape(len(U), -1); q = q.reshape(len(U), -1, 2); D = -h.reshape(len(U), -1); D = np.maximum.accumulate(np.maximum(D, 0), 0); s.W, s.D, s.U = w, D, U; s.q0, s.nn = q0, nn; s.R = q - (q0 + nn * (w / IN)[..., None]); s.dm = D[-1]
-        s.A = AVANCE[cote]; s.dj = RETRAIT + 2 * R_L + R_C
-    def m(s, l): return avance(np.interp(l, s.l[s.ia - 1:s.ib + 2], s.x[s.ia - 1:s.ib + 2]), s.cote)
-    def _col(s, T, l, d):
-        """valeur du tableau T(u, l) de l'ebrasement ordinaire a la profondeur d, pour chaque (l, d)"""
-        f = np.clip(l - s.lg[0], 0, len(s.lg) - 1.001); i = f.astype(int); f = f - i; r = []
-        for k in range(len(l)): a, b = (np.interp(d[k], s.D[:, j], T[:, j]) for j in (i[k], i[k] + 1)); r.append(a * (1 - f[k]) + b * f[k])
-        return np.array(r)
-    def _face(s, l, w):
-        """profondeur de la face de la languette a w mm du bord de l'ouverture : l'arrondi ordinaire du montant, puis un plan a RETRAIT sous la face, raccordes par un pli doux"""
-        f = np.clip(l - s.lg[0], 0, len(s.lg) - 1.001); i = f.astype(int); f = f - i; W = np.maximum.accumulate(s.W, 0); r = [np.interp(w[k], W[:, i[k]], s.D[:, i[k]], right=99.) * (1 - f[k]) + np.interp(w[k], W[:, i[k] + 1], s.D[:, i[k] + 1], right=99.) * f[k] for k in range(len(l))]; r = np.array(r); h = np.maximum(K_R - np.abs(r - RETRAIT), 0) / K_R; return np.minimum(r, RETRAIT) - h ** 3 * K_R / 6
-    def coupe(s, l, v):
-        """(w, d) de la coupe complete, pleine avance ; v : 0..1 face, 1..2 bord rond, 2..3 dessous et conge, 3..4 ebrasement"""
-        A, r = s.A, R_L; dj = s.dj; wj = s._col(s.W, l, np.full(len(l), dj)); dm = np.interp(l, s.lg, s.dm); w, d = np.zeros(len(l)), np.zeros(len(l)); a, b, c, e = v <= 1, (v > 1) & (v <= 2), (v > 2) & (v <= 3), v > 3
-        w[a] = v[a] * (A - r); d[a] = s._face(l[a], w[a]); t = (v[b] - 1) * math.pi; w[b], d[b] = A - r + r * np.sin(t), RETRAIT + r - r * np.cos(t)
-        g = A - r - wj[c] - R_C; q = R_C * math.pi / 2; z = (v[c] - 2) * (g + q); t = np.clip(z - g, 0, None) / R_C; w[c] = np.where(z < g, A - r - z, wj[c] + R_C - R_C * np.sin(t)); d[c] = RETRAIT + np.where(z < g, 2 * r, 2 * r + R_C - R_C * np.cos(t)); d[e] = dj + (dm[e] - dj) * (v[e] - 3); return w, d
-    def p(s, l, v):
-        l, v = np.broadcast_arrays(np.asarray(l, float), np.asarray(v, float)); l, v = l.ravel(), np.clip(v.ravel(), 0, 4); wt, d = s.coupe(l, v); m = s.m(l); w0 = s._col(s.W, l, d); w0 = np.where(v <= 0, 0, w0); w = np.where(v > 3, w0, w0 + m * (wt - w0)); f = np.clip(l - s.lg[0], 0, len(s.lg) - 1.001); q = s.c.a(l) - s.c.normale(l) * (w / IN)[:, None]
-        q = q + np.stack([s._col(s.R[..., k], l, d) for k in (0, 1)], 1); W = s.A - R_L; cr = CREUX * _s(wt, 7., 17.) * (1 - _s(wt, W - 9., W - .5)) * _s(m, .30, .99) * (v <= 1); return K.point(q, -(d + cr))
-    def n(s, l, v, h=.4, k=.01):
-        v = np.asarray(v, float); a, b = np.clip(v - k, 0, 4), np.clip(v + k, 0, 4); g = np.cross(s.p(l, b) - s.p(l, a), s.p(l + h, v) - s.p(l - h, v)); return g
+        m, l, x, n = _ordinaire(cote); s.cote = cote; s.x0, s.sg = HAUT_X[cote]; k = ECH[cote]; a, b = sorted((s.x0 + s.sg * T0 * k, s.x0 + s.sg * T1 * k)); s.c = contour() if cote > 0 else PF.contour_droite(); G = m.V.reshape(12, n + 1, 3)
+        ok = np.flatnonzero((x > a - 120) & (x < b + 120)); assert (np.diff(ok) == 1).all(); s.ia, s.ib = np.flatnonzero(x[ok] <= a)[-1] + ok[0], np.flatnonzero(x[ok] >= b)[0] + ok[0]; s.l, s.x = l, x
+        s.N = PF.Nappe(G, l, None, s.ia - 3, s.ib + 4); assert s.N.e < .02, s.N.e
+        s.lg = np.arange(l[s.ia] - 2, l[s.ib] + 2.1, 1.0); s.U = np.linspace(0, 1, 161) ** 1.2; P = np.stack([s.N.p(s.lg, np.full(len(s.lg), u)) for u in s.U]); s.S = np.r_[np.zeros((1, len(s.lg))), np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=2), 0)] * IN
+        s.k = 1.0 if cote > 0 else float(np.median(s.S[-1])) / 79.0          # a droite l'ebrasement est plus etroit : la prise y est reduite d'autant
+        s.tg = s.t(s.lg); o = np.argsort(s.tg); s.ti, s.li = s.tg[o], s.lg[o]; ref = _u(K.normale(s.c.a(s.lg[len(s.lg) // 2:len(s.lg) // 2 + 1])))[0]; s.sn = 1.0 if s.N.n(s.lg[len(s.lg) // 2:len(s.lg) // 2 + 1], np.array([.02]))[0] @ ref > 0 else -1.0
+    def t(s, l): return (np.interp(l, s.l[s.ia - 1:s.ib + 2], s.x[s.ia - 1:s.ib + 2]) - s.x0) * s.sg / ECH[s.cote]
+    def l_(s, t): return np.interp(t, s.ti, s.li)
+    def u(s, l, d):
+        """parametre u de la nappe a d mm de l'arete"""
+        d = np.broadcast_to(np.asarray(d, float), l.shape); f = np.clip(l - s.lg[0], 0, len(s.lg) - 1.001); i = f.astype(int); f = f - i; return np.array([np.interp(d[k], s.S[:, i[k]] * (1 - f[k]) + s.S[:, i[k] + 1] * f[k], s.U) for k in range(len(l))])
+    def large(s, l): return np.interp(l, s.lg, s.S[-1])
+    def nu(s, t, d):
+        """point de l'ebrasement nu en (t, d), sa normale (vers le milieu de l'ouverture), son u, son l"""
+        l = s.l_(t); u = np.clip(s.u(l, d), 0, 1); return s.N.p(l, u), s.sn * s.N.n(l, np.clip(u, .004, .996)), u, l
+    def colonnes(s, tl):
+        """tl : t des colonnes a la levre -> t(d) des colonnes, qui suivent les quatre aretes en biais"""
+        a, b = tl.min(), tl.max(); tp = np.interp(tl, (a,) + BOUT_L + (b,), (a,) + BOUT_P + (b,)); return lambda d: tp + (tl - tp) * np.clip(np.asarray(d, float) / (S_L * s.k), 0, 1)
+    def haut(s, tl): A, B, C, D = BOUT_L; return _coude((tl - A) / (B - A)) * (1 - _coude((tl - C) / (D - C)))
+    def rangs(s, tl):
+        """points (rang, colonne, 3), u et l de chaque point, rangs noirs, colonnes ou la fente est ouverte"""
+        T = s.colonnes(tl); r = s.haut(tl); K_ = s.k; D_ = D_P * K_; c = _s(tl, F_H, F_H + 6) * (1 - _s(tl, F_B - 6, F_B)); w = _s(r, -.45, .75) * _s(r, 0, .10); sl, hl = np.interp(tl, L_T, L_S) * K_, np.interp(tl, L_T, L_H) * K_; ea, eb = E_A * w, E_B * w; W = s.large(s.l_(T(99.)))
+        hors = 1 - _s(tl, BOUT_L[0] - 26, BOUT_L[0] - 6) * (1 - _s(tl, BOUT_L[3] + 6, BOUT_L[3] + 26)); mix = lambda A_, B_, q: A_ * (1 - q)[:, None] + B_ * q[:, None]; P, U, L, noir = [], [], [], []
+        def met(p, d, n=0): _, _, u, l = s.nu(T(d), d); P.append(p); U.append(u); L.append(l); noir.append(n)
+        p0, _, _, _ = s.nu(T(D_), D_); pl, nl, _, _ = s.nu(T(sl), sl); lev = pl + nl * (hl / IN)[:, None]; e1 = _u(lev - p0); lo = _u(np.gradient(lev, axis=0)); e2 = np.cross(lo, e1); e2 = _u(e2 * np.sign((e2 * nl).sum(1))[:, None])
+        for d in (0., 2.4 * K_, 5.2 * K_): met(s.nu(T(d), d)[0], d)
+        long = np.linalg.norm(lev - p0, axis=1); deb = 1 - ea / IN / long
+        for f in (0, .06, .14, .24, .36, .49, .62, .74, .85, .94, 1.0): d = D_ + (sl - D_) * f * deb; b = s.nu(T(d), d)[0]; met(mix(b, p0 + (lev - p0) * (f * deb)[:, None], r), d)
+        Lr = mix(pl, lev, r); dF = D_ + (sl - D_) * deb; Fp = mix(s.nu(T(dF), dF)[0], p0 + (lev - p0) * deb[:, None], r); ea = np.linalg.norm(Lr - Fp, axis=1) * IN; e1 = _u(Lr - Fp + e1 * 1e-7); e2 = np.cross(lo, e1); e2 = _u(e2 * np.sign((e2 * nl).sum(1))[:, None])          # l'ellipse part du dernier point de la face, dans son axe
+        ce = Lr - e1 * (ea / IN)[:, None] - e2 * (eb / IN)[:, None]; dg = np.interp(tl, G_T, G_S) * K_; ell = lambda z: ce + e1 * (ea / IN * math.sin(z))[:, None] + e2 * (eb / IN * math.cos(z))[:, None]; q0 = ell(math.radians(100)); pi = sl + (S_PIED - S_L) * K_; fd, fn, _, _ = s.nu(T(pi), pi)
+        # apres la levre : (ouvert, noir) ; ferme = flanc arrondi jusqu'au pied ; hors de la prise = nappe nue
+        ouv = [(ell(math.radians(z)), 0) for z in (20, 40, 60, 80, 100, 120, 140, 158)] + [(ell(math.pi), 1)]; b1, n1, _, _ = s.nu(T(sl - 17 * K_), sl - 17 * K_); ouv += [(ell(math.pi) - e1 * (15 / IN) - e2 * (1.0 / IN), 1), (b1 - n1 * (P_F / IN), 1)]
+        b2, n2, _, _ = s.nu(T(dg - R_LG), dg - R_LG); ouv += [(b2 - n2 * (P_F / IN), 1), (b2 - n2 * (1.9 / IN), 0), (b2 - n2 * (R_LG / IN), 0)]
+        for z in (35, 65): b, n, _, _ = s.nu(T(dg - R_LG * (1 - math.sin(math.radians(z)))), dg - R_LG * (1 - math.sin(math.radians(z)))); ouv.append((b - n * (R_LG * (1 - math.sin(math.radians(z))) / IN), 0))
+        n_ = len(ouv)
+        for k, (o, no) in enumerate(ouv):
+            if k < 5: fe = ell(math.radians(20 + 20 * k))
+            else: v = (k - 4) / (n_ - 4); bz = 1 - v; fe = q0 * (bz * bz)[None] if 0 else q0 * bz ** 2 + (fd + (q0 - fd) * .18) * (2 * bz * v) + fd * v ** 2          # flanc puis conge au pied
+            dn = sl + (dg - sl) * (k + 1) / (n_ + 1); dn = dn * (1 - hors) + hors * (sl + (W - sl) * .55 * (k + 1) / (n_ + 1)); nu = s.nu(T(dn), dn)[0]; k0 = _s(r, 0, .16); met(mix(nu, mix(fe, o, c), k0), dn, no)
+        de = dg * (1 - hors) + hors * (sl + (W - sl) * .55)
+        for f in (0, .3, .62, 1.0): d = de + (W - de) * f; met(s.nu(T(d), d)[0], d)
+        return np.array(P), np.array(U), np.array(L), noir, c
 
 
 def _couture(A, B, a, b, sens):
@@ -113,30 +143,24 @@ def _soude(m, tol=.06, tours=4):
 
 def ebrasement(cote=1):
     import pieces6_fente as PF
-    m, l, x, n = _ordinaire(cote); S = Languette(cote); _M["S", cote] = S; ia, ib = S.ia, S.ib; st = lambda j, i: j * (n + 1) + i; F = [[st(j, i), st(j, i + 1), st(j + 1, i + 1), st(j + 1, i)] for i in range(n) if not (ia - 1 <= i <= ib) for j in range(11)]; T = [MAT] * len(F)
-    a, b = l[ia], l[ib]; g = np.arange(a, b + .1, .5); mm = S.m(g); pas = np.where((mm > .001) & (mm < .999), 3.2, 9.0); pas = np.minimum.reduce([np.roll(pas, k) for k in range(-12, 13)]); q = np.r_[0, np.cumsum(.5 / pas[1:])]; lz = np.interp(np.linspace(0, q[-1], int(math.ceil(q[-1])) + 1), q, g); nz = len(lz)
-    V_ = np.r_[np.linspace(0, 1, RA + 1), 1 + np.linspace(0, 1, RB + 1)[1:], 2 + np.r_[.3, .6, np.linspace(.7, 1, 6)][:RC_], 3 + np.linspace(0, 1, RD + 1)[1:]]; w1 = float(np.mean([S.A - R_L - S._col(S.W, np.array([(a + b) / 2]), np.array([S.dj]))[0] - R_C])); f0 = w1 / (w1 + R_C * math.pi / 2); V_[RA + RB + 1:RA + RB + 9] = 2 + np.r_[f0 / 2, f0, f0 + (1 - f0) * np.linspace(0, 1, 7)[1:]]; R = len(V_)
-    P = np.stack([S.p(lz, np.full(nz, v)) for v in V_]); Nn = np.stack([S.n(lz, np.full(nz, v)) for v in V_]); ref = _u(K.normale(S.c.a(lz))); L_ = np.linalg.norm(Nn, axis=2, keepdims=True); med = np.median(L_); s1 = np.sign((Nn[RA // 2] * ref).sum(1).sum()); Nn = np.where(L_ > med * 1e-3, Nn * s1 / np.maximum(L_, 1e-30), ref[None]); Nn[0] = ref
-    sg = 1.0 if (S.N.n(lz[nz // 2:nz // 2 + 1], np.array([.02]))[0] @ ref[nz // 2]) > 0 else -1.0; mb = _s(S.m(lz), .0, .06)[:, None]          # aux deux bouts, ou la languette s'efface, les normales rejoignent celles de l'ebrasement
-    for j in range(1, R): dj = S.coupe(lz, np.full(nz, V_[j]))[1]; ub = np.array([np.interp(t, S.D[:, min(int(round(x_ - S.lg[0])), len(S.lg) - 1)], S.U) for t, x_ in zip(dj, lz)]); Nn[j] = _u(Nn[j] * mb + (1 - mb) * sg * S.N.n(lz, ub))
-    # la ou la languette n'est pas encore sortie, le premier rang suit la corde du panneau (et non la courbe, a 0,03 mm d'elle) : sinon une bande de 24 x 0,03 mm, vue de profil, fait un point noir
-    i = np.clip(np.searchsorted(l[Z_ := np.arange(ia, ib + 1)], lz, "right") - 1, 0, ib - ia - 1); A_, B_ = m.V[Z_[i]], m.V[Z_[i + 1]]; t = ((P[1] - A_) * (B_ - A_)).sum(1) / ((B_ - A_) ** 2).sum(1); C_ = A_ + t[:, None] * (B_ - A_); g = (np.linalg.norm(P[1] - C_, axis=1) * IN < .1) & (S.m(lz) < .03); g[[0, -1]] = False
-    q_ = S.c.a(lz); la = _u(K.point(q_ - S.c.normale(lz) * (1 / IN), 0.0) - K.point(q_, 0.0)); P[1][g] = (C_ + la * (.02 / IN))[g]
-    s = np.r_[np.zeros((1, nz)), np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=2), 0)] * IN; tot = 12 * (n + 1); z = lambda j, i: tot + (j - 1) * nz + i; Z = np.arange(ia, ib + 1); U = np.stack([np.broadcast_to(lz, (R - 1, nz)), s[1:]], -1).reshape(-1, 2)
-    VV, NN, UU = np.r_[m.V, P[1:].reshape(-1, 3)], np.r_[m.N, Nn[1:].reshape(-1, 3)], np.r_[m.UV, U]; E = _couture([st(0, i) for i in Z], [z(1, i) for i in range(nz)], l[Z], lz, 1)
-    for c0, c, k, f in ((ia - 1, ia, 0, 1), (ib + 1, ib, nz - 1, -1)):
-        d = S.coupe(np.full(R, lz[k]), V_)[1]; d[0] = 0; ub = np.array([np.interp(t, S.D[:, int(round(lz[k] - S.lg[0]))], S.U) for t in d]); ub[-1] = 1; E += _couture([st(j, c0) for j in range(12)], [st(0, c)] + [z(j, k) for j in range(1, R)], np.linspace(0, 1, 12) ** 1.25, np.maximum.accumulate(ub), f)
-    F += E; T += [MAT] * len(E); mz = S.m(lz); noir = np.array([S.m(np.linspace(p - 12, q + 12, 9)).min() > .985 for p, q in zip(lz[:-1], lz[1:])])          # la poche n'est noire que loin des bouts : on ne la voit pas depuis la cabine
+    m, l, x, n = _ordinaire(cote); S = Creux(cote); _M["S", cote] = S; ia, ib = S.ia, S.ib; st = lambda j, i: j * (n + 1) + i; F = [[st(j, i), st(j, i + 1), st(j + 1, i + 1), st(j + 1, i)] for i in range(n) if not (ia - 1 <= i <= ib) for j in range(11)]; T = [MAT] * len(F)
+    A, B, C, D = BOUT_L; g = np.arange(l[ia], l[ib] + .1, .25); t = S.t(g); pas = np.interp(t, [T0, A - 14, A - 6, A + 5, A + 9, B - 7, B - 3, B + 6, B + 11, C - 11, C - 6, C + 5, C + 8, D - 9, D - 5, D + 6, D + 14, T1], [8, 5, 1.6, 1.6, 3.2, 3.2, 1.1, 1.1, 5.5, 5.5, 1.1, 1.1, 3.2, 3.2, 1.6, 1.6, 5, 8.0]); q = np.r_[0, np.cumsum(.25 / pas[1:])]; lz = np.interp(np.linspace(0, q[-1], int(math.ceil(q[-1])) + 1), q, g); nz = len(lz); tz = S.t(lz)
+    P, Ds, Lz, nr, ouv = S.rangs(tz); R = len(P); No = np.array([S.sn * S.N.n(Lz[j], np.clip(Ds[j], .004, .996)) for j in range(R)])
+    # normales : moyenne des faces voisines ponderee par leur aire ; celles de la nappe ordinaire aux deux bouts du morceau
+    f = np.cross(P[1:, :-1] - P[:-1, 1:], P[1:, 1:] - P[:-1, :-1]); f = f * np.sign((f[:3] * (No[:3, :-1] + No[1:4, 1:])).sum()); Ac = np.zeros_like(P); Ac[:-1, :-1] += f; Ac[1:, :-1] += f; Ac[:-1, 1:] += f; Ac[1:, 1:] += f; Nn = _u(Ac); mb = (_s(tz, T0 + 4, T0 + 14) * (1 - _s(tz, T1 - 18, T1 - 6)))[None, :, None]; Nn = _u(Nn * mb + No * (1 - mb))
+    tot = 12 * (n + 1); z = lambda j, i: tot + (j - 1) * nz + i; Z = np.arange(ia, ib + 1); s = np.r_[np.zeros((1, nz)), np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=2), 0)] * IN; U = np.stack([Lz[1:], s[1:]], -1).reshape(-1, 2)
+    VV, NN, UU = np.r_[m.V, P[1:].reshape(-1, 3)], np.r_[m.N, Nn[1:].reshape(-1, 3)], np.r_[m.UV, U]; E = _couture([st(0, i) for i in Z], [z(1, i) for i in range(nz)], l[Z], Lz[1], 1)
+    for c0, c, k, w in ((ia - 1, ia, 0, 1), (ib + 1, ib, nz - 1, -1)): ub = Ds[:, k].copy(); ub[0], ub[-1] = 0, 1; E += _couture([st(j, c0) for j in range(12)], [st(0, c)] + [z(j, k) for j in range(1, R)], np.linspace(0, 1, 12) ** 1.25, np.maximum.accumulate(ub), w)
+    F += E; T += [MAT] * len(E); noir = np.minimum(ouv[:-1], ouv[1:]) > .45
     for j in range(1, R - 1):
-        for i in range(nz - 1): F.append([z(j, i), z(j, i + 1), z(j + 1, i + 1), z(j + 1, i)]); T.append(NOIR if noir[i] and RA + RB <= j < RA + RB + 9 else MAT)
-    F, T = np.array(F), np.array(T, object);          # souder AVANT de trier : trier d'abord ouvrait une fente en bout de languette
-    r = _oriente(_soude(Maille(VV, NN, F, UU, T))); r = PF.assemble(r, n, PF.perce(cote, m, l, x)); return K.detend(r)
+        for i in range(nz - 1): F.append([z(j, i), z(j, i + 1), z(j + 1, i + 1), z(j + 1, i)]); T.append(NOIR if nr[j] and noir[i] else MAT)
+    r = _oriente(_soude(Maille(VV, NN, np.array(F), UU, np.array(T, object)))); r = PF.assemble(r, n, PF.perce(cote, m, l, x)); return K.detend(r)
 
 
 # ------------------------------------------------------------------ etiquette
-L_ET, H_PL, H_PT = 33.0, 24.2, 4.95                                                    # plaque, et pointe tournee vers la languette (mm) : moins de la moitie de la largeur du montant (photo 07)
+L_ET, H_PL, H_PT = 21.0, 15.4, 3.15                                                    # plaque, et pointe tournee vers la languette (mm) : moins de la moitie de la largeur du montant (photo 07)
 REDRESSE = .62                                                                       # part du chemin entre « d'equerre au montant » (0) et « de niveau vue du siege » (1)
-X_ET = 496.0                                                                          # milieu de l'image le long du montant : la pointe a 17 mm de la languette
+X_ET = 470.0                                                                          # milieu de l'image le long du montant : la pointe a 17 mm de la languette
 
 
 def _branche():
@@ -147,9 +171,9 @@ def _branche():
     if getattr(f, "prise", False): return True
 
     def pose_decor(o, d, M, *a, **k):
-        r = f(o, d, M, *a, **k)
+        r = f(o, dict(d, l=1.2, h=.2) if d["nom"] in ("pp_limites_h", "pp_limites_b", "pp_consignes") else d, M, *a, **k)          # deroule() refait la feuille entiere sur la bande : ici un timbre au centre suffit
         if d["nom"] == "pp_etiquette_prise": bpy.context.view_layer.update(); decolle(r, o)
-        if d["nom"] in ("pp_limites_h", "pp_limites_b"): import pieces6_porte; pieces6_porte.deroule(r, d)
+        if d["nom"] in ("pp_limites_h", "pp_limites_b", "pp_consignes"): import pieces6_porte; pieces6_porte.deroule(r, d)
         return r
     pose_decor.prise = True; pose_decor.__doc__ = f.__doc__; atlas.pose_decor = pose_decor; return True
 
@@ -157,7 +181,7 @@ def _branche():
 def etiquette_prise():
     """HANDLE HERE : a plat sur la face CABINE du montant, tournee vers le pilote, au-dessus de la joue ; haut des lettres vers le haut du montant, pointe vers le creux"""
     _branche(); c = K.C("vitre_porte"); po = K.C("porte_pilote"); f = lambda x, d: K.point(c.a(np.array([x])) + c.normale(np.array([x])) * (d / IN))[0]
-    t = np.arange(20., 110.); la = float(t[int(np.argmax(po.proche(c.a(np.array([X_ET])) + c.normale(np.array([X_ET])) * (t[:, None] / IN))[1] > -2.0))]); d = 13.0 + L_ET / 2; o = f(X_ET, d); haut = _u(f(X_ET + 25, d) - f(X_ET - 25, d)); z = K.normale(c.a(np.array([X_ET])) + c.normale(np.array([X_ET])) * (d / IN))[0]; z = z * np.sign(z @ (np.array([.32, .566, -3.62]) / .0254 - o)); z = _u(z - (z @ haut) * haut); xx = _u(np.cross(haut, z))
+    t = np.arange(20., 110.); la = float(t[int(np.argmax(po.proche(c.a(np.array([X_ET])) + c.normale(np.array([X_ET])) * (t[:, None] / IN))[1] > -2.0))]); d = float(pli(X_ET)) + 7.0 + L_ET / 2; o = f(X_ET, d); haut = _u(f(X_ET + 25, d) - f(X_ET - 25, d)); z = K.normale(c.a(np.array([X_ET])) + c.normale(np.array([X_ET])) * (d / IN))[0]; z = z * np.sign(z @ (np.array([.32, .566, -3.62]) / .0254 - o)); z = _u(z - (z @ haut) * haut); xx = _u(np.cross(haut, z))
     ray = _u(o - np.array([.32, .566, -3.62]) / .0254); hc = _u(np.array([0, 1., 0]) - ray[1] * ray); x1 = _u(np.cross(hc, z)); x1 = x1 * np.sign(x1 @ xx); g = math.atan2(np.cross(xx, x1) @ z, xx @ x1) * REDRESSE; xx = _u(xx * math.cos(g) + np.cross(z, xx) * math.sin(g))          # lignes presque de niveau, vues de l'oeil du pilote (photo 07)
     return dict(nom="pp_etiquette_prise", sur="PP_GARNITURE_HAUT", o=tuple(o), n=tuple(z), x=tuple(xx), l=L_ET / IN, h=(H_PL + H_PT) / IN, forme="rect", libelle="Étiquette HANDLE HERE : prise de main du montant, face au pilote", ref="Retour de l'utilisateur du 26/12 sur la copie 6, dessin à nous")
 
@@ -197,5 +221,6 @@ def dessine(dossier):
 def mesures():
     r = {}
     for c in (1, -1):
-        S = _M["S", c]; lm = np.array([S.l[S.ia] + (S.l[S.ib] - S.l[S.ia]) / 2]); X = np.arange(150., 700.) if c > 0 else np.arange(1450., 1950.); a = avance(X, c); r[c] = dict(avance_mm=round(S.A * float(a.max()), 1), longueur=float((a > .02).sum()), plein=float((a > .98).sum()), ebrasement_sous_la_languette_w=round(float(S._col(S.W, lm, np.array([S.dj]))[0]), 1), bout_du_bord_de_glace_w=round(float(S.W[-1].mean()), 1), profondeur_glace=round(float(S.dm.mean()), 1))
+        if ("S", c) not in _M: continue
+        S = _M["S", c]; r[c] = dict(hauteur_levre=L_H, epaisseur_levre=2 * E_B, longueur_levre=round((BOUT_L[2] - BOUT_L[1]) * ECH[c], 1), longueur_au_pied=round((BOUT_L[3] - BOUT_L[0]) * ECH[c], 1), ebrasement=round(float(S.large(np.array([(S.lg[0] + S.lg[-1]) / 2]))[0]), 1))
     return r

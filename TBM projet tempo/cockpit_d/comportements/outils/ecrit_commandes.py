@@ -3,7 +3,9 @@
 C'est ici qu'on change une commande ; genere.py en tire TBM960_COCKPIT.xml. Lancer : python ecrit_commandes.py"""
 import time, os
 from base_commandes import *
-from systemes_poste import AUTOS
+from systemes_poste import AUTOS as AUTOS_POSTE
+from memoire_poste import AUTOS_MEMOIRE
+AUTOS = AUTOS_POSTE + AUTOS_MEMOIRE
 
 OV, PA, PE, CO = "OVERHEAD", "PANEL", "PEDESTAL", "CONTROLS"
 TEMPS = "(E:SIMULATION TIME, second)"
@@ -370,7 +372,7 @@ auto_ancien("COMPENSATEURS", "Trims électriques : profondeur si AP/TRIMS est su
             ("%s if{ " % P_, "%s 0 != %s 2 == and %s and if{ " % (P_, L("AP_TRIMS"), CIR("Circuit_AP_SERVOS"))), ("(L:1:TBM960_TRIM_DIRECTION, number) if{ ", "(L:1:TBM960_TRIM_DIRECTION, number) 0 != %s and if{ " % CIR("Circuit_RUD_TRIM")), ("1 - s0 if{ ", "1 - s0 0 != %s and if{ " % CIR("Circuit_AIL_TRIM")))
 auto_ancien("TRAIN_SURVEILLANCE", "Durée du désaccord entre le levier et les jambes du train", ("(E:SIMULATION TIME, second) (>L:1:TBM960_FUEL_H, number)", ""))
 auto_ancien("ALARMES", "Première série d’alarmes, une par bit")
-auto_ancien("AUTO_ELECTRICITE", "Batterie, génératrice principale, groupe de parc, barre de coupure")
+auto_ancien("AUTO_ELECTRICITE", "Batterie, génératrice principale, groupe de parc, barre de coupure ; au départ la barre est baissée si l’avion est froid au sol, levée sinon", ("(L:1:TBM960_POSTE_PRET, number) ! if{ 1 (>L:1:TBM960_BARRE, number)", "(L:1:TBM960_POSTE_PRET, number) ! if{ (A:SIM ON GROUND, Bool) (A:GENERAL ENG COMBUSTION:1, Bool) ! and ! (>L:1:TBM960_BARRE, number)"))
 auto_ancien("AUTO_MOTEUR", "ENGINE MODE, coupure du carburant, pompe auxiliaire ; Ctrl+E met aussi l’air, la ventilation, l’oxygène et les pitots en route", ("1 (>L:1:TBM960_ENGINE_MODE, number)", "1 (>L:1:TBM960_ENGINE_MODE, number) 1 (>L:1:TBM960_DEPART_AUTO, number)"))
 auto_ancien("AUTO_CARBURANT", "Sélecteur et changement automatique de réservoir", ("(A:GENERAL ENG COMBUSTION:1, Bool) and (A:CIRCUIT ON:'CircuitPanneau'_n, Bool) and if{", "(A:GENERAL ENG COMBUSTION:1, Bool) and %s and if{" % CIR("Circuit_FUEL_SEL")))
 AUTO[-1]["code"] += "\n(E:SIMULATION TIME, second) (>L:1:TBM960_FUEL_H, number)"          # l'heure s'écrit ici, après sa lecture : dans l'ancien poste, la boucle du train l'écrivait juste avant et le compte n'avançait pas

@@ -12,11 +12,12 @@ from peau import Courbe, Maille
 
 IN = 25.4
 CENTRE = {1: 47.0, -1: 1972.0}                                                        # abscisse (mm) du milieu de l'arrondi sur vitre_porte / vitre_droite
+CENTRE_F = {1: 15.0, -1: 2004.0}                                                      # milieu de la fente : 32 mm plus bas que l'arrondi (audit du 28/12, point 4 : releve sur la photo du vrai 960)
 RECUL, BORD, BORD_M = 13.0, 34.0, 15.0                                                              # au milieu du coin : l'arete recule de RECUL dans la face, et le depart passe de 9 a BORD
-B_F, LARG, LONG = 16.5, 8.0, 78.0                                                     # fente : distance de l'axe au joint, largeur entre flancs, longueur hors tout
-H_P, B0, B1, M_A, R_P, L_P = 1.3, 2.4, 28.0, 9.0, 12.5, 2.0                             # plaque : relief, bords cote joint et cote face, marge aux bouts, rayon des coins, largeur du raccord
-H_L, L_EXT, L_INT = 2.2, 2.0, 6.0                                                     # levre : hauteur de l'arrondi, sa largeur cote face (levre ronde) et cote glace (pente douce)
-P_CL, P_F = 3.4, 10.0                                                                 # profondeur ou la garniture laisse place au noir ; fond
+B_F, LARG, LONG = 27.0, 2.6, 75.0                                                     # fente : distance de l'axe au joint, largeur entre flancs, longueur hors tout
+H_P, B0, B1, M_A, R_P, L_P = 0.6, 3.5, 37.0, 9.0, 12.5, 1.6                             # plaque : relief, bords cote joint et cote face, marge aux bouts, rayon des coins, largeur du raccord
+H_L, L_EXT, L_INT = .7, 1.2, 1.8                                                     # levre : hauteur de l'arrondi, sa largeur cote face (levre ronde) et cote glace (pente douce)
+P_CL, P_F = 2.4, 10.0                                                                 # profondeur ou la garniture laisse place au noir ; fond
 HAUT, NOIR = "z_sable", "noir_mat"
 _M = {}
 
@@ -38,8 +39,11 @@ def recul(x, cote): return RECUL * cloche(x, cote)
 def bords(x, cote): b = 9.0 + (BORD_M - 9.0) * oblique(x, cote); return b + (BORD - b) * cloche(x, cote)
 
 
+PLI_DR = 12.0                                                                        # le montant fixe de droite n'a que 35 mm entre la glace et le joint du pare-brise : pli recule de 12 mm seulement (28 a 39 a gauche)
+
+
 def contour_droite():
-    if "cd" not in _M: c = K.C("vitre_droite"); l = c.l[:len(c.q)]; g = recul(l, -1); q = c.q.copy(); k = np.flatnonzero(g > 1e-6); q[k] += c.normale(l[k], 4.0) * (g[k] / IN)[:, None]; r = _M["cd"] = Courbe(q, True, "vitre_droite6"); K._MEMO["vitre_droite6"] = r; K._MEMO["verre_vitre_droite6"] = K.verre("vitre_droite")
+    if "cd" not in _M: c = K.C("vitre_droite"); l = c.l[:len(c.q)]; g = recul(l, -1) + PLI_DR * _s(l, 1420, 1510) * (1 - _s(l, 1840, 1940)); q = c.q.copy(); k = np.flatnonzero(g > 1e-6); q[k] += c.normale(l[k], 4.0) * (g[k] / IN)[:, None]; q = np.roll(q, -int(np.argmin(abs(l - 700.0))), 0); r = _M["cd"] = Courbe(q, True, "vitre_droite6"); K._MEMO["vitre_droite6"] = r; K._MEMO["verre_vitre_droite6"] = K.verre("vitre_droite")
     return _M["cd"]
 
 
@@ -88,9 +92,14 @@ def _rect(d, n=9):
     return np.array(X), np.array(Y)
 
 
+def _effile(x, cote):
+    """demi-largeur le long de la fente : bout haut franc, bout bas effile (photos p14 et N964BL)"""
+    c = LONG / 2 - LARG / 2; h = np.clip(x / c, -1, 1) * (1 if cote > 0 else -1); return LARG / 2 * (.30 + .70 * _s(h, -1.05, .1)) * (1 - .12 * _s(h, .85, 1.0))
+
+
 def perce(cote, m, l, x):
     """m : nappe ordinaire (12 rangs, n + 1 colonnes) ; l : ses stations ; x : leur abscisse sur la courbe commune. Rend les cases remplacees (rangs, colonnes), les points neufs, les faces (numeros : -1 - k pour les points de m), la poche"""
-    L0 = K.C("vitre_porte" if cote > 0 else "vitre_droite").longueur_mm; x = CENTRE[cote] + (x - CENTRE[cote] + L0 / 2) % L0 - L0 / 2; n = len(l); G, NG = m.V.reshape(12, n + 1, 3), m.N.reshape(12, n + 1, 3); ic = int(np.argmin(abs(x - CENTRE[cote]))); dl = LONG / 2 + M_A + L_P + 1.2; a0, a1 = max(ic - 30, 0), min(ic + 31, n); lc = float(np.interp(CENTRE[cote], x[a0 + 1:a1 - 1], l[a0 + 1:a1 - 1])); S = Nappe(G, l, None, a0, a1); assert S.e < .02, "nappe : ecart %.3f mm" % S.e
+    L0 = K.C("vitre_porte" if cote > 0 else "vitre_droite").longueur_mm; x = CENTRE_F[cote] + (x - CENTRE_F[cote] + L0 / 2) % L0 - L0 / 2; n = len(l); G, NG = m.V.reshape(12, n + 1, 3), m.N.reshape(12, n + 1, 3); ic = int(np.argmin(abs(x - CENTRE_F[cote]))); dl = LONG / 2 + M_A + L_P + 1.2; a0, a1 = max(ic - 30, 0), min(ic + 31, n); lc = float(np.interp(CENTRE_F[cote], x[a0 + 1:a1 - 1], l[a0 + 1:a1 - 1])); S = Nappe(G, l, None, a0, a1); assert S.e < .02, "nappe : ecart %.3f mm" % S.e
     t = np.linspace(0, 1, 12) ** 1.25; S.sg = 1.0 if (S.n(l[[ic]], np.array([.5]))[0] @ NG[6, ic]) > 0 else -1.0; S.carte(lc); A = np.interp(l, S.L, S.A, left=-999, right=999); ia, ib = np.flatnonzero(A < -dl)[-1], np.flatnonzero(A > dl)[0]; assert A[ia] > -900 and A[ib] < 900, "fente : le bloc sort de la nappe : %s" % A[a0:a0 + 4]
     J = [j for j in range(12) if S.u(l[[ia, ic, ib]], np.full(3, B1 + L_P + 1.5)).min() > t[j]][-1]; co = [(J, i) for i in range(ia, ib + 1)] + [(j, ib) for j in range(J + 1, 12)] + [(11, i) for i in range(ib - 1, ia - 1, -1)] + [(j, ia) for j in range(10, J, -1)]
     bl = S.ab(np.array([l[i] for _, i in co]), np.array([t[j] for j, _ in co])); aire = lambda q: (q[:, 0] * np.roll(q[:, 1], -1) - q[:, 1] * np.roll(q[:, 0], -1)).sum(); co, bl = (co, bl) if aire(bl) > 0 else (co[::-1], bl[::-1]); num0 = [-1 - (j * (n + 1) + i) for j, i in co]
@@ -106,12 +115,12 @@ def perce(cote, m, l, x):
     for k, (ab, D) in zip(range(4, -1, -1), Bo): z = k / 4; h = H_P * .5 * (1 + math.cos(math.pi * z)); p = H_P * .5 * math.pi / L_P * math.sin(math.pi * z); d3 = S.dir(ab, D); ran.append(pose(ab, h, lambda M: _u(M + d3 * p)))
     plein([bl, Bo[0][0]], [num0, ran[0]], (6.0, 6.0), 0.0)
     for a, b in zip(ran[:-1], ran[1:]): bague(a, b)
-    _, D = _stade(1.0); lam = L_EXT + (L_INT - L_EXT) * _s(-D[:, 1], -.1, .95); r0 = LARG / 2; lev = []
+    C0, D = _stade(0.0); lam = L_EXT + (L_INT - L_EXT) * _s(-D[:, 1], -.1, .95); r0 = _effile(C0[:, 0], cote); lev = []
     for w in np.linspace(0, math.pi / 2, 7): ab, _ = _stade(r0 + lam * (1 - math.sin(w))); d3 = S.dir(ab, D); lev.append((ab, pose(ab, H_P - H_L * (1 - math.cos(w)), lambda M: _u(M * (lam * math.cos(w))[:, None] - d3 * H_L * math.sin(w)))))
     plein([Bo[-1][0], lev[0][0]], [ran[-1], lev[0][1]], (5.0, 5.0), H_P)
     for a, b in zip(lev[:-1], lev[1:]): bague(a[1], b[1])
-    ab, _ = _stade(r0 - .1); d3 = S.dir(ab, D); fl = lambda M: _u(M * .08 - d3); bague(lev[-1][1], pose(ab, H_P - P_CL, fl)); nF = len(F)
-    a = pose(ab, H_P - P_CL, fl); ab2, _ = _stade(r0 - .6); b = pose(ab2, H_P - P_F, fl); bague(a, b); c = pose(ab2, H_P - P_F); plein([ab2], [c], (6.0, 6.0), H_P - P_F)
+    ab, _ = _stade(r0 * .94); d3 = S.dir(ab, D); fl = lambda M: _u(M * .08 - d3); bague(lev[-1][1], pose(ab, H_P - P_CL, fl)); nF = len(F)
+    a = pose(ab, H_P - P_CL, fl); ab2, _ = _stade(r0 * .7); b = pose(ab2, H_P - P_F, fl); bague(a, b); c = pose(ab2, H_P - P_F); plein([ab2], [c], (6.0, 6.0), H_P - P_F)
     V, N, U = np.concatenate(V), np.concatenate(N), np.concatenate(U); _M[cote] = dict(S=S, lc=lc, bloc=(J, ia, ib)); return (J, ia, ib), V, N, U, F, nF
 
 

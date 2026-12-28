@@ -237,3 +237,9 @@ Axes du modèle (x gauche, y haut, z avant), pivots en millimètres, porte ferm�
 ## 9. Un défaut dans l'autre version
 
 Dans `TBM960_POSTE.xml`, ligne 630, l'heure du compteur de carburant s'écrit dans la boucle du train. Cette boucle est placée avant celle du carburant et bat au même rythme. Si le jeu suit l'ordre du fichier, l'écart de temps vaut toujours zéro et le changement automatique de réservoir ne vient jamais. **Correction** : déplacer cette ligne à la fin d'`AUTO_CARBURANT`, hors du `if`. C'est fait ici ; l'autre fichier n'a pas été touché.
+
+## Memoire du poste (« state saving », 28/12/2026)
+- Source : `outils/memoire_poste.py` (VERSION 1 ; a relever si ENUMS, SUITES ou leur ordre changent), branchee par `outils/ecrit_commandes.py` ; secours en JavaScript : `cockpit_d/g3000/greffons/src/57_memoire.js` (table generee `56_table_memoire.js`).
+- Regle : au tout premier demarrage la barre ELECTRIC POWER est baissee ; ensuite l'avion retrouve 73 interrupteurs, 8 reglages et 78 disjoncteurs comme le joueur les a laisses. Depart moteur tournant, en piste ou en vol : rien n'est restaure, barre levee.
+- Pas gardes : STARTER, ELT, frein de parc, volets, compensateurs, reglages de l'avionique.
+- Essais hors jeu : `essais` (memoire 30/0), `essai_memoire.js` 15/0. Dans le jeu : a prouver (le jeu ecrit parfois state.cfg tard ; revenir au menu principal avant de quitter).

@@ -513,5 +513,32 @@ def banc_caches():
 
 
 SOUS = dict(bat=1, prise=1, avio=1, fg=80., fd=80.)
-BANCS = collections.OrderedDict([("caches", banc_caches), ("disjoncteurs", banc_disjoncteurs), ("reseau", banc_reseau), ("demarrage", banc_demarrage), ("moteur", banc_moteur), ("monde", banc_monde), ("carburant", banc_carburant), ("givre", banc_givre), ("pression", banc_pression), ("oxygene", banc_oxygene), ("eclairage", banc_eclairage), ("alarmes", banc_alarmes), ("train", banc_train), ("gouvernes", banc_gouvernes),
+def banc_memoire():
+    """barre baissee au premier depart a froid, puis le poste revient comme il a ete laisse (28/12/2026)"""
+    import json, random, memoire_poste as M
+    doc = json.load(open(M.D + "commandes.json", encoding="utf-8")); JEUX = doc["jeux_de_positions"]
+    lu = lambda v: {k: v.V.get("L:TBM960_" + k, 0.) for k in list(M.ENUMS) + M.SUITES}; gardees = lambda v: {k: v.V.get("L:TBM960_" + k, 0.) for k, _ in M.GARDEES}; diff = lambda a, b: {k: (a[k], b[k]) for k in a if abs(a[k] - b[k]) > 1e-6}
+    v = vol(memoire={}); v.attend(.4); dit(val(v, "BARRE_SECOURS") == 0, "premier depart a froid : barre baissee des le debut"); v.attend(7.); e = lu(v); dit((e["BARRE"], e["SOURCE"], e["GENERATRICE"], v.A["bat"], v.A["bat2"]) == (0, 0, 0, 0, 0) and not vivants(v) and not allumees(v), "premier depart : tout reste coupe", (e["BARRE"], e["SOURCE"], v.A["bat"], v.A["bat2"], sorted(vivants(v))[:4])); dit(v.attend(3.) or v.V.get("L:TBM960_MEM_OK") == M.VERSION + 10, "la memoire est ouverte")
+    vers(v, "BARRE_SECOURS", "NORMAL"); prepare(v); r = demarre(v); dit("ralenti" in r, "barre levee a la main : demarrage normal"); v.attend(2.); a = lu(v); g = gardees(v); v2 = vol(memoire=g); v2.attend(8.); b = lu(v2); d = diff(a, b); dit(not d, "vol quitte moteur en marche, puis depart a froid : poste retrouve comme laisse", d); dit(v2.A["comb"] == 0 and v2.A["dem"] == 0 and v2.A["bat"] == 1 and b["BARRE"] == 1, "moteur eteint, demarreur au repos, batterie revenue comme elle etait", (v2.A["comb"], v2.A["dem"], v2.A["bat"]))
+    vers(v2, "BARRE_SECOURS", "ISOLE"); v2.attend(2.); v3 = vol(memoire=gardees(v2)); v3.attend(8.); dit(val(v3, "BARRE_SECOURS") == 0 and not vivants(v3), "barre rabaissee avant de quitter : elle revient baissee, tout coupe")
+    v = vol(memoire=gardees(v3), **PISTE); v.attend(8.); e = lu(v); dit(e["BARRE"] == 1 and e["SOURCE"] == 1 and v.A["comb"] == 1 and v.A["bat"] == 1 and v.A["alt"] == 1, "depart moteur en marche avec une memoire barre baissee : barre levee, moteur et batterie intacts", (e["BARRE"], e["SOURCE"], e["GENERATRICE"], v.A["comb"], v.A["bat"], v.A["alt"]))
+    v = vol(memoire={}, bat=1, avio=1); v.attend(8.); dit(val(v, "BARRE_SECOURS") == 0 and v.A["bat"] == 0, "avion froid livre batterie branchee par le jeu : barre baissee quand meme", (val(v, "BARRE_SECOURS"), v.A["bat"]))
+    v = vol(memoire=gardees(v3), sol=0, comb=1, ng=95., vanne=1, bat=1, alt=1, avio=1); v.attend(8.); dit(val(v, "BARRE_SECOURS") == 1 and v.A["comb"] == 1 and v.A["bat"] == 1, "depart en vol : barre levee, moteur en marche")
+    vieux = {k: 0. for k in g}; vieux.update(MEM_OK=M.VERSION, MEM_N=4)          # le jeu n'a pas range le dernier vol : l'ecran central repose sa copie, variable par variable
+    for quand in (11., 30.):
+        w = vol(memoire=vieux); w.attend(quand); w.pose("MEM_PAUSE", 1); w.attend(.3)
+        for k, x in g.items():
+            if k not in ("MEM_OK", "MEM_N"): w.pose(k, x); w.pas()
+        w.attend(.4); w.pose("MEM_OK", M.VERSION); w.attend(6.); d = diff(a, lu(w)); dit(not d and w.V["L:TBM960_MEM_PAUSE"] == 0, "copie de l'ecran central reposee a %d s : poste retrouve" % quand, d); z = vol(memoire=gardees(w)); z.attend(8.); d = diff(a, lu(z)); dit(not d, "... et range de nouveau par le jeu", d)
+    h = random.Random(2812); n = {c["variable"][11:]: len(JEUX[c["jeu"]]) for c in doc["commandes"] if (c.get("variable") or "").startswith("L:1:TBM960_") and c.get("jeu") in JEUX}; mal = {}; pris = 0; hors = {}
+    for k in range(14):
+        v = vol(memoire={"MEM_OK": M.VERSION, "MEM_E1": 1 + 8 * h.randint(0, 1)}); v.attend(3.)
+        for x in M.ENUMS:
+            if x not in ("BARRE", "SOURCE", "GENERATRICE", "ENGINE_MODE"): v.pose(x, h.randrange(n.get(x, 4 if x.startswith("PLAF") else 2)))
+        for x in M.SUITES: v.pose(x, round(h.random() * 100, 3))
+        v.tires = set(h.sample(M.LIGNES, h.randint(0, 9))); v.attend(8.); a, t = lu(v), set(v.tires); hors.update({x: a[x] for x in M.ENUMS if a[x] not in range(8)}); w = vol(memoire=gardees(v)); w.attend(8.); d = diff(a, lu(w)); mal.update(d); pris += len(a); mal.update({x: "disjoncteur" for x in t ^ set(w.tires)})
+    dit(not hors, "toutes les positions rangees sont des entiers de 0 a 7", hors); dit(not mal, "%d positions au hasard sur 14 vols, disjoncteurs compris : toutes retrouvees" % pris, mal)
+
+
+BANCS = collections.OrderedDict([("memoire", banc_memoire), ("caches", banc_caches), ("disjoncteurs", banc_disjoncteurs), ("reseau", banc_reseau), ("demarrage", banc_demarrage), ("moteur", banc_moteur), ("monde", banc_monde), ("carburant", banc_carburant), ("givre", banc_givre), ("pression", banc_pression), ("oxygene", banc_oxygene), ("eclairage", banc_eclairage), ("alarmes", banc_alarmes), ("train", banc_train), ("gouvernes", banc_gouvernes),
                                  ("manette", banc_manette), ("pilote", banc_pilote), ("portes", banc_portes), ("sieges", banc_sieges), ("divers", banc_divers), ("variables", banc_variables), ("repos", banc_repos), ("repos_disjoncteurs", banc_repos_disjoncteurs)])

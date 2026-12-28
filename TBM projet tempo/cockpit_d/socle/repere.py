@@ -79,8 +79,8 @@ class Plan:
         P0, P1 = self.o, self.o + self.v; k = 1 if a is None else 2; t = ((y if a is None else a) - P0[k]) / (P1[k] - P0[k]); q = P0 + (P1 - P0) * t; q[0] = x; r = self.uv(q); return r[0], r[1]
 
 
-class Bombe(Plan):
-    """Panneau superieur, bombe suivant x. u = -arc (mm, vers la droite) ; v = s (mm, vers l'arriere et le haut depuis le bas des cadres). arc et s : colonnes de faits_cotes ch. 5."""
+class BombeAncienne(Plan):
+    """Montage d'avant le 28/12/2026 (montants tous paralleles a l'axe : le trace penchait de 0 au centre a 10 degres aux bouts). Garde pour convertir ce qui a ete construit avec. Panneau superieur, bombe suivant x. u = -arc (mm, vers la droite) ; v = s (mm, vers l'arriere et le haut depuis le bas des cadres). arc et s : colonnes de faits_cotes ch. 5."""
 
     def __init__(self):
         t = math.radians(36.8); super().__init__("superieur", (0, 30.209, -130.913), (0, math.sin(t), -math.cos(t)), (0, -math.cos(t), -math.sin(t))); X = np.linspace(-14, 14, 5601); d = np.stack([np.ones_like(X), -2 * .00883 * X, -2 * .01798 * X], -1); d -= (d @ self.v)[:, None] * self.v; l = np.linalg.norm(d, axis=1); A = np.r_[0, np.cumsum((l[1:] + l[:-1]) / 2 * np.diff(X))]; self._X, self._A = X, (A - np.interp(0, X, A)) / MM
@@ -99,6 +99,20 @@ class Bombe(Plan):
 
     def en(self, x=None, y=None, a=None, n=0.0, tourne=0.0):
         u, v, _ = self.uv((x, y, a)); return self.M(u, v, n, tourne)
+
+
+class Bombe(BombeAncienne):
+    """Panneau superieur, meme surface et meme bord avant que BombeAncienne, mais d'equerre partout : u suit la ligne du bas des cadres, v lui est perpendiculaire dans la tole (montants en eventail).
+    Mesure du 28/12/2026 sur trois photos calees du vrai 960 (refonte/retours_copie8/plafond) : montants, platine de la balise, touches et textes y sont paralleles entre eux ; platine retrouvee a 26,6 x 43,9 mm (vraie : 26,4 x 43,9) avec des coins droits, contre 27,0 x 45,2 et 95 degres avec l'ancien montage. Les nombres (u, v) gardent leur sens et leurs valeurs."""
+
+    def axes(self, u, v):
+        x = float(np.interp(-u, self._A, self._X)); d = np.array([1, -2 * .00883 * x, -2 * .01798 * x]); N = np.cross(-_u(d - (d @ self.v) * self.v), self.v); U = -_u(d); V = np.cross(N, U); return U, V, N, self._base(x) + V * v * MM
+
+    def uv(self, P):
+        P = np.asarray(P, float); u, v = -float(np.interp(float(P[0]), self._X, self._A)), 0.0
+        for _ in range(9):
+            U, V, N, Q = self.axes(u, v); d = (P - Q) / MM; u += float(d @ U); v += float(d @ V)
+        U, V, N, Q = self.axes(u, v); return np.array([u, v, float((P - Q) @ N) / MM])
 
 
 _k = lambda s: ((0, 1, s), (0, s, -1))                 # tole a = a0 + s (y - y0) : haut et normale vers l'oeil

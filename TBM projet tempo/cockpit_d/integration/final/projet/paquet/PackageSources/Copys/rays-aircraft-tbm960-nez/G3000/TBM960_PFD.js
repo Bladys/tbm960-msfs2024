@@ -1,7 +1,7 @@
 /* TBM960_PFD.js : greffon du TBM 960 pour le G3000 v2 du jeu. Assemble par outils/assemble.py : ne pas modifier ici, mais dans greffons/src. */
 (function (sdk, garmin, common, pfd) {
 "use strict";
-const G = { VERSION: "27.12 11:04 7083" };
+const G = { VERSION: "28.12 10:02 bbf5" };
 G.ADRESSE = ((document.currentScript && document.currentScript.src) || "coui://html_ui/Pages/VCockpit/Instruments/Rays/TBM960/G3000/").replace(/[^\/]*$/, "");
 
 /* ================ 00_base ================ */

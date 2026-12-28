@@ -210,7 +210,7 @@ def _gravures(g):
     a, s = SUP[6]; q = np.radians(np.linspace(-38, -142, 15)); w = np.linspace(.25, 2.7, 15); ri = 12.6; P1 = [(-a + ri * math.sin(t), s + ri * math.cos(t)) for t in q]; P2 = [(-a + (ri + e) * math.sin(t), s + (ri + e) * math.cos(t)) for t, e in zip(q, w)]; g.dessin(B, -a, s, [dict(poly=[(x + a, y - s) for x, y in P1 + P2[::-1]], couleur="blanc")])
     M = m_(*SUP[14]); g.texte(M, 0, -8.7, "APEM", 1.9, n=1.06, couleur="gris", nuit=False)
     # balise
-    M = m_(*ELT); k = dict(n=1.26, style="large_gras", nuit=False); g.texte(M, -2.0, 18.4, "ELT", 2.5, **k); g.texte(M, -14.3, .3, "EMERGENCY USE ONLY", 2.0, tourne=90, etroit=.93, **k)
+    M = m_(*ELT); k = dict(n=1.26, style="large_gras", nuit=False); g.texte(M, -2.0, 17.7, "ELT", 2.5, **dict(k, n=1.34)); g.texte(M, -14.3, .3, "EMERGENCY USE ONLY", 2.0, tourne=90, etroit=.93, **k)
     for y, t in ((9.0, "ON"), (1.2, "ARM/"), (-1.9, "OFF"), (-9.9, "TEST")): g.texte(M, -11.9, y, t, 1.7, align="gauche", etroit=.9, **k)
     for y, t in ((-15.3, "TO TEST:"), (-18.0, "PRESS TEST FOR"), (-20.7, "1 SECOND THEN"), (-23.4, "RELEASE")): g.texte(M, -.6, y + .5, t, 1.6, etroit=.86, **k)
     lignes = [dict(poly=[(-8.6 + .55 * i, -1.3 + .62 * i), (-3.6, -1.3 + .62 * i), (-3.6, -1.0 + .62 * i), (-8.3 + .55 * i, -1.0 + .62 * i)], couleur="blanc") for i in range(6)]; arcs = [dict(ligne=[(-9.8, -1.7), (-6, -2.3), (0, -2.55), (6, -2.3), (9.6, -1.6)], ep=.55, couleur="blanc"), dict(ligne=[(-4.6, -3.4), (-3.4, -2.4)], ep=.4, couleur="blanc")]; g.dessin(M, -.6, 23.0 - .4, lignes + arcs + [dict(texte="ARTEX", x=3.0, y=.4, h=2.9, style="large_italique", couleur="blanc")], n=1.26, nuit=False)

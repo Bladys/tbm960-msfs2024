@@ -1,7 +1,7 @@
 /* TBM960_MFD.js : greffon du TBM 960 pour le G3000 v2 du jeu. Assemble par outils/assemble.py : ne pas modifier ici, mais dans greffons/src. */
 (function (sdk, garmin, common, mfd) {
 "use strict";
-const G = { VERSION: "27.12 11:04 7083" };
+const G = { VERSION: "28.12 10:02 bbf5" };
 G.ADRESSE = ((document.currentScript && document.currentScript.src) || "coui://html_ui/Pages/VCockpit/Instruments/Rays/TBM960/G3000/").replace(/[^\/]*$/, "");
 
 /* ================ 00_base ================ */
@@ -1367,6 +1367,42 @@ G.AutomanetteJeu = class {
 	}
 };
 
+/* ================ 56_table_memoire ================ */
+/* 56_table_memoire.js : ecrit par outils/assemble.py depuis comportements/outils/memoire_poste.py, ne pas modifier */
+G.MEM = { version: 1, noms: ["MEM_E1", "MEM_E2", "MEM_E3", "MEM_E4", "MEM_E5", "MEM_E6", "MEM_E7", "MEM_E8", "MEM_E9", "MEM_E10", "MEM_E11", "MEM_E12", "MEM_E13", "MEM_E14", "MEM_E15", "MEM_S1", "MEM_S2", "MEM_S3", "MEM_S4", "MEM_S5", "MEM_S6", "MEM_S7", "MEM_S8", "MEM_S9", "MEM_D1", "MEM_D2", "MEM_D3", "MEM_D4", "MEM_D5", "MEM_D6"] };
+
+/* ================ 57_memoire ================ */
+/* 57_memoire.js : copie de secours de la memoire du poste. Le jeu range lui-meme les variables MEM_* ([LocalVars_EX1], fichier state.cfg), mais il lui arrive de ne pas le faire quand on quitte
+   sans changer de vol. L'ecran central les note donc aussi, au plus toutes les trois secondes et seulement si elles changent. Au depart suivant, si sa note vient d'un vol plus recent que celle du jeu,
+   il la repose ; les automatismes AUTO_MEMOIRE du poste (comportements/outils/memoire_poste.py) font le reste. Liste et version : 56_table_memoire.js, ecrit par outils/assemble.py. */
+G.Memoire = class {
+	constructor(magasin) { this.magasin = magasin; this.t = 0; this.vu = 0; this.decide = false; this.pose = false; this.note = ""; }
+	lit() { try { const r = JSON.parse(this.magasin.lit() || "null"); return r && r.v === G.MEM.version && Array.isArray(r.x) && r.x.length === G.MEM.noms.length && r.x.every(x => typeof x === "number" && isFinite(x)) && r.n > 0 ? r : null; } catch (e) { return null; } }
+	ecrit(n, v) { return Promise.resolve(SimVar.SetSimVarValue(G.PRE + n, "number", v)); }
+	maj(dt) {
+		this.t += dt; if (this.t < 1 || this.pose) { return; } this.t = 0;
+		const T = G.L("MEM_T"), ok = G.L("MEM_OK"), n = G.L("MEM_N"), n0 = G.L("MEM_N0"), chaud = G.L("MEM_CHAUD"), js = G.L("MEM_JS"), rep = G.L("MEM_REPRISE"), marche = G.lire("GENERAL ENG COMBUSTION:1", "Bool");
+		if (T <= 45 || (ok !== G.MEM.version && ok !== G.MEM.version + 10)) { this.vu = 0; return; } if (++this.vu < 2) { return; }
+		if (!this.decide) {
+			this.decide = true; const r = js ? null : this.lit(); G.ecrireL("MEM_JS", 1);
+			if (r && r.n > n0 && T < 250 && !chaud && !marche) { this.repose(r); return; }
+		}
+		if (this.vu < 4 || rep === 1 || rep === 2 || G.L("MEM_PAUSE")) { return; }
+		const x = G.MEM.noms.map(k => Math.round(G.L(k) * 1000) / 1000), s = JSON.stringify({ v: G.MEM.version, n, x });
+		if (s !== this.note) { this.note = s; this.magasin.ecrit(s); this.vu = 1; }
+	}
+	/* pause d'abord, pour que le poste ne range rien par-dessus ; MEM_OK en dernier : c'est lui qui fait reprendre les positions */
+	repose(r) {
+		this.pose = true; const fin = () => { this.pose = false; this.vu = 0; };
+		this.ecrit("MEM_PAUSE", 1).then(() => Promise.all(G.MEM.noms.map((k, i) => this.ecrit(k, r.x[i])))).then(() => this.ecrit("MEM_OK", G.MEM.version)).then(fin, fin);
+	}
+};
+/* rangement durable du jeu */
+G.magasinJeu = function (sdk, cle) {
+	if (typeof GetStoredData === "function" && typeof SetStoredData === "function") { return { lit: () => GetStoredData(cle), ecrit: s => SetStoredData(cle, s) }; }
+	return { lit: () => sdk.DataStore.get(cle), ecrit: s => sdk.DataStore.set(cle, s) };
+};
+
 /* ================ 65_radar ================ */
 /* 65_radar.js : radar meteo utilisable d'un seul geste. Le radar du jeu demarre eteint ; allume, il reste en veille, et chaque volet doit encore etre mis sur Weather a la main,
    sur une echelle de 20 NM : d'ou un ecran noir. Ici : la touche \u00ab WX Radar Controls \u00bb de l'ecran pilote ouvre le radar dans son volet et ses reglages sur l'ecran tactile du
@@ -1875,6 +1911,8 @@ class Tbm960Mfd extends mfd.AbstractG3000MfdPlugin {
 			if (lent.maj(dt)) { this.lec.fms = dest.maj(); this.lec.ecritLfe(); }
 			if (this.bande) { this.bande.maj(m, dt); }
 		});
+		/* copie de secours de la memoire du poste */
+		G.sur("memoire du poste", () => { const me = this.memoire = new G.Memoire(G.magasinJeu(sdk, "TBM960_MEMOIRE_POSTE")); G.boucle(b.bus, "memoire du poste", dt => me.maj(dt)); })();
 		/* automanette : sa boucle a elle, une erreur ici n'arrete ni la bande moteur ni les messages */
 		G.sur("automanette", () => { const at = this.automanette = new G.AutomanetteJeu(sdk, common, b.bus); G.boucle(b.bus, "automanette", dt => at.maj(dt, m)); })();
 		G.sur("radar", () => { const rv = this.radar = new G.RadarVol(common, b.bus); G.boucle(b.bus, "radar", dt => rv.maj(dt)); })();

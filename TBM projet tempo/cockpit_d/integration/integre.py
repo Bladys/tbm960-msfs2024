@@ -284,7 +284,13 @@ def compilation_en_cours():
     return False
 
 
-GARDEES = (("OXY_CONSO", 0), ("MD302_PILE", 0), ("LUM_PANNEAU", 0), ("TEMP", 50))     # oxygene et pile de secours depenses, rheostat PANEL, bouton TEMP : gardes d'un vol a l'autre (demande de comportements, LISEZMOI ch. 7)
+def _memoire_poste():
+    """variables MEM_* de la memoire du poste (demande du 28/12/2026), liste tenue par comportements/outils/memoire_poste.py"""
+    import importlib.util
+    s = importlib.util.spec_from_file_location("memoire_poste", D + "/comportements/outils/memoire_poste.py"); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return tuple(m.GARDEES)
+
+
+GARDEES = (("OXY_CONSO", 0), ("MD302_PILE", 0), ("LUM_PANNEAU", 0), ("TEMP", 50)) + _memoire_poste()     # oxygene et pile de secours depenses, rheostat PANEL, bouton TEMP : gardes d'un vol a l'autre (demande de comportements, LISEZMOI ch. 7)
 
 
 def gardees(t):

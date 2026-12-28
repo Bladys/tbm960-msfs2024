@@ -1,0 +1,2 @@
+import sys; sys.path[:0]=["refonte/porte6/src","refonte/avion/src/fuselage"]; import numpy as np, peau as K, pieces6_fente as PF
+c=PF.contour_droite(); l=c.stations(24); x=K.C("vitre_droite").proche(c.a(l))[0]; print("L0",K.C("vitre_droite").longueur_mm,c.longueur_mm,"n",len(l),"l",l[:3].round(),l[-3:].round(),"x",x[:3].round(),x[-3:].round()); ic=int(np.argmin(abs(x-PF.CENTRE_F[-1]))); print("ic",ic,len(l)-ic)

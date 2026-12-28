@@ -95,7 +95,7 @@ def sobre(c, pas_mm, angle=3.8, corde_mm=.07, h=.4):
     _SO[k] = x[np.array(L[:-1])]; return _SO[k]
 
 
-def panneau_(ext, trous=(), bord_mm=2.5, garde_mm=1.0, retombee_mm=RET, pas_mm=30.0, pas_trous=None, maille_mm=(45., 60.), relief=None, tol_mm=.35, tol_deg=8.0, tours=5, cache=None, grille=None, bord_var=None):
+def panneau_(ext, trous=(), bord_mm=2.5, garde_mm=1.0, retombee_mm=RET, pas_mm=30.0, pas_trous=None, maille_mm=(45., 60.), relief=None, tol_mm=.35, tol_deg=8.0, tours=5, cache=None, grille=None, bord_var=None, fin=None):
     """K.panneau, plus un raffinement : une arete se coupe tant que la surface vraie (relief compris) s'en ecarte de tol_mm ou que sa normale s'ecarte de tol_deg de l'interpolee. Plat : grandes mailles ; relief : petites. Trous a bord vif, sans chant. cache(q) : zone couverte par une autre piece, pas raffinee puis retiree. grille : (aller, retour, iso) : carte deformee ou la grille suit le relief, et iso(q) : zone ou les mailles restent trapues."""
     ext = K.C(ext); q0 = ext.q.mean(0); D = []
     for i, (c, s, b, h) in enumerate([(ext, 1, bord_mm, retombee_mm)] + [(K.C(t), -1, 0, 0) for t in trous]): R, ch = K._rangs(b, h, garde_mm, 3); R, ch = (R, ch) if i or bord_var is None else _rangs_var(c, stations_(c, pas_mm), R, ch, b, garde_mm, bord_var); D.append(K._boucle(c, s, pas_mm if i == 0 or not pas_trous else pas_trous[i - 1], R, ch, relief, q0, 0.0, stations_(c, pas_mm if i == 0 or not pas_trous else pas_trous[i - 1])))
@@ -103,7 +103,7 @@ def panneau_(ext, trous=(), bord_mm=2.5, garde_mm=1.0, retombee_mm=RET, pas_mm=3
     fixes = {tuple(sorted((o[k] + i, o[k] + (i + 1) % nb[k]))) for k in range(len(nb)) for i in range(nb[k])}
     for _ in range(tours if relief else 2):
         E = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1); U, iv = np.unique(E, axis=0, return_inverse=True); iv = iv.reshape(3, -1).T; lib = np.array([tuple(e) not in fixes for e in U.tolist()]); M = (X[U[:, 0]] + X[U[:, 1]]) / 2; Pm, Nm = K._pose(M, 0.0, relief); L = np.linalg.norm(P[U[:, 0]] - P[U[:, 1]], axis=1) * IN
-        e = np.linalg.norm(Pm - (P[U[:, 0]] + P[U[:, 1]]) / 2, axis=1) * IN; a = np.degrees(np.arccos(np.clip((Nm * _n(N[U[:, 0]] + N[U[:, 1]])).sum(1), -1, 1))); k = lib & (((e > tol_mm) & (L > 5)) | ((a > tol_deg) & (L > 7))); k &= ~cache(M) if cache else True
+        e = np.linalg.norm(Pm - (P[U[:, 0]] + P[U[:, 1]]) / 2, axis=1) * IN; a = np.degrees(np.arccos(np.clip((Nm * _n(N[U[:, 0]] + N[U[:, 1]])).sum(1), -1, 1))); fi = fin(M) if fin else 1.0; k = lib & (((e > tol_mm * fi) & (L > 5 * fi)) | ((a > tol_deg) & (L > 7 * fi))); k &= ~cache(M) if cache else True
         if not k.any(): break
         lg = iv[np.arange(len(F)), (L * (1 + 1e-7 * np.arange(len(L))))[iv].argmax(1)]
         while True:                                                                   # la plus longue arete d'un triangle touche se coupe aussi : pas d'eclats
@@ -300,10 +300,11 @@ def _vers_q(y, a, cote=1): return K.flanc(y, a, cote)[0]
 def places_voyants():
     """4 reperes : (point de carte, rayon du trou mm). Places de REFERENCES §5 ramenees a 17 mm au moins du bord de la porte"""
     c = K.C("porte_pilote"); L = []
-    for y, a in ((24.0, -144.9), (24.9, -130.2), (15.6, -116.6)):
+    for y, a in ((24.29, -144.21), (24.42, -129.44), (16.47, -119.11)):
         q = _vers_q(y, a); l, d = c.proche(q)
-        if d[0] > -17: q = (c.a(l) - c.normale(l) * (17 / IN))[0]
+        if d[0] > -12.5: q = (c.a(l) - c.normale(l) * (12.5 / IN))[0]          # releves sur F-HAHF (28/12)
         L.append((q, 5.75))
+    v = vitre_poignee(); q = L[0][0]; l, d = v.proche(q); L[0] = ((v.a(l) + v.normale(l) * (max(d[0], 11.5) / IN))[0], 5.75)          # celui de l'arriere reste sur la face plate, hors de l'arrondi de la glace
     return L + [(_vers_q(5.12, -136.1), 12.5)]
 
 
@@ -316,6 +317,11 @@ def poche_fente(fa): return poche(fa, 7.0, .8, "noir_mat", "noir_mat", depouille
 
 
 def _prise(): import pieces6_prise as PR; return PR
+
+
+def P8():
+    """garniture basse, accoudoir, bouche d'air et platine de la porte pilote refaits le 28/12 (le flanc droit garde les fonctions d'ici)"""
+    import pieces6_porte8; return pieces6_porte8
 
 
 def voyants(L, base, pas=5):
@@ -430,7 +436,7 @@ def _dessous(k, s):
 
 def joint_ceinture_porte():
     """joint de la ceinture sur la porte, d'un chant de porte a l'autre (0,2 mm en retrait du chant)"""
-    c = K.C("ceinture_g"); l = np.arange(0, c.longueur_mm, .25); i = l[K.C("porte_pilote").proche(c.a(l))[1] < -2.2]; return K.gorge(c.portion(i[0], i[-1]), 1.5, PJ, 1.6, .1, 25).etiquette(NOIR)
+    c = K.C("ceinture_g"); l = np.arange(0, c.longueur_mm, .25); i = l[K.C("porte_pilote").proche(c.a(l))[1] < -2.2]; return K.gorge(c.portion(i[0], i[-1]), 1.5, PJ, 1.6, .1, 25).etiquette(BAS)
 
 
 def joint_bord(nom, garde, bord, d_mm):
@@ -633,31 +639,47 @@ def retouche_casquette(o):
 
 
 # ------------------------------------------------------------------ plaque des limitations
+K_PL = .897                                                                          # la bande large fait 233 mm au pli : plaque de 211 mm
+U_CONS = 45.5                                                                         # milieu des deux plaquettes de consignes, meme mesure (la bande y va de 27 a 65)
+U_PLI = 25.0                                                                          # mm au-dessus de l'arete de l'appui : les deux images du placard s'y touchent
+
+
 def plaque():
-    """feuille noire de 0,6 mm sur l'appui, pliee sur le bord de l'ouverture : meme longueur (239 mm), memes places suivant a (-129,76 a -120,34), memes images (pp_limites_h en haut, pp_limites_b en bas)"""
-    vitre_poignee(); c = K.C("vitre_porte"); l0, l1 = sorted(float(c.proche(_vers_q(y, a))[0][0]) for y, a in ((11.6, -129.76), (9.3, -120.34))); l = np.r_[l0 + np.array([0, .4, 1.2, 2.4, 3.8]), np.linspace(l0 + 5.0, l1 - 5.0, 9), l1 - np.array([3.8, 2.4, 1.2, .4, 0])]; H0, H1 = 1.16 * IN, .62 * IN; r = 5.0; e = K.ebrasement("vitre_porte6", 12.0, bord_mm=9.0, rangs=40, pas_mm=6, tendre=False); lb = np.r_[0]
-    n = len(e.V) // 41; G, NG = e.V.reshape(41, n, 3), e.N.reshape(41, n, 3); base = c.a(l); Pc = K.point(base); i = np.array([np.argmin(((G[0] - p) ** 2).sum(1)) for p in Pc]); i0, i1 = np.minimum(i, n - 2), None; D = [];
+    """bande sombre de l'appui (audit du 28/12, point 2 ; photos p14 et N964BL, releve dans retours_copie8/porte/releve.py) : feuille de 0,6 mm qui part du joint de la glace et court sur toute la longueur de l'appui.
+    Moitie arriere : sur l'appui seulement, bout arriere en biseau. A l ~ 1477, un biseau court l'elargit jusqu'a l'arete ; bout avant en pointe sous le coin de la glace. u (mm) : distance a l'arete, vers la glace ; u < 0 sur la face."""
+    vitre_poignee(); c = K.C("vitre_porte"); e = K.ebrasement("vitre_porte6", 12.0, bord_mm=9.0, rangs=40, pas_mm=6, tendre=False)
+    l = np.concatenate([np.linspace(1255, 1270, 7), np.linspace(1278, 1460, 14), [1466, 1469, 1472, 1475, 1478, 1481, 1484, 1487, 1490], np.linspace(1500, 1704, 18), [1709, 1713, 1716, 1718, 1720, 1721.5, 1723, 1724, 1725, 1726]]); base = c.a(l)
+    n = len(e.V) // 41; G, NG = e.V.reshape(41, n, 3), e.N.reshape(41, n, 3); Pc = K.point(base); i = np.array([np.argmin(((G[0] - p) ** 2).sum(1)) for p in Pc]); D = []
     for k, p in enumerate(Pc):                                                        # colonne de l'ebrasement au droit de chaque station, interpolee entre deux colonnes voisines
-        j = i[k]; j2 = j + 1 if ((G[0, (j + 1) % n] - p) ** 2).sum() < ((G[0, j - 1] - p) ** 2).sum() else j - 1; j2 %= n; a, b = G[0, j], G[0, j2]; f = np.clip((p - a) @ (b - a) / max((b - a) @ (b - a), 1e-9), 0, 1); D.append((G[:, j] * (1 - f) + G[:, j2] * f, _n(NG[:, j] * (1 - f) + NG[:, j2] * f)))
-    tt = np.r_[-H1, -H1 + .4, -H1 + 1.2, -H1 + 2.4, -H1 + 3.8, -H1 + 5,  -3, 0, 3, 6, 10, 16, H0 - 5, H0 - 3.8, H0 - 2.4, H0 - 1.2, H0 - .4, H0]; R = []; Nn = []; x = l - l0; L = l1 - l0; k = np.minimum(x, L - x); c0 = np.where(k < r, r - np.sqrt(np.maximum(r * r - (r - k) ** 2, 0)), 0.0)
+        j = i[k]; j2 = j + 1 if ((G[0, (j + 1) % n] - p) ** 2).sum() < ((G[0, j - 1] - p) ** 2).sum() else j - 1; j2 %= n; a, b = G[0, j], G[0, j2]; f = np.clip((p - a) @ (b - a) / max((b - a) @ (b - a), 1e-9), 0, 1); g, h = G[:, j] * (1 - f) + G[:, j2] * f, _n(NG[:, j] * (1 - f) + NG[:, j2] * f)
+        D.append((g, h, np.r_[0, np.cumsum(np.linalg.norm(np.diff(g, axis=0), axis=1))] * IN))
+    W = np.array([d[2][-1] for d in D]); hi = W - .6
+    lo = np.interp(l, [1267, 1350, 1467, 1470, 1473, 1482, 1485, 1488, 1597, 1690, 1726], [27.5, 26.5, 26, 24.8, 20.5, -.5, -4.8, -6, .2, 5.0, 9.0])          # moitie arriere : 55 % de la hauteur de l'avant [N1253C image 03 ; N964BL, controle/iso_bande.jpg]
+    ar = np.interp(l, [1255, 1267, 1270], [1, .06, 0]); lo = lo + (hi - 2.5 - lo) * ar                                                  # bout arriere : biseau, le haut depasse
+    av = np.interp(l, [1714, 1718, 1722, 1724, 1726], [0, .04, .22, .42, .72]); hi = hi + (lo + 2.0 - hi) * av                                        # bout avant : le haut quitte le joint et rejoint la pointe
+    tt = np.r_[-6.2, -4.5, -3, -1.5, 0, 1.5, 3, 5, 7.5, 10, 13, 17, 21, U_PLI, 29, 33, 37, 41, 45, 49, 53, 57, 60, 62, 64, 66, 68, 70, 72]; R, Nn = [], []
     for t in tt:
-        u = np.clip(t, -H1 + c0, H0 - c0); P, N = np.zeros((len(l), 3)), np.zeros((len(l), 3))
+        u = np.clip(t, lo, hi); P, N = np.zeros((len(l), 3)), np.zeros((len(l), 3))
         for j in range(len(l)):
             if u[j] <= 0: q = base[j:j + 1] + c.normale(l[j:j + 1]) * (-u[j] / IN); P[j], N[j] = K.point(q)[0], K.normale(q)[0]
-            else: g, h = D[j]; s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(g, axis=0), axis=1))] * IN; P[j] = [np.interp(u[j], s, g[:, w]) for w in range(3)]; N[j] = _n([np.interp(u[j], s, h[:, w]) for w in range(3)])
+            else: g, h, s = D[j]; P[j] = [np.interp(u[j], s, g[:, w]) for w in range(3)]; N[j] = _n([np.interp(u[j], s, h[:, w]) for w in range(3)])
         R.append(P); Nn.append(N)
     R, Nn = np.array(R), np.array(Nn); T = R + Nn * (.6 / IN); m = nappe(T, "garniture_noire", Nn); X = m.V[m.F]; m = m._extrait(np.linalg.norm(np.cross(X[:, 2] - X[:, 0], X[:, 3] - X[:, 1]), axis=1) > 1e-8)
     t = lambda A: np.concatenate([A[0], A[1:-1, -1], A[-1, ::-1], A[-2:0:-1, 0]]); a, b, h = t(R), t(T), t(Nn); g = np.linalg.norm(b - np.roll(b, 1, 0), axis=1) > 1e-4; a, b, h = a[g], b[g], h[g]; w = np.cross(_n(np.roll(b, -1, 0) - np.roll(b, 1, 0)), h); w *= np.sign((w * (b - T.mean((0, 1)))).sum()); m = m + nappe(np.stack([a, b]), "garniture_noire", np.stack([w, w]), True)
-    D_ = []; y0 = int(np.argmin(abs(tt))); _M["plaque"] = (T, Nn, tt)
-    for nom, h, um in (("pp_limites_h", 1.09, H0 - .065 * IN - 1.09 * IN / 2), ("pp_limites_b", .55, -H1 + .065 * IN + .55 * IN / 2)):
-        j = len(l) // 2; f = lambda A, u, s: np.array([np.interp(u, tt, A[:, s, w]) for w in range(3)]); o = (f(T, um, j - 1) + f(T, um, j + 1)) / 2; nn = _n(f(Nn, um, j)); X = _n(f(T, um, -4) - f(T, um, 3)); X = X if X[2] > 0 else -X; X = _n(X - (X @ nn) * nn); u = (m.V - o) @ X; o = o + X * (u.min() + u.max()) / 2 - (np.cross(nn, X) * .055 if nom == "pp_limites_h" else 0); D_.append(dict(nom=nom, sur="PP_PLACARD", o=tuple(o + .4 * nn), n=tuple(nn), x=tuple(X), l=9.26, h=h, forme="rect", libelle="Placard des limites d'emploi : vitesses, masses, centrage, facteurs de charge", ref="[O] manuel, section 2.9, plaquette n° 1"))
+    k = (l > 1269) & (l < 1467); _M["plaque_ar"] = (T[:, k], Nn[:, k], tt)          # moitie etroite : deux plaquettes de consignes
+    k = (l > 1487) & (l < 1725); Tw, Nw = T[:, k], Nn[:, k]; _M["plaque"] = (Tw, Nw, tt); D_ = []                                       # les images vivent dans la moitie large
+    for nom, h, um in (("pp_limites_h", 1.09 * K_PL, U_PLI + (.545 * K_PL - .005) * IN), ("pp_limites_b", .55 * K_PL, U_PLI - (.275 * K_PL + .005) * IN)):
+        s = Tw.shape[1] // 2; f = lambda A, u, s: np.array([np.interp(u, tt, A[:, s, w]) for w in range(3)]); o = f(Tw, um, s); nn = _n(f(Nw, um, s)); X = _n(f(Tw, um, -2) - f(Tw, um, 1)); X = X if X[2] > 0 else -X; X = _n(X - (X @ nn) * nn); u = (Tw.reshape(-1, 3) - o) @ X; o = o + X * (u.min() + u.max()) / 2
+        D_.append(dict(nom=nom, sur="PP_PLACARD", o=tuple(o + .4 * nn), n=tuple(nn), x=tuple(X), l=9.26 * K_PL, h=h, forme="rect", libelle="Placard des limites d'emploi : vitesses, masses, centrage, facteurs de charge", ref="[O] manuel, section 2.9, plaquette n° 1"))
+    Tw, Nw, _ = _M["plaque_ar"]; s = Tw.shape[1] // 2; f = lambda A, u, s: np.array([np.interp(u, tt, A[:, s, w]) for w in range(3)]); o = f(Tw, U_CONS, s); nn = _n(f(Nw, U_CONS, s)); X = _n(f(Tw, U_CONS, -2) - f(Tw, U_CONS, 1)); X = X if X[2] > 0 else -X; X = _n(X - (X @ nn) * nn); u = (Tw.reshape(-1, 3) - o) @ X; o = o + X * (u.min() + u.max()) / 2
+    D_.append(dict(nom="pp_consignes", sur="PP_PLACARD", o=tuple(o + .4 * nn), n=tuple(nn), x=tuple(X), l=7.32, h=1.02, forme="rect", libelle="Consignes au pilote, deux plaquettes a bouts ronds", ref="[O] N1253C, video, images 03 et 21 ; N964BL"))
     return m, D_
 
 
 def deroule(r, d):
     """dans Blender, apres atlas.pose_decor : l'image de la plaque suit la feuille pliee (meme maillage, 0,25 mm au-dessus) au lieu d'etre projetee a plat ; sinon le bas de l'image s'enfoncait dans le pli et ses lignes etaient hachees. Les deux images se touchent au pli : le filet file d'un seul trait."""
     import bpy
-    T, N, tt = _M["plaque"]; o, n, X = (np.array(d[k], float) for k in ("o", "n", "x")); L, h = d["l"], d["h"]; bas = d["nom"] == "pp_limites_b"; t0 = (-.005 - h if bas else -.005) * IN; t1 = t0 + h * IN; eps = .006 * IN; rg = np.unique(np.r_[t0 + eps / 2, tt[(tt > t0 + 1) & (tt < t1 - 1)], t1 - eps / 2])
+    ar = d["nom"] == "pp_consignes"; T, N, tt = _M["plaque_ar" if ar else "plaque"]; o, n, X = (np.array(d[k], float) for k in ("o", "n", "x")); L, h = d["l"], d["h"]; bas = d["nom"] == "pp_limites_b"; t0 = U_CONS - h / 2 * IN if ar else U_PLI + (-.005 - h if bas else -.005) * IN; t1 = t0 + h * IN; eps = .006 * IN; rg = np.unique(np.r_[t0 + eps / 2, tt[(tt > t0 + 1) & (tt < t1 - 1)], t1 - eps / 2])
     s = (T @ X); mi = np.arange(T.shape[1]); C = np.stack([np.stack([np.stack([np.interp(t, tt, A[:, j, w]) for w in range(3)], 1) for j in mi], 1) for A in (T, N) for t in [rg]]); P, Nq = C; long_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P[len(rg) // 2], axis=0), axis=1))]; c = long_[-1] / 2; g = np.r_[c - L / 2 + .003, long_[(long_ > c - L / 2 + .04) & (long_ < c + L / 2 - .04)], c + L / 2 - .003]; sens = 1.0 if (P[0, -1] - P[0, 0]) @ X > 0 else -1.0
     f = lambda A: np.stack([np.stack([np.interp(g, long_, A[i, :, w]) for w in range(3)], 1) for i in range(len(rg))]); P, Nq = f(P), _n(f(Nq)); W = P + Nq * (.25 / IN); m, k = len(rg), len(g); x = np.tile(sens * (g - c), m); y = np.repeat((rg - (t0 + t1) / 2) / IN, k); W = W.reshape(-1, 3); F = [(i * k + j, i * k + j + 1, (i + 1) * k + j + 1, (i + 1) * k + j) for i in range(m - 1) for j in range(k - 1)]
     if sens < 0: F = [q[::-1] for q in F]
@@ -673,18 +695,30 @@ def deroule(r, d):
 def _d(nom, os_, libelle, ref="", atlas="P", densite=1.0, **k): return dict(nom=nom, os_=os_, libelle=libelle, ref=ref or "peau6 : refonte/porte6/REFERENCES.md", atlas=atlas, densite=densite, eclate=k.pop("eclate", (-8, 0, 0)), ouvert=1, **k)
 
 
+def levier_bouton(PO):
+    """levier repris tel quel ; le bouton passe au fond d'une cuvette moulee dans le panneau, la bague noire disparait (audit du 28/12, point I)"""
+    r = []
+    for d in PO.levier_int():
+        if d["nom"] == "PP_BAGUE_BOUTON": continue
+        if d["nom"] == "PP_BOUTON": d["p"] = P8().bouton()
+        if d["nom"] == "PP_LEVIER_INT": d["p"].m = ["inox_poli" if x == "inox" else x for x in d["p"].m]          # face miroir (F-HAHF)
+        r.append(d)
+    return r
+
+
 def mailles(quoi=None):
     """{nom: (Maille, dict)} ; quoi : noms voulus"""
     G = dict(detail="GARNITURE"); fx = dict(atlas="C", dedans=1); L = {}
     def aj(f, d):
         if quoi is None or d["nom"] in quoi: L[d["nom"]] = (f(), d)
     aj(garniture_haut, _d("PP_GARNITURE_HAUT", PP, "Garniture haute de la porte pilote, d'une pièce autour de la vitre, avec sa poignée de maintien et sa fente de désembuage", **G))
-    aj(garniture_bas, _d("PP_GARNITURE_BAS", PP, "Garniture basse de la porte pilote : creux du levier, bossage de la bouche d'air, poche, renfoncement du marchepied", **G))
-    aj(lambda: accoudoir(1)[0], _d("PP_ACCOUDOIR", PP, "Accoudoir de la porte pilote, gainé de cuir", detail="CUIR", eclate=(-12, 0, 0)))
+    aj(P8().garniture_bas, _d("PP_GARNITURE_BAS", PP, "Garniture basse de la porte pilote : creux du levier, bossage de la bouche d'air, poche, renfoncement du marchepied", **G))
+    aj(lambda: P8().accoudoir()[0], _d("PP_ACCOUDOIR", PP, "Accoudoir de la porte pilote, gainé de cuir", detail="CUIR", eclate=(-12, 0, 0)))
     aj(lambda: joint_glace("vitre_porte", 12.0, 9.2, h=2.3), _d("PP_JOINT_GLACE", PP, "Joint noir de la glace de porte, d'épaisseur constante", densite=.7))
     aj(lambda: plaque()[0], _d("PP_PLACARD", PP, "Plaque des limites d'emploi, sur l'appui sous la glace du pilote"))
     aj(joint_ceinture_porte, _d("PP_LISERE", PP, "Joint fin entre garniture claire et garniture foncée de la porte", densite=.5))
-    aj(capot_marchepied, _d("PP6_CAPOT_MARCHEPIED", FU, "Capot de cuir rembourré devant le marchepied replié, fixé au seuil de la porte pilote", ref="Photo de l'utilisateur du 26/12, 22 h", detail="CUIR", eclate=(-10, 0, 0)))
+    # 28/12/2026, audit point 1 : capot retire, il n existe pas sur le vrai 960 (echelle repliee a nu)
+    # aj(capot_marchepied, _d("PP6_CAPOT_MARCHEPIED", FU, "Capot de cuir rembourré devant le marchepied replié, fixé au seuil de la porte pilote", ref="Photo de l'utilisateur du 26/12, 22 h", detail="CUIR", eclate=(-10, 0, 0)))
     aj(joint_porte, _d("PP6_JOINT_PORTE", FU, "Lèvre noire continue dans le jeu de la porte pilote", densite=.7))
     for c, x, n in ((1, "G", "gauche"), (-1, "D", "droit")):
         s = "_g" if c > 0 else "_d"
@@ -717,9 +751,9 @@ def pieces():
     DECORS[:], LIGNES[:], FEUX[:] = [], [], []; L = [dict(d, p=objet_(m, n)) for n, (m, d) in mailles().items()]; DECORS.extend(plaque()[1])
     import pieces6_prise; DECORS.append(pieces6_prise.etiquette_prise())              # HANDLE HERE ; image : pieces6_prise.dessine(dossier)
     # repris tels quels de l'ancien module : levier, bouton et sa cuvette, bouche d'air, tirette (memes noeuds, memes axes, memes places)
-    L += PO.levier_int() + [PO.bouche_air(), PO.tirette(TIRETTE), plaque_pied_(PO)]
+    L += levier_bouton(PO) + [P8().bouche_air(), P8().tirette()]          # plaque_pied_ : retiree (audit du 28/12, point A : le renfoncement est nu)
     # reperes de verrouillage : disques verts hachures, devant des disques rouges rayes ; ils reculent avec PP_REPERES comme avant
-    ve, ro, gl, ba = Piece(), Piece(), Piece(), Piece(); W = voyants(places_voyants()[:3], None)[1] + voyants(places_voyants()[3:], relief_bas(1))[1]
+    ve, ro, gl, ba = Piece(), Piece(), Piece(), Piece(); W = voyants(places_voyants()[:3], None)[1] + voyants(places_voyants()[3:], P8().relief)[1]
 
     def pose(p, M, Q, z, fin): p.ajoute(np.array([(M @ [*v, z, 1])[:3] for v in Q]), [tuple(range(len(Q)))], [[(v[0], v[1]) for v in Q]], fin)
     def rond(p, M, pr, fin, n=20):
@@ -737,7 +771,7 @@ def pieces():
     L.append(dict(p=garde_sens(ve), nom="PP_REPERES", os_="PP_REPERES", atlas="P", densite=1.6, ouvert=1, eclate=(-12, 0, 0), ref="REFERENCES §5", libelle="Repères verts hachurés des verrous : ils s'effacent derrière un disque rouge dès que le levier tourne"))
     L.append(dict(p=garde_sens(ro), nom="PP_VOYANTS", os_=PP, atlas="P", densite=1.6, ouvert=1, eclate=(-13, 0, 0), ref="REFERENCES §5", libelle="Disques rouges rayés, au fond des quatre repères de verrouillage"))
     L.append(dict(p=garde_sens(gl), nom="PP_VOYANTS_VERRE", os_=PP, atlas="V", densite=1.0, niv=2, ouvert=1, eclate=(-14, 0, 0), ref="REFERENCES §5", libelle="Lentilles bombées des quatre repères"))
-    P, N = couture_acc(accoudoir(1)[1]); L.append(RB.dict_ruban("PP_COUTURES", PP, RB.ruban(P, N, "couture_claire", leve=.006), "couture_claire", "Surpiqûre continue de l'arête de l'accoudoir", "REFERENCES §1", eclate=(-15, 0, 0)))
+    P, N = P8().couture(*P8().accoudoir()[1:]); L.append(RB.dict_ruban("PP_COUTURES", PP, RB.ruban(P, N, "couture_claire", leve=.006), "couture_claire", "Surpiqûre continue de l'arête de l'accoudoir", "REFERENCES §1", eclate=(-15, 0, 0)))
     P, N = couture_acc(accoudoir(-1, False)[1], cote=-1); L.append(RB.dict_ruban("PP6_COUTURES_D", FU, RB.ruban(P, N, "couture_claire", leve=.006), "couture_claire", "Surpiqûre continue de l'accoudoir droit", "REFERENCES §1", eclate=(15, 0, 0), dedans=1))
     PO.DECORS[:] = []; PO.etiquettes(); DECORS.extend(PO.DECORS)                      # arcs PULL & TURN et HOLD TO UNLOCK, sur PP_GARNITURE_BAS
     for d in L: d.setdefault("ouvert", 1) if d["nom"] in ("PP_BAGUE_BOUTON", "PP_BOUCHE_AIR", "PP_TIRETTE", "PP_PLAQUE_PIED") else None

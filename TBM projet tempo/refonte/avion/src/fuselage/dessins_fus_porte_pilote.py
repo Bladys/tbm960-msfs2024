@@ -5,11 +5,11 @@ import os, math
 
 PPP, E, RAD = 300, 4, math.pi / 180
 PLI = (1.16, .62, .065)                                                                 # placard 1, plie sur l'arete de l'appui : largeur de chaque cote du pli, marge au bord
-TAILLES = dict(pp_push=(.86, .34), pp_turn_to_open=(.90, 1.84), pp_limites_h=(9.26, PLI[0] - PLI[2] - .005), pp_limites_b=(9.26, PLI[1] - PLI[2] - .005), pp_tamis=(1.80, 1.80))
+TAILLES = dict(pp_push=(.86, .34), pp_turn_to_open=(.90, 1.84), pp_limites_h=(9.26, PLI[0] - PLI[2] - .005), pp_limites_b=(9.26, PLI[1] - PLI[2] - .005), pp_tamis=(1.80, 1.80), pp_consignes=(7.32, 1.02))
 # arcs de l'interieur, dans le plan (a, y), angles en degres : 0 vers le nez, 90 vers le haut ; c centre, r rayons, t bouts, limite rouge et blanc, fleche : angle de sa base, pointe : ses rayons et sa longueur ; haut : direction du haut de l'image, boite : ses bords (x0, x1, y0, y1) comptes depuis le centre. Formes de la planche 088 (placard 23), echelle et places relevees sur n330kt_ml_pil et t980_pilote_z
 # PULL & TURN est descendu et recule de 13 mm (25/12) : a sa place relevee, le bord de la garniture claire en cachait la moitie depuis le siege
 ARC_PULL = dict(nom="pp_pull_turn", c=(-128.32, 6.46), r=(1.60, 2.19), t=(17.5, 107.5), haut=78.0, boite=(-1.54, 1.92, .775, 2.20), limite=72.5, fleche=107.5, pointe=(1.53, 2.295, 1.895, .68), blanc="PULL", rouge="& TURN", a_blanc=(105.9, 75.5), a_rouge=(70.6, 23.8), lettre=.270)
-ARC_HOLD = dict(nom="pp_hold_to_unlock", c=(-124.80, 5.97), r=(1.06, 1.57), t=(-13.0, 156.5), haut=77.0, boite=(-1.59, 1.59, -.24, 1.585), limite=105.0, fleche=None, blanc="HOLD", rouge="TO UNLOCK", a_blanc=(151.0, 108.5), a_rouge=(97.7, -4.1), lettre=.248)
+ARC_HOLD = dict(nom="pp_hold_to_unlock", c=(-124.80, 5.97), r=(1.09, 1.57), t=(-13.0, 156.5), haut=77.0, boite=(-1.59, 1.59, -.24, 1.585), limite=105.0, fleche=None, blanc="HOLD", rouge="TO UNLOCK", a_blanc=(151.0, 108.5), a_rouge=(97.7, -4.1), lettre=.248)
 
 
 def dessine(dossier):
@@ -47,7 +47,7 @@ def dessine(dossier):
         fin, deb = A["t"]; e = .020; de = e / rm / RAD; t.poly(sec(r0, r1, fin, A["limite"]), rouge); t.poly(sec(r0 + e, r1 - e, fin + de, A["limite"]), blanc); t.poly(sec(r0, r1, A["limite"], deb), rouge)
         if A["fleche"]:          # pointe droite, plus large que la bande des deux cotes
             u = pt(1.0, A["fleche"]); v = (u[0] - c[0], u[1] - c[1]); w = (-v[1], v[0]); a0, a1, am, lp = A["pointe"]; t.poly([(c[0] + v[0] * x + w[0] * y, c[1] + v[1] * x + w[1] * y) for x, y in ((a0, -.004), (a1, -.004), (am, lp))], rouge)
-        else: t.poly([pt(r0 + .012, 94.7 - 18.0 * k / 30) for k in range(31)] + [pt(.955, 85.7)], rouge)          # pointe rouge a plat sur la garniture, entre l'arc et la cuvette du bouton
+        elif A.get("bec"): t.poly([pt(r0 + .012, 94.7 - 18.0 * k / 30) for k in range(31)] + [pt(.955, 85.7)], rouge)          # pointe rouge a plat sur la garniture, entre l'arc et la cuvette du bouton
         t.en_arc(A["blanc"], f, blanc, c, rm, *A["a_blanc"], m); t.en_arc(A["rouge"], f, rouge, c, rm, *A["a_rouge"], m); t.garde(A["nom"])
 
     # ---- PUSH, grave au bout avant du levier exterieur
@@ -92,6 +92,12 @@ def dessine(dossier):
     pt = police("arialbd.ttf", .078); ecrit(gx(23.8) - .05, gy(7394) + .10, "7394 lb", pt, "m"); ecrit(gx(34.5), gy(7615) + .07, "7615 lb  34.4 %  34.7 %", pt, "m"); ecrit(gx(29.8), (gy(7520) + gy(7110)) / 2, "MTOW", pt, "m"); ecrit(0, -Y_ + .30, "MLW 7110 lb", pt, "m"); ecrit(gx(23.8), -Y_ + .30, "23.8 %", pt, "m"); ecrit(gx(35.3), -Y_ + .30, "35.3 %", pt, "m")
     for n, y0 in (("pp_limites_h", 0.0), ("pp_limites_b", TAILLES["pp_limites_h"][1])):          # une image de chaque cote du pli
         l, h = TAILLES[n]; u = Toile(l, h); u.im.paste(t.im, (0, -round(y0 * q))); u.garde(n)
+
+    # ---- deux plaquettes a bouts ronds sur la moitie arriere de la bande [O N1253C, video, images 03 et 21 ; deux lignes aussi sur N964BL]. Lu : tout, sauf le mot TOOLS de la seconde ligne (illisible : suppose d'apres sa largeur, controle/mot_largeur.py) ; absentes du manuel
+    l, h = TAILLES["pp_consignes"]; t = Toile(l, h)
+    for y_, s_, part in ((.26, "USE OF PHONE BY PIC PROHIBITED DURING ALL AIRCRAFT OPERATIONS", .68), (-.26, "USE OF TOOLS BY PIC PROHIBITED IN FLIGHT BELOW 10,000 FEET", .53)):
+        cadre(-l / 2 + .03, y_ - .22, l / 2 - .03, y_ + .22, .22, .014); f = police("arialbd.ttf", .10); f = police("arialbd.ttf", .10 * part * l * q / f.getlength(s_)); ecrit(0, y_, s_, f, "m")
+    t.garde("pp_consignes")
 
 
 if __name__ == "__main__":

@@ -7902,11 +7902,11 @@ l0 (L:1:TBM960_AMBRES_VUS, number) &amp; (&gt;L:1:TBM960_AMBRES_VUS, number)
 l6 (A:PLANE ALT ABOVE GROUND MINUS CG, feet) 800 &lt; (L:1:TBM960_AMBRES_VUS, number) 1 &amp; 0 == or and (&gt;L:1:TBM960_ALARME_TRAIN, number)</UPDATE_CODE>
 			</UseTemplate>
 		</Component>
-		<!-- Batterie, génératrice principale, groupe de parc, barre de coupure -->
+		<!-- Batterie, génératrice principale, groupe de parc, barre de coupure ; au départ la barre est baissée si l’avion est froid au sol, levée sinon -->
 		<Component ID="AUTO_ELECTRICITE">
 			<UseTemplate Name="ASOBO_Update_Template">
 				<UPDATE_FREQUENCY>10</UPDATE_FREQUENCY>
-				<UPDATE_CODE>(L:1:TBM960_POSTE_PRET, number) ! if{ 1 (&gt;L:1:TBM960_BARRE, number) 1 (&gt;L:1:TBM960_TRIM_AILERONS, number) }
+				<UPDATE_CODE>(L:1:TBM960_POSTE_PRET, number) ! if{ (A:SIM ON GROUND, Bool) (A:GENERAL ENG COMBUSTION:1, Bool) ! and ! (&gt;L:1:TBM960_BARRE, number) 1 (&gt;L:1:TBM960_TRIM_AILERONS, number) }
 (L:1:TBM960_POSTE_PRET, number) 100 &lt; if{ (L:1:TBM960_POSTE_PRET, number) 1 + (&gt;L:1:TBM960_POSTE_PRET, number) }
 (L:1:TBM960_BARRE, number) ! (L:1:TBM960_SOURCE, number) (L:1:TBM960_GENERATRICE, number) or and if{ 0 (&gt;L:1:TBM960_SOURCE, number) 0 (&gt;L:1:TBM960_GENERATRICE, number) 10 (&gt;L:1:TBM960_ELEC_CMD, number) }
 (A:ELECTRICAL MASTER BATTERY:1, Bool) sp1 (A:ELECTRICAL GENERATOR SWITCH:1, Bool) sp2 (L:1:TBM960_SOURCE, number) sp3 (L:1:TBM960_GENERATRICE, number) sp4
@@ -8956,6 +8956,420 @@ l2 (L:1:TBM960_AMBRES_B_VUS, number) &amp; (&gt;L:1:TBM960_AMBRES_B_VUS, number)
 (L:1:TBM960_CAS_PRET, number) 0 &gt; (L:1:TBM960_CAS_MUET, number) 5 &lt; and sp3
 l3 0 != if{ (L:Generic_Master_Warning_Active, Bool) } els{ (L:1:TBM960_ROUGES, number) (L:1:TBM960_ROUGES_VUS, number) != (L:1:TBM960_ROUGES_B, number) (L:1:TBM960_ROUGES_B_VUS, number) != or } (&gt;L:1:TBM960_MASTER_R, number)
 l3 0 != if{ (L:Generic_Master_Caution_Active, Bool) } els{ (L:1:TBM960_AMBRES, number) (L:1:TBM960_AMBRES_VUS, number) != (L:1:TBM960_AMBRES_B, number) (L:1:TBM960_AMBRES_B_VUS, number) != or } (&gt;L:1:TBM960_MASTER_A, number)</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Mémoire du poste : premier départ à froid barre de coupure baissée, puis le poste revient comme il a été laissé ; moteur en marche, rien n’est repris -->
+		<Component ID="AUTO_MEMOIRE">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>5</UPDATE_FREQUENCY>
+				<UPDATE_CODE>(L:1:TBM960_MEM_T, number) 1 + 1000 min (&gt;L:1:TBM960_MEM_T, number)
+(L:1:TBM960_MEM_OK, number) 1 == (L:1:TBM960_MEM_OK, number) 11 == or sp0
+(L:1:TBM960_MEM_T, number) 8 &lt;= (A:SIM ON GROUND, Bool) ! (A:GENERAL ENG COMBUSTION:1, Bool) 0 != or (A:FUELSYSTEM VALVE SWITCH:1, Bool) 0 != or (A:TURB ENG N1:1, percent) 5 &gt; or and if{
+ 1 (&gt;L:1:TBM960_MEM_CHAUD, number)
+}
+(L:1:TBM960_MEM_T, number) 8 == (L:1:TBM960_MEM_CHAUD, number) 0 == and l0 ! and if{
+ 0 (&gt;L:1:TBM960_BARRE, number)
+ 0 (&gt;L:1:TBM960_SOURCE, number)
+ 0 (&gt;L:1:TBM960_GENERATRICE, number)
+ 10 (&gt;L:1:TBM960_ELEC_CMD, number)
+}
+(L:1:TBM960_MEM_T, number) 8 &gt;= (L:1:TBM960_MEM_T, number) 40 &lt;= and (L:1:TBM960_MEM_CHAUD, number) 0 == and (L:1:TBM960_MEM_REPRISE, number) 0 == and l0 0 != and if{
+ 1 (&gt;L:1:TBM960_MEM_REPRISE, number)
+}
+(L:1:TBM960_MEM_T, number) 8 &gt; (L:1:TBM960_MEM_T, number) 60 &lt; and (L:1:TBM960_MEM_CHAUD, number) 0 == and (L:1:TBM960_STARTER, number) 0 == and (L:1:TBM960_DEPART_AUTO, number) 0 != and (A:GENERAL ENG COMBUSTION:1, Bool) 0 != and (A:TURB ENG N1:1, percent) 50 &gt; and if{
+ 1 (&gt;L:1:TBM960_MEM_CHAUD, number)
+ 1 (&gt;L:1:TBM960_BARRE, number)
+ 1 (&gt;L:1:TBM960_SOURCE, number)
+ 1 (&gt;L:1:TBM960_GENERATRICE, number)
+ 10 (&gt;L:1:TBM960_ELEC_CMD, number)
+}
+(L:1:TBM960_MEM_T, number) 40 &gt; (L:1:TBM960_MEM_N, number) (L:1:TBM960_MEM_NV, number) != (L:1:TBM960_MEM_T, number) 300 &lt; (L:1:TBM960_MEM_OK, number) 1 == and or and sp1
+l1 0 != (L:1:TBM960_MEM_T, number) 300 &lt; and (L:1:TBM960_MEM_CHAUD, number) 0 == and l0 0 != and (A:GENERAL ENG COMBUSTION:1, Bool) ! and (A:GENERAL ENG STARTER ACTIVE:1, Bool) ! and if{
+ 1 (&gt;L:1:TBM960_MEM_REPRISE, number)
+}
+(L:1:TBM960_MEM_T, number) 40 == l1 0 != or if{
+ (L:1:TBM960_MEM_T, number) 300 &lt; if{ 11 } els{ 1 } (&gt;L:1:TBM960_MEM_OK, number)
+ (L:1:TBM960_MEM_N, number) (&gt;L:1:TBM960_MEM_N0, number)
+ (L:1:TBM960_MEM_N, number) 1 + 1000000 % (&gt;L:1:TBM960_MEM_N, number)
+ (L:1:TBM960_MEM_N, number) (&gt;L:1:TBM960_MEM_NV, number)
+ 0 (&gt;L:1:TBM960_MEM_PAUSE, number)
+}
+(L:1:TBM960_MEM_T, number) 300 == if{
+ 1 (&gt;L:1:TBM960_MEM_OK, number)
+ 0 (&gt;L:1:TBM960_MEM_PAUSE, number)
+}
+(L:1:TBM960_MEM_REPRISE, number) 1 == if{
+ (L:1:TBM960_MEM_E1, number) 8 % (&gt;L:1:TBM960_BARRE, number)
+ (L:1:TBM960_MEM_E1, number) 8 / flr 8 % (&gt;L:1:TBM960_SOURCE, number)
+ (L:1:TBM960_MEM_E1, number) 64 / flr 8 % (&gt;L:1:TBM960_GENERATRICE, number)
+ (L:1:TBM960_MEM_E1, number) 512 / flr 8 % (&gt;L:1:TBM960_ENGINE_MODE, number)
+ (L:1:TBM960_MEM_E1, number) 4096 / flr 8 % (&gt;L:1:TBM960_CAPOT_MOTEUR, number)
+ (L:1:TBM960_MEM_E2, number) 8 % (&gt;L:1:TBM960_AUX_BP, number)
+ (L:1:TBM960_MEM_E2, number) 8 / flr 8 % (&gt;L:1:TBM960_AP_TRIMS, number)
+ (L:1:TBM960_MEM_E2, number) 64 / flr 8 % (&gt;L:1:TBM960_PHARES, number)
+ (L:1:TBM960_MEM_E2, number) 512 / flr 8 % (&gt;L:1:TBM960_PULSE, number)
+ (L:1:TBM960_MEM_E2, number) 4096 / flr 8 % (&gt;L:1:TBM960_NAV, number)
+ (L:1:TBM960_MEM_E3, number) 8 % (&gt;L:1:TBM960_ECLATS, number)
+ (L:1:TBM960_MEM_E3, number) 8 / flr 8 % (&gt;L:1:TBM960_LUM_CABINE, number)
+ (L:1:TBM960_MEM_E3, number) 64 / flr 8 % (&gt;L:1:TBM960_LUM_ACCES, number)
+ (L:1:TBM960_MEM_E3, number) 512 / flr 8 % (&gt;L:1:TBM960_PROJECTEUR_G, number)
+ (L:1:TBM960_MEM_E3, number) 4096 / flr 8 % (&gt;L:1:TBM960_PROJECTEUR_D, number)
+ (L:1:TBM960_MEM_E4, number) 8 % (&gt;L:1:TBM960_PLAF_G, number)
+ (L:1:TBM960_MEM_E4, number) 8 / flr 8 % (&gt;L:1:TBM960_PLAF_D, number)
+ (L:1:TBM960_MEM_E4, number) 64 / flr 8 % (&gt;L:1:TBM960_BOUCHE_PLAFOND_1, number)
+ (L:1:TBM960_MEM_E4, number) 512 / flr 8 % (&gt;L:1:TBM960_BOUCHE_PLAFOND_2, number)
+ (L:1:TBM960_MEM_E4, number) 4096 / flr 8 % (&gt;L:1:TBM960_PARE_SOLEIL_G, number)
+ (L:1:TBM960_MEM_E5, number) 8 % (&gt;L:1:TBM960_PARE_SOLEIL_D, number)
+ (L:1:TBM960_MEM_E5, number) 8 / flr 8 % (&gt;L:1:TBM960_OXY_PASSAGERS_POS, number)
+ (L:1:TBM960_MEM_E5, number) 64 / flr 8 % (&gt;L:1:TBM960_OXY_CACHE, number)
+ (L:1:TBM960_MEM_E5, number) 512 / flr 8 % (&gt;L:1:TBM960_OXYGENE_POS, number)
+ (L:1:TBM960_MEM_E5, number) 4096 / flr 8 % (&gt;L:1:TBM960_BACKUP_1_POS, number)
+ (L:1:TBM960_MEM_E6, number) 8 % (&gt;L:1:TBM960_BACKUP_2_POS, number)
+ (L:1:TBM960_MEM_E6, number) 8 / flr 8 % (&gt;L:1:TBM960_MICRO_CACHE, number)
+ (L:1:TBM960_MEM_E6, number) 64 / flr 8 % (&gt;L:1:TBM960_MICRO_MASQUE, number)
+ (L:1:TBM960_MEM_E6, number) 512 / flr 8 % (&gt;L:1:TBM960_BOUCHE_PILOTE, number)
+ (L:1:TBM960_MEM_E6, number) 4096 / flr 8 % (&gt;L:1:TBM960_BOUCHE_DROITE, number)
+ (L:1:TBM960_MEM_E7, number) 8 % (&gt;L:1:TBM960_DUMP, number)
+ (L:1:TBM960_MEM_E7, number) 8 / flr 8 % (&gt;L:1:TBM960_DUMP_CACHE, number)
+ (L:1:TBM960_MEM_E7, number) 64 / flr 8 % (&gt;L:1:TBM960_BLEED, number)
+ (L:1:TBM960_MEM_E7, number) 512 / flr 8 % (&gt;L:1:TBM960_FAN, number)
+ (L:1:TBM960_MEM_E7, number) 4096 / flr 8 % (&gt;L:1:TBM960_CABINE_CTRL, number)
+ (L:1:TBM960_MEM_E8, number) 8 % (&gt;L:1:TBM960_DESEMBUAGE, number)
+ (L:1:TBM960_MEM_E8, number) 8 / flr 8 % (&gt;L:1:TBM960_STATIQUE_POS, number)
+ (L:1:TBM960_MEM_E8, number) 64 / flr 8 % (&gt;L:1:TBM960_RAM_AIR, number)
+ (L:1:TBM960_MEM_E8, number) 512 / flr 8 % (&gt;L:1:TBM960_GND_FEATHER_GARDE, number)
+ (L:1:TBM960_MEM_E8, number) 4096 / flr 8 % (&gt;L:1:TBM960_SELECTEUR, number)
+ (L:1:TBM960_MEM_E9, number) 8 % (&gt;L:1:TBM960_FUEL_MAN, number)
+ (L:1:TBM960_MEM_E9, number) 8 / flr 8 % (&gt;L:1:TBM960_ESS_TIE, number)
+ (L:1:TBM960_MEM_E9, number) 64 / flr 8 % (&gt;L:1:TBM960_TIE_CACHE, number)
+ (L:1:TBM960_MEM_E9, number) 512 / flr 8 % (&gt;L:1:TBM960_PINCE_G, number)
+ (L:1:TBM960_MEM_E9, number) 4096 / flr 8 % (&gt;L:1:TBM960_PINCE_D, number)
+ (L:1:TBM960_MEM_E10, number) 8 % (&gt;L:1:TBM960_SIEGES, number)
+ (L:1:TBM960_MEM_E10, number) 8 / flr 8 % (&gt;L:1:TBM960_SIEGE_01_POS, number)
+ (L:1:TBM960_MEM_E10, number) 64 / flr 8 % (&gt;L:1:TBM960_SIEGE_02_POS, number)
+ (L:1:TBM960_MEM_E10, number) 512 / flr 8 % (&gt;L:1:TBM960_ACCOUDOIR_01, number)
+ (L:1:TBM960_MEM_E10, number) 4096 / flr 8 % (&gt;L:1:TBM960_ACCOUDOIR_02, number)
+ (L:1:TBM960_MEM_E11, number) 8 % (&gt;L:1:TBM960_BOUCLE_01, number)
+ (L:1:TBM960_MEM_E11, number) 8 / flr 8 % (&gt;L:1:TBM960_BOUCLE_02, number)
+ (L:1:TBM960_MEM_E11, number) 64 / flr 8 % (&gt;L:1:TBM960_TRAPPE_POMPE, number)
+ (L:1:TBM960_MEM_E11, number) 512 / flr 8 % (&gt;L:1:TBM960_BYPASS, number)
+ (L:1:TBM960_MEM_E11, number) 4096 / flr 8 % (&gt;L:1:TBM960_ANCILL_CACHE, number)
+ (L:1:TBM960_MEM_E12, number) 8 % (&gt;L:1:TBM960_LUM_DISJ, number)
+ (L:1:TBM960_MEM_E12, number) 8 / flr 8 % (&gt;L:1:TBM960_LUM_GIVRE, number)
+ (L:1:TBM960_MEM_E12, number) 64 / flr 8 % (&gt;L:1:TBM960_DEGIV_MAN, number)
+ (L:1:TBM960_MEM_E12, number) 512 / flr 8 % (&gt;L:1:TBM960_SEPARATEUR, number)
+ (L:1:TBM960_MEM_E12, number) 4096 / flr 8 % (&gt;L:1:TBM960_BOUDINS, number)
+ (L:1:TBM960_MEM_E13, number) 8 % (&gt;L:1:TBM960_HELICE_DEGIV, number)
+ (L:1:TBM960_MEM_E13, number) 8 / flr 8 % (&gt;L:1:TBM960_PAREBRISE, number)
+ (L:1:TBM960_MEM_E13, number) 64 / flr 8 % (&gt;L:1:TBM960_PITOT, number)
+ (L:1:TBM960_MEM_E13, number) 512 / flr 8 % (&gt;L:1:TBM960_VOLANT_G_MASQUE, number)
+ (L:1:TBM960_MEM_E13, number) 4096 / flr 8 % (&gt;L:1:TBM960_VOLANT_D_MASQUE, number)
+ (L:1:TBM960_MEM_E14, number) 8 % (&gt;L:1:TBM960_MASQUE_01_PUR, number)
+ (L:1:TBM960_MEM_E14, number) 8 / flr 8 % (&gt;L:1:TBM960_MASQUE_01_URG, number)
+ (L:1:TBM960_MEM_E14, number) 64 / flr 8 % (&gt;L:1:TBM960_MASQUE_01_LUNETTES, number)
+ (L:1:TBM960_MEM_E14, number) 512 / flr 8 % (&gt;L:1:TBM960_MASQUE_01_BRUIT, number)
+ (L:1:TBM960_MEM_E14, number) 4096 / flr 8 % (&gt;L:1:TBM960_MASQUE_02_PUR, number)
+ (L:1:TBM960_MEM_E15, number) 8 % (&gt;L:1:TBM960_MASQUE_02_URG, number)
+ (L:1:TBM960_MEM_E15, number) 8 / flr 8 % (&gt;L:1:TBM960_MASQUE_02_LUNETTES, number)
+ (L:1:TBM960_MEM_E15, number) 64 / flr 8 % (&gt;L:1:TBM960_MASQUE_02_BRUIT, number)
+ (L:1:TBM960_MEM_S1, number) (&gt;L:1:TBM960_LUM_SECOURS, number)
+ (L:1:TBM960_MEM_S2, number) (&gt;L:1:TBM960_LUM_PANNEAU, number)
+ (L:1:TBM960_MEM_S3, number) (&gt;L:1:TBM960_TEMP, number)
+ (L:1:TBM960_MEM_S4, number) (&gt;L:1:TBM960_SIEGE_01_AVANCE, number)
+ (L:1:TBM960_MEM_S5, number) (&gt;L:1:TBM960_SIEGE_01_HAUTEUR, number)
+ (L:1:TBM960_MEM_S6, number) (&gt;L:1:TBM960_SIEGE_01_DOSSIER, number)
+ (L:1:TBM960_MEM_S7, number) (&gt;L:1:TBM960_SIEGE_02_AVANCE, number)
+ (L:1:TBM960_MEM_S8, number) (&gt;L:1:TBM960_SIEGE_02_HAUTEUR, number)
+ (L:1:TBM960_MEM_S9, number) (&gt;L:1:TBM960_SIEGE_02_DOSSIER, number)
+ 10 (&gt;L:1:TBM960_ELEC_CMD, number)
+ 10 (&gt;L:1:TBM960_FEUX_CMD, number)
+ 5 (&gt;L:1:TBM960_SELECTEUR_CMD, number)
+ 2 (&gt;L:1:TBM960_MEM_REPRISE, number)
+}</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Range deux fois par seconde les positions du poste dans les variables gardées d’un vol à l’autre -->
+		<Component ID="AUTO_MEMOIRE_GARDE">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>2</UPDATE_FREQUENCY>
+				<UPDATE_CODE>(L:1:TBM960_MEM_T, number) 40 &gt; (L:1:TBM960_MEM_N, number) (L:1:TBM960_MEM_NV, number) == and (L:1:TBM960_MEM_T, number) 300 &gt;= (L:1:TBM960_MEM_OK, number) 11 == or and (L:1:TBM960_MEM_PAUSE, number) 0 == and (L:1:TBM960_MEM_REPRISE, number) 0 == (L:1:TBM960_MEM_REPRISE, number) 3 == or and if{
+ (L:1:TBM960_BARRE, number) (L:1:TBM960_SOURCE, number) 8 * + (L:1:TBM960_GENERATRICE, number) 64 * + (L:1:TBM960_ENGINE_MODE, number) 512 * + (L:1:TBM960_CAPOT_MOTEUR, number) 4096 * + (&gt;L:1:TBM960_MEM_E1, number)
+ (L:1:TBM960_AUX_BP, number) (L:1:TBM960_AP_TRIMS, number) 8 * + (L:1:TBM960_PHARES, number) 64 * + (L:1:TBM960_PULSE, number) 512 * + (L:1:TBM960_NAV, number) 4096 * + (&gt;L:1:TBM960_MEM_E2, number)
+ (L:1:TBM960_ECLATS, number) (L:1:TBM960_LUM_CABINE, number) 8 * + (L:1:TBM960_LUM_ACCES, number) 64 * + (L:1:TBM960_PROJECTEUR_G, number) 512 * + (L:1:TBM960_PROJECTEUR_D, number) 4096 * + (&gt;L:1:TBM960_MEM_E3, number)
+ (L:1:TBM960_PLAF_G, number) (L:1:TBM960_PLAF_D, number) 8 * + (L:1:TBM960_BOUCHE_PLAFOND_1, number) 64 * + (L:1:TBM960_BOUCHE_PLAFOND_2, number) 512 * + (L:1:TBM960_PARE_SOLEIL_G, number) 4096 * + (&gt;L:1:TBM960_MEM_E4, number)
+ (L:1:TBM960_PARE_SOLEIL_D, number) (L:1:TBM960_OXY_PASSAGERS_POS, number) 8 * + (L:1:TBM960_OXY_CACHE, number) 64 * + (L:1:TBM960_OXYGENE_POS, number) 512 * + (L:1:TBM960_BACKUP_1_POS, number) 4096 * + (&gt;L:1:TBM960_MEM_E5, number)
+ (L:1:TBM960_BACKUP_2_POS, number) (L:1:TBM960_MICRO_CACHE, number) 8 * + (L:1:TBM960_MICRO_MASQUE, number) 64 * + (L:1:TBM960_BOUCHE_PILOTE, number) 512 * + (L:1:TBM960_BOUCHE_DROITE, number) 4096 * + (&gt;L:1:TBM960_MEM_E6, number)
+ (L:1:TBM960_DUMP, number) (L:1:TBM960_DUMP_CACHE, number) 8 * + (L:1:TBM960_BLEED, number) 64 * + (L:1:TBM960_FAN, number) 512 * + (L:1:TBM960_CABINE_CTRL, number) 4096 * + (&gt;L:1:TBM960_MEM_E7, number)
+ (L:1:TBM960_DESEMBUAGE, number) (L:1:TBM960_STATIQUE_POS, number) 8 * + (L:1:TBM960_RAM_AIR, number) 64 * + (L:1:TBM960_GND_FEATHER_GARDE, number) 512 * + (L:1:TBM960_SELECTEUR, number) 4096 * + (&gt;L:1:TBM960_MEM_E8, number)
+ (L:1:TBM960_FUEL_MAN, number) (L:1:TBM960_ESS_TIE, number) 8 * + (L:1:TBM960_TIE_CACHE, number) 64 * + (L:1:TBM960_PINCE_G, number) 512 * + (L:1:TBM960_PINCE_D, number) 4096 * + (&gt;L:1:TBM960_MEM_E9, number)
+ (L:1:TBM960_SIEGES, number) (L:1:TBM960_SIEGE_01_POS, number) 8 * + (L:1:TBM960_SIEGE_02_POS, number) 64 * + (L:1:TBM960_ACCOUDOIR_01, number) 512 * + (L:1:TBM960_ACCOUDOIR_02, number) 4096 * + (&gt;L:1:TBM960_MEM_E10, number)
+ (L:1:TBM960_BOUCLE_01, number) (L:1:TBM960_BOUCLE_02, number) 8 * + (L:1:TBM960_TRAPPE_POMPE, number) 64 * + (L:1:TBM960_BYPASS, number) 512 * + (L:1:TBM960_ANCILL_CACHE, number) 4096 * + (&gt;L:1:TBM960_MEM_E11, number)
+ (L:1:TBM960_LUM_DISJ, number) (L:1:TBM960_LUM_GIVRE, number) 8 * + (L:1:TBM960_DEGIV_MAN, number) 64 * + (L:1:TBM960_SEPARATEUR, number) 512 * + (L:1:TBM960_BOUDINS, number) 4096 * + (&gt;L:1:TBM960_MEM_E12, number)
+ (L:1:TBM960_HELICE_DEGIV, number) (L:1:TBM960_PAREBRISE, number) 8 * + (L:1:TBM960_PITOT, number) 64 * + (L:1:TBM960_VOLANT_G_MASQUE, number) 512 * + (L:1:TBM960_VOLANT_D_MASQUE, number) 4096 * + (&gt;L:1:TBM960_MEM_E13, number)
+ (L:1:TBM960_MASQUE_01_PUR, number) (L:1:TBM960_MASQUE_01_URG, number) 8 * + (L:1:TBM960_MASQUE_01_LUNETTES, number) 64 * + (L:1:TBM960_MASQUE_01_BRUIT, number) 512 * + (L:1:TBM960_MASQUE_02_PUR, number) 4096 * + (&gt;L:1:TBM960_MEM_E14, number)
+ (L:1:TBM960_MASQUE_02_URG, number) (L:1:TBM960_MASQUE_02_LUNETTES, number) 8 * + (L:1:TBM960_MASQUE_02_BRUIT, number) 64 * + (&gt;L:1:TBM960_MEM_E15, number)
+ (L:1:TBM960_LUM_SECOURS, number) (&gt;L:1:TBM960_MEM_S1, number)
+ (L:1:TBM960_LUM_PANNEAU, number) (&gt;L:1:TBM960_MEM_S2, number)
+ (L:1:TBM960_TEMP, number) (&gt;L:1:TBM960_MEM_S3, number)
+ (L:1:TBM960_SIEGE_01_AVANCE, number) (&gt;L:1:TBM960_MEM_S4, number)
+ (L:1:TBM960_SIEGE_01_HAUTEUR, number) (&gt;L:1:TBM960_MEM_S5, number)
+ (L:1:TBM960_SIEGE_01_DOSSIER, number) (&gt;L:1:TBM960_MEM_S6, number)
+ (L:1:TBM960_SIEGE_02_AVANCE, number) (&gt;L:1:TBM960_MEM_S7, number)
+ (L:1:TBM960_SIEGE_02_HAUTEUR, number) (&gt;L:1:TBM960_MEM_S8, number)
+ (L:1:TBM960_SIEGE_02_DOSSIER, number) (&gt;L:1:TBM960_MEM_S9, number)
+}</UPDATE_CODE>
+			</UseTemplate>
+		</Component>
+		<!-- Même mémoire pour les 78 disjoncteurs -->
+		<Component ID="AUTO_MEMOIRE_DISJ">
+			<UseTemplate Name="ASOBO_Update_Template">
+				<UPDATE_FREQUENCY>2</UPDATE_FREQUENCY>
+				<UPDATE_CODE>(L:1:TBM960_MEM_REPRISE, number) 2 == if{
+ (L:1:TBM960_MEM_D1, number) 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_ACCESS'_n, Bool) ! and if{
+ 'Ligne_ACCESS'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D1, number) 2 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_ADC_1'_n, Bool) ! and if{
+ 'Ligne_ADC_1'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D1, number) 4 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_ADC_2'_n, Bool) ! and if{
+ 'Ligne_ADC_2'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D1, number) 8 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_AHRS_1'_n, Bool) ! and if{
+ 'Ligne_AHRS_1'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D1, number) 16 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_AHRS_2'_n, Bool) ! and if{
+ 'Ligne_AHRS_2'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D1, number) 32 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_AIL_TRIM'_n, Bool) ! and if{
+ 'Ligne_AIL_TRIM'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D1, number) 64 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_AIRFRAME_DE_ICE'_n, Bool) ! and if{
+ 'Ligne_AIRFRAME_DE_ICE'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D1, number) 128 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_AIR_COND'_n, Bool) ! and if{
+ 'Ligne_AIR_COND'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D1, number) 256 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_AOA'_n, Bool) ! and if{
+ 'Ligne_AOA'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D1, number) 512 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_AP_CTRL'_n, Bool) ! and if{
+ 'Ligne_AP_CTRL'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D1, number) 1024 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_AP_SERVOS'_n, Bool) ! and if{
+ 'Ligne_AP_SERVOS'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D1, number) 2048 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_AUDIO'_n, Bool) ! and if{
+ 'Ligne_AUDIO'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D1, number) 4096 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_AUX_BP'_n, Bool) ! and if{
+ 'Ligne_AUX_BP'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D1, number) 8192 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_A_C_COMP'_n, Bool) ! and if{
+ 'Ligne_A_C_COMP'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D1, number) 16384 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_CABIN'_n, Bool) ! and if{
+ 'Ligne_CABIN'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_CABIN_DOORS'_n, Bool) ! and if{
+ 'Ligne_CABIN_DOORS'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 2 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_CAB_BLEED'_n, Bool) ! and if{
+ 'Ligne_CAB_BLEED'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 4 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_COM_1'_n, Bool) ! and if{
+ 'Ligne_COM_1'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 8 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_COM_2'_n, Bool) ! and if{
+ 'Ligne_COM_2'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 16 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_CPCS_PWR1'_n, Bool) ! and if{
+ 'Ligne_CPCS_PWR1'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 32 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_CPCS_PWR2'_n, Bool) ! and if{
+ 'Ligne_CPCS_PWR2'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 64 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_DATA_LINK'_n, Bool) ! and if{
+ 'Ligne_DATA_LINK'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 128 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_DME'_n, Bool) ! and if{
+ 'Ligne_DME'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 256 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_EMER_LIGHT'_n, Bool) ! and if{
+ 'Ligne_EMER_LIGHT'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 512 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_ENGINE_AIRFRAME_1'_n, Bool) ! and if{
+ 'Ligne_ENGINE_AIRFRAME_1'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 1024 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_ENGINE_AIRFRAME_2'_n, Bool) ! and if{
+ 'Ligne_ENGINE_AIRFRAME_2'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 2048 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_EPS'_n, Bool) ! and if{
+ 'Ligne_EPS'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 4096 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_ESS_BUS_1'_n, Bool) ! and if{
+ 'Ligne_ESS_BUS_1'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 8192 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_ESS_BUS_2'_n, Bool) ! and if{
+ 'Ligne_ESS_BUS_2'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D2, number) 16384 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_FADEC_CH_A'_n, Bool) ! and if{
+ 'Ligne_FADEC_CH_A'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_FADEC_CH_B'_n, Bool) ! and if{
+ 'Ligne_FADEC_CH_B'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 2 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_FLAPS'_n, Bool) ! and if{
+ 'Ligne_FLAPS'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 4 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_FLAPS_SIG'_n, Bool) ! and if{
+ 'Ligne_FLAPS_SIG'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 8 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_FUEL_GAGE_1'_n, Bool) ! and if{
+ 'Ligne_FUEL_GAGE_1'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 16 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_FUEL_GAGE_2'_n, Bool) ! and if{
+ 'Ligne_FUEL_GAGE_2'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 32 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_FUEL_SEL'_n, Bool) ! and if{
+ 'Ligne_FUEL_SEL'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 64 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_GND_CLR'_n, Bool) ! and if{
+ 'Ligne_GND_CLR'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 128 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_GPS_NAV_1'_n, Bool) ! and if{
+ 'Ligne_GPS_NAV_1'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 256 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_GPS_NAV_2'_n, Bool) ! and if{
+ 'Ligne_GPS_NAV_2'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 512 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_HOME_SAFE'_n, Bool) ! and if{
+ 'Ligne_HOME_SAFE'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 1024 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_ICE_DETEC'_n, Bool) ! and if{
+ 'Ligne_ICE_DETEC'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 2048 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_ICE_LIGHT'_n, Bool) ! and if{
+ 'Ligne_ICE_LIGHT'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 4096 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_IGNITION'_n, Bool) ! and if{
+ 'Ligne_IGNITION'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 8192 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_INERT_DE_ICE'_n, Bool) ! and if{
+ 'Ligne_INERT_DE_ICE'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D3, number) 16384 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_LDG_CONT'_n, Bool) ! and if{
+ 'Ligne_LDG_CONT'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_LDG_GEAR'_n, Bool) ! and if{
+ 'Ligne_LDG_GEAR'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 2 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_LDG_SIG'_n, Bool) ! and if{
+ 'Ligne_LDG_SIG'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 4 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_LH_LDG_LIGHT'_n, Bool) ! and if{
+ 'Ligne_LH_LDG_LIGHT'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 8 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_L_WS_DE_ICE'_n, Bool) ! and if{
+ 'Ligne_L_WS_DE_ICE'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 16 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_MASTER'_n, Bool) ! and if{
+ 'Ligne_MASTER'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 32 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_MFD'_n, Bool) ! and if{
+ 'Ligne_MFD'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 64 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_NAV_RECOG_LIGHT'_n, Bool) ! and if{
+ 'Ligne_NAV_RECOG_LIGHT'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 128 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_OXYGEN_PRESS'_n, Bool) ! and if{
+ 'Ligne_OXYGEN_PRESS'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 256 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_PANEL_LIGHT'_n, Bool) ! and if{
+ 'Ligne_PANEL_LIGHT'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 512 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_PASS_MASKS'_n, Bool) ! and if{
+ 'Ligne_PASS_MASKS'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 1024 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_PFD_1'_n, Bool) ! and if{
+ 'Ligne_PFD_1'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 2048 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_PFD_2'_n, Bool) ! and if{
+ 'Ligne_PFD_2'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 4096 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_PITOT_L'_n, Bool) ! and if{
+ 'Ligne_PITOT_L'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 8192 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_PITOT_R_STALL'_n, Bool) ! and if{
+ 'Ligne_PITOT_R_STALL'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D4, number) 16384 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_PROP_DE_ICE'_n, Bool) ! and if{
+ 'Ligne_PROP_DE_ICE'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_PULSE_SYST'_n, Bool) ! and if{
+ 'Ligne_PULSE_SYST'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 2 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_RADIO_ALTI'_n, Bool) ! and if{
+ 'Ligne_RADIO_ALTI'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 4 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_RH_LDG_LIGHT'_n, Bool) ! and if{
+ 'Ligne_RH_LDG_LIGHT'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 8 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_RUD_TRIM'_n, Bool) ! and if{
+ 'Ligne_RUD_TRIM'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 16 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_R_WS_DE_ICE'_n, Bool) ! and if{
+ 'Ligne_R_WS_DE_ICE'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 32 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_SATCOM'_n, Bool) ! and if{
+ 'Ligne_SATCOM'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 64 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_SATCOM_HEATER'_n, Bool) ! and if{
+ 'Ligne_SATCOM_HEATER'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 128 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_SHAKER'_n, Bool) ! and if{
+ 'Ligne_SHAKER'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 256 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_STBY_INSTR'_n, Bool) ! and if{
+ 'Ligne_STBY_INSTR'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 512 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_STROBE_LIGHT'_n, Bool) ! and if{
+ 'Ligne_STROBE_LIGHT'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 1024 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_TAS'_n, Bool) ! and if{
+ 'Ligne_TAS'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 2048 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_TAXI_LIGHT'_n, Bool) ! and if{
+ 'Ligne_TAXI_LIGHT'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 4096 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_TOUCH_CTRL_1'_n, Bool) ! and if{
+ 'Ligne_TOUCH_CTRL_1'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 8192 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_TOUCH_CTRL_2'_n, Bool) ! and if{
+ 'Ligne_TOUCH_CTRL_2'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D5, number) 16384 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_VDL'_n, Bool) ! and if{
+ 'Ligne_VDL'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D6, number) 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_WXR'_n, Bool) ! and if{
+ 'Ligne_WXR'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D6, number) 2 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_XPDR_1'_n, Bool) ! and if{
+ 'Ligne_XPDR_1'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ (L:1:TBM960_MEM_D6, number) 4 / flr 2 % 0 &gt; (A:LINE BREAKER PULLED:'Ligne_XPDR_2'_n, Bool) ! and if{
+ 'Ligne_XPDR_2'_n (&gt;K:ELECTRICAL_LINE_BREAKER_TOGGLE)
+ }
+ 3 (&gt;L:1:TBM960_MEM_REPRISE, number)
+} els{
+ (L:1:TBM960_MEM_T, number) 40 &gt; (L:1:TBM960_MEM_N, number) (L:1:TBM960_MEM_NV, number) == and (L:1:TBM960_MEM_T, number) 300 &gt;= (L:1:TBM960_MEM_OK, number) 11 == or and (L:1:TBM960_MEM_PAUSE, number) 0 == and (L:1:TBM960_MEM_REPRISE, number) 1 != and if{
+ (A:LINE BREAKER PULLED:'Ligne_ACCESS'_n, Bool) (A:LINE BREAKER PULLED:'Ligne_ADC_1'_n, Bool) 2 * + (A:LINE BREAKER PULLED:'Ligne_ADC_2'_n, Bool) 4 * + (A:LINE BREAKER PULLED:'Ligne_AHRS_1'_n, Bool) 8 * + (A:LINE BREAKER PULLED:'Ligne_AHRS_2'_n, Bool) 16 * + (A:LINE BREAKER PULLED:'Ligne_AIL_TRIM'_n, Bool) 32 * + (A:LINE BREAKER PULLED:'Ligne_AIRFRAME_DE_ICE'_n, Bool) 64 * + (A:LINE BREAKER PULLED:'Ligne_AIR_COND'_n, Bool) 128 * + (A:LINE BREAKER PULLED:'Ligne_AOA'_n, Bool) 256 * + (A:LINE BREAKER PULLED:'Ligne_AP_CTRL'_n, Bool) 512 * + (A:LINE BREAKER PULLED:'Ligne_AP_SERVOS'_n, Bool) 1024 * + (A:LINE BREAKER PULLED:'Ligne_AUDIO'_n, Bool) 2048 * + (A:LINE BREAKER PULLED:'Ligne_AUX_BP'_n, Bool) 4096 * + (A:LINE BREAKER PULLED:'Ligne_A_C_COMP'_n, Bool) 8192 * + (A:LINE BREAKER PULLED:'Ligne_CABIN'_n, Bool) 16384 * + (&gt;L:1:TBM960_MEM_D1, number)
+ (A:LINE BREAKER PULLED:'Ligne_CABIN_DOORS'_n, Bool) (A:LINE BREAKER PULLED:'Ligne_CAB_BLEED'_n, Bool) 2 * + (A:LINE BREAKER PULLED:'Ligne_COM_1'_n, Bool) 4 * + (A:LINE BREAKER PULLED:'Ligne_COM_2'_n, Bool) 8 * + (A:LINE BREAKER PULLED:'Ligne_CPCS_PWR1'_n, Bool) 16 * + (A:LINE BREAKER PULLED:'Ligne_CPCS_PWR2'_n, Bool) 32 * + (A:LINE BREAKER PULLED:'Ligne_DATA_LINK'_n, Bool) 64 * + (A:LINE BREAKER PULLED:'Ligne_DME'_n, Bool) 128 * + (A:LINE BREAKER PULLED:'Ligne_EMER_LIGHT'_n, Bool) 256 * + (A:LINE BREAKER PULLED:'Ligne_ENGINE_AIRFRAME_1'_n, Bool) 512 * + (A:LINE BREAKER PULLED:'Ligne_ENGINE_AIRFRAME_2'_n, Bool) 1024 * + (A:LINE BREAKER PULLED:'Ligne_EPS'_n, Bool) 2048 * + (A:LINE BREAKER PULLED:'Ligne_ESS_BUS_1'_n, Bool) 4096 * + (A:LINE BREAKER PULLED:'Ligne_ESS_BUS_2'_n, Bool) 8192 * + (A:LINE BREAKER PULLED:'Ligne_FADEC_CH_A'_n, Bool) 16384 * + (&gt;L:1:TBM960_MEM_D2, number)
+ (A:LINE BREAKER PULLED:'Ligne_FADEC_CH_B'_n, Bool) (A:LINE BREAKER PULLED:'Ligne_FLAPS'_n, Bool) 2 * + (A:LINE BREAKER PULLED:'Ligne_FLAPS_SIG'_n, Bool) 4 * + (A:LINE BREAKER PULLED:'Ligne_FUEL_GAGE_1'_n, Bool) 8 * + (A:LINE BREAKER PULLED:'Ligne_FUEL_GAGE_2'_n, Bool) 16 * + (A:LINE BREAKER PULLED:'Ligne_FUEL_SEL'_n, Bool) 32 * + (A:LINE BREAKER PULLED:'Ligne_GND_CLR'_n, Bool) 64 * + (A:LINE BREAKER PULLED:'Ligne_GPS_NAV_1'_n, Bool) 128 * + (A:LINE BREAKER PULLED:'Ligne_GPS_NAV_2'_n, Bool) 256 * + (A:LINE BREAKER PULLED:'Ligne_HOME_SAFE'_n, Bool) 512 * + (A:LINE BREAKER PULLED:'Ligne_ICE_DETEC'_n, Bool) 1024 * + (A:LINE BREAKER PULLED:'Ligne_ICE_LIGHT'_n, Bool) 2048 * + (A:LINE BREAKER PULLED:'Ligne_IGNITION'_n, Bool) 4096 * + (A:LINE BREAKER PULLED:'Ligne_INERT_DE_ICE'_n, Bool) 8192 * + (A:LINE BREAKER PULLED:'Ligne_LDG_CONT'_n, Bool) 16384 * + (&gt;L:1:TBM960_MEM_D3, number)
+ (A:LINE BREAKER PULLED:'Ligne_LDG_GEAR'_n, Bool) (A:LINE BREAKER PULLED:'Ligne_LDG_SIG'_n, Bool) 2 * + (A:LINE BREAKER PULLED:'Ligne_LH_LDG_LIGHT'_n, Bool) 4 * + (A:LINE BREAKER PULLED:'Ligne_L_WS_DE_ICE'_n, Bool) 8 * + (A:LINE BREAKER PULLED:'Ligne_MASTER'_n, Bool) 16 * + (A:LINE BREAKER PULLED:'Ligne_MFD'_n, Bool) 32 * + (A:LINE BREAKER PULLED:'Ligne_NAV_RECOG_LIGHT'_n, Bool) 64 * + (A:LINE BREAKER PULLED:'Ligne_OXYGEN_PRESS'_n, Bool) 128 * + (A:LINE BREAKER PULLED:'Ligne_PANEL_LIGHT'_n, Bool) 256 * + (A:LINE BREAKER PULLED:'Ligne_PASS_MASKS'_n, Bool) 512 * + (A:LINE BREAKER PULLED:'Ligne_PFD_1'_n, Bool) 1024 * + (A:LINE BREAKER PULLED:'Ligne_PFD_2'_n, Bool) 2048 * + (A:LINE BREAKER PULLED:'Ligne_PITOT_L'_n, Bool) 4096 * + (A:LINE BREAKER PULLED:'Ligne_PITOT_R_STALL'_n, Bool) 8192 * + (A:LINE BREAKER PULLED:'Ligne_PROP_DE_ICE'_n, Bool) 16384 * + (&gt;L:1:TBM960_MEM_D4, number)
+ (A:LINE BREAKER PULLED:'Ligne_PULSE_SYST'_n, Bool) (A:LINE BREAKER PULLED:'Ligne_RADIO_ALTI'_n, Bool) 2 * + (A:LINE BREAKER PULLED:'Ligne_RH_LDG_LIGHT'_n, Bool) 4 * + (A:LINE BREAKER PULLED:'Ligne_RUD_TRIM'_n, Bool) 8 * + (A:LINE BREAKER PULLED:'Ligne_R_WS_DE_ICE'_n, Bool) 16 * + (A:LINE BREAKER PULLED:'Ligne_SATCOM'_n, Bool) 32 * + (A:LINE BREAKER PULLED:'Ligne_SATCOM_HEATER'_n, Bool) 64 * + (A:LINE BREAKER PULLED:'Ligne_SHAKER'_n, Bool) 128 * + (A:LINE BREAKER PULLED:'Ligne_STBY_INSTR'_n, Bool) 256 * + (A:LINE BREAKER PULLED:'Ligne_STROBE_LIGHT'_n, Bool) 512 * + (A:LINE BREAKER PULLED:'Ligne_TAS'_n, Bool) 1024 * + (A:LINE BREAKER PULLED:'Ligne_TAXI_LIGHT'_n, Bool) 2048 * + (A:LINE BREAKER PULLED:'Ligne_TOUCH_CTRL_1'_n, Bool) 4096 * + (A:LINE BREAKER PULLED:'Ligne_TOUCH_CTRL_2'_n, Bool) 8192 * + (A:LINE BREAKER PULLED:'Ligne_VDL'_n, Bool) 16384 * + (&gt;L:1:TBM960_MEM_D5, number)
+ (A:LINE BREAKER PULLED:'Ligne_WXR'_n, Bool) (A:LINE BREAKER PULLED:'Ligne_XPDR_1'_n, Bool) 2 * + (A:LINE BREAKER PULLED:'Ligne_XPDR_2'_n, Bool) 4 * + (&gt;L:1:TBM960_MEM_D6, number)
+ }
+}</UPDATE_CODE>
 			</UseTemplate>
 		</Component>
 	</CompileBehaviors>

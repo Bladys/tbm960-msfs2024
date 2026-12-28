@@ -1,7 +1,7 @@
 /* TBM960_Secours.js : instrument de secours MD302 et compteur d'heures du TBM 960. Assemble par outils/assemble.py : ne pas modifier ici, mais dans greffons/src. */
 (function () {
 "use strict";
-const G = { VERSION: "27.12 11:04 7083" };
+const G = { VERSION: "28.12 10:02 bbf5" };
 G.ADRESSE = ((document.currentScript && document.currentScript.src) || "coui://html_ui/Pages/VCockpit/Instruments/Rays/TBM960/G3000/Secours/").replace(/[^\/]*$/, "");
 
 /* ================ 00_base ================ */

@@ -1,0 +1,3 @@
+import sys,numpy as np; sys.path[:0]=["refonte/retours_copie8/plafond"]; sys.argv=["x"]
+import convertit as C; X="refonte/retours_copie8/plafond/"; d=np.load(X+"coque.npz"); H,t=d["V"],d["T"]; q=np.load(X+"coque_uv.npy"); g=np.flatnonzero(np.isfinite(q[:,0])); print("uv vite, ecart",float(np.abs(C.uv_vite(H[g])-q[g]).max())); Q,D,w=C.deplace(H,g)
+f=lambda P: np.cross(P[t[:,1]]-P[t[:,0]],P[t[:,2]]-P[t[:,0]]); a,b=f(H),f(Q); c=(a*b).sum(1)/np.maximum(np.linalg.norm(a,axis=1)*np.linalg.norm(b,axis=1),1e-12); s=np.linalg.norm(a,axis=1)*645.16/2; k=np.flatnonzero((c<.966)&(s>.02)); print(len(k),[(np.round(q[t[j]].mean(0),1).tolist(),round(float(s[j]),2),round(float(c[j]),2)) for j in k[:12]])

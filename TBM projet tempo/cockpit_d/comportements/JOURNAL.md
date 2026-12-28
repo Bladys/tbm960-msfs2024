@@ -145,3 +145,9 @@ Heures lues sur l'horloge de la machine.
 - 25/12 11:23 : des bancs ont tourné deux minutes hors file avec le fichier PAUSE du régulateur présent ; arrêtés, puis série passée par `tour.sh`.
 - 25/12 11:32 : 25 bancs refaits par `tour.sh`, 73 235 vérifications, 0 faute. `repos` et `repos_disjoncteurs` en file. XML du jour : export du socle de 11:02, 596 composants.
 - 25/12 11:35 : `repos` 31 et `repos_disjoncteurs` 161 vérifications, 0 faute. **27 bancs sur 27 à jour, 73 427 vérifications, 0 faute.** `LISEZMOI.md` à jour, compte rendu envoyé.
+
+## Memoire du poste (« state saving », 28/12/2026)
+- Source : `outils/memoire_poste.py` (VERSION 1 ; a relever si ENUMS, SUITES ou leur ordre changent), branchee par `outils/ecrit_commandes.py` ; secours en JavaScript : `cockpit_d/g3000/greffons/src/57_memoire.js` (table generee `56_table_memoire.js`).
+- Regle : au tout premier demarrage la barre ELECTRIC POWER est baissee ; ensuite l'avion retrouve 73 interrupteurs, 8 reglages et 78 disjoncteurs comme le joueur les a laisses. Depart moteur tournant, en piste ou en vol : rien n'est restaure, barre levee.
+- Pas gardes : STARTER, ELT, frein de parc, volets, compensateurs, reglages de l'avionique.
+- Essais hors jeu : `essais` (memoire 30/0), `essai_memoire.js` 15/0. Dans le jeu : a prouver (le jeu ecrit parfois state.cfg tard ; revenir au menu principal avant de quitter).

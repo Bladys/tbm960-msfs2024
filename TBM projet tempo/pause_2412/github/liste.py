@@ -1,7 +1,7 @@
 # liste exacte des fichiers a envoyer (chemins relatifs a H:/TBM 980/TBM 960), separes par NUL. Usage : liste.py sources|avion
 import json, os, re, sys, glob
 A="H:/TBM 980/TBM 960"; T="TBM projet tempo"; G=A+"/"+T+"/pause_2412/github/"; quoi=sys.argv[1]; out=[]; ecarte={}
-NON=re.compile(r"^(pause_2412/(sources|github/(choix|perso|fouille|cherche_id))|pause_2312|racine_scratchpad|sauve|atelier_essai|cockpit_d/pilote_auto/doc/|cockpit_d/references)|/wav/|recherche_simbrief\.md$|FTSiM-TBM-WAV")
+NON=re.compile(r"^(pause_2412/(sources|github/(choix|perso|fouille|cherche_id))|pause_2312|racine_scratchpad|sauve|atelier_essai|cockpit_d/pilote_auto/doc/|cockpit_d/references|refonte/retours_copie8/(sauve|pause_2812)/)|/wav/|recherche_simbrief\.md$|FTSiM-TBM-WAV")
 RES=re.compile(r"(^|/)(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.[^/]*)?(/|$)",re.I); reserves=[]          # noms reserves par Windows : git refuse de les lire et annule tout l'ajout
 def met(p,raison=None):
     if RES.search(p): reserves.append(p); return

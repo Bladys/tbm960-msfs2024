@@ -13,6 +13,12 @@ Dépôt privé de travail. Projet personnel, sans lien avec Daher, Garmin, Pratt
 | `TBM projet tempo/pause_2412/REPRISE.md` | État du projet et marche à suivre, tenus à jour |
 | `*.blend` à la racine | Fichiers Blender de la première livraison |
 
+## État : copie 9, 28/12/2026
+- Porte pilote refaite d'après des photos du vrai TBM 960, boutons du plafond redressés.
+- Barre ELECTRIC POWER baissée au premier démarrage, position des interrupteurs et des disjoncteurs gardée d'un vol à l'autre.
+- Roulis et lacet plus calmes.
+- Reste à prouver en jeu : cette mémoire, le ressenti en vol, l'automanette, le radar météo et le pilote automatique.
+
 ## Ce qui n'est pas ici, volontairement
 - Essais, caches, sauvegardes et paquets compilés : environ 95 Go, tout se refait.
 - **134 sons FTSiM** (`TBM960_Sons930`) : ils sont à leur créateur. Sans eux, l'avion compilé depuis ce dépôt n'a pas ces sons. Ils sont sur le PC, dans `TBM projet tempo/sons_ftsim_2612`.

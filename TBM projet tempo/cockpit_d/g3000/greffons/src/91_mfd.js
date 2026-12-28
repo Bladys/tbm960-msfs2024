@@ -18,6 +18,8 @@ class Tbm960Mfd extends mfd.AbstractG3000MfdPlugin {
 			if (lent.maj(dt)) { this.lec.fms = dest.maj(); this.lec.ecritLfe(); }
 			if (this.bande) { this.bande.maj(m, dt); }
 		});
+		/* copie de secours de la memoire du poste */
+		G.sur("memoire du poste", () => { const me = this.memoire = new G.Memoire(G.magasinJeu(sdk, "TBM960_MEMOIRE_POSTE")); G.boucle(b.bus, "memoire du poste", dt => me.maj(dt)); })();
 		/* automanette : sa boucle a elle, une erreur ici n'arrete ni la bande moteur ni les messages */
 		G.sur("automanette", () => { const at = this.automanette = new G.AutomanetteJeu(sdk, common, b.bus); G.boucle(b.bus, "automanette", dt => at.maj(dt, m)); })();
 		G.sur("radar", () => { const rv = this.radar = new G.RadarVol(common, b.bus); G.boucle(b.bus, "radar", dt => rv.maj(dt)); })();

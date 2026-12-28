@@ -854,6 +854,7 @@
 		<Sound WwiseData="false" WwiseEvent="custom_ground_sound_11" FileName="avio_ten_miles" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
 			<Range LowerBound="44.6" UpperBound="45.4"/>
 		</Sound>
+		<!-- Automanette debrayee -->
 		<Sound WwiseData="false" WwiseEvent="custom_ground_sound_12" FileName="avio_autothrottle" ViewPoint="Inside" LocalVarEX1="TBM960_VOIX" Continuous="false" BreakOnStop="true">
 			<Range LowerBound="45.6" UpperBound="46.4"/>
 		</Sound>
